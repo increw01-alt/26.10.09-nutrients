@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-11-28T10:25:48+09:00",
+    "updatedAt": "2026-11-29T08:38:07+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,83 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "dcda2e944878da7a",
+      "title": "영양학자들 \"특정 영양소 영양제보다 통식품 섭취가 건강에 유리\" - 머니투데이",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1LbGdHWnZtWVY4bmtxM202Tk11RzI1Rm9wTjVtSE5MTC1TemRfUXp5ZFBDZzlLdXFfM3VkcDVtaDdyY1B1eDdpdFNrVXkzbmJXY0l2RTJLY0hRRFhFaWVNRUFQeTlwdTJacEHSAW9BVV95cUxPNVV0MjBUVDBLUHQ3U09fbzZoZXVsYnZ1RmxlV05LOFROM2lkNFZKTkRERGRERzhWRjFZd3JvbnBxT3ZlSEdZU1ktcUQ4ZkItOGdxV0VaaHZ5X3ZscGpYMHBpbVpkZEVMOXk4XzFLcVU?oc=5",
+      "source": "머니투데이",
+      "publishedAt": "2026-11-29T06:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "0485d4f58f6b6761",
+      "title": "성균관대 박진성 교수 연구팀, AI 최적화 기술로 초고감도 비타민 C 센서 개발 쾌거",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9GMDZ6eXlNWk14cFdlU2ZIT09ud3FiN3h1RjlQR2d6UVVXd3VTNEJDbkk4a2ZnU0FETk9XMk5RUWIwMEVrSHBTUWJ3?oc=5",
+      "source": "국민뉴스",
+      "publishedAt": "2026-11-29T03:53:00+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "486821b0272096b3",
+      "title": "\"영양제 5개 이상 드시나요\"…전문의가 \"당장 줄이라\" 조언한 이유",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAzTmV6THNhZmlIcndqanRFQzdIUDRpd1VtX3ZfT1RNOFl4T0ZrYVYzX2VUNk9lQnE4QkJ1MDlqUEU3Sk9mN3oyWlZXanlJUHpRWlJvMWhPUnN1aDBnWWhyNNIBeEFVX3lxTE1XU1lFQXBOMFhXYkUyZnQ5Q3lMMzBlbXVyWldlTUNfR0dxc0JqcExkdnNyOTVRSk56bTIwVlZudVZwMXh2ZWNueFp1RWlnLXlOempobHRiZ1hJWmVyY3B5eTVqME50bTUyaHlpWUlyOFk3ZTlub1M5Zg?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-11-29T00:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "df197c34c2b0b34a",
+      "title": "식약처, ‘더 빼네 샤인머스캣맛’ 알레르기 유발물질 미표시로 회수 조치",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBkRFpQVlNTWWZZX2hkSW5XME1mWXVWTG1kbFg1Sk1CRGtBRlljVnVEdTMxVC1KeVJ1V2NUMGJKWkdCeDNzeWVGd041ajl4TklBdjk2RGlxaXV0NUdlRl8yelJ2ek5xT2JRNXBj?oc=5",
+      "source": "농어업경제귀농신문",
+      "publishedAt": "2026-11-28T22:05:37+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e3caa554a16143d3",
+      "title": "육즙 가득 1++ 한우 떡갈비 그냥 맛있지 뭐 #리뷰액츄얼리 EP.07",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5pQU5uaUJqU3R2dWY0RWE4YTVUdkk1eEZjRnNlaVhQbmJnVnNLM0Mxd2I0b0FxcWJjX0pxNXlsRHA0YWc2LUdTa2tJUE1qQlJVSUJxQVFmWXFSd3JaRXJoMEw2MEFyUXBRQm9hQXNn?oc=5",
+      "source": "programs.sbs.co.kr",
+      "publishedAt": "2026-11-28T17:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "76ce6580e28c4e05",
+      "title": "우유 알레르기 미표시 건강기능식품 '더 빼네 샤인머스캣맛' 회수",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9VUFFYaF9IVGRxNmRoa2JxVVEzOWpFb0VzaHZFbUNnOWpmMmRHM1hzVTRBcW1SVUpUZGxHcG5pX3hRLWhGV1NpU2VR?oc=5",
+      "source": "뉴스N연합",
+      "publishedAt": "2026-11-28T13:06:13+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "962ccba983aeaa06",
+      "title": "월드비전·한국암웨이미래재단, 전국 식생활 취약 아동에 영양제 지원",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBMSFBubFZjNzAzSGxCWU4zc2ZiREpiY05lQUxpLWl0T1hQRnF5YmU0dGdNME5tOXc0aTExdzV6N0MyRDBMWVRRQkdQZmxieTVSQS1weU5EVdIBXEFVX3lxTE5sdERfVWhsakdERnFVUDFGZkJvRmVSejBKWGVQUFJIVzBXRmF4NW52cG1qZ2d4T3cwdk1uSTFvYW9HTHJDUld3QnFNdm5KbGdsX3VONnJ2YkdCcm9D?oc=5",
+      "source": "기독일보",
+      "publishedAt": "2026-11-28T11:36:11+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
     {
       "id": "eecdfaafc50bbfcd",
       "title": "월드비전, 한국암웨이미래재단으로부터 영양제 2300만 원 상당 기부",
@@ -45,6 +122,17 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "465421a073a04304",
+      "title": "식약처, 알레르기 미표시 ‘건강기능식품’ 회수 조치",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9IUEM4RlFBaHR4UG5nSDhkdEkxbFd1U2dUNHZzTFNVVzZBMHgwOVFJSGV6MFRFclNzOEtTZmVzNU5zN2hEUTZ0QWI1TUFlWHUyTzBPWmhUTC15YjBvemhadHpKcTQ0dw?oc=5",
+      "source": "자유방송",
+      "publishedAt": "2026-11-28T08:10:03+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -97,6 +185,17 @@
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5xZEFBTWRjSDBJd1dnLU1lZ1hZQTJjLS1Eay1Ga1VONy11dDlzSEppQ0lwNG1LWm1FaHNub00zYlBYWVBHQTloNDdfeWlXMTgzMmhLaXdMX0NLc0xQcTJqMnBvTzhmZw?oc=5",
       "source": "행정수도뉴스",
       "publishedAt": "2026-11-28T00:31:13+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "7381a45ac84302ee",
+      "title": "알레르기 유발물질 ‘우유’ 미표시 건기식 ‘더 빼네 샤인머스캣맛’ 회수",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5V2FIYXNIR3c5cVBYNjZYTVV2OGt6RFBCQURYTVJBZkhHcWlMVklEcWQ2MHJiQUNxak5QNTNSZTgwY3o1UWQtN3AwN1dEWl9STENJZ19VTmtWT0lrSWlHQ3MwTWVpLURZNDlfYg?oc=5",
+      "source": "푸드아이콘",
+      "publishedAt": "2026-11-27T22:52:00+09:00",
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
@@ -268,6 +367,17 @@
       "provider": "google"
     },
     {
+      "id": "3f31a19340a6b342",
+      "title": "문경시, 오미자 특허기술 독점 사업화 권한 확보…건강기능식품 산업화 본격화",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5JVmtUWmZOUnRTcHlBZ053T2Vld19LT2V0anI3cnB2YUg4M29LQlZoUEpWSXdkcWlxcm9MbV8tdjBLbnFXZTA1Z2JsQi1JSXhvYUFlLVI2LWpGTHdnX3lXWE4tOHZUMXVQQlBn?oc=5",
+      "source": "웹플러스뉴스",
+      "publishedAt": "2026-11-27T16:45:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
       "id": "4e99767fcb463722",
       "title": "식약처, 알레르기 유발물질 미표시 건강기능식품 회수",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14LWI0bklTam9wajJuUWRGRXFCOU5GbzJHaGdUR21xUTIxSGM5aWZLamtUOWtqd3pHbEJiWXFxOUM0SXp4TUpZdlVVM3BINWpkY1lINVRoOTHSAWhBVV95cUxPWF90LW9mbEdqbFl6T2dpZDFQWFprOENsSXljakVqWjVxcm1RR3hPTFM0WndiVE5QYUx2cGtLb2xnNjlFQVJQellGYk1seUR6Nm8tYWgwcGxzTDNIaXl6Z1BGM3dVdllxYg?oc=5",
@@ -276,6 +386,17 @@
       "summary": "",
       "category": "mfds",
       "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "506448a78de96a2d",
+      "title": "알레르기 미표시 '건강기능식품' 회수 조치",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1mY05EeEIyUi00eFRkTUNTQ3VLQWp3MXV0YnVXS0thZmFQNW5kUkpRNW1Lc19EN3hLbEo2eDM1WEU0aVlCUlMyOFlPY0JoUkp3am1aMEJ6ZnVRVGxZbnZtNVlCTVpNVWV3?oc=5",
+      "source": "헬스이슈앤뉴스",
+      "publishedAt": "2026-11-27T16:29:28+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -506,7 +627,7 @@
       "publishedAt": "2026-11-27T09:46:00+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "식약처 건강기능식품",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -551,127 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "e1920617919ede85",
-      "title": "[친절한 경제] 영양제 권하는 흰 가운 의사의 '반전'…걸리면 영업 정지",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5aWEM4VXRmeTQ2d3I0ZS1VRHE0ZVBCMGZNck5zdVJ0MDg0Y1dUUGxUVTBvUDRyeTNvd0xabUpLM1BGVlIyMTJNcFFTN1Z4UklaTk9hVVNqekxFMVhDbmh6V1VEMGMzVUVYalHSAWZBVV95cUxPdklWQjZ4bm9ERGhtRmg4Q2lpRUJzcURNcDE4N2ZNcGYzMVBvYVJnaTdGemVnRFdvNkdMM1JFZEp2bF9GdnJXQTlZcFdwQjY5eVFqRElaUm1EYl90RkE3UzdJdW51RlE?oc=5",
-      "source": "SBS 뉴스",
-      "publishedAt": "2026-11-27T09:14:32+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "b234bbcd6d3c0607",
-      "title": "한국암웨이미래재단, 월드비전에 2300만원 상당 영양제 기부",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9tdUozN1ZOemE4WlRJdzZUYVBhdWJMb2N4Q2ZvLUdOVWttbktFeU1kVmdsbTFyOGtVeG9BMFQwQzY5eGEzWkxZT3FwcVpzREtNb3d2dnZkY0N3Zw?oc=5",
-      "source": "파이낸셜뉴스",
-      "publishedAt": "2026-11-27T09:13:42+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "5a49d9df94e31145",
-      "title": "식품의약품안전처, 현장 목소리를 담아 안전과 무관한 수입식품 행정규제 정비",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwaEFNTWdaem4yR29wRXAweVViQnRCaTVheDhUNzVSblRBZ0M0YThTMGtRb1ZUZThNVldHZFFaTFh1aFp2YjFRalVQaWhZMXBaUU4xeG1UcjYtdl8zSF9FeVVtT1ZCa2xQWnJvZmNR?oc=5",
-      "source": "시민행정신문",
-      "publishedAt": "2026-11-27T09:10:47+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "5cfcac05347a7c82",
-      "title": "식약처, 수입식품 규제 개선…해외제조업소 등록 연장 간소화",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9mVUNtcXZzanlQVkVManpVOHZUOXFxeU1wWWVMdjE2ZUtvSko3a0hXZUNYZjY4ZWo1UzNTT2puaVdPZU9ubmxySVYxT040TEV4OG9sajZjaEhLUk9jRTdTRjVBZUM1UQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-11-27T09:10:24+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "d89c7279c738dac5",
-      "title": "닥터루템, 독일산 젖산마그네슘 활용한 액상 영양제 누적 700만 병 판매",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5wa0lTeUlDdkQwQzBscWIzcUZjMDFMdHJUeS1jZkhJVnBtZnFIeWF0MlVycXFvbjZFS29vbExDaWNCeVBVd0VHZ2kwMEhYOTUzOFhyZk96Yi1KcmpKbnZudHFZc3V0UEY1VnNraTB3?oc=5",
-      "source": "국제뉴스",
-      "publishedAt": "2026-11-27T09:10:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "d7a0dbf16bbce0b3",
-      "title": "현장의 목소리를 담아 안전과 무관한 수입식품 행정규제 정비",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBqRHBpQU9GVmQ0cEk1LVh0QjRfcnFPSGRsWTBzWjRRZlJGVzgzSTZLT3JiY1ZIOUpKYVJaSDhfbXBIODBNV0IwM3FoZEtKb2RtaXhrMGUwUG5mT0o3Q0RUMU11dmhyWW1lT2I4cQ?oc=5",
-      "source": "메가충청뉴스",
-      "publishedAt": "2026-11-27T09:04:35+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f745a5090a2558a4",
-      "title": "왕느릅나무 추출물, 식약처 ‘근력·근기능’ 이중기능성 원료 인정",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBTSEFHcU5Wal9pdHY0Vi1IdGh5bjFsblJEeC0tVGQtVzJweWxVcHU3c2tDbDl1cUZiUk9oVF9kM1JGQjJoQTBuTm12dHMyem80NTVGUjJqcXoySmNGYjlJS0pR?oc=5",
-      "source": "미주중앙일보",
-      "publishedAt": "2026-11-27T09:00:00+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6e30602c2485a1b4",
-      "title": "‘왕느릅나무추출물’ 근력·근기능 개선 첫 동시 인정",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB6N2NwYW5aQy1haFJ4NW9kX3hOSmk5bEI3cjF4MUQ0SkJPS3JqYlJNdnZoTmVPdkJIbXdtV3NWMGJDb2Z2SE9SRk5nUmpWRktvUnl6Mi1QSzNSZHVGWnFnS0F2NE1YYm5OV1pyQzdn?oc=5",
-      "source": "간호사신문",
-      "publishedAt": "2026-11-27T08:57:39+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "862af69673319464",
-      "title": "솔티스, 기억력 개선 기능성 원료 적용 건강기능식품 출시",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE51bkJlTkIxcGNIMFhuVlZtN3NPNnVpWHdvRXhHaHpWakU0ekNjOFBMeFpxdXZxUXlpUV9FT1hTaDlNcl8zYm4xNDNXR2xVWVQ3eExaaDJTLU5ENEYxLW9zaGI0eGNXMnBMa29XSlRxdXBqMFlYM2w0?oc=5",
-      "source": "로이슈",
-      "publishedAt": "2026-11-27T08:45:58+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "4db4065bc5b98125",
-      "title": "월드비전·한국암웨이미래재단, 식생활취약아동에 2300만 원 상당 영양제 기부",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBTamFVOG1jT2l2TGtnOTZwQ3AyV2FfbU5wYXFyM0lvZHdGVFVIdzlnRGxoTDc5WTctTDNlQ1MwbTRraU1SOWJKUG1yallnRnZyVUYyQW9tQmJzOW5DTkdiQ1cyM1d3bVdrRzBGSQ?oc=5",
-      "source": "뉴스탭",
-      "publishedAt": "2026-11-27T08:41:46+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "4061647027f7c4c3",
-      "title": "마운자로 등 의약품 불법 밀반입 일당 적발…27억원 규모",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1YN0E3NjQ2U3BVRGhieHExVzNETGxhOExxRnYxbzlPdDlXTDJyZng2Q3pKaGNKT0VIN1dlanVsX3pXX1BlTkRaeGlOcThnSEJk?oc=5",
-      "source": "데일리팜",
-      "publishedAt": "2026-11-27T08:05:09+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
       "provider": "google"
     }
   ]
