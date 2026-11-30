@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-11-29T08:38:07+09:00",
+    "updatedAt": "2026-11-30T09:04:47+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,182 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "8faf34f8d1d59dbe",
+      "title": "유유제약 오너家 건기식 사업 흔들…해외 시장 경쟁력 불확실성↑",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNl90M0NFQnJBXzNXaVV1LUtNSlNqUmVZb0JiZklOMlBtZEpLMVd2d0F1R3FSRk9taGZlVWNuR3RFUHJrMWgxbWhzcmVfVDhzVUhCUTlRaDZ3czZ5aE5HN3p2Rk93TlZ0VGJMd3BReUM0N0lBRzN2NTRmazVkbzdCTw?oc=5",
+      "source": "이데일리",
+      "publishedAt": "2026-11-30T08:01:02+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "5b294ca33cab15ec",
+      "title": "흑삼 원료 수출하고 미국서 스파…식품·뷰티업계 ‘K웰니스’ 해외 보폭 넓힌다",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04RXRLSHBNckV6b29ic3BodTRnZlpSM2xtQVdSc2MxN1lWN0s5QnBDLXZyaGtBT1dVOW1sLTJNQ0ZYRlkzVkl5ak1jcGw2Y056S2fSAVNBVV95cUxNUzFKeExPbkxMblFQYlViUTZGRXk3SldSX0xWM0s4MkI4MVZPbzA3dkNlWTJ5bVF6WUtvbk0xc2g3b2JKRC0tcHY1MlY5MU9zWl9BOA?oc=5",
+      "source": "서울경제",
+      "publishedAt": "2026-11-30T06:30:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "efa5e3198634f827",
+      "title": "'근력' 건기식 새 먹거리 될까…레드오션 시장서 돌파구 찾는 제약사들",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3OVRGNHh6RjJubndMWmt1R0F5bXY1ck9ZTE54a1hReWdKWWZnU2FrN0ZMdC1VblNoRlRrSEtlaUw5MDR2Z196U3F2YVBON2w1LTNvSUNzMlVaeUlNbzhwLXN6RnowWml4?oc=5",
+      "source": "메디팜스투데이",
+      "publishedAt": "2026-11-30T05:55:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "8f540f01a9b9d88a",
+      "title": "[스타트업 모닝커피 1445회] 알고케어, 추천 소프트웨어와 전용 기기를 연결한 영양관리…여성 생애주기 확장 구상",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9SODcxVkpSZEd0MXVSQ01XNUk1VENXX1JqSkt2MlVsYXNYblVWWGQxaGpVVndldV9aWHZMbnUtNTdWay10Nm1FMA?oc=5",
+      "source": "플래텀(Platum)",
+      "publishedAt": "2026-11-29T18:58:12+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "a4ab3da627386512",
+      "title": "왕느릅나무 추출물, 식약처 첫 근력·근기능 이중 인정",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFA3a05BaVVZcklxZnJ5aE45UTRQOGJEOXNoNllUY2ZKa0NBNE1aUzVqSUpvQzZzT2dPRjNB?oc=5",
+      "source": "식약일보",
+      "publishedAt": "2026-11-29T18:45:00+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "62e4e72d8069ec33",
+      "title": "유럽에 흑삼 팔고 美선 스파 오픈…‘K웰니스’ 영토확장",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9NRWVKVXVxaUR5TVJlWEFOa25Md0pCVEZSNXlxdEpMbXREYW54Nm9qWXRpOGl3eUlOMVFTbENyMnZfN0doV0pOYUtHdzdFMXRUV1HSAVNBVV95cUxPc3ZOekwxWEpzb1Q5Nmtuc2x2UTVWaWhOZUtuVFdtSmw4Z3NCR2NTZ3hPU00tZW1jRWdUbnNBVHYzeWJsYllsc3JfTVZUWGlWYV84TQ?oc=5",
+      "source": "서울경제",
+      "publishedAt": "2026-11-29T17:58:48+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "18985fe0e0c3a796",
+      "title": "\"두뇌건강 관리\"…안국약품, 다이소 건기식 출시",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9qa2Nnd2dKTW5TdEcySWJ5QUJKU1dyajQ3WXZKZWhYMkh2RWE2TjZtWWFWRGliRUh2WnE0ZXlYckZSSVJZMmphVlBKOG1fa0RzN0J6Zy1XVTE4dWJtWEMwSnRn?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-11-29T16:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "5ed4deb4327bd601",
+      "title": "부모님 선물로 익숙한 홍삼…면역·피로 기능과 ‘간 해독’ 주장의 거리",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE14RVZ5eHZSdDhHTTRFendfa1o1eW9zcGFBMDE3dFpMakZaSjNTSzFFYTl5d2RiUW5SbC1odVNMOTM0STA1cnhrb1pRYzFEYUdaVFU1NTd2X3NnLUF6SVJGQXpEYlgtNkd3ZVNhVzFWOG9VdXBzQTA3Qg?oc=5",
+      "source": "뉴스와",
+      "publishedAt": "2026-11-29T14:20:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "8d3f692cf3c1d848",
+      "title": "맞춤형 검사 기반 건강기능식품 시장 2035년 전망: 예방적 건강 수요가 성장 견인 - 뉴스 및 통계",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX01BWjFnN3diMS1JNnUtLWZnQkhRVVBCUDlpeEN3X2dpSlV4a0dTWTE1aS0zNUs2TjFhbjFzeEdyekRPU1Zkd0g5NWdUd1NoRld2VVBKcUhjLWNLcHV5a1VYaVhaQUhkZzZXSks1ckl0aXdUWHl2ckVtT2Zzb0FZTlhOU2hFZ1RyQmxRQVlBb1A5WmlHOHJrQjFPZy1uZnRWVFBFODAzSVdYYkU2dDl3cUV3RHFyRy1yQUVBWGFuSUN6dw?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-11-29T14:16:05+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "90fb87231c003b83",
+      "title": "문경시, 오미자 기능성 특허기술 독점권 확보…세계시장 진출 기반 마련",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9JaTNocFpzQTFiWUE5SVJaa3JkMXVBMlhYSllnMU1ia2VfWUh5cVliMm13QTY3SE5EZWRkU2J6dDE2ckNDSDRUbXpwZ3hNT2VicnFtWnJVbzVIS19GbThEQWMtSW9MNHdn?oc=5",
+      "source": "대경일보",
+      "publishedAt": "2026-11-29T13:36:20+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "29f317ef7a09c0d3",
+      "title": "건강기능식품 소재 71종·특허 106건 한 권에…농진청·농진원 디렉토리북 발간",
+      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPWnFVSVlnM2c0cWk2cnlpNm9tdGNDbXNwblhTWGo2ZEpPOC1hNDg0bGtuejVZbU9jd0tsaEZuamgzTmQwT01JWlJyekt1RkZQQzlqcWxoeV90aGI5MFd4QWQ5VmhtVW1aTXBaNFk3ek12YlVxSFBid2VMcW0tRUY5NXh3dHZSVkU1ZHMtbWYwM1YwdXRGa0J6ZHFxSWZScVpiZUNHS3lLYV9KR0xOMVlVeUdDU3FXVkhpM1Bsc1RKRHl5U1ZyTzlHOG9NeWtBQUFaZjg0RllCVFhkQzFicDFDM25iQ040c3JvTUhCcTFWLWlMZ3RzQzNqMg?oc=5",
+      "source": "데일리안",
+      "publishedAt": "2026-11-29T11:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c1e2364c6c296a36",
+      "title": "농진청-농진원, 건강기능식품 소재 디렉토리북 발간",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1nLTM2OTBfUGZwdzhLRDJ3QVdHNzNDcXlwRWNSa0RZUzI1U0dsYWZfb1hXYXoybTFHQWowWGNBMlF3WTFhWG8zR0FCMFBkeXhkSU55YVhmcmFfVEJJRTNybmg1a0JFSHhka01hatIBcEFVX3lxTFA2aTVxVlVmbi1VUTBOZE0tWFZaSHdmZ21lQnIzVl9GM05mRTh0Vy1KeThvWnVPRWZNb2ktS0tkOWJncnJ3Z19kYVptQTE4b2VlXzE4bTNGZ2FRLUFRM3BKb0kzSkJoYzI1dWpzcXlwdWM?oc=5",
+      "source": "전라일보",
+      "publishedAt": "2026-11-29T10:42:16+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "0ca7d4cd3cb94616",
+      "title": "문경시, 오미자 혈당 관리 특허기술 확보…고부가가치 산업화 추진",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBNUVFfRUhXakpWLVIzbnd6T0dteXE4QjNJOWkyTFo0RUZGc2E5ZDJteE80ekE3Ui1JcjNDXzhJeUNYa0FTSGQwVnJwZlotLTByblJVcFpDTHVmRHdFWWpmc0ZHRkZFb3pVcWpJanpB?oc=5",
+      "source": "아시아투데이",
+      "publishedAt": "2026-11-29T09:31:17+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "44df6376fa89aa0f",
+      "title": "닥터루템, ‘이시형 박사의 인생 마그네슘 영양제’ 누적 판매 700만 병 돌파",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9NWWVacnc0QU1vcWR4MHJnaFdJSWlfaU5uWlo3d3QzM1N1YTYtTWpkN3NGNHV2c1pHY3IyRDFfUWVla3lpRUlxSFh3b2JxZFJuU2NaYlF4dG15bmZWYkIyRjJkbkw?oc=5",
+      "source": "서울경제TV",
+      "publishedAt": "2026-11-29T09:00:04+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "9de52ad2d7d1a8a8",
+      "title": "건강기능식품도 예외 아니다…식품 알레르기 표시, 왜 중요한가",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFAtZkFVcXBUMkt5a05PQVM3WU56MHByclBHUERUYzJEY3VJbjBjVWExdndTcTZjNmZ2T1ZNMldzbndwTW8?oc=5",
+      "source": "한국공공정책신문",
+      "publishedAt": "2026-11-29T08:57:50+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "51e8691df11d99f8",
+      "title": "건강기능식품에도 알레르기 유발물질이…우유 성분 미표시 제품 회수",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBkNGR2dV9LN1F6WTUyYUpmckVBMTAwb1J2ZmdOWHpVTW1LWFpPR2tVZnNIU0txWjZwTk9OV05fRmVVNFU?oc=5",
+      "source": "한국공공정책신문",
+      "publishedAt": "2026-11-29T08:57:50+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "dcda2e944878da7a",
       "title": "영양학자들 \"특정 영양소 영양제보다 통식품 섭취가 건강에 유리\" - 머니투데이",
@@ -496,182 +672,6 @@
       "summary": "",
       "category": "mfds",
       "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f581fec89cf329ef",
-      "title": "닥터오레고닌 왕느릅나무추출물, 식약처 최초 근력·근기능 이중기능성 인정",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVN3RzUDRGMWtxLVU2UGVKWjlxY09pZF84NlNhUldwaE83eFhzNGlPaVZiSUk5YU13OGR3NVZNaUw1TEVsb2thVWlwSHdXcWlqU29RWlhUWW14cEpVQTA1LVo1TWo2Rzg?oc=5",
-      "source": "한국식품의약신문",
-      "publishedAt": "2026-11-27T11:46:08+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "426d74559b8b4d76",
-      "title": "유한양행, 공식 온라인몰 ‘버들장터’서 연말 할인 기획전 운영",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9NUVVHOEM1dWFoQ3NaYlRwb2Ffa0tDRXNybDZVMTFmUzJvalA0bnpsX0hYcS03NHh0Xy1IeFNjT2M0ZFI1VnUtcEl5NExGM0l1Y1dobzU2TzBvU2E4bFlqM09qS0czdDRjaFUzSE0yY9IBckFVX3lxTFBIbjdNdk1pUVlURW4tamh0TzFOTzNac3dZNzVHa1lROWtYdUpaTEFkLTh4ak9wMUtxZDNYLUxCc09kWkVBUlFtaHR6czBXdFN2U2IyblpfMEx3cVZXdlFDeElya2dzQTdIN3BpVzBTRjVYUQ?oc=5",
-      "source": "팝콘뉴스",
-      "publishedAt": "2026-11-27T11:03:23+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b66023a1bd4cebce",
-      "title": "왕느릅나무, 근력·근기능 이중 기능성 인정… 산림바이오 산업화 새 이정표",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QS3k1UEhtZkRVZXhQNkZubGhDWGMxZ1ZDYW5ubk1aVHJRWFpLUmVFczNTWEszbThqVS1SM044RWp3V295NFN6OHRUb1dNV25KRS1VbDMxSGVNZWN2M0M5dWpMTFZzQ05WQ09pbU13?oc=5",
-      "source": "투어코리아",
-      "publishedAt": "2026-11-27T10:52:13+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "028b2aa0d4c0f34c",
-      "title": "동문동 지역사회보장협의체, 영양제 꾸러미 전달",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5xMnN3WWt6Vk41YnRhUmZSWC1GcVRleHE1aGJxZTF1SG5lVmh6STRGWkFVZ1BRNVFEczdSQ0JvSGpxVXpVTDBZRk9Nc19xOXZmWlJDWmlBaGkxVzd3OThBNEUzQzktY2pLNUJhM3pn?oc=5",
-      "source": "영남신문",
-      "publishedAt": "2026-11-27T10:28:08+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "e9008a825c77976c",
-      "title": "'월드비전, 취약아동 건강 챙긴다'…한국암웨이미래재단 2,300만원 상당 영양제 '기부'",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1YZ1QyRy12dUIzUm9HQlNhNUI5QmhXdlMzLUFNRldWdEs5UE9kZUVPeTU3Q0hYWWVhbGFrVmtJaXNESjNHa2RjYVhnZ21WS3FvVlJTRGRLOFNUYUpkRGd5NzdveFpsRmR3?oc=5",
-      "source": "한국NGO신문",
-      "publishedAt": "2026-11-27T10:22:38+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "4cbad9c2ac642e4d",
-      "title": "건강기능식품 해외진출 실무교육",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YaVA0TjRhZXh2VEFFbUtpOFl2LWVNRW1IYWhTQ21saThZYUdwak8tMEJFeXpUelpWRWp2MGpYX2xaclZvSHVRc2VReXItR3U1TkVPbjJZc08zVkJrNWZtYjhQMA?oc=5",
-      "source": "보건신문",
-      "publishedAt": "2026-11-27T10:19:50+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "1abff4b2a5e3229e",
-      "title": "유한양행, 공식몰 ‘버들장터’ 블랙프라이데이…최대 10만원 할인 쿠폰",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00d1Bwek5Jd3RZUmNEeEp3bGJMMFFrUFV1eFRUYUVvUGk2X0dvbENnRUcxOHhNVTdEdkpCRFQ2ZWI0UENuMExrbUh6RHB5ay1RU3BHelY5YldMZlRlZk5iZk5LMGVoNUZOeHlnOA?oc=5",
-      "source": "나눔경제뉴스",
-      "publishedAt": "2026-11-27T10:16:28+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "38eeabfac2dcfdd5",
-      "title": "유한양행, 온라인몰 '버들장터' 연말 할인 행사 개최",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfV3JFUVJnWUREU1VsX3BQVVNWSk1WVjRWNkFFYjJRZF9hMzlKeFU2R1FKZ2NxQ1JFWFg0Ym1kelNTNmdqUDFmdXlwTTVYS2dmMTlPNGZnNk5zMzVtc1BhNVdfdzJOekx3MXItZA?oc=5",
-      "source": "팜뉴스",
-      "publishedAt": "2026-11-27T10:09:11+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "701c01c8618a8689",
-      "title": "콜마그룹 국가품질경영대회 8관왕 차지, 화장품 및 건강기능식품 제조 경쟁력 인정 받아",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE94M0RjNWhKXzc0WkxRWnhOS2d4V1ZLVGs1RHI2bHl4UVR5WC1MZGlFSnJDenZ2RUxLMHhtUmRWZE9WQVJHSk54R19vcnBtS1NfVDJqal84LV9CZ196TURtQVEyZlBzWDdpYTZpQWEzbG51Um8?oc=5",
-      "source": "비즈니스포스트",
-      "publishedAt": "2026-11-27T10:07:09+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "701c01c8618a8689",
-      "title": "콜마그룹 국가품질경영대회 8관왕, 화장품 및 건강기능식품 제조 경쟁력 인정",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE94M0RjNWhKXzc0WkxRWnhOS2d4V1ZLVGs1RHI2bHl4UVR5WC1MZGlFSnJDenZ2RUxLMHhtUmRWZE9WQVJHSk54R19vcnBtS1NfVDJqal84LV9CZ196TURtQVEyZlBzWDdpYTZpQWEzbG51Um8?oc=5",
-      "source": "비즈니스포스트",
-      "publishedAt": "2026-11-27T10:07:09+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "9ca2312e6a3c03dc",
-      "title": "건강기능식품부터 생활용품까지 한자리에…유한양행 공식몰 ‘버들장터’, 연말 결산 특별전 전개",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB4VGJUeDd6dW5peThsZFRyeVlYUWlPQjlyRGtFNGk3U1NXSXJJR1p5WDFZMHYwTlV5RWZ1TVJFNHAyN19lZEZjdUhmWjlnM08yaDFka0JGb3RueWp5WFNjY0dabG5McGNrVjdIenpkSm7SAXRBVV95cUxNRThlbzhRVEdmRXhlZ3dCem1CMWFpSFFFSEFMakp5bWFiS0R3a1RtSmdXcXVxTjBOZVBNZG9DSlBoanF2aXdWNzE2endtWmJPZmszSnVCTkt0NGVXSmFtTVFwSHFUZW5XMjFUQ011aXNpRGdITA?oc=5",
-      "source": "더페어",
-      "publishedAt": "2026-11-27T09:51:03+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f2e4d7ddc5d0931f",
-      "title": "식약처, 영업자 불편 해소 위해 안전과 무관한 수입식품 행정규제 정비",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9XY3Jpc0VlZ01aVkcwZ1IxeWFzbFhqeHJEY3g0MEV3Wng3WDhPNnpveGNPU1RzQ0loTldaSzF4cjRtcjZabFlKT0hyZ3FiOTJnUVdLZThHblNuc2NJclVtXzRTVV9pVDZHZnJMYQ?oc=5",
-      "source": "푸드아이콘",
-      "publishedAt": "2026-11-27T09:46:00+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2bcc8146b2a74846",
-      "title": "유한양행, ‘버들장터’서 블랙프라이데이 프로모션 진행...올해 마지막 할인 행사",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwTThMbW84OWFGbko5VXQyZVJKa0hNYm9QLUZlRDJkb0NYWGRCbzdnMWxibHk0dnRVLVczUnhVa081VGFiU2NSYWoyLVpKc202MWt4eW1RbVNWUDc1dTl2SUVheTV6WjNj?oc=5",
-      "source": "레디앙",
-      "publishedAt": "2026-11-27T09:33:57+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "8eef085607607270",
-      "title": "식약처, 현장의 목소리를 담아 안전과 무관한 수입식품 행정규제 정비",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ZSkktSFhRU1RfSE41aDNELUFNV0l1aXJOdUVwLTZYbzctcXdXZjhldGVtNDVuSl85bjFBRjVEcExIUndoVVp4M0JmaVNPckFWRy1WdXZhYUM3NDMzQ0FfckR3bHJNUQ?oc=5",
-      "source": "자유방송",
-      "publishedAt": "2026-11-27T09:29:04+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "8df407223fc0c7c9",
-      "title": "유한양행 ‘버들장터’ 블랙프라이데이…30일까지 구매 금액별 할인",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4xZ3psRnVUWHphSVN6NXkzWmY0TGYxbEY5WGd5S1VuQU53NHJrS1k1M0xSd01qNHZWa0pmNjdZeUJ3d3ZkNzZreGdGajIzbnN0bHR2WUMtcmRWRlFZRWZNUDFuTm1qZ01nZXVkWFV4QQ?oc=5",
-      "source": "뉴스퀘스트",
-      "publishedAt": "2026-11-27T09:27:52+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "3e2a735db24a0e30",
-      "title": "유한양행, 공식몰 '버들장터' 블랙프라이데이 할인 행사",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB2UWNqNURvUXd1VG5seG10bFpITGZ2anhGUGdaVS1tbXA0YjdRbW9lNnNoOFFDYlRpRkFQanZIdDBlYnE5RjluWk5LWjRBRTBkdkNVOENnZ2I?oc=5",
-      "source": "더트래커",
-      "publishedAt": "2026-11-27T09:15:29+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
       "provider": "google"
     }
   ]
