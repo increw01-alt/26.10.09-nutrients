@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-01T17:30:13+09:00",
+    "updatedAt": "2026-12-03T00:04:57+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -10,10 +10,164 @@
       "비타민 연구",
       "오메가3 유산균"
     ],
-    "errors": 0,
+    "errors": 1,
     "total": 60
   },
   "items": [
+    {
+      "id": "907d846ba6b60a12",
+      "title": "아이윤병원, 1억원 상당 눈영양제 나눔",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxMnFYbV9aSDlrOHRVTGU2MFJpWDlaOXJnR2Z0VWg2cGN5WDcxaE9sQmhHNWM2NXlxdl9ZTldNTW9tc1BoMlhPNndYSmN4aXNxY2tkR1YzNDNoZnBJanV5LWRUY1QyZw?oc=5",
+      "source": "울산제일일보",
+      "publishedAt": "2026-12-02T19:32:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "2c2900efa5c24ac4",
+      "title": "정관장, 어린이 성장기 맞춤형 액상 영양제 ‘아이칼슘’ 출시",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xTFRIUHpldFg1dEZzSS1uVzNwY3FTejkxQnJ4YXNVQ0hETDE1cGdXclVDVDVGbk53QnR5UGQyWTJtNkhDdmJNQ2dYUkt3Q1VYY0N6aEdJZmZqcDRxR2puWDBucFJDWld4d3dqTA?oc=5",
+      "source": "베이비타임즈",
+      "publishedAt": "2026-12-02T15:55:56+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "180afa26b2f2e3c1",
+      "title": "홍삼을 요구르트 맛으로…아이 입맛 사로잡은 한방 영양제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1RbFpNZ2VRV1JmSWg2cENrWnJ1bW41MVFkYlJMdUdHamxvN0hFb2hiYjNSTjhwTkN1eUZKa0tncENZRG16Z0xFdTE1aFh5ZFZzUXJVbk9SQlpiUQ?oc=5",
+      "source": "파이낸셜뉴스",
+      "publishedAt": "2026-12-02T15:54:50+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "8171bd5b7e68ed1e",
+      "title": "대상펫라이프 뽀시래기, 고양이 구강 영양제 '덴탈 플러스' 출시… 12월 부산펫페어서 선공개",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBpU1Nya2UyeTBjLW9yOWJvNF9YUDJHTnhPenlFRjhzLXg4dDBpZ2VNVDV6UFhPVGFHMFMxNHBsUmdVbUVpaldNbzRMakE?oc=5",
+      "source": "한국IT산업뉴스",
+      "publishedAt": "2026-12-02T15:49:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "d50e8ed6779cb622",
+      "title": "구미 폐농약용기 수거 기준은 ‘농약’ 표시…영양제병 제외",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1xNElnbEFDT2Nmd2hVbmhNdmItNWgzU2FCdk5jSUJvYWFlcE9mWVlyMHRiYlJGbjdOZnJjTGUwZTVvTHhCdWFJZlFOUmtCZlRubEM4NXZvNGk3UFUxZ05hbFlncGJDUQ?oc=5",
+      "source": "비건뉴스",
+      "publishedAt": "2026-12-02T15:36:37+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "2a767eddf7c70cca",
+      "title": "영양제로 혈관건강 바이오마커 개선",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9la2ZVa2RQUmkzSTROOFNKMEU0STctc1V5dXFxZ0RXS1dGZVNNbE9oWE40SFhGaERqZENNa0FHZmo4c2wwX0JtRm9jcjBFb2hJOHFtOWo5Wl8wTzVweE1XNHVwMFhEV1FvYVE?oc=5",
+      "source": "의학신문",
+      "publishedAt": "2026-12-02T12:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "36ae863769ba7c3e",
+      "title": "정제·캡슐 식품 제조기준 강화…막대젤리 너비 3㎝ 허용",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5JTjRxaUhTRm1RU2VmdWE0RDZRd05NdjFORkR4WG0yeVFGSGlDUnZHRGRkRk5fblVUTzNV?oc=5",
+      "source": "식약일보",
+      "publishedAt": "2026-12-02T10:39:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "485948f368adc058",
+      "title": "AI 의사 동원한 식품 광고…식약처, 부당광고 기준 공개",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE9oaGF0VHNDa3JTUXFpTVJ5dGJ2bVRfZDdxdFU5YURZR2lwR21rczg1Q0JMQXY3a1psSGlJYi1oM0Y?oc=5",
+      "source": "식약일보",
+      "publishedAt": "2026-12-02T10:22:00+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "a817dd4f89f11b5e",
+      "title": "바이오포트, '어린 배 추출물' 식약처 개별인정… 호흡기 건기식 원료 확대",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9qbzRwU0V2cnRoUndzQTBPVDFHU2E1ZGhCSkNtX1Y1WTJhVEdKS2J5OGRaV0Z3bURzOFNLb0R3clFfdHdZLVZNdVBpQnJUbERINzc1RXVTbTlJUkhQM25vbzFiWk0xNjl30gFuQVVfeXFMUENYZ2lrbEtPMkFGVWlJbXFvTnMwbVJpZ0ZkLV80OVJNTjFxSXJUUU5XVDhiMVh2ZndKNndJZnpqSVk1UldfT0dxRGs2TzJtaXFHT3FfVjN1eG5VZDFkb1ZIVm9kb0pWbk1sQWFnX1E?oc=5",
+      "source": "머니투데이",
+      "publishedAt": "2026-12-02T10:19:19+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "07c385cea9853086",
+      "title": "건강기능식품부터 의약품·화장품까지…궁금한 식의약 안전정보 어디서 확인할까",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Md0pMclNVVVM3TUdyWEZycFEtMDVibm5SQUtEWFk3TnZsMWk4emxXM2I2eWtLYlg2VndiaDlyUkFXV3dCZnBJMUNoaGxxLV8wTkg4?oc=5",
+      "source": "패트론타임스",
+      "publishedAt": "2026-12-02T10:11:31+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "949f6eacb79f54c2",
+      "title": "소비자 안전을 위한 식품 기준·규격 개선…무엇이 달라지나",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1FTHBYSE0zNEM0bDlSUjZRQVM4OUZKaXZ3M0tpd2Fvckk1bFBBNHlaTWJiMW5nSVpNMlh1SUt5b3FYdnZ2bld0M0wxLS1ZYmZLS3dR?oc=5",
+      "source": "패트론타임스",
+      "publishedAt": "2026-12-02T09:53:44+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "965e5f57456b749a",
+      "title": "바이오포트, '어린 배 추출물' 식약처 개별인정형 원료 인정",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1GTXlRa0R0UUdpaE1aOGx2WVluSEhreTZfSDM5T2lhTkJHTF9WM1V6TUJZd193Tk9rQU1ybC1QclBGSmFjN0E0UEtYYWZ0bkZYTGJqZXhvdDVzaDRu?oc=5",
+      "source": "뉴스핌",
+      "publishedAt": "2026-12-02T09:13:00+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "b58cc8a3f2755587",
+      "title": "바이오포트, 어린 배 추출물 식약처 인정…건기식 원료 사업 확대",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE80Qm9ndDAzMnVZNUxlTHdhenVRcUc2NFBobVJZM0ZGT0NkMkRFRlBSTUVBcTBuS3ZnQnFQc05LTXVDUE5yaV9qTndwZGRxZHRGRVE?oc=5",
+      "source": "매일경제 마켓",
+      "publishedAt": "2026-12-02T08:57:11+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "7bc7a7adb454da20",
+      "title": "'먹는 위고비'에 '공진단'까지…의약품 닮은 '식품' 광고 주의보",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82ZGtLR2VsNUpZeVgzc3F3Q1otcUxhcUdfTEcwNDA2ZFlaSnQxVkNYZFJUZ0c3RzQ1Q254WmVFS1dieV9iMURmYl9LYkZTc3hvS0RFT3FKWFJkYm16MzBBNmoyUmxqczJDQXkwRQ?oc=5",
+      "source": "약사공론",
+      "publishedAt": "2026-12-02T05:52:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "556487f217c79b05",
       "title": "올리브영·다이소·편의점, 건강시장 격돌…승부는 '신뢰'",
@@ -213,17 +367,6 @@
       "provider": "google"
     },
     {
-      "id": "ae2128903bd59fad",
-      "title": "정제ㆍ캡슐 형태 일반식품, 식품유형에 섭취 목적ㆍ방법까지 따져 제조 허용",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VU1U2aGpsSGZuWDV3YkN4WE03SUFDYUI1Qks1eHU1aDBYUTctOWNnemtyWWM5Sk4zQTlOU1haTF9CVmIzNk1CbFdTbzdzSTJ0STlBeG14dU1RVkhRT1hfMTdDeGFFS1JwR1d3QlVn?oc=5",
-      "source": "식품저널 foodnews",
-      "publishedAt": "2026-12-01T11:22:56+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
       "id": "7a8480147061d246",
       "title": "식약처, ‘2026 자주하는 질문집’ 발간…영업 인·허가부터 표시기준까지 총정리",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9FZkpzRDVxeElhTmxwN3pJV3h6ejRCVXZlOWVaYzRfYnFPZEhQWUNvOGo3M2EyTThIa05aZExGVVhOQXZhU0gxbTF4M2Jsbnphc3oxOF9wNjlIY0RwdXVsUVBrNWM2ZFhCWGlxMUxB?oc=5",
@@ -232,6 +375,28 @@
       "summary": "",
       "category": "mfds",
       "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "038b2d5b742578b2",
+      "title": "식약처, 식품영업자 ‘부당광고 사전 자가점검’ 돕는 가이드라인 마련",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50R2NqcEFzR3FqQW1uVzFEeDdwTUhxM3ltUmFXS082dWxpRWN5RDRVUVNzWlRrbVN2OW5ndDBVWUMtZUNrZU1LQTREaS1xQ2Utb2RuQ3czRUNzemtZS3lwTVNVbUd4MDN0emY3OElB?oc=5",
+      "source": "식품저널 foodnews",
+      "publishedAt": "2026-12-01T11:22:56+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "ae2128903bd59fad",
+      "title": "정제ㆍ캡슐 형태 일반식품, 식품유형에 섭취 목적ㆍ방법까지 따져 제조 허용",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VU1U2aGpsSGZuWDV3YkN4WE03SUFDYUI1Qks1eHU1aDBYUTctOWNnemtyWWM5Sk4zQTlOU1haTF9CVmIzNk1CbFdTbzdzSTJ0STlBeG14dU1RVkhRT1hfMTdDeGFFS1JwR1d3QlVn?oc=5",
+      "source": "식품저널 foodnews",
+      "publishedAt": "2026-12-01T11:22:56+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -275,7 +440,7 @@
       "publishedAt": "2026-12-01T11:04:46+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -352,7 +517,7 @@
       "publishedAt": "2026-12-01T09:52:32+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -374,7 +539,7 @@
       "publishedAt": "2026-12-01T09:40:56+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -385,7 +550,7 @@
       "publishedAt": "2026-12-01T09:37:10+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -430,6 +595,17 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "9ae063787645c1a3",
+      "title": "알레르기 미표시 '건강기능식품' 회수",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB5NG9jUVFmSnowTS1TYm5tZmdpRHcwbWx0TWFtcU12M01Ld1R3TXBmd2dZeUxJYVZOek82S1JYcUFiTEFDRWYwMUZxQThqekppRlRpcU9ZYV93VzQyMWg4WnhZWQ?oc=5",
+      "source": "보건신문",
+      "publishedAt": "2026-12-01T09:21:39+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -493,182 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1wRDFpLWEwU242M3JyNktfRVJlMkRaVFZvUlMyc3dnci1lcjNIUXhxOU9rVGFJd2pDZkdJNFF5X1lRX3hVN2swOF8yUmgtZjBDUkxINzAxdEd1TlRaeWgxZHdPSXNiV2EyR0Jj0gFuQVVfeXFMTzc0bFdGM0hPb2xXU3FqZ243SjNBTERiSTliMzgwMzljeFp4MVB4VnEzQVZHa0xJWGl4cHJYSFF6M0VoVGl0UnZSb05QanhwVjlrU2ttVGo5TklJNnVRYXoyTmp1a2lyaXBZRWhkOEE?oc=5",
       "source": "뉴스드림",
       "publishedAt": "2026-12-01T08:42:52+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "3eb1d520df271ec2",
-      "title": "정관장, 성장기 어린이용 건강기능식품 ‘아이칼슘’ 출시",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9YSWdvT09MNDdOTm1BMzJxdUFMY0ZodWtLd183bmR5Y0hlNG04eWVsTEd3c2pibWxjUDBzX1NGbjg1WWdHaGxNRi1zOWpiZHR2TG55Xy1qQXpEWjZpSF90cng1QWFMSWhYcGhF?oc=5",
-      "source": "퍼블릭뉴스통신",
-      "publishedAt": "2026-12-01T08:37:07+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "ed2afa6743343403",
-      "title": "제약사 '5000원 이하' 균일가 공략…다이소 건기식·뷰티 판 키운다",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5wa0s0ZXJqNXJ0ekRRekw1UjJ0NjNqcVFsVHk4N3FlTGFuRlRtUjQzbmxSQi1IOTlpeW85ekdnTXpJbWs1UWFOU1VSSmFXY254ZEc5M0I0STR0OVpkTUx4NEcyQTllUGRtdFVZ?oc=5",
-      "source": "뉴스저널리즘",
-      "publishedAt": "2026-12-01T08:28:17+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "a656bdf463dd7c2b",
-      "title": "정관장, 칼슘·마그네슘 담은 어린이 건강기능식품 '아이칼슘' 출시",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9qM1FpUkRQQl9hNm5TRWZ0RkpIeW9jQkd5N0NOd08tZ0xyRmFpWkFtc1ZaNDA1MVQ0MEl1akN1cTVqaHEtWVc3N0w0SmhrSHhBZjEzdnEzeEFvYXpNbXlF?oc=5",
-      "source": "뉴스1",
-      "publishedAt": "2026-12-01T08:14:35+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "349d7d982778c4a5",
-      "title": "[단독]식약처 철퇴 맞고도…대웅제약, 또 부당광고 적발",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5hZkZHbVpoVGxZakxOcGphZGo5V2llWHRzdzFXX25PTzJOTk05ZS0yYW5sb0ZkZDl3cktGSWktOFNBeWdsbFplTnN5RjhRR0F6UFZrbnV1cEZXY2ktSWVPVtIBeEFVX3lxTE1UQW5yWk9UMWlMZk1WcXFsc1B3NFhpdmpkQXdFUjIwVW40dVV1UHhoYnRjdy1OUmhKeHBXUEo0ZkdoX185YnV0aTVHbWw1OVdnRkdGeUVXQkl1aTRPVXpYZHN0WnhvRDBNZTRWVExlMFBMbUJNVXNjcg?oc=5",
-      "source": "뉴시스",
-      "publishedAt": "2026-12-01T07:01:00+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b4916b5b2897711f",
-      "title": "정관장, 칼슘·마그네슘 담은 어린이 영양제 '아이칼슘' 출시",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5IaW1YRk93cWpvNVUwZGdhdFVJR01ucUZHb29YdFl2dGYtQXZIbmFWbUdUcUVoQU1faWJqTVRHRmRVMktCRUxmMjYtTjZWZU12NThfdGRPTFRHWGlqWXkxZDJldzBYU2ZyaG1fZ0pQRmhGc08x?oc=5",
-      "source": "파이낸셜포스트",
-      "publishedAt": "2026-12-01T06:56:31+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "49e26049f31083c5",
-      "title": "비타민 D 수치 높은 노년층, 밤에 더 오래 자고 빨리 다시 잠든다 - 라이프 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1KSVozcnc5R0Q1dm5sUjF1RzQ4blJxcmMzTjdISGF6UUZBS3Jnc0ZZZnM4LU1LMHgyMHZKc3NLa0JIU3EzNUJHcQ?oc=5",
-      "source": "koreadailytimes.com",
-      "publishedAt": "2026-12-01T05:06:56+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "c1e8224bc8dc1af6",
-      "title": "월드비전, 한국암웨이미래재단으로부터 전국 식생활취약아동 위한 영양제 기부 전달받아",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE80RXlHUFVuYnFVZjNoMnVrbm54TnVUZUd2RHl6QTlNRHhJOE4wZjU1NTBYQlZBTkRWV1NJQ1VQU0hoaVNHVi1lYTJzMk9pNlhsLTNn?oc=5",
-      "source": "뉴스파워",
-      "publishedAt": "2026-12-01T00:14:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "9c9efe3836658e14",
-      "title": "2035년 불면증 개선용 건강기능식품 시장 전망: 수면 건강 인식과 고령화가 성장 견인 - 뉴스 및 통계",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdEQ2bUJfNWhZVEx5c3oxbkpaek1HWERXZDFCSEdZNHM5U1JqOTdJTUMzZEVYbGU1RDhzNm5fQVM3N3lkNUVWVnZKSXF4eGM1dlNYUVZJQmxhM19Rc012RlViamctcW50cFVNYm1CZHc3N2wwb3RjQkIzbDlLYnduOGU5WjR6SjNxUmlwMjVzT094SUZyUEJWd3BmRUFLNjJCTDc4NE5Eem55ZzNaSS1BYkVud1FwbGxWOTFhRk1aMmp5c0dUVHh2UDdhWFVDSVNwaE8wU0dHem9yRzlJTHpYWGttTG1qcG8?oc=5",
-      "source": "IndexBox",
-      "publishedAt": "2026-11-30T19:01:04+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "9343b6de0bb8a346",
-      "title": "식약처, 힐링팜 건기식 ‘비오클’ 회수…비타민D 함량 기준 미달",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBzUnB2VjI2Mlp1WFJwSld3QXRlcVBsSmFyYzU4QnpJUlJ6bzNwaVJ4YnU3MWE0S1FzdU5rbjNNdE5mNFU0NlYyTWU5M3o2NUZyZHBtWTBWSjdwRHliM3hIaEU1VlpZZw?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-11-30T18:53:28+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "465b5ea5460f6870",
-      "title": "[2026 국감 우수의원] 남인순, 식품안전·소비자 알 권리…알로에 기준부터 GMO 완전표시제까지",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9DZnRrM3FZbmQ2T1JnS2k2emFLQlEyWDdNblJNZFpTYzBRa3BBV1JhRlJnTTVtRndaUF9vempvNEdnVHUxdmxaVWZhNmlmd0RsSWN5WEhqT2lWaUtyNjM2ZzItZ1FxUQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-11-30T18:29:13+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "379b1589fd24d0dc",
-      "title": "[회수] 비오클 회수",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBSSVVtY2xpOXVIa3luQlc3ajdMZzlFWVg2YlZYWTRTZXdUWGtRenpmUXEtaDlqSUgxV1F5c05FdkdyZElSUmJpQUdFOS03ZG9XV0ozZTRpQm51cERVUzdUN2hyX2hUbV9taUt6akV4NGtwT00?oc=5",
-      "source": "스페셜타임스",
-      "publishedAt": "2026-11-30T18:09:40+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "da076ce3b229207b",
-      "title": "‘이 비타민’ 부족할수록 밤잠 짧아… 노년층 숙면의 열쇠 될까?",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ySGhFTHhDVFd3djVQRFNYZjNKRllwN3gtODAtNmw0RGVTdTlIYnJKWlQyU3Y1c3VFM0ZUNlNMMVRqcUVab3ZjTFdxVkZhWkh4bWN5Sno2dWRXdmpFOHpxZVVmOUVRT3ptc2c?oc=5",
-      "source": "하이닥",
-      "publishedAt": "2026-11-30T18:00:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "bf6a3c16c81f74b4",
-      "title": "기린홀딩스(2503 JP), 캐나다 영양제 1위 제이미슨 인수 완료…2183억엔 투입 By 알파경제 alphabiz",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DWU42ZV9yYXJYNGdNeFdITjlTMlJFdmFaRTY3RDQxNTY1X0pEZGVfaW1MSGd2dTg5N1BJY09rNEtzU1gzU0Etc2NpeS1Od21jYWFnR2hVVTZ2b1BFR3dQSnUwOXBxaGVBTFB6N3ZhR1Q?oc=5",
-      "source": "Investing.com 한국어",
-      "publishedAt": "2026-11-30T11:26:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "d21a08438fe16d1a",
-      "title": "건강기능식품 소재 기술 한눈에",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8tMUk4Sy1VVGFvX0pRd3R5V1o3bjJtbV9XYm1aVmVkdFJaMi1ZS1VISU5NdXZOakFhN0hGMEdEOWQybHdqSDlZZ2xmSmgzdHhYXzhlQ0xHaGhHSTUxNEJIQmZwdExvWEE?oc=5",
-      "source": "한국식품의약신문",
-      "publishedAt": "2026-11-30T11:06:36+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "5ee059d74f00bdab",
-      "title": "[특별기고] K-푸드에서 K-헬스로…건강기능식품이 성장동력이다",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE12V2xWZ1RrRHZBN0hhRmhFRlBlUHdnckxubExMRWlRNjNWMEx6alRWVUc3d2NnakpHS2VaTHdjT3dnY3lmSDRCYjhFNnlNeTRwMnQ0eTZuU0FkREluWHJHSWpHSS1YQQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-11-30T11:01:56+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b79ae65b8c3d46c7",
-      "title": "농진청, ‘건강기능식품 소재 디렉토리북’ 발간",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXb0hIbzNPeHVEU3c4Wi1xMWVPXzAxQ29qVUxDakpyZXI1ZUhGSjFTU0piMTR6emZDTHhKaHNTVXRUejQ0OEdmQVM4a19tTEpnRlVsZUYyWklHOEpGTEtiTmpNZW5GdERiVDNLMkVydw?oc=5",
-      "source": "식품음료신문",
-      "publishedAt": "2026-11-30T11:00:00+09:00",
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
