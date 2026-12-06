@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-05T09:54:10+09:00",
+    "updatedAt": "2026-12-06T08:59:33+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,83 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "72da3bc637268fe0",
+      "title": "글루텐 프리 마그네슘 건강기능식품 시장 2035년 전망: 수면·스트레스 수요가 성장 견인 - 뉴스 및 통계",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQaGo0SGc0NGFRYU9yVjRubmZXX29ScThuRTk0S3NlN0JPMTlLeGJOUlRZR1Zjd21HakJGcXUwRmN3N1pZQXAwVGF5Wk11MzNIazF5eEllVjk2MERqeFlKMV9YeldwOEdTZlVmMkFNcjJoSnE3T0lIX3ItT0FudkVTR1ZWNDE0UXgwazhBUUpJNUlpVUZPN2JSZ2V0QnhqZmx5a3lqM2JjQklFY1Q2YUh5NDAwTm9yRk5lLXVlY0g1a0o?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-12-06T06:16:07+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "d3270cbfd74a4489",
+      "title": "토양 생물정화용 생물자극 영양제 시장 2035년 전망: 현장 정화 수요 가속 - 뉴스 및 통계",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVW5SUkR6dFNZZU02TVJ1bkJ4X2JFNy1pMF82OWNnYUFxck9VMDB5aHBZYkZjQThORGRUSk1maWhoNG9UVjdpRUo5LVgzc0FtRldxWVQtZ2JkeHpXazNyU1hxWU9sZmQ3UUpBRnF5dnNEREwwd3pwcTQ2UlJRQk9JbzFmNzB0NS1HaFV4TWpVNFVGUXFvTzI2LW9Pb1MxcFRRbUx2NVR6ZGhJQlVadllPS05YZTVoNlcteUNwanRNNEtrR1EzYmU0ZEJKQlhsZUFxOXVWRHRSMklTMTlq?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-12-06T05:46:07+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "ab01c645632b403c",
+      "title": "관절 영양제 글루코사민, 경도인지장애 환자에서 치매 진행 위험 25% 높인다",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBUYy1yV3VEbFFTRHZubFN4YnNCOXpCZVJaaUxHWkFycVZYOXppRTFkdUJvMTNqZDB1a0RNYmFIYWg5RWlPeHRIcXptREh4bzQ?oc=5",
+      "source": "뉴스N연합",
+      "publishedAt": "2026-12-06T05:37:38+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "a6f7a642f263f71c",
+      "title": "혈중 비타민 D 낮으면 수면 23분 단축…존스홉킨스 연구팀, 460명 혈액·수면 동시 분석",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBpSXpiTDIzMGVDZ3FZRlNzWWF1Q21QY2l2ZzlSbDMzZUUwbDhZU0FNc09UYXg2UmlsYUJpWmJEaWVua2x0VC04X3BrNUJaMDRMVlE4?oc=5",
+      "source": "유스연합",
+      "publishedAt": "2026-12-06T03:02:07+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "9c38192b4c03dbe4",
+      "title": "[안전 실태조사 결과] 항노화 표방 NMN 식품, 실제 효능 근거 없고 함량도 미달",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBQUm8yLTB2bmE4R05YNmtaR1BvLVBOaHN3MWNOOWlBRnFMek15QjhtMElxaENxQjlVa1pkX1R5VmtCTk4tcEN1RmtzRWpQclNBQnFfVkZ0d0c2RFVjWlk1TEl4RGdYWlFCQUZpMjFNcmw?oc=5",
+      "source": "경찰뉴스24",
+      "publishedAt": "2026-12-05T23:18:09+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "dcc4374ba5c9570c",
+      "title": "라피끄·충북대, 비타민C 안정화 연구 국제학술지 게재",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPME1jckNfVkpieVZwVGM0Z2F4U0wxdDFtaV9HX0ZOVTZYWlkyWTZFdGNIQjk1UFpZXzM4dldIR3RVVU1OZzd5ZXl4X0hBZmxBcS1lQ0xtMHBsOXJlc1FWc21DQlZnSzh2ZnNNMWtvLU5EZ0pYRGlUZC0wdVVfZUxzZmRfVmM2VjU5MUpQSy15VjdKS2FKQ1l2R3BQWVZudEE?oc=5",
+      "source": "약업닷컴",
+      "publishedAt": "2026-12-05T17:29:23+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "b4a3430338890764",
+      "title": "K건기식 열풍에도…정관장, 홍삼 부진에 성장 ‘주춤’",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14akpnbFRBcDFBOFc1Z2FPc1YtblUzbkh3ZEVDTjF2Z2tuLXJYUDIydVpwT1RoTFl6ajFIMjRBSjlxWnhLdFNmN0VPc3lMNVRwbUHSAVNBVV95cUxNY044Wmw5LTJDbml6WlFlNE16YUZLQVh4UmFkOVVRei1PMWhLcFBSaFpyYVdwN2hqTGlHYzNtck9fVndvYlRIV1NSdTJadUlmcWkwVQ?oc=5",
+      "source": "서울경제",
+      "publishedAt": "2026-12-05T12:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "d4f7d15b86b9dbcd",
       "title": "몸에 좋다고 매일 먹었는데…“콩팥 망가진다” 전 서울대병원장이 경고한 영양제",
@@ -45,6 +122,17 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "8f3b29fe7534e706",
+      "title": "식물성 오메가-3 풍부한 치아씨앗 한 병에",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB3M2R0WEJYVEtPUFhuR3poRzFLeGhNUXVQM2ppMWVUTGpMR1lkNlJBZktYc1RiWGJwUEFDbF8xY0FHbjJRUnQ5OUNkR2VUY2Vobm8yWUVtazNxZE40ZlhRemFFRQ?oc=5",
+      "source": "보건신문",
+      "publishedAt": "2026-12-05T07:24:11+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "오메가3 유산균",
       "provider": "google"
     },
     {
@@ -133,6 +221,17 @@
       "summary": "",
       "category": "news",
       "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "4b6e4530ab457410",
+      "title": "키린즈 키성장 영양제, 40정, 1개",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFAyd210cl9fYlE1Qll5R1Y5UTNDRm9qNkF4QkpFWnZORVIzLVlueDR2ZE9OcTNlOERKVTQzbXFEM3Y?oc=5",
+      "source": "toss.im",
+      "publishedAt": "2026-12-04T15:39:47+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
       "provider": "google"
     },
     {
@@ -279,6 +378,17 @@
       "provider": "google"
     },
     {
+      "id": "f37539dad6e03a3a",
+      "title": "한림제약, 한빛부대에 눈 건강 의약품 등 지원",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1xNlBISWx6aktZQlZ2cW5EUF9zd3Z5ajNhdWZuZnpBTEk0dldWdTROYTRTc2NRYVNwT3FLNzRHZlY5bWhDTmgwbVZ3MjJHRFZBYzF5NWFB?oc=5",
+      "source": "데일리팜",
+      "publishedAt": "2026-12-04T10:22:17+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
       "id": "2042f190b783e654",
       "title": "“매일 먹는 영양제 진짜 필요할까?” 이 질문이 26세 CEO를 만들었다",
       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOVzBNdkMzZm81VU1FdXBfU3BBQktUbGEwM2cwTkVHX0Q4M1NxZFlLRUxVR1dpZkh0ckpuQnpleDhBOF9idUlybDYzTFozU2JhcVIzRjBDcndOVHdrcS1DQ0tFbU1QU1YwbUl6MmFGcjh2UDdybkNaekZrZ1FKSm53cElKR0ViT0pJcmxCb0JQdndJVzRNd0VJeGJIVGY0N0E1X094Wno0NUItOTdGR2tELXhudmJqcE4tNXByTEFOdm5KTUJxMzZnWmM0YWFIM25FcVNXRk05b2w2cTBCb1NKbnB3c3prUDA?oc=5",
@@ -287,6 +397,17 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "2a6d0fc8226baba8",
+      "title": "한·중 식품안전 협력 확대…한국산 건기식 중국 진입 규제 완화 요청",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBENmxuNkRNMzBELVB0Ykk2Ykl0YzJZLXVaYnJJd2JFZ3BjTzB4cXhWMWFqeUFnMmJheTZoQVJ0MU5ocTRMWFA0cmJNVnlNZHpZMlpVNFZ3Y2czZ3BtVUpOOXRtU0xfbWxRSEEwbg?oc=5",
+      "source": "푸드아이콘",
+      "publishedAt": "2026-12-04T09:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -548,127 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQTWxhX18xWG81MFZaWUtqa3NuQ1FOU3RBU2xpUGhfZ1ltUFhmbFlUUVRYZUVvX1E4ZDJXZE1QVWpuU25XN3Y3cTVZZ3Bpa0tJS0drZU9R?oc=5",
       "source": "헤럴드경제",
       "publishedAt": "2026-12-03T14:55:05+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "f440b18f59a98c9f",
-      "title": "대원헬스, 액상 영양제 '마그네슘킹' 누적 판매량 150만병 돌파",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBvZUhoZ3BMcFlBNHVpOHVfUVlxSmkzY2dTYV9STElGZ3VWRmJwcUVFLUZOTXF1b3VRM0JELUc4R3RZLTlJWUVvQWw0MWNmNFdjUU82ZnNtNWl4TEpPOUhMU3VtZDI5Rm1tMTRpLQ?oc=5",
-      "source": "팜뉴스",
-      "publishedAt": "2026-12-03T14:30:16+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "cd872ba9598486ca",
-      "title": "일동제약, 어린이 홍삼 건강기능식품 ‘키드큐 금동보감’ 출시",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1qNU9zQnM4enhJZFJoTVZ0dWIyNENBMjROM1Zlb1VWRXlhZEgtUVM0QmwxWldubFJHVFdkSzhUR2JPNVA2ZWdrX01TNDB0LUQ5WTNWOVNDNVpRbjZfeUJQVkxHY2ZEZ2NvRlpYLTNSbmRyQQ?oc=5",
-      "source": "헬스포커스뉴스",
-      "publishedAt": "2026-12-03T14:26:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b4a8644c89a12b3a",
-      "title": "대원제약 ‘마그네슘킹’, 출시 석 달 만에 150만 병 돌파",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE82YjUxQ0h0Mk9ZMDZIRjNIbW5SUnQ3dm1TS1JqR3B1dVFiaDZnUFNEczh1QzFwaU5KbUFjd3RESWJJNE5xUS1KTlRLWUltaUxiRWNZZDNzYS1XWHZORG9EQ1c0Vjgza3pzUUpsYWdR?oc=5",
-      "source": "간호사신문",
-      "publishedAt": "2026-12-03T14:23:41+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "1f1fae6a00bb3218",
-      "title": "대원제약 “마그네슘킹 출시 석 달 만에 누적 150만 병 판매”",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAwYm5aeEFfV1R2UkQ1TjJONkRydzZhQWhHRkxLNmQ2TTVOZWNmSE4tZ0h0b3NTemdpVmR1QkhkVV9WSlZUdFVWaHM5Qmc4VjljRVo5Ym93VG9SYlczTlVQMDBodFA?oc=5",
-      "source": "메디포뉴스",
-      "publishedAt": "2026-12-03T14:16:41+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "a3554bf3ec01e351",
-      "title": "대원제약, ‘마그네슘킹’ 석 달 새 150만병 판매",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSWk5qNHVublFXRDJsR1FkeXo1YWZpSGJFckVOVG5JZ1VvMHJqTXYtTmRhQ1d6b3h1YXBRdnJieVA0aW4tSnVaWGkzRVhrdERjWDRZRTlZc3RWTUUwQUcyNjF0N1BSZw?oc=5",
-      "source": "PRESS9",
-      "publishedAt": "2026-12-03T14:16:02+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "be75861a6d3210ed",
-      "title": "'저속노화' 편승 NMN식품 무더기 부당광고…가짜 비포·애프터도",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBJQzNvUlRzbk50ZGJnbE5hLVd0eG5VYmw1LXN2QmVTVnVaemRIMzhMZGpWS1JXbmd4U2RMajg3RHFNcGZGREZqbGw0TjBJbjVGaS1weTFlbUN1VDdHOVY0VVl5RmxQSDJWcFhNajNBdjlMWE0?oc=5",
-      "source": "울산종합일보",
-      "publishedAt": "2026-12-03T14:14:21+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "9e02c28e896b03b7",
-      "title": "K-푸드 수출 비관세장벽에 범정부 대응…식약처 협의체 확대",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1sYkh6R3F6cXB3WHZSblR1SkNfbEhzLUZWVzdTLWtqemFLczNFUE9JdGtpNlgwZ3RjRkpnVTBhSzhDZWVnZ1gxS1kwanJyZ3NRa1VfVWhoYURHdUdtbDNpYkJmNmhFQQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-12-03T13:58:21+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "182fa26c70b25d78",
-      "title": "진세노사이드 사포닌 추출물 시장 2035년 전망: 적응원 수요가 성장 견인 - 뉴스 및 통계",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQazMxd1ZVV2YtM1BOT0Y3a1dnd1Q4RkdEYXlTQkpMUmFMaFIxZjQtc1BVbUpKQlJHa1lFN21RZE41MlJ4bjFyREQzN0xhMk9wWWJfTk5kZXpiNFllTFliMnVNbFVVMlRCd2paLWc2QkhXTWRWYXlYTDExaF85V1dJVGNMaVR5S3IzXzJvUkhYcElpclhibVBGNjRWMDVlWFdDUVdvV3hueW9PRTNhdklfZndJNjFsQXU3cW9XZ21rc1otTXpTOE0xVklIdW9oRUk?oc=5",
-      "source": "IndexBox",
-      "publishedAt": "2026-12-03T13:46:04+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b4d4315420c87635",
-      "title": "전주농생명소재연구원 \"녹각 추출물, 관절·연골 건강 기능성 추가 인정\"",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5U1J2Sm1KVUYzOTZDQWhMc2RUeU5jcTZvQjlVb3FaczRzNGZCeXZJMzA2UTFfWG5OcU5URnpuTWN2ZkczRncyeE5uVUd2S25lSzVFMlpQN0ZoTXZE?oc=5",
-      "source": "뉴스핌",
-      "publishedAt": "2026-12-03T13:11:00+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dc4bc7677cabb9c6",
-      "title": "전주농생명소재연구원, 녹각 추출물 관절·연골 건강 기능성 식약처 인정",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBCOVdzMzlQWlo4eklkZTJZMWV6Q2VKRUtwaXg2eHpLaWVvZ0Z6NWdJdVUta3FVTEVGTmd5UXhCS1c2Tnl2MUxBODd4UEFrRUpUY1N0LTFtMkZuVzNPQ0Jyc1gxWW0wcU55ZmJDOV9UNTNsOGJUNXdGYmFKY0g?oc=5",
-      "source": "더파워",
-      "publishedAt": "2026-12-03T12:50:38+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c1f65b6eb918da6e",
-      "title": "[건강정보] 하루 열 알씩 챙겨 먹는 영양제, ‘내 몸에 맞게’",
-      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5Ed3ZEZHdyc0Y5SFdBQlJsbGZmcFNXNV9kSW96SERGWG5nOUFUR3JKUWJ5ZkJvQ01ZMXFyaWZzOUwzUW8?oc=5",
-      "source": "뉴스팟",
-      "publishedAt": "2026-12-03T12:30:00+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
