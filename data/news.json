@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-06T08:59:33+09:00",
+    "updatedAt": "2026-12-07T09:09:32+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,127 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "887285253a45d628",
+      "title": "“연말 선물로 건강기능식품 때 ‘카제로템’ 인증이 도움될 수 있어”",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4xdU9jbFYtU3EyalRURzFtWkI1aUUxYlVNaENUZWpMb183UVcwVEFDemNnM2wtNUg1VWZkcG83dHl6eXY5NEVfUGlwQURIYnRPNHZJNWtWRXAyT3NQRTRFVU9zdkZUdkNPQWc?oc=5",
+      "source": "비즈월드",
+      "publishedAt": "2026-12-07T08:44:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "1e03ac34d664c14a",
+      "title": "대상펫라이프, 코스트코 6개 매장서 반려견 영양식·영양제 판매",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA1b21qczZqSXRqRmhPeEFUNU5pWEF1OFpMRDZud3Qzc2xpTXdSN2xkcG9KUThqc0JMOEIwbUF2SkNJamhxNWJTaFNuMlpSOVRwcE1EZ1dpQmk5RzAwS3dBYV9QNUE?oc=5",
+      "source": "PRESS9",
+      "publishedAt": "2026-12-07T08:30:10+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "34b024fee2458b51",
+      "title": "정관장, 홍삼·홍국·코엔자임Q10 결합한 건강기능식품 선보여",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5BbkZ5blBtZGJfamVLX3hvOXlSblBhUnFlSGUzMER3VEJNU0htZ2Jibkg1QVdoWDk2cDFheHBwMDRHczdqR0ZXQks1SlMyUlQ5bzd4SDVlcmJfX09CWGF2ZlROcWpNWlNJNW1zOWhUMnRFVGpncXlTRnFn?oc=5",
+      "source": "로이슈",
+      "publishedAt": "2026-12-07T07:45:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "71cc371978b1a455",
+      "title": "건강기능식품부터 생활용품까지…믿고 사도 될까",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFAwSlZVM3BFdEVvNGhrRnlWbU13cGZjbEVZdVNfd3dfckVrN2VhdmtVUHV2cGxVVTFPQkZXc2RoT0ZKWjg?oc=5",
+      "source": "한국공공정책신문",
+      "publishedAt": "2026-12-07T07:26:31+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "48d24a9a0cb56410",
+      "title": "건강기능식품 마크가 있으면 전문 약을 대신할 수 있나요?",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBGVEQ1OFVxdEtEOHU0Nk5MQVd1RW5fM1ZaRXdTdFB4MGV0QTR1UHNsb0RIcGp4MXlKd0trYUJFTlpqX2tEVGMzQTl0a3hKeUZ3NkZUV2FhMUxQZnVtSTJubTNJVDlONGUwTmlz?oc=5",
+      "source": "메디칼업저버",
+      "publishedAt": "2026-12-07T06:03:12+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "0549f8c13f645eee",
+      "title": "종합비타민에 루테인 같이 드시나요?…간 손상 부르는 영양제 성분 4가지",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wRUJNREFqdEdHengzVUNhSXpqSHN6UEtrNW82eUJ6eHdpNE13ZXM0WXByTnNIUTMtbnhqZ1RkQVRzLUY0RGRFMTJ5MEo1eTJKQlBRbElYYjfSAVRBVV95cUxPZ083ejBMempFWUhMMUlKSElhWm1YNm1jbWJyTW5rdmdmQmY5b3hhbXBWbTJEUElFWjRhRkhGcFJvZS1zbjlMMGpUdWptWnJlQTROT0I?oc=5",
+      "source": "세계일보",
+      "publishedAt": "2026-12-07T05:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "207a6f76107a54e1",
+      "title": "\"관절 영양제가 치매 앞당길 수도\"…연말 다시 보는 영양제·민간요법 성적표",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1tb1JPbnF5czEzcEhpclBIZUl4VVJtVVRFWUdsUHZ6bDJ4SE1zQVU4WnB3Wm5uMTNyVTFTb1VLRnZYcXdWRmtrNG9nYnUwanZJYmhTWUFVMWM2am04OFhuallEeU9pOXdQblFONWJtcw?oc=5",
+      "source": "시애틀코리안데일리",
+      "publishedAt": "2026-12-07T03:58:46+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "da5c9115ed2b7d49",
+      "title": "\"한번에 꿀꺽\"…'마그네슘킹' 석달만에 150만병",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB6YWhobllULXljRVdHVkVxSjZnU0IyYmJSRWtjNGxpWmM1Yl9ZeUc3TG1kUXg4OW9IamZFclJlSmdndGdRXzA0b2l2QWN5N1Z6Mk5yUlVfVUMwdW1JSXJyaNIBeEFVX3lxTE5tYktRd3RIVDFEUG4tdW1CemtuSEVDY1RnQ1hxRS13dGVPWmdsWFQ5XzZ0VTBaRkI5c3RJelplSVJiQWQ3bHJQWmVJSE1RMVcwRWdKWEF2ellZVlkxUC16aGlGNDhvOVJfZVh3eEFkU1NGUkdDUGdqRA?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-06T15:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "8d60396431f8cd6c",
+      "title": "건기식부터 일반약까지…‘마시는 마그네슘’ 경쟁 가열",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9ZMHRqVC1MSUYtLXF1dEI0SnhjWGI0YndGSU5EVDFDeU45UmgxeWpxRUZqLVMyR2dyczlTQXkwQ3l1OXoxMTRzME5BRDBpeFBUbmN3Z1Nma3Q4UG9HQVVJN0s1WFJBVUV0bGZYRkhxb9IBc0FVX3lxTE5lblRiS01JVUFFMXRqRjBqX0FJeFJURmJRU3hHdDNGMTBQM1lUUHBaTFRnbHRWY20xS09ERTZOSl80bF8xMmVmWEdFUndGZGZqUzNSNXJrUm5iSm9Vd3RXd29vbWNSNFVBeWpLSUVyd2VHTlU?oc=5",
+      "source": "데일리한국",
+      "publishedAt": "2026-12-06T15:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "4a5f92e6b0e493c8",
+      "title": "국립부경대 교원창업기업 뉴트라잇, 발명특허대전 금상",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0zbFhXcm1CN29idUI3N0hTRnNGazk1MXo3SWxfYS1PcHlXdUVxWnhDM2lwamlqckhoLS1HNEVvRGtOUTVNZ2NGOGhjTmN1T0FWc0tPX3F0S04tNjdYMGc5NFg3NEdfVmpnd3hlbGo5dVhKQUJ1?oc=5",
+      "source": "부산일보",
+      "publishedAt": "2026-12-06T14:45:37+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "78f13f1484c53230",
+      "title": "프랑스 건기식, 개인 맞춤형 서비스 인기",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE12VUR3M0l3V2dIRk9kY19IWmlkRllXaFR4R0hVaDQwa1FfR2tNMlpONHpnUnhIT0c3TEtrVmRFYXcyQm14WW1iMEhaWXVRU1Vwdm8wcEMyQQ?oc=5",
+      "source": "리얼푸드",
+      "publishedAt": "2026-12-06T14:44:38+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "72da3bc637268fe0",
       "title": "글루텐 프리 마그네슘 건강기능식품 시장 2035년 전망: 수면·스트레스 수요가 성장 견인 - 뉴스 및 통계",
@@ -67,6 +188,28 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "170710509eda1793",
+      "title": "키린즈 키성장 영양제, 40정, 1개",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE5jWTFSVi1JRkFjclNYbmJrUWN6amJYUTNsYnJqSnpia2I4UkpuY3pHLVNtb3dEZzNJTGRELUF5MFQ?oc=5",
+      "source": "toss.im",
+      "publishedAt": "2026-12-05T22:29:13+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "93dc68a336f9fc90",
+      "title": "“혈행개선!” 약인 척하는 ‘알부민’…“달걀흰자서 추출한 일반식품일 뿐”",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FNGlVNkdNbndMOEZzWlBNWkljR1ZKZXpVZFE2QXRzanlSNTE4anh1bE1PaTFIamdyUE12bGxOWDI0a3lhOXhuR0c0ZldlaVp0ckhtRU9BMUV5Um1wblp0OVpNWHVfdw?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-05T22:09:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -224,17 +367,6 @@
       "provider": "google"
     },
     {
-      "id": "4b6e4530ab457410",
-      "title": "키린즈 키성장 영양제, 40정, 1개",
-      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFAyd210cl9fYlE1Qll5R1Y5UTNDRm9qNkF4QkpFWnZORVIzLVlueDR2ZE9OcTNlOERKVTQzbXFEM3Y?oc=5",
-      "source": "toss.im",
-      "publishedAt": "2026-12-04T15:39:47+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
       "id": "98ae862d256d6fc2",
       "title": "한·중 중앙 규제기관 손잡고 식품안전 협력 확대…불법 원료·식품사기 공동 대응 및 K-건기식 수출 절차 개선 논의",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oX1M5ZEZNUzZ3MDg2QzVaTy1QRDNTVmpiUU9PQTFrbUZiTkJvcGtLQmp2SkFCVml1TndpcEtYM2wxN1hudUt5dmpBSFRQRkRxSG9Vekkxa25oSEdCZENFOEFnYk1nSEpFNWtWVw?oc=5",
@@ -282,7 +414,7 @@
       "id": "73b59d0c90299e3a",
       "title": "안국약품, 다이소 전용 ‘기억력·인지력 관리 건강기능식품’ 라인업 확대",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBRYi12bFJiVVV3dW14a0QxZHNPVWNRTFRyNGQ2dGV2eGd3XzV4NlA4WGtIcGsxVWFjTnByUGd0Q1ZUbnktTnZiNWxoMEh5QQ?oc=5",
-      "source": "www.dt.co.kr",
+      "source": "dt.co.kr",
       "publishedAt": "2026-12-04T11:55:15+09:00",
       "summary": "",
       "category": "news",
@@ -301,14 +433,14 @@
       "provider": "google"
     },
     {
-      "id": "dcc316f16cf73430",
+      "id": "0b52694484426b61",
       "title": "[바이오스냅] 식약처, 中시장총국과 식품사기 대응 협력 강화",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ERnlQc19FQnFod0JnVkZOYnV1X08yZ3diWUoycEw3ckJVcjRjYWQtb0tMb05SR2tmZWYyR2xnLXFBUHVrZGFzVV83VGw0NEpQN0ZWT2YxVFB1eTTSAWBBVV95cUxOZEtwbGdKTzdkWGFkNXhCLTdCMkFOUHRNZG1BNU16SnJuU2xWbnN3VkdHSzJQMGVKcWladkVOcmZhTmVxLXVNS25WWUxkX0ZHQUJfVk1sSDNGSU5UTG1qLTE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kS3BsZ0pPN2RYYWQ1eEItN0IyQU5QdE1kbUE1TXpKcm5TbFZuc3dWR0dLMlAwZUpxaVp2RU5yZmFOZXEtdU1LblZZTGRfRkdBQl9WTWxIM0ZJTlRMbWotMdIBYEFVX3lxTE5kS3BsZ0pPN2RYYWQ1eEItN0IyQU5QdE1kbUE1TXpKcm5TbFZuc3dWR0dLMlAwZUpxaVp2RU5yZmFOZXEtdU1LblZZTGRfRkdBQl9WTWxIM0ZJTlRMbWotMQ?oc=5",
       "source": "연합뉴스",
       "publishedAt": "2026-12-04T11:52:33+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -352,7 +484,7 @@
       "publishedAt": "2026-12-04T11:18:01+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -510,6 +642,17 @@
       "provider": "google"
     },
     {
+      "id": "5ab53927008f0aad",
+      "title": "식약처 내년 예산 8850억원 확정",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5NMzRWY1B5SWJpN0p2ek9qRXZESDBXN3ZBajhEcEc5VVNNVG1Ic0YwTGVOUnFic3FBMFFLZnE2NUkxS1loTDlEeVBCUW90QzhVdEh0d3VqT1B2UG1DWkF2TnYzNzZiUHRJM3c?oc=5",
+      "source": "의학신문",
+      "publishedAt": "2026-12-03T20:20:09+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
       "id": "6b011618e400d22d",
       "title": "식약처, 내년도 식의약 안전관리 예산 8,850억원 확정",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9OZkY0bEY3TzJGY0JHT2NOSGtEU3BZX0VjUi0yOUVtZ3BRT2tFcndlbVJFeVc4ajhxUU4xbW52YS1HRWY2cm5GOFRwT3hkNVp2MVF4RzBtRVJYbm9zdlNmTjE5MHliTW1OZ2c?oc=5",
@@ -529,149 +672,6 @@
       "summary": "",
       "category": "mfds",
       "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2cc1499b0ee46134",
-      "title": "제2의 알부민 논란? \"회춘 영양제\" 이라더니...소비자원 \"NMN 효능 검증 안 돼\"",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TaHE2N3o3ZnlfZDR1czN3U2I3UHB1bnpTUi13cHN4Nl9WZV8wQnhwLWFrN05BdWRiYWhNemdhWDJvbGZ5V0NKVWRJUDkydFJZTmxQUA?oc=5",
-      "source": "JTBC",
-      "publishedAt": "2026-12-03T18:16:00+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "6c31800d337cb850",
-      "title": "원산지 표시부터 건강기능식품까지…인천 소비자단체, 생활 속 권리 알렸다",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ya29HRkhvTGRaWmpVaGhxVjl4cUJaSnp1Y1k5aENsa2VxcXh0YnI3X1BLb241VHJraEZHbG9wOG94cHdTa2ExUUxYN1MwWmNfVUdVbXR4cGpncE5laFVFWkhHZWtvQ0k?oc=5",
-      "source": "인천게릴라뉴스",
-      "publishedAt": "2026-12-03T18:12:40+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "1ca430e3b8dd14db",
-      "title": "식약처 내년 예산 역대 최대 8850억원…AI 전환·건기식 심사인력 확충",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9BQzY0MkpTTlhzN1dzb0E2bmktTDhIOFB0eWNBWk0tRkhKNDJhYjZsWlpGeGdYdXZ4SjRueXhqTFpUeENuTjlpYnk4czBYWlpMZFk2MktLVS1ybkt2YTF1MGU4TUl1QQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-12-03T17:25:36+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "85f9f535460408c9",
-      "title": "NMN 항노화 식품 믿었는데…20개 중 6개 함량 부실·미검출",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBhU25tR3VWQklCMzFYWm1FR3lwWlpJZFlGRlpJcGdybUxScG5KZGtWdnZQWVUzdzk5RmNv?oc=5",
-      "source": "식약일보",
-      "publishedAt": "2026-12-03T17:23:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "68a7b38fb8ad58ca",
-      "title": "녹십초생활건강, 비타민C·D 복합 건강기능식품 출시",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9JUDV4a1B5cE9sXzdrOXRzeW5YWWtEZGlBZWluMHhhS2tEckhXZ2dqWDB5eG03bXdRU1duLWNESDhGcXlYY0lkaXJqU2hsY0thZVdjZXNDVVdHVVB2YnY4RjB6Y0pJZw?oc=5",
-      "source": "비건뉴스",
-      "publishedAt": "2026-12-03T17:10:21+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2f609b1ae895754f",
-      "title": "비타민 C가 수소로···햇빛만으로 수소 만드는 기술 개발",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB5OHAtV09GTjYwVWx2eTNYeHZ0alNQdTNsaTlrT1M0TTl2LThvYzdJeElncDZKbW1wMXZLRExrR2l4MVVHc1FvU2lkZC1OVzJRUngtS2ZRU0tTdVdDWnlPeTgzSkFIcnB6OEE?oc=5",
-      "source": "헬로디디",
-      "publishedAt": "2026-12-03T16:50:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "9aef77185118d670",
-      "title": "전주농생명연, 기업 신시장 진출 길 열어",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pWUhCZjQ4Yzdhc3ZHaDNfUHFtdEVhSFNkQWRXMUFJQW9wMGVTb1lqb053d0hkcFJjVm1tUURYQjUyTE9uMVNzeWN5YlRDZWo2eVZPYWV2blZoYk1iYTFDMm5wOUQtS0hPR1E?oc=5",
-      "source": "전북제일신문",
-      "publishedAt": "2026-12-03T16:22:01+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "a3fd4b2f2df5ad14",
-      "title": "대원제약, 액상 건기식 라인업 확대…‘마그네슘킹’ 150만병 판매",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBpeG5Uems2YkptQUhJNnFoZzVKQk81SXZhaUpPZi1YcGFKNm9CM1BsdU5hLVNibmw0MnNLTmdRR1hHVVIxREZJbE9Ea0sxVkhIUmE1UVRTTkNkNDJrS2hXcU9qZi1peG9uVldMamlR?oc=5",
-      "source": "팜이데일리",
-      "publishedAt": "2026-12-03T16:00:31+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c56f1241884aaf70",
-      "title": "국립부경대 교원창업기업 ㈜뉴트라잇, 수면 기능성원료 '라임과피추출물'로 ‘대한민국발명특허대전' 금상 수상",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONndYbUg4Y1VYeWU5dEVKNWMwOFU2ei1FY25MRTRrSjFXUE92TlBIb1hOdU51TUlBbFRmUmMxdTdreHc2aGt5Q2d2ZUtGV1FLQUxwLUZQOE1jUHJWUTBZRFB6Y1FnOF9EeWk1Q0ZuUlR1eHJnWEVhLU9BNGNvRmFwVlo3SzJTX1p5X05PbHBlUXA0ekNU?oc=5",
-      "source": "국제신문",
-      "publishedAt": "2026-12-03T15:22:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "3a1f09c00819bc50",
-      "title": "국립부경대 창업기업 뉴트라잇, 라임과피추출물로 발명특허대전 금상",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE82RjYybW9MQUtNbmRXMUVJUDA2VHZEeTIwR3VwTnFLQUdRY1phcXZoY2hrR24tZzZvOTJSWmVxcl9RZlp5OVpkZk9DWVItaFdxVFFPVzJTdFJRVGo5ZTZvaHNscw?oc=5",
-      "source": "인더뉴스",
-      "publishedAt": "2026-12-03T15:17:24+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f47d6a12a6b84ad2",
-      "title": "항노화 표방 NMN 식품 ‘소비자 주의’...실제 효능 근거 없어",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZSlpsWDBVc2tBYmdxNks0eEI4bE1DcHEyZ0t0clg4WDk0WkxwRkZfUkN2bTFBOFAyUXpIUzlnZWh4LUZraTYxQXl4WmVfdW52MVNFOWhB?oc=5",
-      "source": "현대건강신문",
-      "publishedAt": "2026-12-03T15:12:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "604ff65662a83a42",
-      "title": "‘저속노화’ 열풍 편승한 NMN 식품…80% 부당광고, 성분 불검출 제품도",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAySkF1MmdIZlc5Z3dCN3ptaHFvTUhoYU5SOHBydG1rWkE4R3ZEdFNlY2lXbzFiNjdPN1FQdDlXVURsRHlQanFkOWpPbjY3bHVZQmExR25qUm1yalowOTRGS01KSF96WkxobHhRRg?oc=5",
-      "source": "푸드아이콘",
-      "publishedAt": "2026-12-03T14:56:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dde6036f1ce5f07d",
-      "title": "“먹으면 젊어져” 연예인 영양제로 뜬 NMN, 함량 0㎎도…효능도 ‘글쎄’",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBQTWxhX18xWG81MFZaWUtqa3NuQ1FOU3RBU2xpUGhfZ1ltUFhmbFlUUVRYZUVvX1E4ZDJXZE1QVWpuU25XN3Y3cTVZZ3Bpa0tJS0drZU9R?oc=5",
-      "source": "헤럴드경제",
-      "publishedAt": "2026-12-03T14:55:05+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
       "provider": "google"
     }
   ]
