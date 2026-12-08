@@ -120,6 +120,28 @@ class ServiceWorkerBuildTests(unittest.TestCase):
         self.assertIn('"/offline.html"', sw)
 
 
+class IngredientSourceTests(unittest.TestCase):
+    META = {"sources": {"a": {"title": "기준 A", "url": "https://example.org/a"}, "b": {"title": "기준 B", "url": "https://example.org/b"}}, "defaultSources": ["a", "b"]}
+
+    def test_review_block_shows_date_scope_and_checked_source_first(self):
+        html = B.render_sources({"id": "x", "review": {"at": "2026-12-08", "scope": "섭취기준 수치", "sources": ["b"]}}, self.META)
+        self.assertIn("원문 대조 2026-12-08", html); self.assertIn("섭취기준 수치", html)
+        self.assertLess(html.index("기준 B"), html.index("기준 A"))   # 대조한 출처가 먼저, 나머지는 '그 밖에 참고한 기준'
+        self.assertEqual(html.count("기준 B"), 1)
+
+    def test_no_review_means_no_date(self):
+        html = B.render_sources({"id": "x"}, self.META)
+        self.assertNotIn("원문 대조", html); self.assertIn("기준 A", html)
+        self.assertEqual(B.render_sources({"id": "x"}, {}), "")
+
+    def test_validate_sources_rejects_unknown_id_and_bad_date(self):
+        ok = {"_meta": self.META, "items": [{"id": "x", "review": {"at": "2026-12-08", "scope": "s", "sources": ["a"]}}]}
+        B.validate_sources(ok)
+        for bad in ({"at": "2026-12", "scope": "s", "sources": ["a"]}, {"at": "2026-12-08", "scope": "", "sources": ["a"]}, {"at": "2026-12-08", "scope": "s", "sources": ["zz"]}):
+            with self.assertRaises(ValueError):
+                B.validate_sources({"_meta": self.META, "items": [{"id": "x", "review": bad}]})
+
+
 if __name__ == "__main__":
     unittest.main()
 

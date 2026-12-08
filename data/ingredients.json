@@ -51,11 +51,18 @@
       "bedtime": "취침 전",
       "before_meal": "식전"
     },
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-08",
+    "defaultSources": ["mfds-standard", "kdri-2025"],
+    "sources": {
+      "mfds-standard": {"title": "식품의약품안전처 「건강기능식품의 기준 및 규격」 고시전문", "url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14973"},
+      "kdri-2025": {"title": "보건복지부·한국영양학회 「2025 한국인 영양소 섭취기준」 요약표 (2026-03-16 정오표 반영 확인)", "url": "https://www.kns.or.kr/fileroom/fileroom_view.asp?idx=167&BoardID=Kdr"},
+      "mfds-2026-43": {"title": "식품의약품안전처 고시 제2026-43호 「건강기능식품의 기준 및 규격」 일부개정고시 (2026-06-11)", "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15173"}
+    }
   },
   "items": [
     {
       "id": "vitamin-c",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 C",
       "en": "Vitamin C (Ascorbic acid)",
       "aliases": [
@@ -122,6 +129,7 @@
     },
     {
       "id": "vitamin-d",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 D",
       "en": "Vitamin D (Cholecalciferol)",
       "aliases": [
@@ -186,6 +194,7 @@
     },
     {
       "id": "vitamin-a",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 A",
       "en": "Vitamin A (Retinol / Beta-carotene)",
       "aliases": [
@@ -245,6 +254,7 @@
     },
     {
       "id": "vitamin-e",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 E",
       "en": "Vitamin E (Tocopherol)",
       "aliases": [
@@ -302,6 +312,7 @@
     },
     {
       "id": "vitamin-k",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 K",
       "en": "Vitamin K (K1 / K2-MK7)",
       "aliases": [
@@ -362,6 +373,7 @@
     },
     {
       "id": "vitamin-b-complex",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 B군 (B 컴플렉스)",
       "en": "Vitamin B Complex",
       "aliases": [
@@ -427,6 +439,7 @@
     },
     {
       "id": "vitamin-b12",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 B12",
       "en": "Vitamin B12 (Cobalamin)",
       "aliases": [
@@ -485,6 +498,7 @@
     },
     {
       "id": "folate",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "엽산",
       "en": "Folate / Folic acid",
       "aliases": [
@@ -602,6 +616,7 @@
     },
     {
       "id": "calcium",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "칼슘",
       "en": "Calcium",
       "aliases": [
@@ -663,6 +678,7 @@
     },
     {
       "id": "magnesium",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "마그네슘",
       "en": "Magnesium",
       "aliases": [
@@ -726,6 +742,7 @@
     },
     {
       "id": "zinc",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "아연",
       "en": "Zinc",
       "aliases": [
@@ -785,6 +802,7 @@
     },
     {
       "id": "iron",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "철분",
       "en": "Iron",
       "aliases": [
@@ -850,6 +868,7 @@
     },
     {
       "id": "selenium",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "셀레늄",
       "en": "Selenium",
       "aliases": [
@@ -909,6 +928,7 @@
     },
     {
       "id": "copper",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "구리",
       "en": "Copper",
       "aliases": [
@@ -1850,6 +1870,7 @@
     },
     {
       "id": "garcinia",
+      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
       "name": "가르시니아 (HCA)",
       "en": "Garcinia Cambogia (HCA)",
       "aliases": [
@@ -1883,7 +1904,7 @@
       "fatSoluble": false,
       "cautions": [
         "드물게 간 손상 사례 보고 — 간 질환자 주의",
-        "임산부·수유부 비권장"
+        "임산부·수유부 비권장", "섭취 기간 중 음주 피하기 — 드물게 간에 해를 끼칠 수 있음 (식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)", "체지방 감소 기능성의 다른 건강기능식품과 함께 먹지 않기 (같은 고시, 2027년 1월 1일 시행)"
       ],
       "drugCautions": [
         "당뇨약과 병용 시 저혈당 주의",
@@ -2338,6 +2359,7 @@
     },
     {
       "id": "chromium",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "크롬",
       "en": "Chromium",
       "aliases": [
@@ -2405,6 +2427,7 @@
     },
     {
       "id": "vitamin-b6",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 B6",
       "en": "Vitamin B6 (Pyridoxine)",
       "aliases": [
@@ -2534,6 +2557,7 @@
     },
     {
       "id": "astaxanthin",
+      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
       "name": "아스타잔틴",
       "en": "Astaxanthin (Haematococcus extract)",
       "aliases": [
@@ -2552,8 +2576,8 @@
         "루테인·오메가3와 함께 눈 건강 조합"
       ],
       "dosage": {
-        "daily": "4~12mg (건강기능식품 일일섭취량, 아스타잔틴으로서)",
-        "upper": "원료 기준 12mg",
+        "daily": "아스타잔틴으로서 4~12mg (현행 건강기능식품 일일섭취량) · 2027년 1월 1일부터 6~12mg (식약처 고시 제2026-43호)",
+        "upper": "아스타잔틴으로서 12mg (건강기능식품 일일섭취량 최대)",
         "note": "대부분 제품은 아스타잔틴 6mg 전후입니다. 헤마토코쿠스추출물 함량(mg)과 '아스타잔틴으로서' 함량을 구분해서 보세요."
       },
       "timing": {
@@ -2567,7 +2591,7 @@
       "fatSoluble": true,
       "cautions": [
         "고용량에서 피부색이 약간 붉어질 수 있음 (카로티노이드 특성)",
-        "임신·수유부·어린이는 섭취 자료가 부족해 전문가 상담",
+        "임신·수유부·어린이는 섭취 자료가 부족해 전문가 상담 — 2027년 1월 1일 시행 고시는 '어린이, 임산부 및 수유부는 섭취를 피할 것'으로 정함",
         "루테인·베타카로틴과 함께 먹으면 카로티노이드끼리 흡수 경쟁 가능"
       ],
       "drugCautions": [
@@ -3358,6 +3382,7 @@
     },
     {
       "id": "soy-isoflavone",
+      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
       "name": "대두이소플라본",
       "en": "Soy isoflavones",
       "aliases": [
@@ -3368,7 +3393,7 @@
       ],
       "category": "herbal",
       "icon": "bone",
-      "summary": "콩에 든 식물성 에스트로겐 유사 성분으로, 식약처가 '뼈 건강에 도움을 줄 수 있음' 기능성을 인정했습니다. 갱년기 여성의 뼈 관리 목적으로 쓰이며 이소플라본 비배당체로서 하루 24~27mg 이 기준입니다.",
+      "summary": "콩에 든 식물성 에스트로겐 유사 성분으로, 식약처가 '뼈 건강에 도움을 줄 수 있음' 기능성을 인정했습니다. 갱년기 여성의 뼈 관리 목적으로 쓰이며 이소플라본 비배당체로서 하루 24~27mg 이 현행 기준이며, 2027년 1월 1일부터 37~45mg 으로 바뀝니다(식약처 고시 제2026-43호).",
       "mfdsFunction": "뼈 건강에 도움을 줄 수 있음",
       "benefits": [
         "뼈 건강 (식약처 인정 기능성)",
@@ -3376,8 +3401,8 @@
         "식물성 에스트로겐 유사 성분"
       ],
       "dosage": {
-        "daily": "이소플라본 비배당체로서 24~27mg",
-        "upper": "원료 기준 27mg",
+        "daily": "이소플라본 비배당체로서 24~27mg (현행 건강기능식품 일일섭취량) · 2027년 1월 1일부터 37~45mg (식약처 고시 제2026-43호)",
+        "upper": "비배당체 27mg (현행 일일섭취량 최대) · 2027년 1월 1일부터 45mg",
         "note": "'비배당체(아글리콘)로서' 함량이 기준입니다. 배당체 함량으로 표시된 제품은 비배당체 환산이 다를 수 있습니다."
       },
       "timing": {
@@ -3391,7 +3416,7 @@
       "fatSoluble": false,
       "cautions": [
         "유방암·자궁내막증 등 호르몬 의존성 질환 병력이 있으면 섭취 전 상담",
-        "임신·수유부·어린이는 피하기",
+        "임신·수유부·어린이는 피하기", "남성은 과다 섭취 피하기 (식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)",
         "대두 알레르기 주의"
       ],
       "drugCautions": [
@@ -3605,6 +3630,7 @@
     },
     {
       "id": "lactium",
+      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
       "name": "락티움 (유단백가수분해물)",
       "en": "Lactium (milk protein hydrolysate)",
       "aliases": [
@@ -3614,17 +3640,17 @@
       ],
       "category": "amino",
       "icon": "moon",
-      "summary": "우유 단백질(카제인)을 효소로 분해한 펩타이드 원료로, 식약처 개별인정형으로 '수면의 질 개선'(300mg)과 '스트레스로 인한 긴장 완화'(150mg) 기능성을 인정받았습니다. 테아닌·마그네슘과 함께 취침 전 조합으로 흔히 쓰입니다.",
-      "mfdsFunction": "수면의 질 개선에 도움을 줄 수 있음 · 스트레스로 인한 긴장 완화에 도움을 줄 수 있음 (개별인정형)",
+      "summary": "우유 단백질(카제인)을 효소로 분해한 펩타이드 원료로, 식약처 고시형 원료로 '스트레스로 인한 긴장 완화'와 '수면의 질 개선' 기능성이 인정돼 있습니다(수면의 질 개선은 2026년 6월 고시 개정으로 고시형에 추가). 기준은 기능성분인 알파에스1카제인으로 정해져 있고, 제품 라벨에는 보통 원료량 150mg·300mg 으로 표시됩니다. 테아닌·마그네슘과 함께 취침 전 조합으로 흔히 쓰입니다.",
+      "mfdsFunction": "스트레스로 인한 긴장 완화에 도움을 줄 수 있음 · 수면의 질 개선에 도움을 줄 수 있음",
       "benefits": [
         "수면의 질 개선 (300mg)",
         "스트레스로 인한 긴장 완화 (150mg)",
         "테아닌·마그네슘과 취침 전 조합"
       ],
       "dosage": {
-        "daily": "유단백가수분해물(락티움)로서 수면 300mg · 긴장 완화 150mg",
-        "upper": "원료 기준 300mg",
-        "note": "기능성에 따라 인정된 함량이 다릅니다. 수면 목적이면 300mg 표시 제품을 고르세요."
+        "daily": "알파에스1카제인(f91-100)으로서 긴장 완화 2.7~4.1mg · 수면의 질 개선 5.4~8.2mg (건강기능식품 일일섭취량 · 유단백가수분해물 원료량으로는 보통 150mg · 300mg 제품)",
+        "upper": "기능성분 기준 8.2mg (건강기능식품 일일섭취량 최대 · 원료량 약 300mg)",
+        "note": "기능성에 따라 기준 함량이 다릅니다. 라벨의 원료량(mg)과 기능성분 알파에스1카제인 함량을 구분해 보고, 수면 목적이면 수면의 질 개선이 표시된 제품(원료량 300mg 전후)을 고르세요."
       },
       "timing": {
         "label": "취침 전",
@@ -4448,6 +4474,7 @@
     },
     {
       "id": "manganese",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "망간",
       "en": "Manganese",
       "aliases": [
@@ -4516,6 +4543,7 @@
     },
     {
       "id": "molybdenum",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "몰리브덴",
       "en": "Molybdenum",
       "aliases": [
@@ -4574,6 +4602,7 @@
     },
     {
       "id": "iodine",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "요오드",
       "en": "Iodine",
       "aliases": [
@@ -4644,6 +4673,7 @@
     },
     {
       "id": "potassium",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "칼륨",
       "en": "Potassium",
       "aliases": [
@@ -4714,6 +4744,7 @@
     },
     {
       "id": "vitamin-b1",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 B1 (티아민)",
       "en": "Vitamin B1 (Thiamine)",
       "aliases": [
@@ -4783,6 +4814,7 @@
     },
     {
       "id": "vitamin-b2",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비타민 B2 (리보플라빈)",
       "en": "Vitamin B2 (Riboflavin)",
       "aliases": [
@@ -4850,6 +4882,7 @@
     },
     {
       "id": "niacin",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "나이아신 (비타민 B3)",
       "en": "Niacin (Vitamin B3)",
       "aliases": [
@@ -4922,6 +4955,7 @@
     },
     {
       "id": "pantothenic-acid",
+      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "판토텐산 (비타민 B5)",
       "en": "Pantothenic acid (Vitamin B5)",
       "aliases": [

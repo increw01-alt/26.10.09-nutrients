@@ -431,7 +431,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
       <p class="mt-3 text-[15px] text-ink-700">{summary_html}</p>
       <h2 class="mt-8 text-lg font-extrabold">식약처 인정 기능성</h2><p class="mt-2 text-sm text-ink-700">{esc(it.get("mfdsFunction") or "고시형 기능성 원료 아님")}</p>{fn_chips}{cmp_chips}{dg_chips}
       <h2 class="mt-6 text-lg font-extrabold">기대 효과</h2>{ul(it.get("benefits", []), "list-check")}
-      <h2 class="mt-6 text-lg font-extrabold">권장 섭취량</h2><p class="text-sm text-ink-700">하루 권장: {esc(it["dosage"].get("daily"))} · 상한: {esc(it["dosage"].get("upper"))}</p><p class="text-sm text-ink-600">{dnote_html}</p>
+      <h2 class="mt-6 text-lg font-extrabold">권장 섭취량</h2><p class="text-sm text-ink-700">하루 권장: {esc(it["dosage"].get("daily"))} · 상한·최대 기준: {esc(it["dosage"].get("upper"))}</p><p class="text-sm text-ink-600">{dnote_html}</p>
       <h2 class="mt-6 text-lg font-extrabold">{esc(it["name"])} 먹는 시간</h2><p class="text-sm text-ink-700">{esc(it["timing"].get("label"))} — {tnote_html}</p><p class="mt-1 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 →</a></p>
       <h2 class="mt-6 text-lg font-extrabold">이런 분께 추천</h2>{ul(it.get("whoFor", []), "list-dot")}
       <h2 class="mt-6 text-lg font-extrabold">주의사항</h2>{caut_html}{('<h3 class="mt-3 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else ""}
@@ -494,6 +494,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
       </div>
       </div>
     </div><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">{ssr}</div>
+    {render_sources(it, core.get("ingredients_meta") or {})}
   </main>
   <div id="site-footer"></div>
 </body>
@@ -1178,6 +1179,53 @@ PHOTO_DIR = ROOT / "assets" / "images" / "ingredients"   # 성분 실사 사진 
 PHOTO_FORBIDDEN = ("치료", "예방", "완치", "진단", "항염", "빈혈", "구내염", "비대", "골다공증", "암", "당뇨", "고혈압")   # 카드 금색 한 줄(claim) 금칙어
 PHOTO_CLAIM_MAX = 14
 PHOTO_SIZES = (("", 640), ("-m", 360), ("-s", 160))   # 사진 3종(접미사, 한 변) — 640 가이드 카드·성분 상세 상단, -m 성분 사전 목록 띠, -s 작은 카드 썸네일. scripts/convert_photos.py SIZES 와 같아야 한다
+
+
+def validate_sources(ingredients: dict) -> None:
+    """성분 사전의 출처 표시 데이터: _meta.sources(id → title·https url), _meta.defaultSources 와 항목별 review.sources 는 그 id 만,
+    review.at 은 YYYY-MM-DD, review.scope 는 무엇을 원문과 대조했는지(빈 문자열 금지). review 는 실제로 대조한 항목에만 넣는다."""
+    meta = ingredients.get("_meta") or {}
+    sources = meta.get("sources") or {}
+    for sid, src in sources.items():
+        if not str((src or {}).get("title", "")).strip() or not str((src or {}).get("url", "")).startswith("https://"):
+            raise ValueError(f"data/ingredients.json _meta.sources[{sid}]: title 과 https url 이 필요합니다")
+    for sid in meta.get("defaultSources") or []:
+        if sid not in sources:
+            raise ValueError(f"data/ingredients.json _meta.defaultSources: 모르는 출처 id {sid}")
+    for it in ingredients.get("items", []):
+        rv = it.get("review")
+        if rv is None:
+            continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(rv.get("at", ""))):
+            raise ValueError(f"data/ingredients.json {it.get('id')}: review.at 은 YYYY-MM-DD")
+        if not str(rv.get("scope", "")).strip():
+            raise ValueError(f"data/ingredients.json {it.get('id')}: review.scope 가 비어 있습니다")
+        if not rv.get("sources") or any(sid not in sources for sid in rv["sources"]):
+            raise ValueError(f"data/ingredients.json {it.get('id')}: review.sources 는 _meta.sources 의 id 여야 합니다")
+
+
+def render_sources(it: dict, meta: dict) -> str:
+    """성분 페이지 아래의 '출처·원문 대조일' 블록 — 스크립트가 지우는 #ssr 밖에 둔다.
+    대조 기록(review)이 있으면 그 범위·날짜·출처를 먼저, 그 밖에는 사전 전체가 참고한 기준(defaultSources)만 보여 주고 날짜를 지어내지 않는다."""
+    sources = (meta or {}).get("sources") or {}
+    if not sources:
+        return ""
+    def li(sid: str) -> str:
+        src = sources.get(sid) or {}
+        return f'<li><a class="underline decoration-ink-200 underline-offset-2 hover:text-brand-700" href="{esc(src.get("url", ""))}" target="_blank" rel="noopener nofollow">{esc(src.get("title", ""))}</a></li>'
+    rv = it.get("review") or {}
+    checked = [sid for sid in rv.get("sources") or [] if sid in sources]
+    rest = [sid for sid in (meta.get("defaultSources") or []) if sid in sources and sid not in checked]
+    parts = []
+    if checked:
+        parts.append(f'<p class="mt-2 text-xs text-ink-600"><strong class="text-ink-800">원문 대조 {esc(rv.get("at", ""))}</strong> · {esc(rv.get("scope", ""))}</p><ul class="mt-1 list-disc space-y-1 pl-5 text-xs text-ink-600">' + "".join(li(sid) for sid in checked) + "</ul>")
+    if rest:
+        parts.append('<p class="mt-3 text-xs text-ink-500">그 밖에 참고한 기준</p><ul class="mt-1 list-disc space-y-1 pl-5 text-xs text-ink-500">' + "".join(li(sid) for sid in rest) + "</ul>")
+    if not parts:
+        return ""
+    return ('<section id="ing-sources" class="mx-auto max-w-7xl px-4 pb-10 sm:px-6"><div class="rounded-2xl border border-ink-100 bg-white p-5">'
+            '<h2 class="text-sm font-extrabold text-ink-900">출처</h2>' + "".join(parts) +
+            '<p class="mt-3 text-xs text-ink-400">제품마다 함량과 주의사항이 다르니 라벨을 함께 확인하세요.</p></div></section>')
 
 
 def validate_photos(data: dict, valid_ids: set[str]) -> None:
@@ -2786,9 +2834,10 @@ def main() -> int:
     if not ingredients or not interactions:
         raise SystemExit("data/ingredients.json 또는 interactions.json 을 읽을 수 없습니다.")
     validate(ingredients, interactions)
+    validate_sources(ingredients)   # 출처 목록·항목별 원문 대조 기록
     data_date = ingredients["_meta"].get("updatedAt") or now_iso()[:10]
     core = {"categories": ingredients["_meta"]["categories"], "by_id": {i["id"]: i for i in ingredients["items"]},
-            "pairs": interactions["pairs"], "types": interactions["_meta"]["types"], "updated_at": data_date}
+            "pairs": interactions["pairs"], "types": interactions["_meta"]["types"], "updated_at": data_date, "ingredients_meta": ingredients["_meta"]}
 
     guides_data = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     core["guides"] = guides_data.get("items", [])
