@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "description": "수집 실행 이력 — scripts/collect_history.py 가 기록, 직접 수정하지 않음",
+    "keep": 90
+  },
+  "runs": [
+    {
+      "at": "2026-12-08T14:27:23+09:00",
+      "sources": {
+        "products": {
+          "source": "mfds",
+          "updatedAt": "2026-12-07T09:10:54+09:00",
+          "total": 9678
+        },
+        "materials": {
+          "source": "mfds",
+          "updatedAt": "2026-12-07T09:09:38+09:00",
+          "total": 796
+        },
+        "recalls": {
+          "source": "none",
+          "updatedAt": "",
+          "total": 0
+        },
+        "drugs": {
+          "source": "mfds-drug",
+          "updatedAt": "2026-12-07T09:13:03+09:00",
+          "total": 6841
+        },
+        "news": {
+          "source": "live",
+          "updatedAt": "2026-12-07T09:09:32+09:00",
+          "total": 60
+        }
+      }
+    }
+  ]
+}

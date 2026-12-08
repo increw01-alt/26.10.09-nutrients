@@ -12,3 +12,6 @@ node_modules/
 *.b64
 # App Store Connect API 키 — 절대 커밋 금지 (GitHub Secrets 에만, docs/app-release-ios.md)
 *.p8
+
+# 검토 후보 보고서(감시·변경 후보·수집 결과) — 로컬·CI 산출물, 커밋하지 않음
+review/
