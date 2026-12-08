@@ -4,6 +4,7 @@
  * 순수 함수라 Node 에서 테스트한다(tests/dsld.test.mjs). 화면은 pages/overseas.js.
  *   buildMap(ingredients, cfg)  cfg: { aliases: { "DSLD 이름": 성분 id }, skip: [자동 연결에서 뺄 성분 id] } → { 정규화한 이름: 성분 id }
  *   matchId(map, row) → 성분 id | null
+ *   barcode(q) → 숫자만 남긴 바코드(UPC·EAN, 8~14자리) | ""   sameBarcode(a, b) → 앞자리 0 차이를 무시하고 같은 번호인지
  *   parseHit(hit) → { id, name, brand, form, offMarket, date }
  *   parseLabel(label, map) → { id, name, brand, form, offMarket, upc, serving, rows: [{ name, amount, dv, id, sub }], other: [이름], ids: [연결된 성분 id], url }
  */
@@ -54,6 +55,19 @@
   }
   function formText(ps) { var d = ps && ps.langualCodeDescription; return d ? (FORMS[d] || d) : ""; }
 
+  /* 입력이 숫자·공백·하이픈뿐이고 숫자가 8~14자리면 바코드 번호로 본다 */
+  function barcode(q) {
+    var s = String(q || "").trim();
+    if (!/^[\d\s-]+$/.test(s)) return "";
+    var d = s.replace(/\D/g, "");
+    return d.length >= 8 && d.length <= 14 ? d : "";
+  }
+  /* UPC-A(12자리)와 EAN-13(앞에 0) 처럼 앞자리 0 만 다른 표기는 같은 번호 */
+  function sameBarcode(a, b) {
+    var x = String(a || "").replace(/\D/g, "").replace(/^0+/, ""), y = String(b || "").replace(/\D/g, "").replace(/^0+/, "");
+    return !!x && x === y;
+  }
+
   function parseHit(hit) {
     var s = (hit && hit._source) || {};
     return { id: String((hit && hit._id) || ""), name: s.fullName || "", brand: s.brandName || "", form: formText(s.physicalState), offMarket: !!s.offMarket, date: s.entryDate || "" };
@@ -75,7 +89,7 @@
   }
 
   var Dsld = {
-    norm: norm, enNames: enNames, buildMap: buildMap, matchId: matchId, amountText: amountText, servingText: servingText, parseHit: parseHit, parseLabel: parseLabel,
+    norm: norm, enNames: enNames, buildMap: buildMap, matchId: matchId, amountText: amountText, servingText: servingText, parseHit: parseHit, parseLabel: parseLabel, barcode: barcode, sameBarcode: sameBarcode,
     searchUrl: function (q, size) { return API + "/search-filter?q=" + encodeURIComponent(String(q || "").trim()) + "&size=" + (size || 20); },
     labelApiUrl: function (id) { return API + "/label/" + encodeURIComponent(String(id)); },
     labelUrl: function (id) { return SITE + encodeURIComponent(String(id)); }

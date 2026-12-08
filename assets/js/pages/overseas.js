@@ -55,12 +55,30 @@
       detail.scrollIntoView({ block: "start", behavior: "smooth" });
     }
 
+    /* 바코드 번호 검색: 검색 결과 앞의 몇 건만 라벨을 받아 라벨의 UPC 가 입력한 번호와 같은 것을 연다(번호가 다른 라벨을 같은 제품처럼 보여 주지 않는다) */
+    function byBarcode(code) {
+      return Promise.all([getJson(L.searchUrl(code, 3)), getMap()]).then(function (r) {
+        var hits = ((r[0] && r[0].hits) || []).map(L.parseHit), map = r[1];
+        function next(i) {
+          if (i >= hits.length) { say("이 바코드 번호의 라벨을 찾지 못했습니다. DSLD 는 미국 라벨 자료라 국내 제품 바코드는 나오지 않습니다. 영문 제품명으로도 검색해 보세요."); return null; }
+          return getJson(L.labelApiUrl(hits[i].id)).then(function (d) {
+            var lb = L.parseLabel(d, map);
+            if (!L.sameBarcode(lb.upc, code)) return next(i + 1);
+            say("바코드 번호가 같은 라벨을 찾았습니다."); renderLabel(lb); return null;
+          });
+        }
+        return next(0);
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var q = input.value.trim();
       if (busy) return;
       if (q.length < 2) { say("두 글자 이상 입력해 주세요."); return; }
       busy = true; say("미국 NIH DSLD 에서 찾는 중…"); list.innerHTML = ""; detail.innerHTML = "";
+      var code = L.barcode(q);
+      if (code) { byBarcode(code).catch(failed).then(function () { busy = false; }); return; }
       getJson(L.searchUrl(q, 20)).then(function (d) { renderList(((d && d.hits) || []).map(L.parseHit)); }).catch(failed).then(function () { busy = false; });
     });
     list.addEventListener("click", function (e) {

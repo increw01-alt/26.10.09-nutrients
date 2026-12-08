@@ -61,6 +61,18 @@ test("검색 결과와 라벨을 화면용으로 정리하고 기능 문구는 �
   assert.equal(L.parseLabel({}, m).rows.length, 0);
 });
 
+test("숫자만 든 8~14자리 입력은 바코드 번호로 보고, 앞자리 0 차이는 같은 번호로 본다", () => {
+  assert.equal(L.barcode("0 31604 02684 4"), "031604026844");
+  assert.equal(L.barcode("8809360172547"), "8809360172547");
+  assert.equal(L.barcode("1234567"), "");                 // 너무 짧음
+  assert.equal(L.barcode("vitamin d3 5000"), "");         // 글자가 섞이면 이름 검색
+  assert.equal(L.barcode(""), "");
+  assert.equal(L.sameBarcode("0 31604 02684 4", "31604026844"), true);
+  assert.equal(L.sameBarcode("0031604026844", "031604026844"), true);
+  assert.equal(L.sameBarcode("031604026844", "031604026845"), false);
+  assert.equal(L.sameBarcode("", ""), false);              // 라벨에 번호가 없으면 같다고 보지 않는다
+});
+
 test("API 주소는 검색어를 인코딩하고, 실제 별칭 파일은 성분 사전 id 만 가리킨다", () => {
   assert.equal(L.searchUrl(" nature made ", 20), "https://api.ods.od.nih.gov/dsld/v9/search-filter?q=nature%20made&size=20");
   assert.equal(L.labelApiUrl("71248"), "https://api.ods.od.nih.gov/dsld/v9/label/71248");
