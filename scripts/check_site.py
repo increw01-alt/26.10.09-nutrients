@@ -13,6 +13,7 @@
 점검 기준은 docs/PROJECT-STATUS.md '다음 할 일' 6번 참고. 새 점검을 추가하면 이 docstring 도 함께 고친다."""
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -78,10 +79,10 @@ def check_html() -> None:
         if name[:-5] not in noindex and name != "404.html" and not name.startswith("naver"):
             if not d:
                 warn(f"meta description 없음: {name}")
-            elif len(d.group(1)) < 50:
-                warn(f"meta description 50자 미만({len(d.group(1))}): {name}")
-            elif len(d.group(1)) > DESC_MAX:
-                long_desc.append((len(d.group(1)), name))
+            elif len(html.unescape(d.group(1))) < 50:
+                warn(f"meta description 50자 미만({len(html.unescape(d.group(1)))}): {name}")
+            elif len(html.unescape(d.group(1))) > DESC_MAX:   # 화면에 보이는 글자 수 (&#x27; 같은 이스케이프는 한 글자)
+                long_desc.append((len(html.unescape(d.group(1))), name))
         for m in re.finditer(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S):
             try:
                 json.loads(m.group(1))

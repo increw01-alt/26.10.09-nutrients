@@ -16,6 +16,7 @@ import re
 import unicodedata
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
@@ -369,7 +370,13 @@ def ul(items: list[str], cls: str, render=None) -> str:
     return f'<ul class="{cls} text-[15px] text-ink-700">' + "".join(f"<li>{(render(x) if render else esc(x))}</li>" for x in items) + "</ul>"
 
 
+MATERIALS_SHOWN = 6   # 성분 페이지에 카드로 보여 주는 인정 원료 수 (나머지는 '전체 보기')
+SIDE_LIST_MAX = 6     # 성분 페이지 옆 칸의 가이드·같은 분류 성분 수
+
+
 def render_page(it: dict, core: dict, cfg: dict) -> str:
+    """성분 상세 i/<id>.html — 화면에 보이는 본문 전체(상단·탭·섹션·옆 칸)를 여기서 그린다. pages/ingredient.js 는 본문을 다시 그리지 않고
+    기기·실시간 데이터가 필요한 부분(쇼핑 버튼·신고 제품·분류 그림·탭 표시)만 덧붙인다. '내 영양제에 추가' 상태는 layout.js 공통 처리."""
     cats = core["categories"]
     cat = cats.get(it["category"], {})
     title = f"{it['name']} 효능·권장량·궁합·먹는 시간 | {cfg['name']}"
@@ -393,7 +400,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
     url = page_url(cfg, f"i/{it['id']}.html")
     by_id = core["by_id"]
 
-    # 궁합 목록 (정적)
+    # 궁합 카드 (정적) — 피해야·주의·좋은·무난 순, 같은 묶음 안에서는 강도 높은 것 먼저
     rel = []
     for p in core["pairs"]:
         if it["id"] in p["pair"]:
@@ -403,30 +410,121 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
     order = {"avoid": 0, "caution": 1, "synergy": 2, "neutral": 3}
     rel.sort(key=lambda x: (order.get(x[0]["type"], 9), -(x[0].get("level") or 0)))
     types = core["types"]
-    rel_html = ""
+    compat_html = ""
     for t in ("avoid", "caution", "synergy", "neutral"):
         group = [r for r in rel if r[0]["type"] == t]
         if not group:
             continue
-        rel_html += f'<h3 class="mt-4 text-sm font-bold">{esc(types[t]["label"])}</h3><ul class="list-dot text-sm text-ink-700">'
-        for p, other in group:
-            rel_html += f'<li><a class="font-semibold text-brand-700" href="{esc(other["id"])}.html">{esc(other["name"])}</a> — {esc(p["title"])}' + (f' ({p["separateHours"]}시간 이상 간격)' if p.get("separateHours") else "") + "</li>"
-        rel_html += "</ul>"
+        cards = "".join(
+            f'<a href="../compatibility.html?items={esc(it["id"])},{esc(other["id"])}" class="card-hover flex items-start gap-3 rounded-xl border p-3.5 card-{t}"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white ring-1 ring-ink-100"><i data-lucide="{esc(other.get("icon") or "pill")}" class="h-4 w-4 text-ink-600"></i></span>'
+            f'<span class="min-w-0"><span class="block font-bold text-ink-900">{esc(other["name"])}' + (f' <span class="ml-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">{p["separateHours"]}h 간격</span>' if p.get("separateHours") else "")
+            + f'</span><span class="mt-0.5 line-clamp-2 block text-xs text-ink-600">{esc(p["title"])}</span></span></a>' for p, other in group)
+        compat_html += f'<div class="mt-5 first:mt-0"><h3 class="flex items-center gap-2 text-sm font-bold"><span class="h-2.5 w-2.5 rounded-full dot-{t}"></span>{esc(types[t]["label"])} <span class="text-ink-400">{len(group)}</span></h3><div class="mt-2 grid gap-2 sm:grid-cols-2">{cards}</div></div>'
+    if not compat_html:
+        compat_html = '<p class="text-sm text-ink-400">아직 등록된 궁합 정보가 없습니다.</p>'
+    compat_html += (f'<div class="mt-6 rounded-xl bg-brand-50 p-4 text-sm text-brand-900"><strong>내가 먹는 영양제와 함께 확인하고 싶다면</strong> <a class="ml-1 inline-flex items-center gap-1 font-bold text-brand-700 underline" href="../compatibility.html?items={esc(it["id"])}">궁합 체크에서 {esc(it["name"])} 포함해 검사하기 <i data-lucide="arrow-right" class="h-4 w-4"></i></a></div>'
+                    f'<p class="mt-4 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../compatibility-chart.html#{esc(it["id"])}">전체 영양제 궁합표에서 {esc(it["name"])} 보기 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>')
 
-    # 식약처 인정 원료 (수집된 경우에만)
+    # 식약처 인정 원료 (수집된 경우에만) — 카드 6건 + 전체 보기
     mats = (read_json(DATA_DIR / "materials" / f"{it['id']}.json", {}) or {}).get("items", [])
-    mat_html = ""
+    mat_section = ""
     if mats:
-        mat_html = '<h2 class="mt-6 text-lg font-extrabold">식약처 인정 원료 데이터</h2><ul class="list-dot text-sm text-ink-700">' + "".join(
-            f'<li><strong>{esc(g.get("name"))}</strong> ({esc(g.get("type", ""))}) — {esc(g.get("function", ""))}' + (f' · 1일 섭취량 {esc(g["intake"])}' if g.get("intake") else "") + "</li>" for g in mats[:8]
-        ) + "</ul>"
+        def mat_card(g: dict) -> str:
+            comps = g.get("companies") or []
+            n_comp = int(g.get("companyCount") or 0)
+            day = str(g.get("recognizedAt") or "")[:10].replace("-", ".")
+            return (f'<div class="rounded-xl border border-ink-100 bg-white p-4"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full px-2 py-0.5 text-[11px] font-bold {"bg-sky-50 text-sky-700" if g.get("type") == "고시형" else "bg-violet-50 text-violet-700"}">{esc(g.get("type", ""))}</span><p class="font-bold text-ink-900">{esc(g.get("name", ""))}</p></div>'
+                    + (f'<p class="mt-2 text-sm leading-relaxed text-ink-700">{esc(g["function"])}</p>' if g.get("function") else "")
+                    + '<dl class="mt-3 grid gap-x-4 gap-y-1 text-xs text-ink-600 sm:grid-cols-2">'
+                    + (f'<div><dt class="inline font-bold text-ink-500">1일 섭취량</dt> <dd class="inline">{esc(g["intake"])}</dd></div>' if g.get("intake") else "")
+                    + (f'<div><dt class="inline font-bold text-ink-500">인정번호</dt> <dd class="inline">{esc(g["recognitionNo"])}{(" (" + esc(day) + ")") if day else ""}</dd></div>' if g.get("recognitionNo") else "")
+                    + (f'<div><dt class="inline font-bold text-ink-500">인정 업체</dt> <dd class="inline">{esc(", ".join(comps[:2]))}{(" 외 " + str(n_comp - 2) + "곳") if n_comp > 2 else ""}</dd></div>' if n_comp else "")
+                    + "</dl>"
+                    + (f'<details class="mt-2 text-xs"><summary class="cursor-pointer font-semibold text-amber-700">섭취 시 주의사항</summary><p class="mt-1 whitespace-pre-line text-ink-600">{esc(g["caution"])}</p></details>' if g.get("caution") else "")
+                    + "</div>")
+        shown = mats[:MATERIALS_SHOWN]
+        mat_section = (f'<section id="ingredient-materials" class="scroll-mt-36 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="badge-check" class="h-5 w-5 text-brand-600"></i>식약처 인정 원료 데이터 <span class="text-sm font-semibold text-ink-400">{len(mats)}건</span></h2>'
+                       f'<p class="mt-2 text-sm text-ink-500">식품의약품안전처가 인정한 {esc(it["name"])} 관련 기능성 원료의 공식 기능성 내용·1일 섭취량·주의사항입니다. 제품 라벨의 원료명과 비교해 보세요.</p>'
+                       f'<div class="mt-4 grid gap-3">{"".join(mat_card(g) for g in shown)}</div>'
+                       + (f'<a href="../materials.html?ingredient={esc(it["id"])}" class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline">관련 원료 {len(mats)}건 전체 보기 <i data-lucide="arrow-right" class="h-4 w-4"></i></a>' if len(mats) > len(shown) else "")
+                       + '<p class="mt-3 text-[11px] text-ink-400">출처: 식품안전나라 건강기능식품 기능성 원료인정현황·개별인정형 정보. 원료의 인정 내용은 해당 원료를 사용한 제품에만 적용됩니다.</p></section>')
 
-    rel_guides = [g for g in core.get("guides", []) if any(x["id"] == it["id"] for x in g["ingredients"])]
-    guides_html = ""
+    # 옆 칸: 이 성분이 등장하는 가이드 · 같은 분류의 성분 · 궁합 체크 안내
+    rel_guides = [g for g in core.get("guides", []) if any(x["id"] == it["id"] for x in g["ingredients"])][:SIDE_LIST_MAX]
+    gtypes = core.get("guide_types") or {}
+    guides_box = ""
     if rel_guides:
-        guides_html = '<h2 class="mt-6 text-lg font-extrabold">이 성분이 등장하는 가이드</h2><ul class="list-dot text-sm text-ink-700">' + "".join(f'<li><a class="font-semibold text-brand-700" href="../guide/{esc(g["slug"])}.html">{esc(g["h1"])}</a></li>' for g in rel_guides[:8]) + "</ul>"
+        guides_box = ('<div id="ingredient-guides" class="mb-4 rounded-2xl border border-brand-100 bg-brand-50/40 p-5"><h2 class="text-sm font-bold text-ink-900">이 성분이 등장하는 가이드</h2><ul class="mt-3 space-y-1">'
+                      + "".join(f'<li><a class="flex items-start gap-2 rounded-lg px-2 py-2 text-sm hover:bg-brand-50" href="../guide/{esc(g["slug"])}.html"><i data-lucide="{esc(g.get("icon") or "book-open")}" class="mt-0.5 h-4 w-4 shrink-0 text-brand-600"></i><span><span class="block font-semibold text-ink-800">{esc(g["h1"])}</span><span class="text-[11px] text-ink-400">{esc((gtypes.get(g["type"]) or {}).get("short", ""))}</span></span></a></li>' for g in rel_guides)
+                      + '</ul><a class="mt-2 inline-flex items-center gap-1 px-2 text-xs font-bold text-brand-700 hover:underline" href="../guides.html">전체 가이드 보기 <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a></div>')
+    same_cat = [x for x in by_id.values() if x["category"] == it["category"] and x["id"] != it["id"]][:SIDE_LIST_MAX]
+    side_html = (guides_box
+                 + '<div class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h2 class="text-sm font-bold text-ink-900">같은 분류의 성분</h2><ul class="mt-3 space-y-1">'
+                 + "".join(f'<li><a class="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold text-ink-700 hover:bg-brand-50 hover:text-brand-700" href="{esc(x["id"])}.html"><i data-lucide="{esc(x.get("icon") or "pill")}" class="h-4 w-4 text-ink-400"></i>{esc(x["name"])}</a></li>' for x in same_cat)
+                 + '</ul></div>'
+                 + f'<div class="mt-4 rounded-2xl bg-brand-700 p-5 text-white shadow-lift"><h2 class="text-base font-extrabold">복용 시간표가 필요하세요?</h2><p class="mt-1 text-sm text-white/85">먹고 있는 영양제를 모두 선택하면 간격을 고려한 하루 시간표를 만들어 드립니다.</p><a href="../compatibility.html?items={esc(it["id"])}" class="mt-3 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-2 text-sm font-bold text-brand-700">궁합 체크 열기 <i data-lucide="arrow-right" class="h-4 w-4"></i></a></div>')
 
-    faq_html = "".join(f'<details class="border-b border-ink-100 py-3"><summary class="cursor-pointer font-bold text-ink-900">Q. {esc(f["q"])}</summary><p class="mt-2 text-sm text-ink-600">{term_html(core, f["a"], st)}</p></details>' for f in it.get("faq", []))
+    faq_html = "".join(f'<details class="group border-b border-ink-100 py-3 last:border-0"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-ink-900"><span>Q. {esc(f["q"])}</span><i data-lucide="chevron-down" class="h-4 w-4 shrink-0 text-ink-400 transition group-open:rotate-180"></i></summary><p class="mt-2 text-sm leading-relaxed text-ink-600">{term_html(core, f["a"], st)}</p></details>' for f in it.get("faq", []))
+
+    def sec(title: str, icon: str, body: str, extra: str = "", sid: str = "") -> str:
+        return (f'<section{(" id=" + chr(34) + sid + chr(34)) if sid else ""} class="scroll-mt-36 rounded-2xl border border-ink-100 bg-white p-6 shadow-card {extra}"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="{icon}" class="h-5 w-5 text-brand-600"></i>{esc(title)}</h2><div class="mt-4">{body}</div></section>')
+
+    mfds = it.get("mfdsFunction") or "고시형 기능성 원료 아님"
+    main_html = (
+        sec("식약처 인정 기능성", "badge-check", f'<p class="rounded-xl bg-brand-50 p-4 text-[15px] font-semibold leading-relaxed text-brand-900">{esc(mfds)}</p><p class="mt-2 text-xs text-ink-400">식품의약품안전처 건강기능식품 기능성 원료 고시·개별인정 내용을 요약한 것입니다. 제품별 인정 내용은 라벨을 확인하세요.</p>{fn_chips}{cmp_chips}{dg_chips}', "", "sec-info")
+        + mat_section
+        + sec("이런 효과를 기대할 수 있어요", "sparkles", ul(it.get("benefits", []), "list-check"))
+        + sec("권장 섭취량과 복용법", "flask-conical",
+              f'<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("daily"))}</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("upper"))}</dd></div></dl>'
+              + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>{dnote_html}</p>' if it["dosage"].get("note") else "")
+              + f'<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">{esc(it["timing"].get("label"))}</p><p class="mt-0.5 text-sm text-brand-900/80">{tnote_html}</p></div></div>'
+              + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
+        + sec("이런 분께 추천해요", "user", ul(it.get("whoFor", []), "list-dot"))
+        + sec("섭취 시 주의사항", "triangle-alert", caut_html + (('<h3 class="mt-5 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else "") + '<p class="mt-4 text-xs text-ink-400">질환이 있거나 약을 복용 중이라면 섭취 전 의사·약사와 상담하세요.</p>', "ring-1 ring-amber-100")
+        + sec(f'{it["name"]} 궁합 한눈에', "heart-handshake", compat_html, "", "sec-compat")
+        + (f'<section id="shop" class="app-hide scroll-mt-36 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="shopping-cart" class="h-5 w-5 text-brand-600"></i>{esc(it["name"])} 제품 찾기</h2><p class="mt-2 text-sm text-ink-500">쇼핑몰에서 "{esc(it.get("shopQuery", ""))}" 검색 결과로 바로 이동합니다. 함량·형태·보장균수 등은 제품 라벨을 꼭 확인하세요.</p>'
+           '<div id="ingredient-shop-buttons" class="mt-4"></div><div id="ingredient-products" class="mt-6"><div class="skeleton h-24"></div></div><p id="ingredient-disclosure" class="mt-4 text-[11px] text-ink-400"></p></section>')
+        + (sec("자주 묻는 질문", "circle-help", faq_html, "", "sec-faq") if faq_html else ""))
+
+    tabs = [("sec-info", "성분 정보"), ("sec-intake", "섭취 가이드"), ("sec-compat", "궁합")] + ([("ingredient-materials", "인정 원료")] if mat_section else []) + [("shop", "제품 찾기")] + ([("sec-faq", "FAQ")] if faq_html else [])
+    tabs_html = '<div class="flex">' + "".join(f'<a href="#{a}" data-tab="{a}"{(" class=" + chr(34) + "active" + chr(34)) if n == 0 else ""}>{b}</a>' for n, (a, b) in enumerate(tabs)) + "</div>"
+
+    # 상단: 사진(640) + 금색 한 줄, 작은 칸(썸네일 · 분류 그림은 JS 가 채움 · 아이콘), 제목·요약·핵심 표·버튼·태그
+    photos = core.get("photos")
+    img_root = "../assets/images/ingredients/"
+    photo_main = img_root + (photo_src(photos, it["id"]) if photos else "_default.webp")
+    photo_thumb = img_root + (photo_src(photos, it["id"], "-s") if photos else "_default-s.webp")
+    claim = (photos or {}).get("claims", {}).get(it["id"], "")
+    is_default = (not photos) or photos["files"].get(it["id"], "_default.webp").startswith("_default")   # 기본 사진(알약)일 때는 '대표 급원 사진'이라고 적지 않는다
+    scope_txt = "개별인정 원료 기준 식약처 인정 기능성" if (photos or {}).get("scopes", {}).get(it["id"]) == "individual" else "식약처 인정 기능성"
+    claim_html = f'<p class="ing-hero-claim">{esc(claim)}<small>{scope_txt}{"" if is_default else " · 대표 급원 사진"}</small></p>' if claim else ""
+    who = it.get("whoFor") or []
+    hero_html = (
+        '<div class="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">'
+        f'<nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="../index.html">홈</a> › <a class="hover:text-brand-700" href="../ingredients.html">성분 사전</a> › <a class="hover:text-brand-700" href="../ingredients.html?category={esc(it["category"])}">{esc(cat.get("label", ""))}</a> › <span class="text-ink-800">{esc(it["name"])}</span></nav>'
+        '<div class="mt-5 grid gap-8 lg:grid-cols-12 lg:items-start">'
+        f'<div class="lg:col-span-5"><div class="ing-hero-photo"><img src="{esc(photo_main)}" alt="" width="640" height="640" fetchpriority="high" decoding="async">{claim_html}</div>'
+        f'<div class="mt-3 flex gap-2"><div class="thumb thumb-photo"><img src="{esc(photo_thumb)}" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-full w-full object-cover"></div><div class="thumb" data-illus-cat="{esc(it["category"])}"></div><div class="thumb"><i data-lucide="{esc(it.get("icon") or cat.get("icon", "pill"))}" class="h-7 w-7 text-brand-700"></i></div></div></div>'
+        '<div class="lg:col-span-7">'
+        f'<p class="eyebrow-kicker"><i data-lucide="leaf"></i> 성분 사전 <span class="text-ink-300">·</span> <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 {cat_class(cat.get("color", ""))}">{esc(cat.get("label", ""))}</span></p>'
+        f'<h1 class="page-title mt-3">{esc(it["name"])}</h1>'
+        f'<p class="mt-1.5 text-sm font-medium text-ink-400">{esc(it["en"])}</p>'
+        f'<p class="page-lead mt-3">{summary_html}</p>'
+        '<dl class="kv-table mt-5 rounded-2xl border border-ink-100 bg-white px-5 py-1 shadow-card">'
+        f'<dt>주요 기능성</dt><dd>{esc(" · ".join(mfds.split(" · ")[:2]))}</dd>'
+        f'<dt>하루 권장</dt><dd>{esc(it["dosage"].get("daily"))}</dd>'
+        f'<dt>상한·최대 기준</dt><dd>{esc(it["dosage"].get("upper"))}</dd>'
+        f'<dt>섭취 시간</dt><dd>{esc(it["timing"].get("label"))}' + (f'<span class="block text-xs text-ink-500">{esc(it["timing"]["note"])}</span>' if it["timing"].get("note") else "") + "</dd>"
+        f'<dt>용해성</dt><dd>{"지용성 — 지방이 포함된 식사와 함께" if it.get("fatSoluble") else "수용성"}</dd>'
+        + (f'<dt>이런 분께</dt><dd>{esc(" · ".join(who[:2]))}</dd>' if who else "")
+        + "</dl>"
+        '<div class="mt-5 flex flex-wrap gap-3">'
+        '<a href="#shop" class="btn-primary app-hide"><i data-lucide="shopping-bag"></i>제품 찾아보기 <i data-lucide="arrow-right"></i></a>'
+        f'<a href="../compatibility.html?items={esc(it["id"])}" class="btn-outline"><i data-lucide="heart-handshake" class="text-brand-600"></i>다른 영양제와 궁합 보기</a>'
+        f'<button type="button" class="btn-outline" data-my-add="{esc(it["id"])}"><i data-lucide="plus"></i>내 영양제에 추가</button>'   # 이미 있으면 layout.js 가 '있어요' 링크로 바꾼다
+        "</div>"
+        '<div class="mt-4 flex flex-wrap gap-1.5">' + "".join(f'<a href="../ingredients.html?tag={esc(quote(t))}" class="rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-ink-600 ring-1 ring-[#e3ebdc] hover:bg-white hover:text-brand-700">#{esc(t)}</a>' for t in it.get("tags", [])) + "</div>"
+        "</div></div></div>")
 
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -439,38 +537,20 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
     if it.get("faq"):
         ld["@graph"].append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in it["faq"]]})
 
-    ssr = f'''
-    <div id="ssr">
-      <nav class="text-xs text-ink-500" aria-label="경로"><a href="../index.html">홈</a> › <a href="../ingredients.html">성분 사전</a> › <span>{esc(it["name"])}</span></nav>
-      <h1 class="mt-4 text-3xl font-extrabold text-ink-900">{esc(it["name"])} <span class="text-base font-medium text-ink-400">{esc(it["en"])}</span></h1>
-      <p class="mt-3 text-[15px] text-ink-700">{summary_html}</p>
-      <h2 class="mt-8 text-lg font-extrabold">식약처 인정 기능성</h2><p class="mt-2 text-sm text-ink-700">{esc(it.get("mfdsFunction") or "고시형 기능성 원료 아님")}</p>{fn_chips}{cmp_chips}{dg_chips}
-      <h2 class="mt-6 text-lg font-extrabold">기대 효과</h2>{ul(it.get("benefits", []), "list-check")}
-      <h2 class="mt-6 text-lg font-extrabold">권장 섭취량</h2><p class="text-sm text-ink-700">하루 권장: {esc(it["dosage"].get("daily"))} · 상한·최대 기준: {esc(it["dosage"].get("upper"))}</p><p class="text-sm text-ink-600">{dnote_html}</p>
-      <h2 class="mt-6 text-lg font-extrabold">{esc(it["name"])} 먹는 시간</h2><p class="text-sm text-ink-700">{esc(it["timing"].get("label"))} — {tnote_html}</p><p class="mt-1 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 →</a></p>
-      <h2 class="mt-6 text-lg font-extrabold">이런 분께 추천</h2>{ul(it.get("whoFor", []), "list-dot")}
-      <h2 class="mt-6 text-lg font-extrabold">주의사항</h2>{caut_html}{('<h3 class="mt-3 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else ""}
-      {mat_html}
-      {guides_html}
-      <h2 class="mt-6 text-lg font-extrabold">{esc(it["name"])} 궁합</h2><p class="mb-2 text-sm text-ink-500">같이 먹으면 좋은 영양제와 시간을 나눠야 할 조합입니다. 전체는 <a class="font-bold text-brand-700 hover:underline" href="../compatibility-chart.html#{esc(it["id"])}">영양제 궁합표</a>에서 볼 수 있습니다.</p>{rel_html or '<p class="text-sm text-ink-400">등록된 궁합 정보가 없습니다.</p>'}
-      {('<h2 class="mt-6 text-lg font-extrabold">자주 묻는 질문</h2>' + faq_html) if faq_html else ""}
-      <p class="mt-8 text-xs text-ink-400">이 정보는 일반적인 건강 정보이며 의학적 조언을 대신하지 않습니다.</p>
-    </div>'''
-
     return f'''<!DOCTYPE html>
 <html lang="ko" data-root="../">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
+  <meta name="description" content="{esc(meta_desc(desc))}">
   <meta name="keywords" content="{esc(", ".join([it["name"]] + it.get("aliases", [])[:4] + it.get("tags", [])[:4] + [it["name"] + " 효능", it["name"] + " 궁합", it["name"] + " 복용법"]))}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{esc(url)}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="{esc(cfg["name"])}">
   <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:description" content="{esc(meta_desc(desc))}">
   <meta property="og:url" content="{esc(url)}">
   <meta property="og:image" content="{esc(cfg["url"])}/assets/images/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -489,9 +569,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
   <script src="../assets/js/affiliate.js" defer></script>
   <script src="../assets/js/layout.js" defer></script>
   <script src="../assets/js/store.js" defer></script>
-  <script>window.__INGREDIENT_ID = {json.dumps(it["id"])};</script>
   <script src="../assets/js/illus.js" defer></script>
-  <script src="../assets/js/terms.js" defer></script>
   <script src="../assets/js/pages/ingredient.js" defer></script>
   <script type="application/ld+json" id="ld-ingredient">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -499,22 +577,40 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-brand-700">본문으로 건너뛰기</a>
   <div id="site-header"></div>
   <main id="main">
-    <div id="ingredient-app" class="hidden">
-      <div id="ingredient-hero" class="page-hero"{hero_photo_attrs(it, core)}></div>
+    <div id="ingredient-app" data-ssr="1" data-id="{esc(it["id"])}" data-name="{esc(it["name"])}" data-shop-query="{esc(it.get("shopQuery", ""))}">
+      <div id="ingredient-hero" class="page-hero"{hero_photo_attrs(it, core)}>{hero_html}</div>
       <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-      <div id="ingredient-quick"></div>
+      <div id="ingredient-quick" class="detail-tabs mt-2 scroll-x -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs_html}</div>
       <div class="mt-8 grid gap-6 lg:grid-cols-12">
-        <div id="ingredient-main" class="space-y-6 lg:col-span-8"></div>
-        <aside id="ingredient-side" class="lg:col-span-4"></aside>
+        <div id="ingredient-main" class="space-y-6 lg:col-span-8">{main_html}</div>
+        <aside id="ingredient-side" class="lg:col-span-4">{side_html}</aside>
       </div>
       </div>
-    </div><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">{ssr}</div>
+    </div>
     {render_sources(it, core.get("ingredients_meta") or {})}
   </main>
   <div id="site-footer"></div>
 </body>
 </html>
 '''
+
+
+META_DESC_MAX = 160
+
+
+def meta_desc(text: str, limit: int = META_DESC_MAX) -> str:
+    """meta description·og:description 용 길이 정리. limit 자 안이면 그대로, 넘으면 마지막 문장 끝(마침표)에서 자르고,
+    앞쪽에 문장 끝이 없으면 쉼표·가운뎃점·공백에서 자른 뒤 '…' 를 붙인다. 낱말 중간에서 자르지 않는다."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    end = max(head.rfind(". "), head.rfind(".") if head.endswith(".") else -1)
+    if end >= limit // 2:
+        return head[:end + 1]
+    head = text[:limit - 1]
+    cut = max(head.rfind(", "), head.rfind(" · "), head.rfind(" "))
+    return (head[:cut] if cut >= limit // 2 else head).rstrip(" ,·") + "…"
 
 
 def head_html(cfg: dict, *, title: str, desc: str, path: str, root: str, keywords: str = "", og_type: str = "article", extra_scripts: str = "", ld: dict | None = None) -> str:
@@ -525,14 +621,14 @@ def head_html(cfg: dict, *, title: str, desc: str, path: str, root: str, keyword
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
+  <meta name="description" content="{esc(meta_desc(desc))}">
   {('<meta name="keywords" content="' + esc(keywords) + '">') if keywords else ''}
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{esc(url)}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{esc(cfg['name'])}">
   <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:description" content="{esc(meta_desc(desc))}">
   <meta property="og:url" content="{esc(url)}">
   <meta property="og:image" content="{esc(cfg['url'])}/assets/images/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -619,6 +715,25 @@ def guide_card(gd: dict, types: dict, root: str) -> str:
             f'<span class="mt-1 line-clamp-2 block text-sm text-ink-500">{esc(gd["intro"][:90])}…</span></span></a>')
 
 
+def guide_cluster_links(gd: dict, core: dict) -> list[tuple[str, str]]:
+    """가이드와 같은 주제를 다른 각도로 다루는 페이지(href, 라벨). 역할을 나눠 서로 잇는다 — 성분 사전=효능·권장량·궁합, 형태 비교=형태 차이,
+    기능성 허브=인정 성분·원료·제품 자료, 가이드=고르는 법. '<성분>-guide' 는 첫 핵심 성분이 그 성분이고, 기능성 허브는 functions.json 의 guides 에 이 가이드 slug 가 있을 때."""
+    out: list[tuple[str, str]] = []
+    if gd["slug"].endswith("-guide") and gd.get("ingredients"):
+        pid = gd["ingredients"][0]["id"]
+        it = core["by_id"].get(pid)
+        if it:
+            name = short_name(it["name"])
+            out.append((f"../i/{pid}.html", f"{name} 효능·권장량·궁합 (성분 사전)"))
+            for e in (core.get("compares") or {}).get("forms") or []:
+                if e["fc"].get("id") == pid:
+                    out.append((f"../compare/{e['fc']['slug']}.html", f"{name} 형태 비교"))
+    for e in (core.get("functions") or {}).get("items") or []:
+        if gd["slug"] in (e["fn"].get("guides") or []):
+            out.append((f"../function/{e['fn']['id']}.html", f"'{e['fn']['label']}' 인정 성분·원료·제품"))
+    return out
+
+
 def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     types = guides["_meta"]["types"]
     t = types.get(gd["type"], {})
@@ -635,7 +750,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
             {"@type": "ListItem", "position": 2, "name": "영양제 가이드", "item": page_url(cfg, "guides.html")},
             {"@type": "ListItem", "position": 3, "name": gd["h1"], "item": url}]},
         {"@type": "Article", "headline": gd["title"], "description": desc, "mainEntityOfPage": url, "keywords": ", ".join(gd["keywords"]),
-         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": guides["_meta"].get("updatedAt", "")},
+         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": guides["_meta"].get("updatedAt", ""), **({"datePublished": gd["publishedAt"]} if gd.get("publishedAt") else {})},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in gd["faq"]]},
     ]}
     head = head_html(cfg, title=f"{gd['title']} | {cfg['name']}", desc=desc, path=path, root="../", keywords=", ".join(gd["keywords"]),
@@ -694,8 +809,13 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     cmps_html = compare_cards_html(related_compares(core, [x["id"] for x in gd["ingredients"]], gd["slug"]), "../")   # 관련 비교 글 (core["compares"] 가 없으면 빈 문자열)
     related_html = "".join(guide_card(r, types, "../") for r in related)
     all_ids = ",".join(x["id"] for x in gd["ingredients"][:6])
-    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (a != "combos" or combo_html)) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
+    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (combo_html if a == "combos" else gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
 
+    cluster = guide_cluster_links(gd, core)
+    cluster_html = ('<p class="mt-4 text-sm text-ink-600">같은 주제의 다른 자료: ' + " · ".join(f'<a class="font-bold text-brand-700 underline" href="{esc(h)}">{esc(lbl)}</a>' for h, lbl in cluster) + "</p>") if cluster else ""
+    ing_section = (f"""<section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
+        <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
+        <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>""") if gd["ingredients"] else ""   # 핵심 성분이 없는 가이드는 섹션을 그리지 않는다
     body = f"""
 <body data-page="guides" data-path="{path}" class="min-h-screen antialiased">
   {SKIP_LINK}
@@ -706,12 +826,11 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
       <h1 class="page-title mt-3">{esc(gd['h1'])}</h1>
       <p class="page-lead mt-4 max-w-3xl">{intro_html}</p>
       <div class="mt-5 flex flex-wrap gap-2 text-xs">{nav_chips}</div>
-      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · 최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
+      {cluster_html}
+      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · {('게시 ' + esc(gd['publishedAt']) + ' · ') if gd.get('publishedAt') else ''}최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
     </div></section>
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-      <section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
-        <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
-        <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>
+      {ing_section}
       {('<section id="combos" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 먹으면 좋은 조합</h2><div class="mt-4 grid gap-4 md:grid-cols-2">' + combo_html + '</div></section>') if combo_html else ''}
       {sections_html}
       <section id="tips" class="scroll-mt-24 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="lightbulb" class="h-5 w-5 text-amber-500"></i>이렇게 드세요</h2><div class="mt-3">{tips_html}</div></div><div class="rounded-2xl border border-amber-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="triangle-alert" class="h-5 w-5 text-amber-600"></i>주의할 점</h2><div class="mt-3">{caut_html}</div></div></section>
@@ -785,6 +904,37 @@ def write_guides_index(guides: dict) -> None:
     write_json(DATA_DIR / "guides-index.json", {"_meta": meta, "items": items}, compact=True, quiet=True)
 
 
+FEED_PATH = "feed.xml"
+FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="영양제.kr 가이드" href="{href}">'
+
+
+def rfc822(day: str) -> str:
+    """'YYYY-MM-DD' → RSS pubDate (그날 0시 KST). 날짜가 아니면 빈 문자열."""
+    from datetime import datetime
+    from email.utils import format_datetime
+    try:
+        return format_datetime(datetime.strptime(day[:10], "%Y-%m-%d").replace(tzinfo=KST))
+    except (TypeError, ValueError):
+        return ""
+
+
+def render_feed(guides: dict, cfg: dict) -> str:
+    """가이드 RSS 2.0 피드(네이버 서치어드바이저·구독기 제출용). 게시일(publishedAt)이 있는 가이드만, 최신순.
+    날짜는 모두 데이터에서 오므로(빌드 시각을 넣지 않음) 같은 데이터로 다시 빌드해도 파일이 바뀌지 않는다."""
+    types = guides.get("_meta", {}).get("types", {})
+    items = sorted((g for g in guides.get("items", []) if rfc822(g.get("publishedAt") or "")), key=lambda g: g["publishedAt"], reverse=True)   # 같은 날짜는 데이터 순서 유지
+    self_url = f"{cfg['url']}/{FEED_PATH}"
+    body = "".join(
+        f"    <item><title>{esc(g['title'])}</title><link>{esc(page_url(cfg, 'guide/' + g['slug'] + '.html'))}</link><guid isPermaLink=\"true\">{esc(page_url(cfg, 'guide/' + g['slug'] + '.html'))}</guid>"
+        f"<description>{esc(g.get('description', ''))}</description><category>{esc(types.get(g['type'], {}).get('label', ''))}</category><pubDate>{rfc822(g['publishedAt'])}</pubDate></item>\n" for g in items)
+    built = rfc822(max([guides.get("_meta", {}).get("updatedAt") or ""] + [g["publishedAt"] for g in items]))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            f"    <title>{esc(cfg['name'])} 가이드</title>\n    <link>{esc(page_url(cfg, 'guides.html'))}</link>\n"
+            "    <description>고민별·대상별·복용법 영양제 가이드의 새 글</description>\n    <language>ko</language>\n"
+            + (f"    <lastBuildDate>{built}</lastBuildDate>\n" if built else "")
+            + f'    <atom:link href="{esc(self_url)}" rel="self" type="application/rss+xml"/>\n' + body + "  </channel>\n</rss>\n")
+
+
 def build_guides(core: dict, cfg: dict) -> dict:
     guides = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     guides["by_id"] = {g["id"]: g for g in guides["items"]}
@@ -798,8 +948,9 @@ def build_guides(core: dict, cfg: dict) -> dict:
     for stale in GUIDE_DIR.glob("*.html"):
         if stale.name not in wanted:
             stale.unlink()
-    (ROOT / "guides.html").write_text(render_guides_hub(guides, cfg), encoding="utf-8")
-    log.info("가이드 페이지 %d개 + guides.html 생성", len(wanted))
+    (ROOT / "guides.html").write_text(render_guides_hub(guides, cfg).replace("</head>", "  " + FEED_LINK.format(href=FEED_PATH) + "\n</head>", 1), encoding="utf-8")
+    (ROOT / FEED_PATH).write_text(render_feed(guides, cfg), encoding="utf-8")
+    log.info("가이드 페이지 %d개 + guides.html + %s 생성", len(wanted), FEED_PATH)
     return guides
 
 
@@ -1225,7 +1376,7 @@ def validate_sources(ingredients: dict) -> None:
 
 
 def render_sources(it: dict, meta: dict) -> str:
-    """성분 페이지 아래의 '출처·원문 대조일' 블록 — 스크립트가 지우는 #ssr 밖에 둔다.
+    """성분 페이지 아래의 '출처·원문 대조일' 블록 — 본문(#ingredient-app) 아래에 둔다.
     대조 기록(review)이 있으면 그 범위·날짜·출처를 먼저, 그 밖에는 사전 전체가 참고한 기준(defaultSources)만 보여 주고 날짜를 지어내지 않는다."""
     sources = (meta or {}).get("sources") or {}
     if not sources:
@@ -2862,6 +3013,7 @@ def main() -> int:
 
     guides_data = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     core["guides"] = guides_data.get("items", [])
+    core["guide_types"] = (guides_data.get("_meta") or {}).get("types", {})
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
     prepare_compares(core, core["guides"])    # 성분 비교 모델 (성분 페이지의 비교 글 칩, 기능성 모델 뒤)
     prepare_drug_guides(core, core["guides"])  # 약별 영양제 가이드 모델 (성분 페이지의 '약과 함께' 칩)
