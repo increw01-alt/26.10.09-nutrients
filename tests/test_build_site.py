@@ -181,6 +181,33 @@ class DsldMapTests(unittest.TestCase):
             self.assertNotIn(word, page)
         self.assertNotIn("data-query", page)   # 해외 제품에는 쇼핑 버튼을 넣지 않는다
 
+class EnglishPagesTests(unittest.TestCase):
+    """영문 페이지(en/): 건강 정보 번역 없이 소개·라벨 조회만. 한국어 짝과 hreflang 으로 서로 가리킨다."""
+
+    PAIRS = (("about", "en/about.html"), ("overseas", "en/overseas.html"))
+
+    def test_english_pages_and_korean_pairs_point_at_each_other(self):
+        for path, en in self.PAIRS:
+            self.assertIn(en, B.STATIC_PAGES)
+            en_src = (B.ROOT / en).read_text(encoding="utf-8")
+            ko_src = (B.ROOT / f"{path}.html").read_text(encoding="utf-8")
+            self.assertIn('<html lang="en" data-root="../">', en_src)
+            self.assertIn(f'rel="canonical" href="https://xn--og5b1hx9c.kr/en/{path}"', en_src)
+            for src in (en_src, ko_src):
+                self.assertIn(f'hreflang="ko" href="https://xn--og5b1hx9c.kr/{path}"', src)
+                self.assertIn(f'hreflang="en" href="https://xn--og5b1hx9c.kr/en/{path}"', src)
+
+    def test_english_pages_carry_no_shop_links_analytics_or_claims(self):
+        for _path, en in self.PAIRS:
+            src = (B.ROOT / en).read_text(encoding="utf-8")
+            for needle in ("affiliate.js", "layout.js", "data-query", "coupang.com"):
+                self.assertNotIn(needle, src)
+            for word in ("prevent", "cure ", "treats "):
+                self.assertNotIn(word, src.lower())
+
+    def test_only_listed_english_pages_exist(self):
+        self.assertEqual(sorted(p.name for p in (B.ROOT / "en").glob("*.html")), ["about.html", "overseas.html"])
+
 if __name__ == "__main__":
     unittest.main()
 

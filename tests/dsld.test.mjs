@@ -73,6 +73,13 @@ test("숫자만 든 8~14자리 입력은 바코드 번호로 보고, 앞자리 0
   assert.equal(L.sameBarcode("", ""), false);              // 라벨에 번호가 없으면 같다고 보지 않는다
 });
 
+test("영문 화면(lang en)은 제형·단위를 라벨 표기 그대로 둔다", () => {
+  assert.equal(L.amountText({ quantity: 1250, unit: "mcg", operator: "=" }, "en"), "1,250 mcg");
+  assert.equal(L.servingText([{ minQuantity: 2, maxQuantity: 2, minDailyServings: 1, maxDailyServings: 1, unit: "Tablet(s)" }], "en"), "2 Tablet(s) · 1 per day (per label)");
+  assert.equal(L.parseHit({ _id: "1", _source: { fullName: "A", physicalState: { langualCodeDescription: "Powder" } } }, "en").form, "Powder");
+  assert.equal(L.parseLabel({ id: 1, physicalState: { langualCodeDescription: "Softgel Capsule" }, ingredientRows: [{ name: "Vitamin C", quantity: [{ quantity: 2, unit: "Gram(s)" }] }] }, {}, "en").rows[0].amount, "2 Gram(s)");
+});
+
 test("API 주소는 검색어를 인코딩하고, 실제 별칭 파일은 성분 사전 id 만 가리킨다", () => {
   assert.equal(L.searchUrl(" nature made ", 20), "https://api.ods.od.nih.gov/dsld/v9/search-filter?q=nature%20made&size=20");
   assert.equal(L.labelApiUrl("71248"), "https://api.ods.od.nih.gov/dsld/v9/label/71248");
