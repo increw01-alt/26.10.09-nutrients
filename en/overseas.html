@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <!-- pwa:start -->
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/images/app/apple-touch-icon.png?v=2">
+  <meta name="theme-color" content="#246d4b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="영양제.kr">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- pwa:end -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=450e663a">
+  <link rel="stylesheet" href="../assets/css/tailwind.css?v=e2117c23">
+  <script src="../assets/js/icons.js?v=929904ff" defer></script>
+  <script src="../assets/js/config.js?v=b696f061" defer></script>
+  <script src="../assets/js/data.js?v=7e2133fd" defer></script>
+  <script src="../assets/js/pages/en.js?v=ceceada7" defer></script>
+  <script src="../assets/js/dsld.js?v=acd815ad" defer></script>
+  <script src="../assets/js/pages/overseas.js?v=9517bc11" defer></script>
+  <title>US Supplement Label Lookup (NIH DSLD) | Yeongyangje.kr</title>
+  <meta name="description" content="Look up label facts of US dietary supplements from the NIH Dietary Supplement Label Database (DSLD). Search by product name, brand or barcode number.">
+  <link rel="canonical" href="https://xn--og5b1hx9c.kr/en/overseas">
+  <link rel="alternate" hreflang="ko" href="https://xn--og5b1hx9c.kr/overseas">
+  <link rel="alternate" hreflang="en" href="https://xn--og5b1hx9c.kr/en/overseas">
+  <link rel="alternate" hreflang="x-default" href="https://xn--og5b1hx9c.kr/overseas">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="영양제.kr">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="US Supplement Label Lookup (NIH DSLD)">
+  <meta property="og:description" content="Look up label facts of US dietary supplements from the NIH Dietary Supplement Label Database (DSLD). Search by product name, brand or barcode number.">
+  <meta property="og:url" content="https://xn--og5b1hx9c.kr/en/overseas">
+  <meta property="og:image" content="https://xn--og5b1hx9c.kr/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"US Supplement Label Lookup (NIH DSLD)","url":"https://xn--og5b1hx9c.kr/en/overseas","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"영양제.kr","url":"https://xn--og5b1hx9c.kr/"}}</script>
+</head>
+<body data-page="overseas" data-path="en/overseas.html" class="min-h-screen antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-brand-700">Skip to content</a>
+  <header class="border-b border-ink-100 bg-white">
+    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="../index.html" class="wordmark wordmark-sm" aria-label="영양제.kr home (Korean)" hreflang="ko"><img class="brand-mark" src="../assets/images/favicon.svg?v=2" alt="" width="26" height="26"><span>영양제.kr</span></a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-ink-700" aria-label="English pages">
+        <a class="hover:text-brand-700" href="about.html">About</a>
+        <a class="hover:text-brand-700" href="overseas.html">US label lookup</a>
+        <a class="hover:text-brand-700" href="../overseas.html" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="mx-auto max-w-3xl px-4 pb-8 pt-8 sm:px-6 sm:pt-10">
+        <p class="eyebrow-kicker"><i data-lucide="package"></i> US label lookup</p>
+        <h1 class="page-title mt-3">US supplement label lookup</h1>
+        <p class="page-lead mt-4">Find the <strong>label facts</strong> of dietary supplements in the Dietary Supplement Label Database (DSLD) of the US National Institutes of Health. Search by product name, brand, or the <strong>barcode number</strong> printed on the package.</p>
+        <form id="dsld-form" class="mt-5 flex gap-2" role="search">
+          <label class="sr-only" for="dsld-q">Product name, brand or barcode number</label>
+          <input id="dsld-q" type="search" autocomplete="off" maxlength="80" placeholder="e.g. magnesium glycinate, 031604026844" class="min-w-0 flex-1 rounded-xl border border-ink-200 bg-white px-4 py-3 text-[15px] text-ink-900">
+          <button type="submit" class="btn-primary"><i data-lucide="search"></i>Search</button>
+        </form>
+        <p id="dsld-status" class="mt-3 text-sm text-ink-500" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <div id="dsld-results" class="grid gap-3"></div>
+      <div id="dsld-detail" class="mt-6"></div>
+
+      <section class="help-sec" id="overseas-about">
+        <h2>What this lookup shows</h2>
+        <p>What is <strong>printed on the label</strong> of supplements sold, or once sold, in the United States: ingredient names, amount per serving, US %DV and other ingredients. Data is requested from DSLD, published by the NIH Office of Dietary Supplements, each time you search. This site does not keep a copy.</p>
+        <p>Label ingredients that exist in this site's Korean ingredient dictionary are linked by name. The match is by name only, so the form of the ingredient and the basis for amounts may differ.</p>
+      </section>
+
+      <section class="help-sec" id="overseas-caution">
+        <h2>Please note</h2>
+        <ul class="help-list plain">
+          <li><b>Label claims are not shown</b> — statements on US labels are not functional claims recognized by Korea's Ministry of Food and Drug Safety, so this page leaves them out.</li>
+          <li><b>Standards differ</b> — %DV follows US rules. Korean intake standards are described on the Korean ingredient pages.</li>
+          <li><b>Labels change</b> — you see the label as it was entered into DSLD, which may differ from the product sold today. The label on the product you have comes first.</li>
+          <li><b>No judgement is made</b> — this page only shows label content. It does not assess whether a product may be imported into Korea, or its safety or quality.</li>
+        </ul>
+        <p class="help-tip">When you press Search, your browser sends the search text directly to the NIH server. This site does not store it. This English page does not load visit analytics.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="border-t border-ink-100 bg-white">
+    <div class="mx-auto max-w-3xl px-4 py-6 text-xs leading-relaxed text-ink-500 sm:px-6">
+      <p>Yeongyangje.kr (영양제.kr) is a Korean-language information site about dietary supplement ingredients. Only these pages are available in English; the ingredient dictionary, guides and tools are in Korean.</p>
+      <p class="mt-2"><a class="underline" href="about.html">About</a> · <a class="underline" href="../privacy.html" hreflang="ko">Privacy policy (Korean)</a> · <a class="underline" href="../terms.html" hreflang="ko">Terms (Korean)</a></p>
+    </div>
+  </footer>
+</body>
+</html>
