@@ -32,6 +32,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, env, load_ingredients, log, now_iso, read_json, write_json  # noqa: E402
+from parse_standard import build_label_ids, product_amounts  # noqa: E402
 
 PathType = Path
 
@@ -44,6 +45,9 @@ WAIT_AFTER_TIMEOUT = 60        # 읽기 제한 초과 후 서버가 이전 요�
 WAIT_WHEN_BUSY = 40            # INFO-500(현재 접속 중인 인증키) 시 대기
 PAUSE_BETWEEN_CALLS = 1.0
 DEFAULT_MAX_ROWS = 15000       # 최신 신고분부터 거꾸로 수집할 기본 행 수
+# 원재료·섭취 방법·주의사항 저장 길이 — 원재료 뒤쪽이 잘리면 성분 매칭과 제형 분류가 빠지므로 넉넉히 둔다(2026-12-08, 이전 500·300·400)
+RAW_CHARS, INTAKE_CHARS, CAUTION_CHARS = 1500, 600, 1000
+AMOUNTS_MAX = 40               # 제품 한 건의 표시 함량 줄 수 상한
 PER_INGREDIENT_CAP = 400       # 제품 찾기 목록(products.json)의 성분별 최대 건수 (최신 신고순). 상세 조각·검색 색인에는 상한 없음
 CHANGELOG_KEEP = 200
 
@@ -279,15 +283,18 @@ def clip(v, n: int) -> str:
     return v if len(v) <= n else v[: n - 1].rstrip() + "…"
 
 
-def normalize(row: dict, ingredient_ids: list[str]) -> dict:
+def normalize(row: dict, ingredient_ids: list[str], label_ids: dict[str, str] | None = None) -> dict:
+    """API 행 → 저장 레코드. 기준규격(STDR_STND)은 원문을 저장하지 않고 parse_standard 가 읽은 표시 함량(amounts)만 남긴다.
+    --rebuild 는 원문이 없으므로 저장돼 있던 amounts(_AMOUNTS)를 그대로 옮긴다."""
     name = (row.get("PRDLST_NM") or "").strip()
+    amounts = product_amounts(row.get("STDR_STND") or "", row.get("NTK_MTHD") or "", label_ids) if row.get("STDR_STND") else (row.get("_AMOUNTS") or [])
 
     def ymd(v: str) -> str:
         v = (v or "").strip()
         return f"{v[:4]}-{v[4:6]}-{v[6:8]}" if re.fullmatch(r"\d{8}", v) else v
 
     reg = ymd(row.get("PRMS_DT"))
-    return {
+    rec = {
         "lastUpdated": ymd(row.get("LAST_UPDT_DTM")),
         "id": (row.get("PRDLST_REPORT_NO") or f"{row.get('LCNS_NO','')}-{name}").strip(),
         "name": name,
@@ -295,15 +302,18 @@ def normalize(row: dict, ingredient_ids: list[str]) -> dict:
         "reportNo": (row.get("PRDLST_REPORT_NO") or "").strip(),
         "registeredAt": reg,
         "function": clip(row.get("PRIMARY_FNCLTY"), 500),
-        "rawMaterials": clip(row.get("RAWMTRL_NM"), 500),
-        "intake": clip(row.get("NTK_MTHD"), 300),
-        "caution": clip(row.get("IFTKN_ATNT_MATR_CN"), 400),
+        "rawMaterials": clip(row.get("RAWMTRL_NM"), RAW_CHARS),
+        "intake": clip(row.get("NTK_MTHD"), INTAKE_CHARS),
+        "caution": clip(row.get("IFTKN_ATNT_MATR_CN"), CAUTION_CHARS),
         "shape": (row.get("PRDT_SHAP_CD_NM") or "").strip(),
         "shelfLife": (row.get("POG_DAYCNT") or "").strip(),
         "ingredients": ingredient_ids,
         "shopQuery": re.sub(r"\s+", " ", re.sub(r"[\[\]\(\)【】]", " ", name))[:40].strip(),
         "source": "mfds",
     }
+    if amounts:
+        rec["amounts"] = amounts[:AMOUNTS_MAX]
+    return rec
 
 
 NEW_WITHIN_DAYS = 90           # 이 기간 안에 신고된 제품만 '신규'로 기록 (성분별 상한 경계에서 끼어드는 옛 제품 제외)
@@ -367,7 +377,7 @@ def item_to_row(p: dict) -> dict:
         "PRDLST_NM": p.get("name", ""), "BSSH_NM": p.get("company", ""), "PRDLST_REPORT_NO": p.get("reportNo") or p.get("id", ""),
         "PRMS_DT": (p.get("registeredAt") or "").replace("-", ""), "LAST_UPDT_DTM": (p.get("lastUpdated") or "").replace("-", ""),
         "PRIMARY_FNCLTY": p.get("function", ""), "RAWMTRL_NM": p.get("rawMaterials", ""), "NTK_MTHD": p.get("intake", ""),
-        "IFTKN_ATNT_MATR_CN": p.get("caution", ""), "PRDT_SHAP_CD_NM": p.get("shape", ""), "POG_DAYCNT": p.get("shelfLife", ""),
+        "IFTKN_ATNT_MATR_CN": p.get("caution", ""), "PRDT_SHAP_CD_NM": p.get("shape", ""), "POG_DAYCNT": p.get("shelfLife", ""), "_AMOUNTS": p.get("amounts") or [],
     }
 
 
@@ -453,6 +463,7 @@ def main() -> int:
     service = env("FOODSAFETY_SERVICE", existing_meta.get("service") or "C003")
     ingredients = load_ingredients()
     matchers = build_matchers(ingredients)
+    label_ids = build_label_ids(ingredients)   # 기준규격의 성분 이름 → 성분 사전 id (정확히 같은 표기만)
 
     if args.rebuild:
         if was_sample or not full_prev:
@@ -477,7 +488,7 @@ def main() -> int:
         ids = match_ingredients(row, matchers)
         if not ids:
             continue
-        p = normalize(row, ids)
+        p = normalize(row, ids, label_ids)
         if not p["name"]:
             continue
         items[p["id"]] = p

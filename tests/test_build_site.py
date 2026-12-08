@@ -142,6 +142,13 @@ class IngredientSourceTests(unittest.TestCase):
                 B.validate_sources({"_meta": self.META, "items": [{"id": "x", "review": bad}]})
 
 
+class PairBasisTests(unittest.TestCase):
+    def test_basis_must_be_known_value(self):
+        B.validate_pair_basis({"pairs": [{"pair": ["a", "b"]}, {"pair": ["a", "c"], "basis": "rule"}, {"pair": ["a", "d"], "basis": "reviewed"}]})
+        with self.assertRaises(ValueError):
+            B.validate_pair_basis({"pairs": [{"pair": ["a", "b"], "basis": "guess"}]})
+
+
 if __name__ == "__main__":
     unittest.main()
 

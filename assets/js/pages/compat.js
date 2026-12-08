@@ -118,7 +118,7 @@
       '<div class="flex flex-col items-end gap-1.5"><span class="badge ' + D.typeClass(r.type) + '"><i data-lucide="' + esc(t.icon) + '" class="h-3.5 w-3.5"></i>' + esc(t.short) + '</span>' +
       (r.pair && r.pair.separateHours ? '<span class="inline-flex items-center gap-1 text-xs font-bold text-amber-700"><i data-lucide="clock" class="h-3.5 w-3.5"></i>' + r.pair.separateHours + '시간 이상 간격</span>' : "") + '</div></div>' +
       '<h3 class="mt-3 text-lg font-extrabold text-ink-900"><a class="hover:text-brand-700" href="' + D.ingredientUrl(r.a.id) + '">' + esc(r.a.name) + '</a> <span class="text-ink-300">+</span> <a class="hover:text-brand-700" href="' + D.ingredientUrl(r.b.id) + '">' + esc(r.b.name) + '</a></h3>' +
-      '<p class="mt-1 font-semibold text-ink-800">' + esc(title) + '</p>' +
+      '<p class="mt-1 font-semibold text-ink-800">' + esc(title) + (r.pair && (r.pair.inferred || r.pair.basis === "rule") ? ' <span class="ml-1 align-middle text-xs font-bold text-ink-400">일반 규칙 판정</span>' : "") + '</p>' +
       '<p class="mt-2 text-sm leading-relaxed text-ink-600">' + esc(detail) + '</p>' +
       (r.pair && r.pair.inferred ? '<p class="mt-1 text-xs text-ink-400">두 성분 사이의 개별 자료가 아직 없어 일반 규칙(식이섬유·지용성·종합비타민 중복)으로 안내한 결과예요.</p>' : "") +
       (tip ? '<p class="mt-3 flex items-start gap-2 rounded-xl bg-white/80 p-3 text-sm text-ink-700 ring-1 ring-ink-100"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i><span><strong>이렇게 드세요:</strong> ' + esc(tip) + '</span></p>' : "") +

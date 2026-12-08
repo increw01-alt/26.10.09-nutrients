@@ -42,6 +42,24 @@
   }
   function kv(label, value) { return value ? '<dt>' + label + '</dt><dd class="whitespace-pre-line">' + esc(value) + '</dd>' : ""; }
 
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  // 신고된 기준규격의 표시량 — 기준량이 1일 섭취량과 같다고 확인된 줄만 '하루 섭취량'이라고 쓰고, 나머지는 적힌 기준량 그대로 보여 준다(환산하지 않음)
+  function amountsHtml(core, p) {
+    var rows = (p.amounts || []).filter(function (a) { return a && a.label && a.amount; });
+    if (!rows.length) return "";
+    return '<h3 class="mt-6 text-sm font-extrabold text-ink-900">신고된 표시 함량</h3><dl class="kv-table mt-2">' + rows.map(function (a) {
+      var it = a.id && core.byId[a.id];
+      return '<dt>' + (it ? '<a class="hover:text-brand-700 hover:underline" href="' + D.ingredientUrl(it.id) + '">' + esc(a.label) + '</a>' : esc(a.label)) + '</dt><dd>' + esc(fmtNum(a.amount) + a.unit) +
+        ' <span class="text-xs text-ink-400">' + esc((a.daily ? "하루 섭취량 " : "제품 ") + fmtNum(a.per) + a.perUnit + (a.daily ? " 기준" : " 기준 (하루 섭취량과 같은지는 라벨 확인)")) + '</span></dd>';
+    }).join("") + '</dl><p class="mt-2 text-xs text-ink-400">식약처에 신고된 기준규격의 표시량입니다. 읽을 수 있는 줄만 옮겼으며, 실제 제품 라벨이 우선합니다.</p>';
+  }
+  function recallHtml(list) {
+    return '<div id="product-recall" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-bold text-amber-900">식약처 회수·판매중지 공개 목록에 같은 신고번호의 제품이 있습니다</p><ul class="list-warn mt-1 text-sm text-amber-900">' +
+      list.map(function (r) {
+        return '<li>' + esc([r.postedAt ? r.postedAt + " 공개" : "", r.reason ? "사유: " + r.reason : "", r.grade, r.made ? "제조일자 " + r.made : "", r.expiry ? "소비기한 " + r.expiry : ""].filter(Boolean).join(" · ")) + '</li>';
+      }).join("") + '</ul><p class="mt-2 text-xs text-amber-900">회수는 위 제조일자·소비기한에 해당하는 제품에만 적용됩니다. 가지고 있는 제품의 표시를 확인하고, 자세한 내용은 <a class="font-bold underline" href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라 회수·판매중지</a>에서 확인하세요.</p></div>';
+  }
+
   function render(core, p) {
     var S = window.SITE || {};
     var ids = (p.ingredients || []).filter(function (x) { return !!core.byId[x]; });
@@ -87,7 +105,7 @@
       section("sec-good", "함께 먹으면 더 좋은 성분", "heart-handshake", goodHtml) +
       section("sec-warn", "시간을 띄우거나 주의할 조합", "clock-alert", warnHtml) +
       section("sec-info", "식약처 신고 정보", "database",
-        '<dl class="kv-table mt-3">' + kv("기능성", p.function || p.f) + kv("섭취방법", p.intake) + kv("주의사항", p.caution) + kv("원재료", p.rawMaterials) + kv("신고번호", p.reportNo) + kv("신고일", p.registeredAt ? D.fmtDate(p.registeredAt) : "") + kv("유통기한", p.shelfLife) + kv("정보 갱신", p.lastUpdated ? D.fmtDate(p.lastUpdated) : "") + '</dl>' +
+        '<dl class="kv-table mt-3">' + kv("기능성", p.function || p.f) + kv("섭취방법", p.intake) + kv("주의사항", p.caution) + kv("원재료", p.rawMaterials) + kv("신고번호", p.reportNo) + kv("신고일", p.registeredAt ? D.fmtDate(p.registeredAt) : "") + kv("유통기한", p.shelfLife) + kv("정보 갱신", p.lastUpdated ? D.fmtDate(p.lastUpdated) : "") + '</dl>' + amountsHtml(core, p) +
         '<p class="mt-3 text-xs text-ink-400">출처: 식품의약품안전처 식품안전나라 건강기능식품 품목제조신고. 신고 내용은 변경될 수 있으며 실제 제품 라벨이 우선합니다.</p>') +
       section("sec-shop", esc(p.name) + " 구매처 찾기", "shopping-cart",
         '<p class="mt-2 text-sm text-ink-500">쇼핑몰에서 "' + esc(query) + '" 검색 결과로 이동합니다. 함량·형태·가격은 각 쇼핑몰에서 확인하세요.</p><div class="mt-4">' + window.Affiliate.buttonsHtml(query, {}) + '</div><p class="mt-3 text-[11px] text-ink-400">' + esc(window.Affiliate.disclosure()) + '</p>') +
@@ -98,6 +116,11 @@
       (ids.length ? '<div class="rounded-2xl bg-brand-800 p-6 text-white shadow-lift"><p class="text-sm font-bold text-white/80">궁합 체크</p><p class="mt-1 text-lg font-extrabold leading-snug">이 제품의 성분 ' + ids.length + '개를 넣고<br>궁합과 하루 시간표를 만들어 보세요</p><a href="' + compatHref + '" class="btn-primary mt-4 w-full">궁합·시간표 만들기 <i data-lucide="arrow-right"></i></a></div>' : "") +
       '<div id="product-related" class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h2 class="text-sm font-bold text-ink-900">같은 성분의 다른 제품</h2><div class="skeleton mt-3 h-24"></div></div>';
     show("product-app"); D.icons();
+    var no = p.reportNo || p.id;
+    if (no && D.recalls) D.recalls().then(function (list) {
+      var hit = list.filter(function (r) { return r.reportNo && r.reportNo === no; });
+      if (hit.length && !document.getElementById("product-recall")) main.insertAdjacentHTML("afterbegin", recallHtml(hit));
+    }).catch(function () {});
 
     if (ids.length) {
       D.productsTop(ids[0]).then(function (items) {

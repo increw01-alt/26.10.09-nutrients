@@ -133,6 +133,7 @@
       for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 1000003;
       var n = h % 64; return (n < 10 ? "0" : "") + n;
     },
+    recalls: function () { return load("recalls").then(function (d) { return (d && d.items) || []; }).catch(function () { return []; }); },   // 회수·판매중지 중 건강기능식품 (scripts/fetch_recalls.py)
     productDetail: function (id) {
       return load("products/detail/" + Data.productShard(id)).then(function (d) {
         var hit = ((d && d.items) || []).filter(function (p) { return p.id === id; })[0];
