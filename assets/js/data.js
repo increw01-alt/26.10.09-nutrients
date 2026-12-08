@@ -188,7 +188,7 @@
         inter.pairs.forEach(function (p) { pairIndex[Data.pairKey(p.pair[0], p.pair[1])] = p; });
         return {
           items: ing.items, byId: byId, categories: ing._meta.categories, slots: ing._meta.slots,
-          pairs: inter.pairs, pairIndex: pairIndex, types: inter._meta.types
+          pairs: inter.pairs, pairIndex: pairIndex, types: inter._meta.types, pairSources: inter._meta.sources || {}
         };
       });
       return cache.__core;

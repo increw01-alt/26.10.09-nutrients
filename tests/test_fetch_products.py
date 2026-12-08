@@ -57,5 +57,17 @@ class AmountTests(unittest.TestCase):
         self.assertEqual(again["amounts"], rec["amounts"])
 
 
+class ClaimedOnlyTests(unittest.TestCase):
+    def test_individual_materials_need_name_or_function_text(self):
+        matchers = ({}, {k: P.HERBAL_RULES[k] for k in P.CLAIMED_ONLY})
+        ids = lambda r: set(P.match_ingredients(r, matchers))  # noqa: E731
+        self.assertNotIn("green-coffee-bean", ids(row("에너지 비타민", "비타민C, 그린커피빈추출물, 결정셀룰로스", "항산화 작용")))            # 부원료
+        self.assertIn("green-coffee-bean", ids(row("그린컷", "그린커피빈추출물", "그린커피빈추출물 : 체지방 감소에 도움을 줄 수 있음")))
+        self.assertIn("ashwagandha", ids(row("스트레스 오프 아쉬아간다")))
+        self.assertIn("cranberry", ids(row("요로엔", "", "요로의 유해균 흡착 억제로 요로건강에 도움을 줄 수 있음")))
+        self.assertNotIn("cranberry", ids(row("석류 크랜베리 젤리", "크랜베리농축액")))
+        self.assertNotIn("apple-polyphenol", ids(row("풋사과 농축분말 뷰티", "", "풋사과 농축분말 : 피부 보습에 도움을 줄 수 있음")))   # 다른 원료(APPLOZIN)
+
+
 if __name__ == "__main__":
     unittest.main()

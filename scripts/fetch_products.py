@@ -51,7 +51,7 @@ AMOUNTS_MAX = 40               # 제품 한 건의 표시 함량 줄 수 상한
 PER_INGREDIENT_CAP = 400       # 제품 찾기 목록(products.json)의 성분별 최대 건수 (최신 신고순). 상세 조각·검색 색인에는 상한 없음
 CHANGELOG_KEEP = 200
 
-MATCHER_VERSION = 3            # 매칭 규칙이 바뀌면 올립니다 → 다음 수집에서 변경 이력을 새로 시작 (3: 짧은 영문 약어 단어 경계, 비타민C·E 첨가물 제외)
+MATCHER_VERSION = 4            # 매칭 규칙이 바뀌면 올립니다 → 다음 수집에서 변경 이력을 새로 시작 (3: 짧은 영문 약어 단어 경계, 비타민C·E 첨가물 제외)
 RAW_HEAD = 160                 # 원재료 목록 앞부분(주원료로 보는 범위) 글자 수
 
 # 원재료 목록에서 제거할 부형제·첨가물 (기능성 원료가 아닌데 성분명이 들어 있는 것들)
@@ -102,6 +102,14 @@ HERBAL_RULES: dict[str, tuple[list[str], list[str]]] = {
     "nattokinase": (["나토키나제", "낫토키나제", "나토배양물", "nattokinase"], []),
     "hovenia": (["헛개"], []),
     "lactoferrin": (["락토페린", "lactoferrin"], []),
+    "ashwagandha": (["아쉬아간다", "아슈와간다", "ashwagandha"], []),
+    "rhubarb-root": (["루바브"], []),
+    "apple-polyphenol": (["풋사과추출물", "풋사과 추출물", "애플페논", "applephenon"], []),
+    "cranberry": (["크랜베리추출물", "크랜베리 추출물", "크랜베리분말", "크랜베리 분말", "파크랜", "크랜맥스"], ["요로건강", "요로 건강"]),
+    "green-coffee-bean": (["그린커피빈"], []),
+    "gynostemma": (["돌외잎"], []),
+    "cissus": (["시서스"], []),
+    "spanish-licorice": (["스페인감초"], []),
     "red-ginseng": (["홍삼"], ["혈소판 응집억제"]),
     "glucosamine": (["글루코사민"], []),
     "msm": (["msm", "optimsm", "엠에스엠", "디메틸설폰", "식이유황", "메틸설포닐메탄"], []),   # 'msm' 은 단어 경계 검사 → OptiMSM·엠에스엠 표기는 따로
@@ -162,6 +170,8 @@ MULTIVITAMIN_MIN = 5           # 영양소 5종 이상이면 종합비타민·�
 B_SINGLE_IDS = {"vitamin-b1", "vitamin-b2", "niacin", "pantothenic-acid"}   # B군 복합제 규칙과 중복되므로 종합비타민 판정 수에서 제외
 # 비타민C·E 는 산화방지제(첨가물)로도 쓰여 원재료 뒷부분에 '비타민C', 'd-α-토코페롤'로 흔히 등장한다.
 # 기능성 문구에 이름이 없고 공유 문구(유해산소…)만 있을 때는 (고시형) 표기·주원료 범위·'혼합제제'(영양 프리믹스)일 때만 영양 성분으로 본다.
+# 원재료 목록만으로는 잡지 않는 성분 — 제품명이나 기능성 문구에 적혀 있어야 한다(다른 제품에 부원료로 조금 든 경우 제외)
+CLAIMED_ONLY = {"ashwagandha", "rhubarb-root", "apple-polyphenol", "cranberry", "green-coffee-bean", "gynostemma", "cissus", "spanish-licorice"}
 ADDITIVE_PRONE = {"vitamin-c", "vitamin-e"}
 _TAG_RE = r"[^,;()]{0,12}\((?:고시형|개별인정형|개별인정|고시)\)"
 _SHORT_ASCII_RE = re.compile(r"^[a-z0-9\-]{1,4}$")
@@ -213,7 +223,7 @@ def match_ingredients(row: dict, matchers) -> list[str]:
             found.append(iid)
     nutrient_count = sum(1 for i in found if i not in B_SINGLE_IDS)
     for iid, (kws, claims) in herb.items():
-        if any(kw_in(k, name) for k in kws) or any(kw_in(k, func) for k in kws) or any(kw_in(k, raw_head) for k in kws) or any(c in func for c in claims):
+        if any(kw_in(k, name) for k in kws) or any(kw_in(k, func) for k in kws) or (iid not in CLAIMED_ONLY and any(kw_in(k, raw_head) for k in kws)) or any(c in func for c in claims):
             found.append(iid)
     if nutrient_count >= MULTIVITAMIN_MIN:
         found.append("multivitamin")

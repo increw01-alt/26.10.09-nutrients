@@ -328,6 +328,12 @@ def validate_pair_basis(interactions: dict) -> None:
     for p in interactions.get("pairs", []):
         if "basis" in p and p["basis"] not in PAIR_BASIS:
             raise ValueError(f"data/interactions.json {p.get('pair')}: basis 는 {sorted(PAIR_BASIS)} 중 하나")
+        known = (interactions.get("_meta") or {}).get("sources") or {}
+        if p.get("basis") == "reviewed" and not p.get("sources"):
+            raise ValueError(f"data/interactions.json {p.get('pair')}: basis reviewed 는 sources 가 필요합니다")
+        for sid in p.get("sources") or []:
+            if not str((known.get(sid) or {}).get("url", "")).startswith("https://"):
+                raise ValueError(f"data/interactions.json {p.get('pair')}: 모르는 출처 id {sid} (_meta.sources 에 title·https url)")
 
 
 def validate(ingredients: dict, interactions: dict) -> None:
