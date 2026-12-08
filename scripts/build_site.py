@@ -25,7 +25,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "help.html", "about.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -1210,11 +1210,16 @@ def validate_sources(ingredients: dict) -> None:
     for it in ingredients.get("items", []):
         rv = it.get("review")
         if rv is None:
+            if (it.get("dosage") or {}).get("limit") is not None:
+                raise ValueError(f"data/ingredients.json {it.get('id')}: dosage.limit 은 원문을 대조한 항목(review)에만 넣습니다")
             continue
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(rv.get("at", ""))):
             raise ValueError(f"data/ingredients.json {it.get('id')}: review.at 은 YYYY-MM-DD")
         if not str(rv.get("scope", "")).strip():
             raise ValueError(f"data/ingredients.json {it.get('id')}: review.scope 가 비어 있습니다")
+        lim = (it.get("dosage") or {}).get("limit")
+        if lim is not None and not (isinstance(lim.get("mg"), (int, float)) and lim["mg"] > 0 and str(lim.get("label", "")).strip() and "kdri-2025" in (rv.get("sources") or [])):
+            raise ValueError(f"data/ingredients.json {it.get('id')}: dosage.limit 은 mg(양수)·label 이 필요하고 섭취기준 원문을 대조한 항목(review.sources 에 kdri-2025)에만 넣습니다")
         if not rv.get("sources") or any(sid not in sources for sid in rv["sources"]):
             raise ValueError(f"data/ingredients.json {it.get('id')}: review.sources 는 _meta.sources 의 id 여야 합니다")
 

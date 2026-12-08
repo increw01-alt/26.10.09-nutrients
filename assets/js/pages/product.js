@@ -81,6 +81,7 @@
       (ings.length ? '<div class="mt-4 flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-ink-400">함유 성분</span>' + ings.map(function (i) { return '<a class="chip" href="' + D.ingredientUrl(i.id) + '">' + esc(i.name) + '</a>'; }).join("") + '</div>'
         : '<p class="mt-4 text-sm text-ink-500">성분 사전과 연결된 성분이 없는 제품입니다. 아래 원재료명을 참고하세요.</p>') +
       '<div class="mt-6 flex flex-wrap items-center gap-3">' + (ids.length ? '<a href="' + compatHref + '" class="btn-primary"><i data-lucide="heart-handshake"></i>이 제품 성분으로 궁합·시간표 보기 <i data-lucide="arrow-right"></i></a>' : "") +
+      '<a href="' + D.url("product-compare.html") + '?ids=' + encodeURIComponent(p.id) + '" class="btn-outline"><i data-lucide="scale" class="text-brand-600"></i>다른 제품과 비교</a>' +
       '<a href="#sec-shop" class="btn-outline app-hide"><i data-lucide="shopping-cart" class="text-brand-600"></i>구매처 보기</a></div>' +
       '</div>';
 
@@ -125,9 +126,10 @@
     if (ids.length) {
       D.productsTop(ids[0]).then(function (items) {
         var others = items.filter(function (x) { return x.id !== p.id; }).slice(0, 5);
+        var cmp = function (x) { return D.url("product-compare.html") + "?ids=" + encodeURIComponent(p.id) + "," + encodeURIComponent(x.id); };
         var box = document.getElementById("product-related"); if (!box) return;
         box.innerHTML = '<h2 class="text-sm font-bold text-ink-900">' + esc(core.byId[ids[0]].name) + ' 함유 다른 제품</h2>' +
-          (others.length ? '<ul class="mt-3 divide-y divide-ink-100">' + others.map(function (x) { return '<li class="py-2.5"><a class="block text-sm font-bold text-ink-800 hover:text-brand-700" href="' + D.productUrl(x.id) + '">' + esc(x.name) + '</a><span class="block text-xs text-ink-500">' + esc(x.company || "") + '</span></li>'; }).join("") + '</ul>' : '<p class="mt-3 text-sm text-ink-400">다른 제품이 아직 없습니다.</p>') +
+          (others.length ? '<ul class="mt-3 divide-y divide-ink-100">' + others.map(function (x) { return '<li class="py-2.5"><a class="block text-sm font-bold text-ink-800 hover:text-brand-700" href="' + D.productUrl(x.id) + '">' + esc(x.name) + '</a><span class="block text-xs text-ink-500">' + esc(x.company || "") + '</span><a class="mt-1 inline-block text-xs font-bold text-brand-700 hover:underline" href="' + cmp(x) + '">이 제품과 비교</a></li>'; }).join("") + '</ul>' : '<p class="mt-3 text-sm text-ink-400">다른 제품이 아직 없습니다.</p>') +
           '<a class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline" href="' + D.productsUrl(ids[0]) + '">전체 보기 <i data-lucide="arrow-right" class="h-4 w-4"></i></a>';
         D.icons(box);
       }).catch(function () {});

@@ -141,6 +141,14 @@ class IngredientSourceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 B.validate_sources({"_meta": self.META, "items": [{"id": "x", "review": bad}]})
 
+    def test_numeric_limit_only_on_kdri_reviewed_items(self):
+        meta = {"sources": {"kdri-2025": {"title": "섭취기준", "url": "https://example.org/k"}}}
+        rv = {"at": "2026-12-08", "scope": "s", "sources": ["kdri-2025"]}
+        B.validate_sources({"_meta": meta, "items": [{"id": "x", "review": rv, "dosage": {"limit": {"mg": 35, "label": "성인 상한섭취량 35mg"}}}]})
+        for item in ({"id": "x", "dosage": {"limit": {"mg": 35, "label": "l"}}}, {"id": "x", "review": rv, "dosage": {"limit": {"mg": 0, "label": "l"}}}, {"id": "x", "review": rv, "dosage": {"limit": {"mg": 35}}}):
+            with self.assertRaises(ValueError):
+                B.validate_sources({"_meta": meta, "items": [item]})
+
 
 class PairBasisTests(unittest.TestCase):
     def test_basis_must_be_known_value(self):
