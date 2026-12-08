@@ -32,6 +32,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, env, load_ingredients, log, now_iso, read_json, write_json  # noqa: E402
+from parse_standard import build_label_ids, product_amounts  # noqa: E402
 
 PathType = Path
 
@@ -44,10 +45,13 @@ WAIT_AFTER_TIMEOUT = 60        # 읽기 제한 초과 후 서버가 이전 요�
 WAIT_WHEN_BUSY = 40            # INFO-500(현재 접속 중인 인증키) 시 대기
 PAUSE_BETWEEN_CALLS = 1.0
 DEFAULT_MAX_ROWS = 15000       # 최신 신고분부터 거꾸로 수집할 기본 행 수
+# 원재료·섭취 방법·주의사항 저장 길이 — 원재료 뒤쪽이 잘리면 성분 매칭과 제형 분류가 빠지므로 넉넉히 둔다(2026-12-08, 이전 500·300·400)
+RAW_CHARS, INTAKE_CHARS, CAUTION_CHARS = 1500, 600, 1000
+AMOUNTS_MAX = 40               # 제품 한 건의 표시 함량 줄 수 상한
 PER_INGREDIENT_CAP = 400       # 제품 찾기 목록(products.json)의 성분별 최대 건수 (최신 신고순). 상세 조각·검색 색인에는 상한 없음
 CHANGELOG_KEEP = 200
 
-MATCHER_VERSION = 3            # 매칭 규칙이 바뀌면 올립니다 → 다음 수집에서 변경 이력을 새로 시작 (3: 짧은 영문 약어 단어 경계, 비타민C·E 첨가물 제외)
+MATCHER_VERSION = 4            # 매칭 규칙이 바뀌면 올립니다 → 다음 수집에서 변경 이력을 새로 시작 (3: 짧은 영문 약어 단어 경계, 비타민C·E 첨가물 제외)
 RAW_HEAD = 160                 # 원재료 목록 앞부분(주원료로 보는 범위) 글자 수
 
 # 원재료 목록에서 제거할 부형제·첨가물 (기능성 원료가 아닌데 성분명이 들어 있는 것들)
@@ -98,6 +102,14 @@ HERBAL_RULES: dict[str, tuple[list[str], list[str]]] = {
     "nattokinase": (["나토키나제", "낫토키나제", "나토배양물", "nattokinase"], []),
     "hovenia": (["헛개"], []),
     "lactoferrin": (["락토페린", "lactoferrin"], []),
+    "ashwagandha": (["아쉬아간다", "아슈와간다", "ashwagandha"], []),
+    "rhubarb-root": (["루바브"], []),
+    "apple-polyphenol": (["풋사과추출물", "풋사과 추출물", "애플페논", "applephenon"], []),
+    "cranberry": (["크랜베리추출물", "크랜베리 추출물", "크랜베리분말", "크랜베리 분말", "파크랜", "크랜맥스"], ["요로건강", "요로 건강"]),
+    "green-coffee-bean": (["그린커피빈"], []),
+    "gynostemma": (["돌외잎"], []),
+    "cissus": (["시서스"], []),
+    "spanish-licorice": (["스페인감초"], []),
     "red-ginseng": (["홍삼"], ["혈소판 응집억제"]),
     "glucosamine": (["글루코사민"], []),
     "msm": (["msm", "optimsm", "엠에스엠", "디메틸설폰", "식이유황", "메틸설포닐메탄"], []),   # 'msm' 은 단어 경계 검사 → OptiMSM·엠에스엠 표기는 따로
@@ -158,6 +170,8 @@ MULTIVITAMIN_MIN = 5           # 영양소 5종 이상이면 종합비타민·�
 B_SINGLE_IDS = {"vitamin-b1", "vitamin-b2", "niacin", "pantothenic-acid"}   # B군 복합제 규칙과 중복되므로 종합비타민 판정 수에서 제외
 # 비타민C·E 는 산화방지제(첨가물)로도 쓰여 원재료 뒷부분에 '비타민C', 'd-α-토코페롤'로 흔히 등장한다.
 # 기능성 문구에 이름이 없고 공유 문구(유해산소…)만 있을 때는 (고시형) 표기·주원료 범위·'혼합제제'(영양 프리믹스)일 때만 영양 성분으로 본다.
+# 원재료 목록만으로는 잡지 않는 성분 — 제품명이나 기능성 문구에 적혀 있어야 한다(다른 제품에 부원료로 조금 든 경우 제외)
+CLAIMED_ONLY = {"ashwagandha", "rhubarb-root", "apple-polyphenol", "cranberry", "green-coffee-bean", "gynostemma", "cissus", "spanish-licorice"}
 ADDITIVE_PRONE = {"vitamin-c", "vitamin-e"}
 _TAG_RE = r"[^,;()]{0,12}\((?:고시형|개별인정형|개별인정|고시)\)"
 _SHORT_ASCII_RE = re.compile(r"^[a-z0-9\-]{1,4}$")
@@ -209,7 +223,7 @@ def match_ingredients(row: dict, matchers) -> list[str]:
             found.append(iid)
     nutrient_count = sum(1 for i in found if i not in B_SINGLE_IDS)
     for iid, (kws, claims) in herb.items():
-        if any(kw_in(k, name) for k in kws) or any(kw_in(k, func) for k in kws) or any(kw_in(k, raw_head) for k in kws) or any(c in func for c in claims):
+        if any(kw_in(k, name) for k in kws) or any(kw_in(k, func) for k in kws) or (iid not in CLAIMED_ONLY and any(kw_in(k, raw_head) for k in kws)) or any(c in func for c in claims):
             found.append(iid)
     if nutrient_count >= MULTIVITAMIN_MIN:
         found.append("multivitamin")
@@ -279,15 +293,18 @@ def clip(v, n: int) -> str:
     return v if len(v) <= n else v[: n - 1].rstrip() + "…"
 
 
-def normalize(row: dict, ingredient_ids: list[str]) -> dict:
+def normalize(row: dict, ingredient_ids: list[str], label_ids: dict[str, str] | None = None) -> dict:
+    """API 행 → 저장 레코드. 기준규격(STDR_STND)은 원문을 저장하지 않고 parse_standard 가 읽은 표시 함량(amounts)만 남긴다.
+    --rebuild 는 원문이 없으므로 저장돼 있던 amounts(_AMOUNTS)를 그대로 옮긴다."""
     name = (row.get("PRDLST_NM") or "").strip()
+    amounts = product_amounts(row.get("STDR_STND") or "", row.get("NTK_MTHD") or "", label_ids) if row.get("STDR_STND") else (row.get("_AMOUNTS") or [])
 
     def ymd(v: str) -> str:
         v = (v or "").strip()
         return f"{v[:4]}-{v[4:6]}-{v[6:8]}" if re.fullmatch(r"\d{8}", v) else v
 
     reg = ymd(row.get("PRMS_DT"))
-    return {
+    rec = {
         "lastUpdated": ymd(row.get("LAST_UPDT_DTM")),
         "id": (row.get("PRDLST_REPORT_NO") or f"{row.get('LCNS_NO','')}-{name}").strip(),
         "name": name,
@@ -295,15 +312,18 @@ def normalize(row: dict, ingredient_ids: list[str]) -> dict:
         "reportNo": (row.get("PRDLST_REPORT_NO") or "").strip(),
         "registeredAt": reg,
         "function": clip(row.get("PRIMARY_FNCLTY"), 500),
-        "rawMaterials": clip(row.get("RAWMTRL_NM"), 500),
-        "intake": clip(row.get("NTK_MTHD"), 300),
-        "caution": clip(row.get("IFTKN_ATNT_MATR_CN"), 400),
+        "rawMaterials": clip(row.get("RAWMTRL_NM"), RAW_CHARS),
+        "intake": clip(row.get("NTK_MTHD"), INTAKE_CHARS),
+        "caution": clip(row.get("IFTKN_ATNT_MATR_CN"), CAUTION_CHARS),
         "shape": (row.get("PRDT_SHAP_CD_NM") or "").strip(),
         "shelfLife": (row.get("POG_DAYCNT") or "").strip(),
         "ingredients": ingredient_ids,
         "shopQuery": re.sub(r"\s+", " ", re.sub(r"[\[\]\(\)【】]", " ", name))[:40].strip(),
         "source": "mfds",
     }
+    if amounts:
+        rec["amounts"] = amounts[:AMOUNTS_MAX]
+    return rec
 
 
 NEW_WITHIN_DAYS = 90           # 이 기간 안에 신고된 제품만 '신규'로 기록 (성분별 상한 경계에서 끼어드는 옛 제품 제외)
@@ -367,7 +387,7 @@ def item_to_row(p: dict) -> dict:
         "PRDLST_NM": p.get("name", ""), "BSSH_NM": p.get("company", ""), "PRDLST_REPORT_NO": p.get("reportNo") or p.get("id", ""),
         "PRMS_DT": (p.get("registeredAt") or "").replace("-", ""), "LAST_UPDT_DTM": (p.get("lastUpdated") or "").replace("-", ""),
         "PRIMARY_FNCLTY": p.get("function", ""), "RAWMTRL_NM": p.get("rawMaterials", ""), "NTK_MTHD": p.get("intake", ""),
-        "IFTKN_ATNT_MATR_CN": p.get("caution", ""), "PRDT_SHAP_CD_NM": p.get("shape", ""), "POG_DAYCNT": p.get("shelfLife", ""),
+        "IFTKN_ATNT_MATR_CN": p.get("caution", ""), "PRDT_SHAP_CD_NM": p.get("shape", ""), "POG_DAYCNT": p.get("shelfLife", ""), "_AMOUNTS": p.get("amounts") or [],
     }
 
 
@@ -453,6 +473,7 @@ def main() -> int:
     service = env("FOODSAFETY_SERVICE", existing_meta.get("service") or "C003")
     ingredients = load_ingredients()
     matchers = build_matchers(ingredients)
+    label_ids = build_label_ids(ingredients)   # 기준규격의 성분 이름 → 성분 사전 id (정확히 같은 표기만)
 
     if args.rebuild:
         if was_sample or not full_prev:
@@ -477,7 +498,7 @@ def main() -> int:
         ids = match_ingredients(row, matchers)
         if not ids:
             continue
-        p = normalize(row, ids)
+        p = normalize(row, ids, label_ids)
         if not p["name"]:
             continue
         items[p["id"]] = p

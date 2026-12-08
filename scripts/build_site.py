@@ -321,6 +321,21 @@ def inject_pwa_tags() -> None:
     log.info("PWA 태그 주입: HTML %d개 갱신", changed)
 
 
+PAIR_BASIS = {"rule", "reviewed"}   # rule: 개별 자료 없이 일반 규칙으로 판정해 넣은 쌍, reviewed: 출처를 대조한 쌍. 없으면 기존 수동 작성분
+
+
+def validate_pair_basis(interactions: dict) -> None:
+    for p in interactions.get("pairs", []):
+        if "basis" in p and p["basis"] not in PAIR_BASIS:
+            raise ValueError(f"data/interactions.json {p.get('pair')}: basis 는 {sorted(PAIR_BASIS)} 중 하나")
+        known = (interactions.get("_meta") or {}).get("sources") or {}
+        if p.get("basis") == "reviewed" and not p.get("sources"):
+            raise ValueError(f"data/interactions.json {p.get('pair')}: basis reviewed 는 sources 가 필요합니다")
+        for sid in p.get("sources") or []:
+            if not str((known.get(sid) or {}).get("url", "")).startswith("https://"):
+                raise ValueError(f"data/interactions.json {p.get('pair')}: 모르는 출처 id {sid} (_meta.sources 에 title·https url)")
+
+
 def validate(ingredients: dict, interactions: dict) -> None:
     ids = {i["id"] for i in ingredients["items"]}
     required = ["id", "name", "en", "category", "summary", "benefits", "dosage", "timing", "cautions", "shopQuery", "tags"]
@@ -2835,6 +2850,7 @@ def main() -> int:
         raise SystemExit("data/ingredients.json 또는 interactions.json 을 읽을 수 없습니다.")
     validate(ingredients, interactions)
     validate_sources(ingredients)   # 출처 목록·항목별 원문 대조 기록
+    validate_pair_basis(interactions)
     data_date = ingredients["_meta"].get("updatedAt") or now_iso()[:10]
     core = {"categories": ingredients["_meta"]["categories"], "by_id": {i["id"]: i for i in ingredients["items"]},
             "pairs": interactions["pairs"], "types": interactions["_meta"]["types"], "updated_at": data_date, "ingredients_meta": ingredients["_meta"]}

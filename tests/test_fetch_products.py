@@ -39,5 +39,35 @@ class KeywordTests(unittest.TestCase):
             self.assertIn(iid, P.HERBAL_RULES)
 
 
+class AmountTests(unittest.TestCase):
+    ROW = {"PRDLST_NM": "영양칼슘비타민", "PRDLST_REPORT_NO": "200400150011", "NTK_MTHD": "1일 3회, 1회2캡슐(250mg/1캡슐) 식전 또는 식후에 물과 함께 섭취",
+           "STDR_STND": "1. 성상 : 녹색의 경질캅셀\n4. 칼슘 : 표시량(285.9mg/1500mg)의 80~150%\n2. 대장균군 : 음성",
+           "RAWMTRL_NM": "가" * 2000, "IFTKN_ATNT_MATR_CN": "나" * 2000}
+
+    def test_normalize_keeps_parsed_amounts_not_raw_standard(self):
+        rec = P.normalize(self.ROW, ["calcium"], {"칼슘": "calcium"})
+        self.assertEqual(rec["amounts"], [{"label": "칼슘", "amount": 285.9, "unit": "mg", "per": 1500.0, "perUnit": "mg", "daily": True, "id": "calcium"}])
+        self.assertNotIn("standard", rec)
+        self.assertEqual((len(rec["rawMaterials"]), len(rec["caution"])), (P.RAW_CHARS, P.CAUTION_CHARS))
+        self.assertNotIn("amounts", P.normalize({"PRDLST_NM": "x", "STDR_STND": "1. 대장균군 : 음성"}, []))
+
+    def test_rebuild_round_trip_carries_amounts(self):
+        rec = P.normalize(self.ROW, ["calcium"], {"칼슘": "calcium"})
+        again = P.normalize(P.item_to_row(rec), ["calcium"], {})
+        self.assertEqual(again["amounts"], rec["amounts"])
+
+
+class ClaimedOnlyTests(unittest.TestCase):
+    def test_individual_materials_need_name_or_function_text(self):
+        matchers = ({}, {k: P.HERBAL_RULES[k] for k in P.CLAIMED_ONLY})
+        ids = lambda r: set(P.match_ingredients(r, matchers))  # noqa: E731
+        self.assertNotIn("green-coffee-bean", ids(row("에너지 비타민", "비타민C, 그린커피빈추출물, 결정셀룰로스", "항산화 작용")))            # 부원료
+        self.assertIn("green-coffee-bean", ids(row("그린컷", "그린커피빈추출물", "그린커피빈추출물 : 체지방 감소에 도움을 줄 수 있음")))
+        self.assertIn("ashwagandha", ids(row("스트레스 오프 아쉬아간다")))
+        self.assertIn("cranberry", ids(row("요로엔", "", "요로의 유해균 흡착 억제로 요로건강에 도움을 줄 수 있음")))
+        self.assertNotIn("cranberry", ids(row("석류 크랜베리 젤리", "크랜베리농축액")))
+        self.assertNotIn("apple-polyphenol", ids(row("풋사과 농축분말 뷰티", "", "풋사과 농축분말 : 피부 보습에 도움을 줄 수 있음")))   # 다른 원료(APPLOZIN)
+
+
 if __name__ == "__main__":
     unittest.main()

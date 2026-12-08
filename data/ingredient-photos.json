@@ -447,6 +447,54 @@
       "subject": "a glass of milk, a small bowl of fine white powder with a scoop and three white capsules",
       "claim": "체지방 · 면역",
       "scope": "individual"
+    },
+    {
+      "id": "ashwagandha",
+      "subject": "dried ashwagandha roots on a small plate, a bowl of light brown powder and three beige capsules",
+      "claim": "스트레스 긴장 완화",
+      "scope": "individual"
+    },
+    {
+      "id": "rhubarb-root",
+      "subject": "sliced dried rhubarb roots on a small plate and three round beige tablets",
+      "claim": "갱년기 여성 건강",
+      "scope": "individual"
+    },
+    {
+      "id": "apple-polyphenol",
+      "subject": "small unripe green apples, one cut in half, and three light green capsules",
+      "claim": "체지방 감소",
+      "scope": "individual"
+    },
+    {
+      "id": "cranberry",
+      "subject": "a bowl of fresh red cranberries and three dark red capsules",
+      "claim": "요로 건강",
+      "scope": "individual"
+    },
+    {
+      "id": "green-coffee-bean",
+      "subject": "a pile of unroasted green coffee beans in a small bowl and three pale green capsules",
+      "claim": "체지방 감소",
+      "scope": "individual"
+    },
+    {
+      "id": "gynostemma",
+      "subject": "fresh five-leaf gynostemma vine leaves, a small bowl of dried leaves and three green capsules",
+      "claim": "긴장 완화 · 체지방",
+      "scope": "individual"
+    },
+    {
+      "id": "cissus",
+      "subject": "fresh green four-angled cissus stems on a small plate and three green capsules",
+      "claim": "체지방 감소",
+      "scope": "individual"
+    },
+    {
+      "id": "spanish-licorice",
+      "subject": "dried licorice root sticks tied in a small bundle and three brown capsules",
+      "claim": "위 건강",
+      "scope": "individual"
     }
   ]
 }

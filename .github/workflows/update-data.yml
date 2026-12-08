@@ -63,6 +63,13 @@ jobs:
           FOODSAFETY_MAX_ROWS: ${{ inputs.products_max_rows || vars.FOODSAFETY_MAX_ROWS }}
         run: python scripts/fetch_products.py
 
+      - name: Fetch recalls (MFDS 회수·판매중지)
+        timeout-minutes: 5
+        env:
+          CI: "true"
+          FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
+        run: python scripts/fetch_recalls.py
+
       - name: Fetch drugs (MFDS e약은요 · 허가정보)
         timeout-minutes: 25   # 스크립트 시간 예산(DRUG_TIME_BUDGET 기본 1200초) + 저장 여유
         env:

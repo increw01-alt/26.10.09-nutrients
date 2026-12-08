@@ -78,6 +78,18 @@
     return section("sec-pairing", picked.length ? "선택한 영양제와의 조합 · 함께 챙기면 좋은 영양제" : "이 약과 함께 챙기면 좋은 영양제", "sparkles", body);
   }
 
+  // e약은요 상호작용 본문에서 영양 성분 이름이 적힌 문장을 원문 그대로 인용한다(해석·요약 없음)
+  function mentionsHtml(core, p) {
+    if (!window.DrugMentions || !p.interaction) return "";
+    var list = window.DrugMentions.find(p.interaction, function (id) { return !!core.byId[id]; });
+    if (!list.length) return "";
+    return '<div id="drug-mentions" class="mt-4 rounded-xl border border-ink-100 bg-white p-4"><p class="text-sm font-bold text-ink-900">이 약의 상호작용 문장에 적힌 영양 성분</p><ul class="mt-2 space-y-3">' + list.map(function (m) {
+      var it = core.byId[m.id];
+      return '<li class="text-sm leading-relaxed text-ink-700"><a class="font-bold text-brand-700 hover:underline" href="' + D.ingredientUrl(it.id) + '">' + esc(it.name) + '</a>' +
+        m.sentences.map(function (s) { return '<blockquote class="mt-1 border-l-2 border-ink-200 pl-3 text-ink-600">' + esc(s) + '</blockquote>'; }).join("") + '</li>';
+    }).join("") + '</ul><p class="mt-3 text-xs text-ink-400">식약처 e약은요 문장을 그대로 옮긴 것입니다. 이름이 적힌 문장만 찾아 보여 주며, 여기에 없다고 해서 함께 먹어도 된다는 뜻은 아닙니다.</p></div>';
+  }
+
   function render(core, p, rules) {
     var S = window.SITE || {};
     var pairing = D.drugPairingFor(rules, p, core);
@@ -140,7 +152,7 @@
       section("sec-efficacy", "효능·효과", "heart-pulse", para(p.efficacy)) +
       section("sec-usage", "사용법", "clock", para(p.usage)) +
       section("sec-interaction", "상호작용 — 함께 먹으면 안 되는 약·음식", "triangle-alert",
-        '<div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">' + (p.interaction ? '<div class="whitespace-pre-line">' + esc(p.interaction) + '</div>' : '<p>식약처 e약은요에 등록된 상호작용 내용이 없습니다.</p>') + '</div>' +
+        '<div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">' + (p.interaction ? '<div class="whitespace-pre-line">' + esc(p.interaction) + '</div>' : '<p>식약처 e약은요에 등록된 상호작용 내용이 없습니다.</p>') + '</div>' + mentionsHtml(core, p) +
         '<p class="mt-3 text-xs text-ink-500">영양제·건강기능식품과의 상호작용은 여기에 모두 적혀 있지 않습니다. 복용 중인 제품을 약사·의사에게 알리고 확인하세요.</p>') +
       section("sec-caution", "주의사항", "octagon-alert",
         (p.warn ? '<div class="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm leading-relaxed text-rose-900"><p class="font-bold">경고</p><div class="mt-1 whitespace-pre-line">' + esc(p.warn) + '</div></div>' : "") + para(p.caution)) +
