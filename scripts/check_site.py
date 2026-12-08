@@ -45,15 +45,23 @@ def rel(p: Path) -> str:
 
 
 # ---------------------------------------------------------------- HTML
+NOINDEX_RE = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
+DESC_MAX = 160
+
+
 def check_html() -> None:
     files = html_files()
     titles: dict[str, list[str]] = {}
     noindex: set[str] = set()
+    long_desc: list[tuple[int, str]] = []
     for h in files:
         s = h.read_text(encoding="utf-8")
         name = rel(h)
-        if "noindex" in s:
+        if NOINDEX_RE.search(s):   # 본문·스크립트에 'noindex' 라는 낱말이 있다고 색인 제외로 보지 않는다
             noindex.add(name[:-5])
+        og = re.search(r'<meta property="og:image" content="([^"]*)"', s)
+        if og and not og.group(1).startswith("https://"):
+            fail(f"og:image 가 절대 주소가 아님: {name} → {og.group(1)[:60]} (공유 미리보기는 스크립트를 실행하지 않는다)")
         for m in re.finditer(r'(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"', s):
             u = m.group(1)
             if re.match(r"^(https?:|mailto:|tel:|data:|//)", u) or u.startswith("/"):
@@ -72,11 +80,16 @@ def check_html() -> None:
                 warn(f"meta description 없음: {name}")
             elif len(d.group(1)) < 50:
                 warn(f"meta description 50자 미만({len(d.group(1))}): {name}")
+            elif len(d.group(1)) > DESC_MAX:
+                long_desc.append((len(d.group(1)), name))
         for m in re.finditer(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', s, re.S):
             try:
                 json.loads(m.group(1))
             except Exception as e:  # noqa: BLE001
                 fail(f"JSON-LD 파싱 오류: {name} — {str(e)[:60]}")
+    if long_desc:   # 검색 결과에서 잘리는 길이 — 한 줄로 묶어 알린다
+        long_desc.sort(reverse=True)
+        warn(f"meta description {DESC_MAX}자 초과 {len(long_desc)}개 (가장 긴 것: " + ", ".join(f"{n} {c}자" for c, n in long_desc[:5]) + ")")
     for title, names in titles.items():
         if len(names) > 1 and title:
             fail(f"중복 제목: {title[:40]}… ← {', '.join(names)}")

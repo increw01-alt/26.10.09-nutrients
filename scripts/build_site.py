@@ -2759,18 +2759,21 @@ def build_charts(core: dict, cfg: dict) -> None:
     log.info("영양제 궁합표·복용 시간표 생성 (%s · %s)", CHART_PATH, TIMING_PATH)
 
 
-def build_sitemap(ingredients: list[dict], cfg: dict, data_date: str, guides: dict | None = None, functions: list[str] | None = None, compares: list[str] | None = None, drug_guides: list[str] | None = None, terms: list[str] | None = None) -> None:
+def build_sitemap(ingredients: list[dict], cfg: dict, data_date: str, guides: dict | None = None, functions: list[str] | None = None, compares: list[str] | None = None, drug_guides: list[str] | None = None, terms: list[str] | None = None, dates: dict | None = None) -> None:
+    """dates: 페이지 묶음별 lastmod(i·function·compare·drug-guide·term) — 그 묶음을 만드는 원본 데이터들의 _meta.updatedAt 최댓값.
+    없으면 성분 사전 기준일(data_date). 원본 데이터를 고치면 그 파일의 _meta.updatedAt 을 올려야 lastmod 가 따라온다."""
+    dates = dates or {}
     today = now_iso()[:10]
     dynamic = ("index.html", "news.html", "products.html")
     # 주소는 Cloudflare Pages 가 실제로 서비스하는 확장자 없는 형태(홈은 /) — .html 주소는 리다이렉트되어 색인에 불리하다
     urls = [(page_url(cfg, p), "daily" if p in dynamic else "monthly", "1.0" if p == "index.html" else "0.8", today if p in dynamic else data_date) for p in STATIC_PAGES]
-    urls += [(page_url(cfg, f"i/{it['id']}.html"), "monthly", "0.7", data_date) for it in ingredients]
+    urls += [(page_url(cfg, f"i/{it['id']}.html"), "monthly", "0.7", dates.get("i") or data_date) for it in ingredients]
     gdate = (guides or {}).get("_meta", {}).get("updatedAt") or data_date
     urls += [(page_url(cfg, f"guide/{g['slug']}.html"), "monthly", "0.8", gdate) for g in (guides or {}).get("items", [])]
-    urls += [(page_url(cfg, f"function/{fid}.html"), "monthly", "0.7", data_date) for fid in (functions or [])]
-    urls += [(page_url(cfg, f"compare/{s}.html"), "monthly", "0.7", data_date) for s in (compares or [])]
-    urls += [(page_url(cfg, f"drug-guide/{i}.html"), "monthly", "0.7", data_date) for i in (drug_guides or [])]
-    urls += [(page_url(cfg, f"term/{s}.html"), "monthly", "0.5", data_date) for s in (terms or [])]
+    urls += [(page_url(cfg, f"function/{fid}.html"), "monthly", "0.7", dates.get("function") or data_date) for fid in (functions or [])]
+    urls += [(page_url(cfg, f"compare/{s}.html"), "monthly", "0.7", dates.get("compare") or data_date) for s in (compares or [])]
+    urls += [(page_url(cfg, f"drug-guide/{i}.html"), "monthly", "0.7", dates.get("drug-guide") or data_date) for i in (drug_guides or [])]
+    urls += [(page_url(cfg, f"term/{s}.html"), "monthly", "0.5", dates.get("term") or data_date) for s in (terms or [])]
     body = "".join(f"  <url><loc>{esc(u)}</loc><lastmod>{d}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, c, p, d in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n", encoding="utf-8")
     log.info("sitemap.xml: %d URL", len(urls))
@@ -2837,7 +2840,11 @@ def main() -> int:
     compare_slugs = write_compares(core, cfg, guides)
     drug_guide_ids = write_drug_guides(core, cfg, guides)
     term_slugs = write_glossary(core, cfg, guides)
-    build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs)
+    def src(*names):   # 원본 데이터 파일들의 _meta.updatedAt 가운데 가장 최신 (없으면 성분 사전 기준일)
+        return data_stamp(ingredients, *[read_json(DATA_DIR / f"{n}.json", {}) for n in names], default=data_date)
+    sitemap_dates = {"i": src("interactions", "drug-pairings"), "function": src("functions"), "compare": src("compares", "form-compares", "interactions"),
+                     "drug-guide": src("drug-guides", "drug-pairings"), "term": data_stamp(read_json(DATA_DIR / "glossary.json", {}), default=data_date)}
+    build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
     inject_pwa_tags()
     build_product_names()

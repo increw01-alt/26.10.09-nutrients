@@ -808,6 +808,17 @@ def write_outputs(data_dir: Path, items: list[dict], meta: dict, valid_ids: list
     log.info("저장: 검색 색인 %s건 · 상세 조각 %d개 파일 (영양 성분 연결 %s건)", f"{len(items):,}", DETAIL_SHARDS, f"{sum(1 for it in items if it['ingredients']):,}")
 
 
+SHRINK_FLOOR = 0.8   # e약은요 수집 건수가 기존의 이 비율 밑이면 중간에 빈 페이지가 온 것으로 보고 덮어쓰지 않는다
+
+
+def partial_collection(collected: int, previous: int, max_rows: int = 0) -> bool:
+    """수집이 중간에 끊긴 것으로 보이는가 — fetch_easy 는 빈 페이지를 끝으로 여기므로 일시적 빈 응답이면 앞쪽만 남는다.
+    기존 데이터가 없거나(첫 수집) 행 수 제한(DRUG_MAX_ROWS)·DRUG_ALLOW_SHRINK 를 준 실행은 검사하지 않는다."""
+    if not previous or max_rows or env("DRUG_ALLOW_SHRINK"):
+        return False
+    return collected < previous * SHRINK_FLOOR
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true", help="API 호출 없이 기존 파일 유지")
@@ -848,6 +859,11 @@ def main() -> int:
         rows, total = fetch_easy(client, easy_service, int(env("DRUG_MAX_ROWS", "0") or 0))
         if not rows:
             log.warning("수집된 행이 없어 기존 데이터를 유지합니다.")
+            return 0
+        prev_easy = sum(1 for p in full_prev.values() if p.get("source") != "mfds-permit")
+        if partial_collection(len(rows), prev_easy, int(env("DRUG_MAX_ROWS", "0") or 0)):
+            log.warning("e약은요 수집 %s건이 기존 %s건의 %d%% 미만입니다(중간 빈 응답 의심). 기존 데이터를 유지합니다. 의도한 감소라면 DRUG_ALLOW_SHRINK=1.",
+                        f"{len(rows):,}", f"{prev_easy:,}", int(SHRINK_FLOOR * 100))
             return 0
         ids = [str(r.get("itemSeq") or "").strip() for r in rows]
         try:
