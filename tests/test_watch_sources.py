@@ -58,6 +58,7 @@ class WatchSourcesTests(unittest.TestCase):
         self.assertEqual(W.pubmed_term({"id": "folate", "en": "Folate"}, {"folate": "folate[Title]"}), "folate[Title]")
         self.assertEqual(W.pubmed_term({"id": "x"}), "")
         self.assertEqual(W.pubmed_query('"Zinc"[Title]', ["meta-analysis", "systematic review"]), '("Zinc"[Title]) AND (meta-analysis[pt] OR systematic review[pt])')
+        self.assertTrue(W.pubmed_query("zinc[Title]", ["meta-analysis"], self.cfg["pubmed"]["filter"]).endswith(" AND (" + self.cfg["pubmed"]["filter"] + ")"))
 
     def test_report_lists_candidates_and_failures(self):
         boards = [{"label": "식약처 제·개정 고시", "url": "https://example.test/list", "rows": [{"id": "1", "title": "건강기능식품 고시", "date": "2026-12-03", "link": "https://example.test/view?seq=1"}]},

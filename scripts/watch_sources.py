@@ -81,8 +81,9 @@ def pubmed_term(ingredient: dict, overrides: dict | None = None) -> str:
     return f'"{name}"[Title]' if name else ""
 
 
-def pubmed_query(term: str, types: list[str]) -> str:
-    return f"({term}) AND ({' OR '.join(t + '[pt]' for t in types)})"
+def pubmed_query(term: str, types: list[str], extra: str = "") -> str:
+    """extra: 설정의 pubmed.filter — 사람 대상 섭취 연구로 좁히는 조건(식물 생리·재료공학 논문이 섞이지 않도록)."""
+    return f"({term}) AND ({' OR '.join(t + '[pt]' for t in types)})" + (f" AND ({extra})" if extra else "")
 
 
 def render_report(today: date, days: int, boards: list[dict], pubmed: list[dict], errors: list[str]) -> str:
@@ -149,7 +150,7 @@ def watch_pubmed(session, cfg: dict, ingredients: list[dict], days: int, errors:
             continue
         try:
             time.sleep(PUBMED_PAUSE)
-            res = json.loads(fetch_text(session, f"{EUTILS}/esearch.fcgi", params={"db": "pubmed", "retmode": "json", "retmax": per, "reldate": days, "datetype": "edat", "sort": "date", "tool": NCBI_TOOL, "term": pubmed_query(term, types)}))
+            res = json.loads(fetch_text(session, f"{EUTILS}/esearch.fcgi", params={"db": "pubmed", "retmode": "json", "retmax": per, "reldate": days, "datetype": "edat", "sort": "date", "tool": NCBI_TOOL, "term": pubmed_query(term, types, pc.get("filter") or "")}))
             ids = res.get("esearchresult", {}).get("idlist", [])
             if not ids:
                 continue

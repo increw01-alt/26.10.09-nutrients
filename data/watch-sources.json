@@ -1,7 +1,7 @@
 {
   "_meta": {
     "updatedAt": "2026-12-08",
-    "description": "공식 자료 변경 감시 설정 (scripts/watch_sources.py). boards: 목록 주소·글 링크 정규식(글 번호, 제목)·글 주소 틀·제목 키워드(없으면 공통 keywords, 빈 배열이면 모든 글). pubmed: 성분별 검색어 덮어쓰기(terms)·제외(skip)·성분당 최대 건수(max)."
+    "description": "공식 자료 변경 감시 설정 (scripts/watch_sources.py). boards: 목록 주소·글 링크 정규식(글 번호, 제목)·글 주소 틀·제목 키워드(없으면 공통 keywords, 빈 배열이면 모든 글). pubmed: 성분별 검색어 덮어쓰기(terms)·제외(skip)·성분당 최대 건수(max)·사람 대상 섭취 연구로 좁히는 조건(filter)."
   },
   "keywords": [
     "건강기능식품",
@@ -44,6 +44,7 @@
     }
   ],
   "pubmed": {
+    "filter": "humans[mh] OR supplement*[tiab] OR supplementation[tiab] OR dietary[tiab] OR patients[tiab] OR adults[tiab] OR randomized[tiab]",
     "types": [
       "meta-analysis",
       "systematic review"

@@ -45,6 +45,52 @@ class ReviewCandidateTests(unittest.TestCase):
         items = R.baseline_items("HEAD")
         self.assertTrue(items and all("id" in m for m in items))
 
+    def test_drug_diff_flags_text_and_permit_changes(self):
+        old = [{"id": "1", "name": "가정", "company": "A", "interaction": "와파린과 함께 주의", "caution": "c", "warn": "", "ingredients": ["vitamin-k"]},
+               {"id": "2", "name": "나정", "company": "B", "interaction": "", "caution": "c", "warn": ""},
+               {"id": "3", "name": "다정", "company": "C", "interaction": "", "caution": "", "warn": ""}]
+        new = [{"id": "1", "name": "가정", "company": "A", "interaction": "와파린, 철분제와 함께 주의", "caution": "c", "warn": "", "ingredients": ["vitamin-k"]},
+               {"id": "2", "name": "나정", "company": "B", "interaction": "", "caution": " c ", "warn": "", "cancel": "유효기간만료"},
+               {"id": "4", "name": "라정", "company": "D", "interaction": "", "caution": "", "warn": ""}]
+        d = R.diff_drugs(old, new)
+        self.assertEqual([(c["drug"]["id"], [f[0] for f in c["fields"]]) for c in d["changed"]], [("1", ["interaction"])])   # 공백 차이는 무시
+        self.assertEqual([x["id"] for x in d["cancelled"]], ["2"])
+        self.assertEqual((d["added"], d["removed"]), (["4"], ["3"]))
+        md = R.render_drugs(d)
+        self.assertIn("문구 변경 1건 · 허가 상태 변경 1건 · 새 품목 1건 · 빠진 품목 1건", md)
+        self.assertIn("상호작용 현재: 와파린, 철분제와 함께 주의", md)
+        self.assertIn("연결 성분 vitamin-k", md)
+        self.assertIn("유효기간만료", md)
+        self.assertIn("'변경 없음'이 아닙니다", R.render_drugs(None, "git 실패"))
+        self.assertIn("문구·허가 상태 변경 없음", R.render_drugs(R.diff_drugs(old, old)))
+
+    def test_snip_pair_shows_where_long_texts_start_to_differ(self):
+        head = "가" * 400
+        b, a = R.snip_pair(head + " 철분제와 함께 주의", head + " 칼슘제와 함께 주의")
+        self.assertNotEqual(b, a)
+        self.assertIn("철분제", b)
+        self.assertIn("칼슘제", a)
+        self.assertTrue(b.startswith("…"))
+        self.assertEqual(R.snip_pair("", "새 문구"), ("(빈 값)", "새 문구"))
+        self.assertEqual(R.snip_pair("같은 앞 뒤가 더 있음", "같은 앞")[1], "같은 앞")
+
+    def test_recall_diff_lists_only_new_and_puts_matched_first(self):
+        old = [{"seq": "10", "name": "기존"}]
+        new = [{"seq": "10", "name": "기존"}, {"seq": "11", "name": "새 회수", "company": "가", "reason": "기준 부적합", "postedAt": "2026-12-08"},
+               {"seq": "", "reportNo": "2020001", "name": "맞는 제품", "made": "", "expiry": "2027-01-01", "company": "나", "reason": "표시 위반", "postedAt": "2026-12-07", "productId": "2020001"}]
+        got = R.diff_recalls(old, new)
+        self.assertEqual([r["name"] for r in got], ["새 회수", "맞는 제품"])
+        md = R.render_recalls(got)
+        self.assertIn("2건 (우리 제품 목록과 신고번호가 맞는 것 1건)", md)
+        self.assertLess(md.index("맞는 제품"), md.index("새 회수 (가)"))
+        self.assertIn("새로 올라온 회수 건 없음", R.render_recalls([]))
+        self.assertIn("'새 회수 없음'이 아닙니다", R.render_recalls(None, "미수집"))
+
+    def test_changed_files_and_drug_diff_run_against_git(self):
+        self.assertIsInstance(R.changed_files("HEAD", "data/drugs/detail"), list)
+        d = R.drugs_diff_from_git("HEAD")
+        self.assertEqual(set(d), {"changed", "cancelled", "added", "removed"})
+
 
 class CollectHistoryTests(unittest.TestCase):
     def test_snapshot_reads_meta_of_existing_sources(self):
