@@ -1,31 +1,33 @@
 {
-  "builtAt": "2026-12-08T15:08:47+09:00",
-  "ingredients": 87,
-  "pairs": 735,
-  "guides": 90,
+  "builtAt": "2026-12-08T22:38:25+09:00",
+  "ingredients": 95,
+  "pairs": 739,
+  "guides": 94,
   "products": {
     "source": "mfds",
-    "updatedAt": "2026-12-08T15:05:55+09:00",
-    "total": 9281
+    "updatedAt": "2026-12-08T22:35:25+09:00",
+    "total": 9391
   },
   "news": {
     "source": "live",
-    "updatedAt": "2026-12-08T15:04:24+09:00",
+    "updatedAt": "2026-12-08T22:33:34+09:00",
     "total": 60
   },
   "drugs": {
     "source": "mfds-drug",
-    "updatedAt": "2026-12-08T15:08:20+09:00",
+    "updatedAt": "2026-12-08T22:37:58+09:00",
     "total": 6841,
     "withNutrients": 1436
   },
   "materials": {
     "source": "mfds",
-    "updatedAt": "2026-12-08T15:04:30+09:00",
+    "updatedAt": "2026-12-08T22:33:40+09:00",
     "total": 796,
-    "matched": 391,
+    "matched": 416,
     "ingredients": [
+      "apple-polyphenol",
       "arginine",
+      "ashwagandha",
       "astaxanthin",
       "banaba",
       "bilberry",
@@ -33,10 +35,12 @@
       "boswellia",
       "chitosan",
       "chondroitin",
+      "cissus",
       "cla",
       "coleus-forskohlii",
       "collagen",
       "coq10",
+      "cranberry",
       "creatine",
       "curcumin",
       "cynanchum",
@@ -49,8 +53,10 @@
       "ginseng",
       "gla",
       "glucosamine",
+      "green-coffee-bean",
       "green-lipped-mussel",
       "green-tea-extract",
+      "gynostemma",
       "hovenia",
       "ht042",
       "hyaluronic-acid",
@@ -75,9 +81,11 @@
       "red-ginseng",
       "red-yeast-rice",
       "rhodiola",
+      "rhubarb-root",
       "saw-palmetto",
       "sophora",
       "soy-isoflavone",
+      "spanish-licorice",
       "spirulina",
       "theanine"
     ]

@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-08T15:04:24+09:00",
+    "updatedAt": "2026-12-08T22:33:34+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,50 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "a9a02d5c482c92d3",
+      "title": "2035년 자동 정제 계수 장비 시장 전망: 시리얼라이제이션과 건강기능식품이 성장 견인 - 뉴스 및 통계",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOTlZqeWFQeVlMVjE4endTdVhhYjhURDVJbFZzTXpvRjRFYktDMVhFYWhlU2F3SXZxYklTOTZSLWZUbGRhb0x2U3E0YUNSZ05LcXlUSjV1d01GLW5GUkJSRUJhbC1CbEZ5QlBtUWZNNGVybnZES2xZVUN4WnBtSnR6aWdVNlYwT014aS01SzNncm03aU84RHdfQUY4QTUzdldKZjVJZGNjR2J1aW5TNUVlZ0E5RGVwYzVBc3k4VU1ZTllUcGhRd25HRFNNdWRmMkVhV0xGeDBXOTEtNGhXT18yQ0dZUjg?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-12-08T21:01:14+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "b68390d64af8ad73",
+      "title": "휴온스엔, 가톨릭대 의대와 관절 건강 기능성 소재 MOU·기술이전 계약",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1zRnFjTk5RVHJlQ2ZzZ28wdHJFd1c3WjZWbUJPM25MNTBnenNqX0ttRTYycG9UdG40ZXpuWVlmbHlMZVpUWV9oc2hFOVdjb1hxYzUzQW9RSGUzbmNoUWRZVEhuR1NocXAxMGQ1Sg?oc=5",
+      "source": "팜뉴스",
+      "publishedAt": "2026-12-08T16:49:35+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "52500d87a2e07417",
+      "title": "휴온스엔, 가톨릭대 의대와 관절 건강 소재 기술이전 계약 체결",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBZNjBCbkZCRWZ2OHk2ZUVMYWRyQ254UjVJZ29ZT0hFc3BDeTlMX0tjMTg5TFFUMGlLbExqWDBaazlpODBvTGdONEVTdnoxQ1BZRzAtTHp4cFBfcnJEWl9wVG9BYWgtdXEyWFN2QUYwd2U?oc=5",
+      "source": "오피니언뉴스",
+      "publishedAt": "2026-12-08T15:49:40+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "7cf3e642c54b108e",
+      "title": "휴온스엔, 가톨릭대 의대와 관절 건강 소재 기술이전 계약",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1LMEQ1dXkzalNQQjlLZWpxN3Vvc0ItZ3RsVFhxbEl4c2owdGtwUmQ2WURHRXdUOUhFNEt3dktlWlJmRUhoT2tLUlEzRVhKR3U0cXU3Ng?oc=5",
+      "source": "이투데이",
+      "publishedAt": "2026-12-08T15:19:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "c9a50c3384a571a4",
       "title": "관절건강 기능성 소재, 휴온스엔-가톨릭대 함께 개발",
@@ -148,6 +192,17 @@
     },
     {
       "id": "a54b312f2d2a6594",
+      "title": "버려지던 방풍나물의 재발견…건기식·가공식품 소재로 연중 소득작물 육성",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54ZkZsUEZRX2xyUjJHNVpQS053QnM5Rk1SVEFYd2ZKbmJ0SzVBSGFLYk5ud3lZV1Vlb29XX1JESktJN0d4aDc0dC05cFo5bDN1dGN1eFZLSmZKOEZqekdDUjNITTY4aVpOa1NZZg?oc=5",
+      "source": "푸드아이콘",
+      "publishedAt": "2026-12-08T11:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "a54b312f2d2a6594",
       "title": "버려지던 ‘억센 식방풍’, 건강·가공 식품으로 농가 소득 높인다",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54ZkZsUEZRX2xyUjJHNVpQS053QnM5Rk1SVEFYd2ZKbmJ0SzVBSGFLYk5ud3lZV1Vlb29XX1JESktJN0d4aDc0dC05cFo5bDN1dGN1eFZLSmZKOEZqekdDUjNITTY4aVpOa1NZZg?oc=5",
       "source": "푸드아이콘",
@@ -174,17 +229,6 @@
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1aN3dINnRDRjFjU1NkU0M4TVZBUlJnc1ZURXhBLUtoX3VlTUgyTG1Ob1dfdW5RY3ctcldyU3F0S1E4WW9VdnNqNjBfX3lTUjUwVnZoNll0UV9HWEhkRXZVZEVPN2JnUmhvTFZOeHBxZTDSAXRBVV95cUxQTDU2ZUhab0tpck1CTkNOc1p6a3lOMWc5cXB6VTJFS1V0VzU3bU5kaDQzVks2VXFwaG5iNG1JSkZlSThMVnhKLXQycnBzRDh6NEZQa0c0QXhfZ2Ytb19Wak43R2ZSLVM1dDZtb3VjQlV2NmhNLQ?oc=5",
       "source": "우먼타임스",
       "publishedAt": "2026-12-08T10:25:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "fb9da9c2c28bee3e",
-      "title": "휴온스엔, 가톨릭대 의대와 관절 건강 소재 기술이전 계약 체결",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBZVUdEUER5R3ppXzM0R0lrbERUNHFoT3NIem5wLWIxOHJFNVFOWEdiV2hXSERhN0dMaUdTcnVjdzFVZC05TlFxTFhpdENRVnhvd2s0RGpVTGpEYUtIbDhDWTlWV2RUT2w4SkxoX0FDbmV3cFVQSmlKZFR3?oc=5",
-      "source": "약업신문",
-      "publishedAt": "2026-12-08T10:09:00+09:00",
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
@@ -306,6 +350,17 @@
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01cFkwcndNWEhJM040RTgzNEJqTTBTSHR4YWJ0ZVhZS2drVmpKTi1ubEZWekhUS0dlM3NNYnpsZDZGS3dlZndNdFhUaUFxU3lpM1ZOSXlSbUxqWk5QWUZlNXZ2YXJwWHpjSjVlZw?oc=5",
       "source": "나눔경제뉴스",
       "publishedAt": "2026-12-07T16:24:39+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "6aab8439fa248b82",
+      "title": "대마 없는 CBD, 반려견 기관지 케어…유어벳, 홉 유래 영양제 출시",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5CZ0JTRlUycWtxQmZlTkF5LXpyNUNSX0xEUFZOU21yODVCQUhXMkpJWVA2V3ZXSGJzbHpNcnk5a0xqbE8wYktoS3ZUYUJjT2VKN1o4TF9zR2dKcU96cDl4SkowVGo?oc=5",
+      "source": "뉴스1",
+      "publishedAt": "2026-12-07T15:16:21+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
@@ -488,9 +543,9 @@
       "provider": "google"
     },
     {
-      "id": "506688f1500d3a9f",
+      "id": "0549f8c13f645eee",
       "title": "종합비타민에 루테인 같이 드시나요?…간 손상 부르는 영양제 성분 4가지",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5udEdVdFIzcFZ3N0NTX1MxOGQ0c0xJSG1vSVczWWNXZFpNUkZULV94Y1NHZkptcUJyYWNOdnBiOFRvZTBxYkVhZng2ZnZnV01H0gFUQVVfeXFMT2dPN3owTHpqRVlITDFJSkhJYVptWDZtY21ick1ua3ZnZkJmOW94YW1wVm0yRFBJRVo0YUZIRnBSb2Utc245TDBqVHVqbVpyZUE0Tk9C?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wRUJNREFqdEdHengzVUNhSXpqSHN6UEtrNW82eUJ6eHdpNE13ZXM0WXByTnNIUTMtbnhqZ1RkQVRzLUY0RGRFMTJ5MEo1eTJKQlBRbElYYjfSAVRBVV95cUxPZ083ejBMempFWUhMMUlKSElhWm1YNm1jbWJyTW5rdmdmQmY5b3hhbXBWbTJEUElFWjRhRkhGcFJvZS1zbjlMMGpUdWptWnJlQTROT0I?oc=5",
       "source": "세계일보",
       "publishedAt": "2026-12-07T05:00:00+09:00",
       "summary": "",
@@ -617,61 +672,6 @@
       "summary": "",
       "category": "research",
       "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "9c38192b4c03dbe4",
-      "title": "[안전 실태조사 결과] 항노화 표방 NMN 식품, 실제 효능 근거 없고 함량도 미달",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBQUm8yLTB2bmE4R05YNmtaR1BvLVBOaHN3MWNOOWlBRnFMek15QjhtMElxaENxQjlVa1pkX1R5VmtCTk4tcEN1RmtzRWpQclNBQnFfVkZ0d0c2RFVjWlk1TEl4RGdYWlFCQUZpMjFNcmw?oc=5",
-      "source": "경찰뉴스24",
-      "publishedAt": "2026-12-05T23:18:09+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "170710509eda1793",
-      "title": "키린즈 키성장 영양제, 40정, 1개",
-      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE5jWTFSVi1JRkFjclNYbmJrUWN6amJYUTNsYnJqSnpia2I4UkpuY3pHLVNtb3dEZzNJTGRELUF5MFQ?oc=5",
-      "source": "toss.im",
-      "publishedAt": "2026-12-05T22:29:13+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "93dc68a336f9fc90",
-      "title": "“혈행개선!” 약인 척하는 ‘알부민’…“달걀흰자서 추출한 일반식품일 뿐”",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5FNGlVNkdNbndMOEZzWlBNWkljR1ZKZXpVZFE2QXRzanlSNTE4anh1bE1PaTFIamdyUE12bGxOWDI0a3lhOXhuR0c0ZldlaVp0ckhtRU9BMUV5Um1wblp0OVpNWHVfdw?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-05T22:09:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dcc4374ba5c9570c",
-      "title": "라피끄·충북대, 비타민C 안정화 연구 국제학술지 게재",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPME1jckNfVkpieVZwVGM0Z2F4U0wxdDFtaV9HX0ZOVTZYWlkyWTZFdGNIQjk1UFpZXzM4dldIR3RVVU1OZzd5ZXl4X0hBZmxBcS1lQ0xtMHBsOXJlc1FWc21DQlZnSzh2ZnNNMWtvLU5EZ0pYRGlUZC0wdVVfZUxzZmRfVmM2VjU5MUpQSy15VjdKS2FKQ1l2R3BQWVZudEE?oc=5",
-      "source": "약업닷컴",
-      "publishedAt": "2026-12-05T17:29:23+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "b4a3430338890764",
-      "title": "K건기식 열풍에도…정관장, 홍삼 부진에 성장 ‘주춤’",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE14akpnbFRBcDFBOFc1Z2FPc1YtblUzbkh3ZEVDTjF2Z2tuLXJYUDIydVpwT1RoTFl6ajFIMjRBSjlxWnhLdFNmN0VPc3lMNVRwbUHSAVNBVV95cUxNY044Wmw5LTJDbml6WlFlNE16YUZLQVh4UmFkOVVRei1PMWhLcFBSaFpyYVdwN2hqTGlHYzNtck9fVndvYlRIV1NSdTJadUlmcWkwVQ?oc=5",
-      "source": "서울경제",
-      "publishedAt": "2026-12-05T12:00:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
       "provider": "google"
     }
   ]
