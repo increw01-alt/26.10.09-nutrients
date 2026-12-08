@@ -96,7 +96,8 @@
       { href: "compatibility-chart.html", label: "영양제 궁합표" },
       { href: "timing-chart.html", label: "영양제 복용 시간표" },
       { href: "help.html", label: "앱 사용 설명" },
-      { href: "materials.html", label: "기능성 원료 인정현황" }
+      { href: "materials.html", label: "기능성 원료 인정현황" },
+      { href: "updates.html", label: "업데이트 기록" }
     ];
     // 먼저 보이는 6개: 성분 사전·영양제 궁합·내 영양제·영양제 추천 가이드·제품 찾기·나에게 맞는 영양제 찾기 (뉴스·소개는 뒤로)
     var main = top.slice(0, 5).concat([rest[0]]), tail = top.slice(5).concat(rest.slice(1));

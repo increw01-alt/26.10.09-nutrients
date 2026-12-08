@@ -316,18 +316,34 @@
     });
     if (!prods.length) return "";
     var t = window.Intake.total(prods);
+    var age = (state.profile && state.profile.age) || [], minor = age.indexOf("kids") >= 0 || age.indexOf("teens") >= 0;   // 상한 값은 성인 기준이라 어린이·10대에는 비교하지 않는다
     if (!t.rows.length) return "";
     var rows = t.rows.filter(function (r) { return !!byId(r.id); }).map(function (r) {
       var it = byId(r.id), ref = it.dosage || {};
       return '<div class="my-row"><div class="my-row-main"><b><a href="' + D.ingredientUrl(it.id) + '">' + esc(it.name) + '</a> · ' + esc(window.Intake.format(r.total, r.unit)) + '</b>' +
         '<small>' + esc(r.parts.map(function (p) { return p.product + " " + window.Intake.format(p.amount, p.unit); }).join(" + ")) + '</small>' +
         (r.missing.length ? '<small>함량을 확인하지 못한 제품: ' + esc(r.missing.join(", ")) + ' — 합계가 실제보다 적을 수 있어요</small>' : "") +
-        (ref.daily ? '<small>사전의 하루 기준: ' + esc(ref.daily) + '</small>' : "") + (ref.upper ? '<small>상한·최대 기준: ' + esc(ref.upper) + '</small>' : "") + '</div></div>';
+        (ref.daily ? '<small>사전의 하루 기준: ' + esc(ref.daily) + '</small>' : "") + (ref.upper ? '<small>상한·최대 기준: ' + esc(ref.upper) + '</small>' : "") +
+        (!minor && window.Intake.compare(r, ref.limit) === "over" ? '<small><strong>제품 표시 함량만 더해도 ' + esc(ref.limit.label) + '을 넘어요.</strong> 함께 먹는 양을 약사·의사와 상의해 보세요.</small>' : "") + '</div></div>';
     }).join("");
     if (!rows) return "";
     return '<section class="my-section" id="my-intake"><h2><i data-lucide="scale"></i>제품 표시 함량 합계 <span class="my-count">' + t.rows.length + '가지</span></h2>' +
-      '<p class="my-sub">저장한 제품의 식약처 신고 표시 함량 가운데 하루 섭취량 기준으로 확인된 것만 더했어요. 식사로 먹는 양과 낱개로 저장한 성분은 들어 있지 않고, 기준은 나이·성별에 따라 달라요. 부족하거나 많다고 판정하는 것이 아니니, 상한에 가깝거나 넘어 보이면 약사·의사와 이야기해 보세요.</p>' + rows +
+      '<p class="my-sub">저장한 제품의 식약처 신고 표시 함량 가운데 하루 섭취량 기준으로 확인된 것만 더했어요. 식사로 먹는 양과 낱개로 저장한 성분은 들어 있지 않고, 기준은 나이·성별에 따라 달라요. 부족한지는 판정하지 않고, 합계가 성인 상한섭취량을 넘을 때만 알려 드려요.</p>' + rows +
       (t.unknown.length ? '<p class="my-sub">표시 함량을 읽지 못한 제품: ' + esc(t.unknown.join(", ")) + ' — 제품 라벨을 확인해 주세요.</p>' : "") + "</section>";
+  }
+
+  /* ---- 대상별 확인 항목: 내 정보(셀프체크 답)에 해당하는 주의 문장을 저장한 성분의 사전 문장에서 그대로 고른다 ---- */
+  function sectionChecks() {
+    if (!window.Checks || !state.profile) return "";
+    var found = window.Checks.find(state.profile, S.ingredientIds(state), core.byId);
+    if (!found.length) return "";
+    return '<section class="my-section" id="my-checks"><h2><i data-lucide="shield-check"></i>내 정보에 해당하는 확인 항목</h2>' +
+      '<p class="my-sub">저장해 둔 내 정보에 해당하는 주의 문장을 성분 사전에서 그대로 옮겼어요. 여기에 없는 성분이 괜찮다는 뜻은 아니니, 먹기 전에 약사·의사와 한 번 확인해 보세요.</p>' +
+      found.map(function (g) {
+        return '<div class="my-lt"><b>' + esc(g.label) + '</b>' + g.items.map(function (x) {
+          return '<p><a href="' + D.ingredientUrl(x.id) + '"><strong>' + esc(x.name) + '</strong></a> — ' + x.lines.map(esc).join(" / ") + '</p>';
+        }).join("") + '</div>';
+      }).join("") + '</section>';
   }
 
   /* 내 정보 · 맞춤 추천 링크 (내 정보 입력·추천은 recommend.html) */
@@ -444,7 +460,7 @@
     }
     var keep = focusKey(document.activeElement);
     app.innerHTML = (ui.notice ? '<div class="my-notice" role="status">' + esc(ui.notice) + "</div>" : "") +
-      sectionImport() + sectionRecall() + sectionAskLog() + sectionList(sched) + sectionIntake() + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
+      sectionImport() + sectionRecall() + sectionAskLog() + sectionList(sched) + sectionIntake() + sectionChecks() + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
     ui.renderedDay = tk;
     loadProductInfo();   // 제품 목록이 바뀌었으면 표시 함량·회수 목록을 받아 다시 그린다
     D.icons(app);
