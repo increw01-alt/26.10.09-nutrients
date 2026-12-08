@@ -103,7 +103,7 @@
           '<dl class="kv-table mt-5 rounded-2xl border border-ink-100 bg-white px-5 py-1 shadow-card">' +
             '<dt>주요 기능성</dt><dd>' + esc((it.mfdsFunction || "고시형 기능성 원료 아님").split(" · ").slice(0, 2).join(" · ")) + '</dd>' +
             '<dt>하루 권장</dt><dd>' + esc(it.dosage.daily) + '</dd>' +
-            '<dt>상한 섭취량</dt><dd>' + esc(it.dosage.upper) + '</dd>' +
+            '<dt>상한·최대 기준</dt><dd>' + esc(it.dosage.upper) + '</dd>' +
             '<dt>섭취 시간</dt><dd>' + esc(it.timing.label) + (it.timing.note ? '<span class="block text-xs text-ink-500">' + esc(it.timing.note) + '</span>' : "") + '</dd>' +
             '<dt>용해성</dt><dd>' + (it.fatSoluble ? "지용성 — 지방이 포함된 식사와 함께" : "수용성") + '</dd>' +
             (it.whoFor && it.whoFor.length ? '<dt>이런 분께</dt><dd>' + esc(it.whoFor.slice(0, 2).join(" · ")) + '</dd>' : "") +
@@ -134,7 +134,7 @@
       '<section id="ingredient-materials" class="scroll-mt-36 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><div class="skeleton h-16"></div></section>' +
       section("이런 효과를 기대할 수 있어요", "sparkles", list(it.benefits, "list-check")) +
       section("권장 섭취량과 복용법", "flask-conical",
-        '<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">' + esc(it.dosage.daily) + '</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한 섭취량</dt><dd class="mt-1 font-bold text-ink-900">' + esc(it.dosage.upper) + '</dd></div></dl>' +
+        '<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">' + esc(it.dosage.daily) + '</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">' + esc(it.dosage.upper) + '</dd></div></dl>' +
         (it.dosage.note ? '<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>' + tlink(it.dosage.note, st) + '</p>' : "") +
         '<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">' + esc(it.timing.label) + '</p><p class="mt-0.5 text-sm text-brand-900/80">' + tlink(it.timing.note || "", st) + '</p></div></div>' +
         '<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="' + D.url("timing-chart.html") + '#' + encodeURIComponent(it.id) + '">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake") +

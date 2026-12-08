@@ -21,6 +21,10 @@
     return name + (kind === "을를" ? "을(를)" : kind === "은는" ? "은(는)" : "과(와)");
   }
 
+  /* dosage.upper 가 수치 기준인가 — "설정되지 않음 (…)"·"원료별 상이"·"제품 표시 기준" 같은 문구는 괄호 앞에 숫자가 없다.
+     이 칸에는 섭취기준의 상한섭취량과 건강기능식품 일일섭취량 최대값이 섞여 있어 "안이면 괜찮아요"라고 단정하지 않고 확인을 권한다. */
+  function hasLimit(upper) { return typeof upper === "string" && /\d/.test(upper.split("(")[0]) && !/설정되지 않음|미설정/.test(upper.split("(")[0]); }
+
   /* 새 항목(me)과 다른 항목(other)의 관계 한 줄 */
   function classify(core, me, other, resolvePair) {
     if (!me.ings.length || !other.ings.length) return { kind: "unknown", title: other.name + " — 성분 정보 없음", detail: "" };
@@ -28,7 +32,7 @@
     if (shared.length) {
       var first = core.byId[shared[0]], upper = shared.length === 1 && first && first.dosage && first.dosage.upper;   // 여럿이면 특정 성분 상한을 쓰지 않는다
       return { kind: "dup", title: other.name + " — 같은 성분이 겹쳐요",
-        detail: shared.map(function (id) { return nameOf(core, id); }).join("·") + "이(가) 둘 다 들어 있어요" + (upper ? " · 합쳐서 상한(" + upper + ") 안이면 괜찮아요" : (shared.length > 1 ? " · 성분마다 상한을 넘지 않는지 라벨을 확인해 보세요" : "")) };
+        detail: shared.map(function (id) { return nameOf(core, id); }).join("·") + "이(가) 둘 다 들어 있어요" + (shared.length > 1 ? " · 성분마다 상한을 넘지 않는지 라벨을 확인해 보세요" : (hasLimit(upper) ? " · 합친 양이 하루 최대 기준(" + upper + ")을 넘지 않는지 라벨을 확인해 보세요" : " · 두 제품의 함량을 더해 라벨의 1일 섭취량 안인지 확인해 보세요")) };
     }
     var best = null;   // 성분 쌍 가운데 가장 강한 관계: 주의(1) > 시너지(2) > 무난(3), 주의끼리는 간격이 긴 것
     me.ings.forEach(function (a) {
@@ -86,7 +90,7 @@
     return { title: withJosa(opts, me.name, "을를") + " 추가했어요", subtitle: subtitle, slotKey: slotKey, slotLabel: slotLabel, time: time, reason: reason, pairs: pairs, okNames: okNames, unknownNames: unknownNames };
   }
 
-  var AddSummary = { build: build, classify: classify };
+  var AddSummary = { build: build, classify: classify, hasLimit: hasLimit };
   if (typeof window !== "undefined") window.AddSummary = AddSummary;
   if (typeof module !== "undefined") module.exports = AddSummary;
 })();

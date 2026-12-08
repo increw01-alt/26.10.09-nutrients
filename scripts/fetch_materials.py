@@ -24,6 +24,7 @@ import argparse
 import re
 import sys
 import time
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -201,6 +202,11 @@ def norm_key(s: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]", "", (s or "").lower())
 
 
+def stable_suffix(text: str) -> str:
+    """기능성 문구로 만드는 id 꼬리 — 내장 hash() 는 실행마다 값이 달라 id 가 매번 바뀌므로 CRC32 를 쓴다."""
+    return str(zlib.crc32((text or "").encode("utf-8")) % 100000)
+
+
 SERVICE_PRIORITY = {"I-0050": 0, "I-0040": 1}   # 기능성·섭취량·주의사항은 구조화된 I-0050 값을 우선
 
 
@@ -238,7 +244,7 @@ def group_records(recs: list[dict]) -> list[dict]:
     for key, g in groups.items():
         g["companyCount"] = len(g["companies"])
         g["companies"] = g["companies"][:6]
-        g["id"] = (key if RECOG_RE.search(key) else norm_key(g["name"])[:40] + "-" + str(abs(hash(g["function"])) % 100000))
+        g["id"] = (key if RECOG_RE.search(key) else norm_key(g["name"])[:40] + "-" + stable_suffix(g["function"]))
         g["recognitionNo"] = re.sub(r"\s+", "", g["recognitionNo"])
         out.append(g)
     out.sort(key=lambda g: (g["recognizedAt"] or "0000", g["name"]), reverse=True)

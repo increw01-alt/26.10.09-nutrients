@@ -35,7 +35,7 @@ from common import DATA_DIR, env, load_ingredients, log, now_iso, read_json, wri
 
 PathType = Path
 
-API_BASE = "http://openapi.foodsafetykorea.go.kr/api"
+API_BASE = "https://openapi.foodsafetykorea.go.kr/api"   # 인증키가 주소 경로에 들어가므로 https (2026-12-08 응답 확인)
 PAGE = 1000
 CONNECT_TIMEOUT = 15
 READ_TIMEOUT = 150             # 1,000건 응답에 20~40초, 여유 있게
@@ -383,7 +383,8 @@ def focus_sort_key(p: dict, iid: str, kws: list[str]):
     """성분별 목록 정렬: 제품명에 성분이 드러나는 단일 목적 제품 → 성분 수 적은 순 → 최신순."""
     nm = p["name"].lower()
     named = any(k in nm for k in kws)
-    return (0 if named else 1, len(p["ingredients"]), p["registeredAt"] and -int(p["registeredAt"].replace("-", "") or 0))
+    reg = re.sub(r"\D", "", p.get("registeredAt") or "")   # 신고일이 비면 0(맨 뒤) — 문자열이 섞이면 튜플 비교가 TypeError
+    return (0 if named else 1, len(p["ingredients"]), -int(reg or 0))
 
 
 def write_outputs(data_dir: Path, items: list[dict], meta: dict, changelog: dict, matchers, all_items: list[dict] | None = None) -> None:
