@@ -35,8 +35,9 @@
       { slug: "bariatric", title: "위 절제·비만수술 후", icon: "utensils" }, { slug: "travel-jetlag", title: "장거리 여행·시차", icon: "sunrise" } ] },
     safety: { label: "복용법·안전 가이드", items: [
       { slug: "when-to-take", title: "먹는 시간", icon: "clock" }, { slug: "how-to-combine", title: "조합 원칙", icon: "list-checks" }, { slug: "do-not-take-together", title: "같이 먹으면 안되는 영양제", icon: "octagon-alert" },
-      { slug: "empty-stomach", title: "공복 영양제", icon: "sunrise" }, { slug: "daily-limit", title: "권장량·과다복용", icon: "flask-conical" }, { slug: "with-medication", title: "약과 영양제", icon: "stethoscope" },
-      { slug: "storage-expiry", title: "유통기한·보관", icon: "package" }, { slug: "multivitamin-guide", title: "종합비타민 고르기", icon: "pill" }, { slug: "omega3-guide", title: "오메가3 고르기", icon: "fish" },
+      { slug: "empty-stomach", title: "공복 영양제", icon: "sunrise" }, { slug: "daily-limit", title: "권장량·과다복용", icon: "flask-conical" }, { slug: "total-intake", title: "여러 제품 함량 합산", icon: "scale" },
+      { slug: "kdri-2025", title: "2025 섭취기준", icon: "book-open" }, { slug: "with-medication", title: "약과 영양제", icon: "stethoscope" }, { slug: "storage-expiry", title: "유통기한·보관", icon: "package" },
+      { slug: "recall-check", title: "회수·판매중지 확인", icon: "octagon-alert" }, { slug: "multivitamin-guide", title: "종합비타민 고르기", icon: "pill" }, { slug: "omega3-guide", title: "오메가3 고르기", icon: "fish" },
       { slug: "magnesium-guide", title: "마그네슘 종류", icon: "moon" }, { slug: "vitamin-d-guide", title: "비타민D 고르기", icon: "sun" }, { slug: "zinc-guide", title: "아연 고르기", icon: "shield" },
       { slug: "calcium-guide", title: "칼슘 고르기", icon: "bone" }, { slug: "vitamin-c-guide", title: "비타민C 고르기", icon: "citrus" }, { slug: "collagen-guide", title: "콜라겐 고르기", icon: "sparkles" },
       { slug: "probiotics-guide", title: "유산균 균주", icon: "microscope" } ] }

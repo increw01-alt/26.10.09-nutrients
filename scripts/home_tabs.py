@@ -32,6 +32,7 @@ SHORT = {
     "when-to-take": "먹는 시간", "how-to-combine": "조합 원칙", "do-not-take-together": "같이 먹으면 안되는 영양제", "empty-stomach": "공복 영양제",
     "daily-limit": "권장량·과다복용", "with-medication": "약과 영양제", "storage-expiry": "유통기한·보관", "multivitamin-guide": "종합비타민 고르기",
     "omega3-guide": "오메가3 고르기", "magnesium-guide": "마그네슘 종류", "vitamin-d-guide": "비타민D 고르기", "zinc-guide": "아연 고르기",
+    "total-intake": "여러 제품 함량 합산", "kdri-2025": "2025 섭취기준", "recall-check": "회수·판매중지 확인",
     "calcium-guide": "칼슘 고르기", "vitamin-c-guide": "비타민C 고르기", "collagen-guide": "콜라겐 고르기", "probiotics-guide": "유산균 균주",
 }
 ORDER = {
@@ -40,7 +41,7 @@ ORDER = {
     "people": ["20s", "30s-men", "40s-women", "50s-plus", "seniors-70", "sarcopenia", "teens", "kids", "kids-by-age", "atopy-kids", "pregnancy", "pregnancy-symptoms", "breastfeeding", "postpartum", "students",
                "office-workers", "shift-workers", "parents-gift", "vegan", "smokers", "hypertension", "diabetes-meds", "nsaid-users", "thyroid", "kidney",
                "liver-disease", "osteoporosis-meds", "antidepressant-users", "contraceptive-users", "hair-loss-meds", "antibiotics", "antihistamine-users", "ppi-users", "gout-meds", "dialysis", "athletes", "weight-loss-drugs", "cancer-treatment", "surgery", "bariatric", "travel-jetlag"],
-    "safety": ["when-to-take", "how-to-combine", "do-not-take-together", "empty-stomach", "daily-limit", "with-medication", "storage-expiry", "multivitamin-guide",
+    "safety": ["when-to-take", "how-to-combine", "do-not-take-together", "empty-stomach", "daily-limit", "total-intake", "kdri-2025", "with-medication", "storage-expiry", "recall-check", "multivitamin-guide",
                "omega3-guide", "magnesium-guide", "vitamin-d-guide", "zinc-guide", "calcium-guide", "vitamin-c-guide", "collagen-guide", "probiotics-guide"],
 }
 missing = [s for lst in ORDER.values() for s in lst if s not in by_slug]

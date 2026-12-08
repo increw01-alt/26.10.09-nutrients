@@ -635,7 +635,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
             {"@type": "ListItem", "position": 2, "name": "영양제 가이드", "item": page_url(cfg, "guides.html")},
             {"@type": "ListItem", "position": 3, "name": gd["h1"], "item": url}]},
         {"@type": "Article", "headline": gd["title"], "description": desc, "mainEntityOfPage": url, "keywords": ", ".join(gd["keywords"]),
-         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": guides["_meta"].get("updatedAt", "")},
+         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": guides["_meta"].get("updatedAt", ""), **({"datePublished": gd["publishedAt"]} if gd.get("publishedAt") else {})},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in gd["faq"]]},
     ]}
     head = head_html(cfg, title=f"{gd['title']} | {cfg['name']}", desc=desc, path=path, root="../", keywords=", ".join(gd["keywords"]),
@@ -694,8 +694,11 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     cmps_html = compare_cards_html(related_compares(core, [x["id"] for x in gd["ingredients"]], gd["slug"]), "../")   # 관련 비교 글 (core["compares"] 가 없으면 빈 문자열)
     related_html = "".join(guide_card(r, types, "../") for r in related)
     all_ids = ",".join(x["id"] for x in gd["ingredients"][:6])
-    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (a != "combos" or combo_html)) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
+    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (combo_html if a == "combos" else gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
 
+    ing_section = (f"""<section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
+        <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
+        <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>""") if gd["ingredients"] else ""   # 핵심 성분이 없는 가이드는 섹션을 그리지 않는다
     body = f"""
 <body data-page="guides" data-path="{path}" class="min-h-screen antialiased">
   {SKIP_LINK}
@@ -706,12 +709,10 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
       <h1 class="page-title mt-3">{esc(gd['h1'])}</h1>
       <p class="page-lead mt-4 max-w-3xl">{intro_html}</p>
       <div class="mt-5 flex flex-wrap gap-2 text-xs">{nav_chips}</div>
-      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · 최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
+      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · {('게시 ' + esc(gd['publishedAt']) + ' · ') if gd.get('publishedAt') else ''}최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
     </div></section>
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-      <section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
-        <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
-        <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>
+      {ing_section}
       {('<section id="combos" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 먹으면 좋은 조합</h2><div class="mt-4 grid gap-4 md:grid-cols-2">' + combo_html + '</div></section>') if combo_html else ''}
       {sections_html}
       <section id="tips" class="scroll-mt-24 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="lightbulb" class="h-5 w-5 text-amber-500"></i>이렇게 드세요</h2><div class="mt-3">{tips_html}</div></div><div class="rounded-2xl border border-amber-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="triangle-alert" class="h-5 w-5 text-amber-600"></i>주의할 점</h2><div class="mt-3">{caut_html}</div></div></section>
@@ -785,6 +786,37 @@ def write_guides_index(guides: dict) -> None:
     write_json(DATA_DIR / "guides-index.json", {"_meta": meta, "items": items}, compact=True, quiet=True)
 
 
+FEED_PATH = "feed.xml"
+FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="영양제.kr 가이드" href="{href}">'
+
+
+def rfc822(day: str) -> str:
+    """'YYYY-MM-DD' → RSS pubDate (그날 0시 KST). 날짜가 아니면 빈 문자열."""
+    from datetime import datetime
+    from email.utils import format_datetime
+    try:
+        return format_datetime(datetime.strptime(day[:10], "%Y-%m-%d").replace(tzinfo=KST))
+    except (TypeError, ValueError):
+        return ""
+
+
+def render_feed(guides: dict, cfg: dict) -> str:
+    """가이드 RSS 2.0 피드(네이버 서치어드바이저·구독기 제출용). 게시일(publishedAt)이 있는 가이드만, 최신순.
+    날짜는 모두 데이터에서 오므로(빌드 시각을 넣지 않음) 같은 데이터로 다시 빌드해도 파일이 바뀌지 않는다."""
+    types = guides.get("_meta", {}).get("types", {})
+    items = sorted((g for g in guides.get("items", []) if rfc822(g.get("publishedAt") or "")), key=lambda g: g["publishedAt"], reverse=True)   # 같은 날짜는 데이터 순서 유지
+    self_url = f"{cfg['url']}/{FEED_PATH}"
+    body = "".join(
+        f"    <item><title>{esc(g['title'])}</title><link>{esc(page_url(cfg, 'guide/' + g['slug'] + '.html'))}</link><guid isPermaLink=\"true\">{esc(page_url(cfg, 'guide/' + g['slug'] + '.html'))}</guid>"
+        f"<description>{esc(g.get('description', ''))}</description><category>{esc(types.get(g['type'], {}).get('label', ''))}</category><pubDate>{rfc822(g['publishedAt'])}</pubDate></item>\n" for g in items)
+    built = rfc822(max([guides.get("_meta", {}).get("updatedAt") or ""] + [g["publishedAt"] for g in items]))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            f"    <title>{esc(cfg['name'])} 가이드</title>\n    <link>{esc(page_url(cfg, 'guides.html'))}</link>\n"
+            "    <description>고민별·대상별·복용법 영양제 가이드의 새 글</description>\n    <language>ko</language>\n"
+            + (f"    <lastBuildDate>{built}</lastBuildDate>\n" if built else "")
+            + f'    <atom:link href="{esc(self_url)}" rel="self" type="application/rss+xml"/>\n' + body + "  </channel>\n</rss>\n")
+
+
 def build_guides(core: dict, cfg: dict) -> dict:
     guides = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     guides["by_id"] = {g["id"]: g for g in guides["items"]}
@@ -798,8 +830,9 @@ def build_guides(core: dict, cfg: dict) -> dict:
     for stale in GUIDE_DIR.glob("*.html"):
         if stale.name not in wanted:
             stale.unlink()
-    (ROOT / "guides.html").write_text(render_guides_hub(guides, cfg), encoding="utf-8")
-    log.info("가이드 페이지 %d개 + guides.html 생성", len(wanted))
+    (ROOT / "guides.html").write_text(render_guides_hub(guides, cfg).replace("</head>", "  " + FEED_LINK.format(href=FEED_PATH) + "\n</head>", 1), encoding="utf-8")
+    (ROOT / FEED_PATH).write_text(render_feed(guides, cfg), encoding="utf-8")
+    log.info("가이드 페이지 %d개 + guides.html + %s 생성", len(wanted), FEED_PATH)
     return guides
 
 

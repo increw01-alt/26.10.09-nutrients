@@ -898,6 +898,49 @@ class GlossaryTests(unittest.TestCase):
         self.assertIn("assets/js/terms.js", ihtml)
 
 
+class GuideFeedTests(unittest.TestCase):
+    """가이드 게시일·RSS 피드·핵심 성분 없는 가이드."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = {"name": "테스트", "url": "https://example.test"}
+        cls.guides = B.read_json(B.DATA_DIR / "guides.json")
+        cls.guides["by_id"] = {g["id"]: g for g in cls.guides["items"]}
+
+    def test_every_guide_has_published_date(self):
+        for g in self.guides["items"]:
+            self.assertRegex(g.get("publishedAt", ""), r"^20\d\d-\d\d-\d\d$", g["slug"])
+
+    def test_feed_lists_guides_newest_first_without_build_time(self):
+        guides = {"_meta": {"updatedAt": "2026-11-01", "types": {"howto": {"label": "복용법"}}}, "items": [
+            {"slug": "old", "type": "howto", "title": "옛 글 & 기호", "description": "설명", "publishedAt": "2026-10-12"},
+            {"slug": "new", "type": "howto", "title": "새 글", "description": "설명", "publishedAt": "2026-12-08"},
+            {"slug": "undated", "type": "howto", "title": "날짜 없음", "description": "설명"}]}
+        xml = B.render_feed(guides, self.cfg)
+        self.assertEqual(xml, B.render_feed(guides, self.cfg))                       # 같은 데이터 → 같은 파일
+        self.assertLess(xml.index("guide/new<"), xml.index("guide/old<"))
+        self.assertNotIn("undated", xml)
+        self.assertIn("<pubDate>Tue, 08 Dec 2026 00:00:00 +0900</pubDate>", xml)
+        self.assertIn("<lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0900</lastBuildDate>", xml)
+        self.assertIn("옛 글 &amp; 기호", xml)
+        import xml.dom.minidom as minidom
+        self.assertEqual(len(minidom.parseString(xml.encode("utf-8")).getElementsByTagName("item")), 2)
+        self.assertEqual(B.rfc822("없음"), "")
+
+    def test_guide_without_ingredients_skips_ingredient_section(self):
+        gd = next(g for g in self.guides["items"] if not g["ingredients"])
+        ingredients = B.read_json(B.DATA_DIR / "ingredients.json")
+        inter = B.read_json(B.DATA_DIR / "interactions.json")
+        core = {"by_id": {i["id"]: i for i in ingredients["items"]}, "categories": ingredients["_meta"]["categories"], "pairs": inter["pairs"], "types": inter["_meta"]["types"]}
+        html = B.render_guide(gd, self.guides, core, self.cfg)
+        self.assertNotIn('id="ingredients"', html)
+        self.assertNotIn('href="#ingredients"', html)
+        self.assertNotIn("data-my-add", html)
+        self.assertIn('"datePublished": "' + gd["publishedAt"] + '"', html)
+        full = next(g for g in self.guides["items"] if g["ingredients"])
+        self.assertIn('id="ingredients"', B.render_guide(full, self.guides, core, self.cfg))
+
+
 class ColdStartInlineTests(unittest.TestCase):
     """앱 첫 실행 전환(옛 빌드의 시작 주소 /my)은 스크립트가 내려받히기 전에 페이지가 그려지지 않도록 head 의 짧은 인라인 스크립트가 맡는다
     (defer 스크립트만 쓰는 규칙의 유일한 예외). today.html 은 첫 방문이면 시작 화면이 뜰 때까지 본문을 숨긴다(html.splash-pending)."""
