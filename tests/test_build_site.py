@@ -940,6 +940,28 @@ class GuideFeedTests(unittest.TestCase):
         full = next(g for g in self.guides["items"] if g["ingredients"])
         self.assertIn('id="ingredients"', B.render_guide(full, self.guides, core, self.cfg))
 
+    def test_meta_desc_keeps_short_and_cuts_long_at_sentence_or_word(self):
+        self.assertEqual(B.meta_desc("짧은 설명입니다."), "짧은 설명입니다.")
+        two = "가" * 100 + "입니다. " + "나" * 100 + "입니다."
+        self.assertEqual(B.meta_desc(two), "가" * 100 + "입니다.")                        # 문장 끝에서
+        lst = ", ".join(["비타민 성분 이름"] * 30)
+        out = B.meta_desc(lst)
+        self.assertLessEqual(len(out), B.META_DESC_MAX)
+        self.assertTrue(out.endswith("…") and lst.startswith(out[:-1]) and lst[len(out) - 1] in " ,", out[-12:])                                 # 낱말 중간에서 자르지 않음
+        head = B.head_html(self.cfg, title="t", desc=two, path="x.html", root="./")
+        self.assertIn('<meta name="description" content="' + "가" * 100 + '입니다.">', head)
+
+    def test_guide_cluster_links_point_to_dictionary_forms_and_function_hub(self):
+        ingredients = B.read_json(B.DATA_DIR / "ingredients.json")
+        core = {"by_id": {i["id"]: i for i in ingredients["items"]},
+                "compares": {"forms": [{"fc": {"id": "magnesium", "slug": "magnesium-forms"}}]},
+                "functions": {"items": [{"fn": {"id": "antioxidant", "label": "항산화", "guides": ["antioxidant"]}}]}}
+        mg = next(g for g in self.guides["items"] if g["slug"] == "magnesium-guide")
+        self.assertEqual([h for h, _ in B.guide_cluster_links(mg, core)], ["../i/magnesium.html", "../compare/magnesium-forms.html"])
+        ao = next(g for g in self.guides["items"] if g["slug"] == "antioxidant")
+        self.assertEqual([h for h, _ in B.guide_cluster_links(ao, core)], ["../function/antioxidant.html"])
+        self.assertEqual(B.guide_cluster_links(ao, {"by_id": core["by_id"]}), [])           # 모델이 없으면 빈 목록
+
 
 class ColdStartInlineTests(unittest.TestCase):
     """앱 첫 실행 전환(옛 빌드의 시작 주소 /my)은 스크립트가 내려받히기 전에 페이지가 그려지지 않도록 head 의 짧은 인라인 스크립트가 맡는다

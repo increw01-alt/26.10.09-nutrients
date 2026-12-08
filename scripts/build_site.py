@@ -463,14 +463,14 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
+  <meta name="description" content="{esc(meta_desc(desc))}">
   <meta name="keywords" content="{esc(", ".join([it["name"]] + it.get("aliases", [])[:4] + it.get("tags", [])[:4] + [it["name"] + " 효능", it["name"] + " 궁합", it["name"] + " 복용법"]))}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{esc(url)}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="{esc(cfg["name"])}">
   <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:description" content="{esc(meta_desc(desc))}">
   <meta property="og:url" content="{esc(url)}">
   <meta property="og:image" content="{esc(cfg["url"])}/assets/images/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -517,6 +517,24 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
 '''
 
 
+META_DESC_MAX = 160
+
+
+def meta_desc(text: str, limit: int = META_DESC_MAX) -> str:
+    """meta description·og:description 용 길이 정리. limit 자 안이면 그대로, 넘으면 마지막 문장 끝(마침표)에서 자르고,
+    앞쪽에 문장 끝이 없으면 쉼표·가운뎃점·공백에서 자른 뒤 '…' 를 붙인다. 낱말 중간에서 자르지 않는다."""
+    text = " ".join(str(text or "").split())
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    end = max(head.rfind(". "), head.rfind(".") if head.endswith(".") else -1)
+    if end >= limit // 2:
+        return head[:end + 1]
+    head = text[:limit - 1]
+    cut = max(head.rfind(", "), head.rfind(" · "), head.rfind(" "))
+    return (head[:cut] if cut >= limit // 2 else head).rstrip(" ,·") + "…"
+
+
 def head_html(cfg: dict, *, title: str, desc: str, path: str, root: str, keywords: str = "", og_type: str = "article", extra_scripts: str = "", ld: dict | None = None) -> str:
     url = page_url(cfg, path)
     return f"""<!DOCTYPE html>
@@ -525,14 +543,14 @@ def head_html(cfg: dict, *, title: str, desc: str, path: str, root: str, keyword
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
+  <meta name="description" content="{esc(meta_desc(desc))}">
   {('<meta name="keywords" content="' + esc(keywords) + '">') if keywords else ''}
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="{esc(url)}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{esc(cfg['name'])}">
   <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:description" content="{esc(meta_desc(desc))}">
   <meta property="og:url" content="{esc(url)}">
   <meta property="og:image" content="{esc(cfg['url'])}/assets/images/og-default.png">
   <meta property="og:image:width" content="1200">
@@ -619,6 +637,25 @@ def guide_card(gd: dict, types: dict, root: str) -> str:
             f'<span class="mt-1 line-clamp-2 block text-sm text-ink-500">{esc(gd["intro"][:90])}…</span></span></a>')
 
 
+def guide_cluster_links(gd: dict, core: dict) -> list[tuple[str, str]]:
+    """가이드와 같은 주제를 다른 각도로 다루는 페이지(href, 라벨). 역할을 나눠 서로 잇는다 — 성분 사전=효능·권장량·궁합, 형태 비교=형태 차이,
+    기능성 허브=인정 성분·원료·제품 자료, 가이드=고르는 법. '<성분>-guide' 는 첫 핵심 성분이 그 성분이고, 기능성 허브는 functions.json 의 guides 에 이 가이드 slug 가 있을 때."""
+    out: list[tuple[str, str]] = []
+    if gd["slug"].endswith("-guide") and gd.get("ingredients"):
+        pid = gd["ingredients"][0]["id"]
+        it = core["by_id"].get(pid)
+        if it:
+            name = short_name(it["name"])
+            out.append((f"../i/{pid}.html", f"{name} 효능·권장량·궁합 (성분 사전)"))
+            for e in (core.get("compares") or {}).get("forms") or []:
+                if e["fc"].get("id") == pid:
+                    out.append((f"../compare/{e['fc']['slug']}.html", f"{name} 형태 비교"))
+    for e in (core.get("functions") or {}).get("items") or []:
+        if gd["slug"] in (e["fn"].get("guides") or []):
+            out.append((f"../function/{e['fn']['id']}.html", f"'{e['fn']['label']}' 인정 성분·원료·제품"))
+    return out
+
+
 def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     types = guides["_meta"]["types"]
     t = types.get(gd["type"], {})
@@ -696,6 +733,8 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     all_ids = ",".join(x["id"] for x in gd["ingredients"][:6])
     nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (combo_html if a == "combos" else gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
 
+    cluster = guide_cluster_links(gd, core)
+    cluster_html = ('<p class="mt-4 text-sm text-ink-600">같은 주제의 다른 자료: ' + " · ".join(f'<a class="font-bold text-brand-700 underline" href="{esc(h)}">{esc(lbl)}</a>' for h, lbl in cluster) + "</p>") if cluster else ""
     ing_section = (f"""<section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
         <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
         <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>""") if gd["ingredients"] else ""   # 핵심 성분이 없는 가이드는 섹션을 그리지 않는다
@@ -709,6 +748,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
       <h1 class="page-title mt-3">{esc(gd['h1'])}</h1>
       <p class="page-lead mt-4 max-w-3xl">{intro_html}</p>
       <div class="mt-5 flex flex-wrap gap-2 text-xs">{nav_chips}</div>
+      {cluster_html}
       <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · {('게시 ' + esc(gd['publishedAt']) + ' · ') if gd.get('publishedAt') else ''}최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
     </div></section>
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
