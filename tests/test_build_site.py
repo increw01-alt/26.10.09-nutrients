@@ -162,6 +162,25 @@ class PairBasisTests(unittest.TestCase):
                 B.validate_pair_basis({"_meta": meta, "pairs": [dict(pair=["a", "b"], **bad)]})
 
 
+class DsldMapTests(unittest.TestCase):
+    """해외 제품 라벨 조회: 별칭 검증과 정적 페이지 등록."""
+
+    def test_validate_dsld_map_rejects_unknown_ids(self):
+        B.validate_dsld_map({"aliases": {"Fish Oil": "omega-3"}, "skip": ["multivitamin"]}, {"omega-3", "multivitamin"})
+        with self.assertRaises(ValueError):
+            B.validate_dsld_map({"aliases": {"Fish Oil": "no-such"}}, {"omega-3"})
+        with self.assertRaises(ValueError):
+            B.validate_dsld_map({"skip": ["no-such"]}, {"omega-3"})
+
+    def test_overseas_page_is_static_page_without_claims_or_shop_links(self):
+        self.assertIn("overseas.html", B.STATIC_PAGES)
+        page = (B.ROOT / "overseas.html").read_text(encoding="utf-8")
+        self.assertIn('rel="canonical" href="https://xn--og5b1hx9c.kr/overseas"', page)
+        self.assertIn("assets/js/dsld.js", page)
+        for word in ("치료", "예방", "완치"):
+            self.assertNotIn(word, page)
+        self.assertNotIn("data-query", page)   # 해외 제품에는 쇼핑 버튼을 넣지 않는다
+
 if __name__ == "__main__":
     unittest.main()
 

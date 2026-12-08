@@ -95,6 +95,7 @@
       { href: "glossary.html", label: "영양제 용어 사전" },
       { href: "compatibility-chart.html", label: "영양제 궁합표" },
       { href: "timing-chart.html", label: "영양제 복용 시간표" },
+      { href: "overseas.html", label: "해외 제품 라벨 조회" },
       { href: "help.html", label: "앱 사용 설명" },
       { href: "materials.html", label: "기능성 원료 인정현황" },
       { href: "updates.html", label: "업데이트 기록" }

@@ -26,7 +26,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -1494,6 +1494,16 @@ def validate_longterm(data: dict, valid_ids: set[str]) -> None:
                 raise ValueError(f"data/longterm.json[{i}]: 금칙어 '{word}': {note[:30]}")
         if it.get("source") not in sources:
             raise ValueError(f"data/longterm.json[{i}]: _meta.sources 에 없는 source: {it.get('source')}")
+
+
+def validate_dsld_map(data: dict, valid_ids: set[str]) -> None:
+    """해외 제품 라벨 조회의 이름 별칭(data/dsld-map.json): 별칭·skip 이 가리키는 성분 id 가 성분 사전에 있어야 한다."""
+    for name, iid in ((data or {}).get("aliases") or {}).items():
+        if not str(name).strip() or iid not in valid_ids:
+            raise ValueError(f"data/dsld-map.json aliases: '{name}' → '{iid}' 는 성분 사전에 없는 id 입니다")
+    for iid in (data or {}).get("skip") or []:
+        if iid not in valid_ids:
+            raise ValueError(f"data/dsld-map.json skip: '{iid}' 는 성분 사전에 없는 id 입니다")
 
 
 def validate_tips(data: dict) -> None:
@@ -3048,6 +3058,7 @@ def main() -> int:
     guides = build_guides(core, cfg)
     build_charts(core, cfg)
     build_finder(core, cfg, guides)
+    validate_dsld_map(read_json(DATA_DIR / "dsld-map.json", {}) or {}, set(core["by_id"].keys()))   # 해외 제품 라벨 조회의 이름 별칭
     tips = read_json(DATA_DIR / "tips.json", None)
     if tips:
         validate_tips(tips)   # 오늘 홈의 일반 팁 — 금칙어·길이 검사
