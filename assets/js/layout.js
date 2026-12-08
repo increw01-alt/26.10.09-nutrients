@@ -127,7 +127,8 @@
               '<li><a class="hover:text-brand-700" href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a></li>' +
               '<li>한국인 영양소 섭취기준(2020) · 건강기능식품 기능성 원료 고시</li>' +
             '</ul>' +
-            '<p class="mt-4 text-xs text-ink-500">문의: <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a></p></div>' +
+            '<p class="mt-4 text-xs text-ink-500">문의: <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a>' +
+            ' · <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '?subject=' + encodeURIComponent("[오류 신고] " + document.title) + '&amp;body=' + encodeURIComponent("페이지: " + location.origin + location.pathname + "\n잘못된 내용:\n근거(있다면):\n") + '">이 페이지의 오류 신고</a></p></div>' +
           '</div>' +
           '<div class="mt-10 space-y-3 rounded-2xl bg-white p-5 text-xs leading-relaxed text-ink-500">' +
             '<p><strong class="text-ink-700">의학적 면책:</strong> 이 사이트의 정보는 일반적인 건강 정보 제공을 목적으로 하며 의학적 진단·처방을 대신하지 않습니다. 질환이 있거나 약을 복용 중이라면 영양제 섭취 전 의사·약사와 상담하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.</p>' +

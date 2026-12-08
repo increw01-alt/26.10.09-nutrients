@@ -281,6 +281,55 @@
       '<p class="my-sub">오래 먹는 성분은 가끔 점검해 보면 좋아요. 근거 있는 점검 시점이 지난 것만 알려 드리고, 쉬어 가도 괜찮아요. 판단이 어려우면 약사·의사와 이야기해 보세요.</p>' + cards + "</section>";
   }
 
+  /* ---- 저장한 제품의 신고 정보(표시 함량)와 회수·판매중지 목록: 첫 그리기 뒤에 받아 합계·회수 안내를 그린다 ---- */
+  var info = { key: "", details: {}, recalls: null };
+  function productNos() { return state.items.filter(function (i) { return isProd(i.id) && !i.pausedAt; }).map(function (i) { return String(i.id).slice(2); }); }
+  function loadProductInfo() {
+    var nos = productNos(), key = nos.join(",");
+    if (!nos.length || key === info.key) return;
+    info.key = key;
+    Promise.all(nos.map(function (no) { return info.details[no] ? Promise.resolve(info.details[no]) : D.productDetail(no); }).concat([info.recalls ? Promise.resolve(info.recalls) : D.recalls()])).then(function (r) {
+      nos.forEach(function (no, i) { if (r[i]) info.details[no] = r[i]; });
+      info.recalls = r[nos.length] || [];
+      render();
+    }).catch(function () { /* 받지 못하면 두 섹션 없이 */ });
+  }
+  function sectionRecall() {
+    if (!info.recalls || !info.recalls.length) return "";
+    var mine = state.items.filter(function (i) { return isProd(i.id); });
+    var hits = [];
+    mine.forEach(function (i) {
+      var no = String(i.id).slice(2);
+      info.recalls.forEach(function (r) { if (r.reportNo && r.reportNo === no) hits.push({ item: i, r: r }); });
+    });
+    if (!hits.length) return "";
+    return '<section class="my-card" id="my-recall" role="status"><h3><i data-lucide="triangle-alert"></i>회수·판매중지 목록에 있는 제품</h3>' + hits.map(function (h) {
+      return '<p><b>' + esc(h.item.name) + '</b> — ' + esc([h.r.postedAt ? h.r.postedAt + " 공개" : "", h.r.reason ? "사유: " + h.r.reason : "", h.r.made ? "제조일자 " + h.r.made : "", h.r.expiry ? "소비기한 " + h.r.expiry : ""].filter(Boolean).join(" · ")) + "</p>";
+    }).join("") + '<p><small>식약처가 공개한 회수·판매중지 정보에 같은 신고번호의 제품이 있어요. 회수는 위 제조일자·소비기한에 해당하는 제품에만 적용되니 가지고 있는 제품의 표시를 확인해 보세요. ' +
+      '<a href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라에서 자세히 보기</a></small></p></section>';
+  }
+  function sectionIntake() {
+    if (!window.Intake) return "";
+    var prods = state.items.filter(function (i) { return isProd(i.id) && !i.pausedAt; }).map(function (i) {
+      var d = info.details[String(i.id).slice(2)];
+      return { id: i.id, name: i.name, ings: i.ings || [], amounts: d ? d.amounts : null };
+    });
+    if (!prods.length) return "";
+    var t = window.Intake.total(prods);
+    if (!t.rows.length) return "";
+    var rows = t.rows.filter(function (r) { return !!byId(r.id); }).map(function (r) {
+      var it = byId(r.id), ref = it.dosage || {};
+      return '<div class="my-row"><div class="my-row-main"><b><a href="' + D.ingredientUrl(it.id) + '">' + esc(it.name) + '</a> · ' + esc(window.Intake.format(r.total, r.unit)) + '</b>' +
+        '<small>' + esc(r.parts.map(function (p) { return p.product + " " + window.Intake.format(p.amount, p.unit); }).join(" + ")) + '</small>' +
+        (r.missing.length ? '<small>함량을 확인하지 못한 제품: ' + esc(r.missing.join(", ")) + ' — 합계가 실제보다 적을 수 있어요</small>' : "") +
+        (ref.daily ? '<small>사전의 하루 기준: ' + esc(ref.daily) + '</small>' : "") + (ref.upper ? '<small>상한·최대 기준: ' + esc(ref.upper) + '</small>' : "") + '</div></div>';
+    }).join("");
+    if (!rows) return "";
+    return '<section class="my-section" id="my-intake"><h2><i data-lucide="scale"></i>제품 표시 함량 합계 <span class="my-count">' + t.rows.length + '가지</span></h2>' +
+      '<p class="my-sub">저장한 제품의 식약처 신고 표시 함량 가운데 하루 섭취량 기준으로 확인된 것만 더했어요. 식사로 먹는 양과 낱개로 저장한 성분은 들어 있지 않고, 기준은 나이·성별에 따라 달라요. 부족하거나 많다고 판정하는 것이 아니니, 상한에 가깝거나 넘어 보이면 약사·의사와 이야기해 보세요.</p>' + rows +
+      (t.unknown.length ? '<p class="my-sub">표시 함량을 읽지 못한 제품: ' + esc(t.unknown.join(", ")) + ' — 제품 라벨을 확인해 주세요.</p>' : "") + "</section>";
+  }
+
   /* 내 정보 · 맞춤 추천 링크 (내 정보 입력·추천은 recommend.html) */
   function sectionProfile() {
     var prof = S.profile(state), n = prof ? Object.keys(prof).filter(function (k) { return k !== "updatedAt"; }).length : 0;
@@ -395,8 +444,9 @@
     }
     var keep = focusKey(document.activeElement);
     app.innerHTML = (ui.notice ? '<div class="my-notice" role="status">' + esc(ui.notice) + "</div>" : "") +
-      sectionImport() + sectionAskLog() + sectionList(sched) + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
+      sectionImport() + sectionRecall() + sectionAskLog() + sectionList(sched) + sectionIntake() + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
     ui.renderedDay = tk;
+    loadProductInfo();   // 제품 목록이 바뀌었으면 표시 함량·회수 목록을 받아 다시 그린다
     D.icons(app);
     renderSearchList();
     renderSheet();
