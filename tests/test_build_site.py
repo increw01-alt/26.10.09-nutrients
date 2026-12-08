@@ -895,7 +895,7 @@ class GlossaryTests(unittest.TestCase):
         self.assertLessEqual(ghtml.count('class="term-link"'), B.TERM_LINK_MAX)
         it = self.core["by_id"]["iron"]
         ihtml = B.render_page(it, self.core, self.cfg)
-        self.assertIn("assets/js/terms.js", ihtml)
+        self.assertNotIn("assets/js/terms.js", ihtml)                       # 성분 페이지 본문은 빌드가 그리므로 용어 링크도 빌드가 넣는다
 
 
 class GuideFeedTests(unittest.TestCase):
@@ -961,6 +961,30 @@ class GuideFeedTests(unittest.TestCase):
         ao = next(g for g in self.guides["items"] if g["slug"] == "antioxidant")
         self.assertEqual([h for h, _ in B.guide_cluster_links(ao, core)], ["../function/antioxidant.html"])
         self.assertEqual(B.guide_cluster_links(ao, {"by_id": core["by_id"]}), [])           # 모델이 없으면 빈 목록
+
+    def test_ingredient_page_is_fully_server_rendered(self):
+        """성분 페이지는 빌드가 본문 전체를 그린다 — JS 가 지우고 다시 그리던 #ssr·숨김 틀·성분 id 인라인 스크립트가 없어야 한다."""
+        ingredients = B.read_json(B.DATA_DIR / "ingredients.json")
+        inter = B.read_json(B.DATA_DIR / "interactions.json")
+        core = {"by_id": {i["id"]: i for i in ingredients["items"]}, "categories": ingredients["_meta"]["categories"], "pairs": inter["pairs"], "types": inter["_meta"]["types"],
+                "guides": self.guides["items"], "guide_types": self.guides["_meta"]["types"]}
+        html = B.render_page(core["by_id"]["magnesium"], core, self.cfg)
+        self.assertNotIn('id="ssr"', html)
+        self.assertNotIn("__INGREDIENT_ID", html)
+        self.assertIn('<div id="ingredient-app" data-ssr="1" data-id="magnesium"', html)
+        self.assertEqual(html.count("<h1"), 1)
+        for sid in ("sec-info", "sec-intake", "sec-compat", "shop", "sec-faq", "ingredient-quick", "ingredient-side", "ingredient-shop-buttons", "ingredient-products"):
+            self.assertIn(f'id="{sid}"', html)
+        self.assertIn('data-my-add="magnesium"', html)
+        self.assertIn('href="../compatibility.html?items=magnesium,', html)          # 궁합 카드
+        self.assertIn("이 성분이 등장하는 가이드", html)
+        self.assertIn("같은 분류의 성분", html)
+        tabs = B.re.findall(r'data-tab="([^"]+)"', html)
+        for t in tabs:                                                               # 탭은 실제로 있는 섹션만 가리킨다
+            self.assertIn(f'id="{t}"', html)
+        js = (B.ROOT / "assets/js/pages/ingredient.js").read_text(encoding="utf-8")
+        self.assertNotIn("D.core()", js)                                             # 성분 사전 전체(수백 KB)를 받지 않는다
+        self.assertNotIn("main.innerHTML", js)
 
 
 class ColdStartInlineTests(unittest.TestCase):
