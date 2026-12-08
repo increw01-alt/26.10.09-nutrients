@@ -36,6 +36,47 @@ def norm_label(s: str) -> str:
     return re.sub(r"[\s()\[\]·,._\-]", "", (s or "")).lower()
 
 
+_LEAD = re.compile(r"^(?:[\s\-*.\"'“”‘’•·㉑-㉟]+|\(\s*\d{1,2}\s*[})]?\s+|\(\s*[가-하]\s*\)\s*)+")
+_TAIL_UNIT = re.compile(r"\s*\(\s*(?:%|％|mg|㎎|g|㎍|μg|µg|ug|mcg)\s*\)\s*$")
+_NOT_INGREDIENT = re.compile(r"최종\s*제품|원료성\s*제품")
+
+
+def clean_label(label: str) -> str:
+    """기준규격 줄의 성분 이름에서 글머리(-, *, ㉑, 따옴표, 깨진 번호)와 끝의 시험 단위 표기 '(%)'·'(mg)'를 뗀다.
+    성분 이름이 아닌 줄('최종제품')과 'mg/g'·'mg/kg' 같은 농도 단위(괄호 안 숫자가 g당 농도인지 전체 함량인지 알 수 없음)은 빈 문자열 — 그 줄은 버린다.
+    '(-)-Hydroxycitric acid'·'(+)-Catechin' 처럼 이름의 일부인 괄호는 그대로 둔다."""
+    s = (label or "").strip()
+    if re.search(r"(?:mg|㎎|g|㎍|ug)\s*/\s*(?:kg|g|ml)", s, re.I) or _NOT_INGREDIENT.search(s):
+        return ""
+    prev = None
+    while prev != s:
+        prev = s
+        s = _TAIL_UNIT.sub("", _LEAD.sub("", s)).strip()
+    return s
+
+
+def _link_id(label: str, label_ids: dict[str, str] | None) -> str | None:
+    """성분 사전 id — 이름이 정확히 같을 때만. '셀레늄(또는 셀렌)' 같은 병기는 앞 이름으로 한 번 더 찾는다."""
+    t = label_ids or {}
+    return t.get(norm_label(label)) or t.get(norm_label(re.sub(r"\(\s*또는[^)]*\)", "", label)))
+
+
+def reclean_amounts(amounts: list[dict], label_ids: dict[str, str] | None = None) -> list[dict]:
+    """저장돼 있던 표시 함량(--rebuild 는 기준규격 원문이 없다)에 지금의 이름 정리 규칙을 다시 적용한다. 숫자는 건드리지 않는다."""
+    out, seen = [], set()
+    for a in amounts or []:
+        label = clean_label(a.get("label", ""))
+        if not label or norm_label(label) in seen:
+            continue
+        seen.add(norm_label(label))
+        e = dict(a, label=label)
+        iid = _link_id(label, label_ids) if label_ids else None
+        if iid:
+            e["id"] = iid
+        out.append(e)
+    return out
+
+
 def parse_standard(text: str) -> list[dict]:
     """기준규격 문장 → [{label, amount, unit, per, perUnit}]. 같은 이름이 두 번 나오면 첫 줄만."""
     out, seen = [], set()
@@ -43,7 +84,9 @@ def parse_standard(text: str) -> list[dict]:
         m = _LINE.match(line)
         if not m:
             continue
-        label = m.group("label").strip()
+        label = clean_label(m.group("label"))
+        if not label:
+            continue
         if (m.group("qual") or "").strip():      # 'mg α-TE'·'mg NE' 같은 수식어가 붙은 단위는 환산 규칙이 달라 읽지 않는다
             continue
         g = m.groups()                              # label, amount, unit, qual, per, perUnit
@@ -85,7 +128,7 @@ def product_amounts(standard: str, intake: str, label_ids: dict[str, str] | None
     for r in rows:
         e = {"label": r["label"], "amount": r["amount"], "unit": r["unit"], "per": r["per"], "perUnit": r["perUnit"],
              "daily": bool(daily and abs(r["per"] * _TO_MG[r["perUnit"]] - daily) <= daily * 0.01)}
-        iid = (label_ids or {}).get(norm_label(r["label"]))
+        iid = _link_id(r["label"], label_ids)
         if iid:
             e["id"] = iid
         out.append(e)

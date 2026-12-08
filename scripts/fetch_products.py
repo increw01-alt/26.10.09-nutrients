@@ -32,7 +32,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, env, load_ingredients, log, now_iso, read_json, write_json  # noqa: E402
-from parse_standard import build_label_ids, product_amounts  # noqa: E402
+from parse_standard import build_label_ids, product_amounts, reclean_amounts  # noqa: E402
 
 PathType = Path
 
@@ -295,9 +295,9 @@ def clip(v, n: int) -> str:
 
 def normalize(row: dict, ingredient_ids: list[str], label_ids: dict[str, str] | None = None) -> dict:
     """API 행 → 저장 레코드. 기준규격(STDR_STND)은 원문을 저장하지 않고 parse_standard 가 읽은 표시 함량(amounts)만 남긴다.
-    --rebuild 는 원문이 없으므로 저장돼 있던 amounts(_AMOUNTS)를 그대로 옮긴다."""
+    --rebuild 는 원문이 없으므로 저장돼 있던 amounts(_AMOUNTS)에 이름 정리 규칙(reclean_amounts)만 다시 적용해 옮긴다(숫자는 그대로)."""
     name = (row.get("PRDLST_NM") or "").strip()
-    amounts = product_amounts(row.get("STDR_STND") or "", row.get("NTK_MTHD") or "", label_ids) if row.get("STDR_STND") else (row.get("_AMOUNTS") or [])
+    amounts = product_amounts(row.get("STDR_STND") or "", row.get("NTK_MTHD") or "", label_ids) if row.get("STDR_STND") else reclean_amounts(row.get("_AMOUNTS") or [], label_ids)
 
     def ymd(v: str) -> str:
         v = (v or "").strip()

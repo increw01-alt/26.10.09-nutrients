@@ -64,6 +64,27 @@ class ProductAmountTests(unittest.TestCase):
         self.assertFalse(S.product_amounts(GINSENG, "1일 3회, 1회 3캡슐을 물과 함께 섭취", IDS)[0]["daily"])
         self.assertFalse(S.product_amounts(CALCIUM, "1일 1회, 1회 2캡슐(250mg/1캡슐)", IDS)[0]["daily"])   # 500mg ≠ 1500mg — 환산하지 않는다
 
+    def test_label_cleanup(self):
+        for raw, want in [("-아연", "아연"), ('"뮤코다당.단백', "뮤코다당.단백"), ("㉑ 몰리브덴", "몰리브덴"), (". 크롬", "크롬"), ("* 칼슘", "칼슘"), ("(7} 비타민 B1", "비타민 B1"),
+                          ("(18 비타민 B2", "비타민 B2"), ("아연(%)", "아연"), ("실리마린(mg)", "실리마린"), ("(+)-Catechin(%)", "(+)-Catechin"),
+                          ("(-)-Hydroxycitric acid", "(-)-Hydroxycitric acid"), ("셀레늄(또는 셀렌)", "셀레늄(또는 셀렌)"), ("γ-오리자놀", "γ-오리자놀"),
+                          ("Gly-Pro-Hyp(mg/g)", ""), ("*최종제품", ""), ("(나) 최종제품", ""), ("-", "")]:
+            self.assertEqual(S.clean_label(raw), want, raw)
+
+    def test_parse_uses_clean_labels_and_drops_ambiguous_lines(self):
+        rows = S.parse_standard("1. -아연(%) : 표시량(8.5mg/600mg)의 80~150%\n2. 아연 : 표시량(9mg/600mg)의 80~150%\n3. Gly-Pro-Hyp(mg/g) : 표시량(30mg/3000mg)의 80% 이상\n4. *최종제품 : 표시량(1mg/600mg)")
+        self.assertEqual([(r["label"], r["amount"]) for r in rows], [("아연", 8.5)])
+
+    def test_reclean_keeps_numbers_and_relinks(self):
+        ids = {S.norm_label("아연"): "zinc", S.norm_label("셀레늄"): "selenium"}
+        old = [{"label": "-아연", "amount": 8.5, "unit": "mg", "per": 600.0, "perUnit": "mg", "daily": False},
+               {"label": "아연(%)", "amount": 9.0, "unit": "mg", "per": 600.0, "perUnit": "mg", "daily": False},
+               {"label": "셀레늄(또는 셀렌)", "amount": 55.0, "unit": "㎍", "per": 600.0, "perUnit": "mg", "daily": True},
+               {"label": "로즈마린산(mg/g)", "amount": 24.2, "unit": "mg", "per": 54.9, "perUnit": "g", "daily": False}]
+        self.assertEqual(S.reclean_amounts(old, ids), [
+            {"label": "아연", "amount": 8.5, "unit": "mg", "per": 600.0, "perUnit": "mg", "daily": False, "id": "zinc"},
+            {"label": "셀레늄(또는 셀렌)", "amount": 55.0, "unit": "㎍", "per": 600.0, "perUnit": "mg", "daily": True, "id": "selenium"}])
+
     def test_label_table_drops_ambiguous_names(self):
         t = S.build_label_ids([{"id": "a", "name": "가르시니아 (HCA)", "aliases": ["HCA"]}, {"id": "b", "name": "다른 것", "aliases": ["HCA"]}])
         self.assertEqual(t.get(S.norm_label("가르시니아")), "a")

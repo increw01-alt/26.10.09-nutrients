@@ -24,10 +24,12 @@
         '<div class="mt-1 text-xs font-normal text-ink-500">' + esc(p.company || "") + "</div>" +
         '<a class="mt-2 inline-block text-xs font-bold text-ink-400 underline hover:text-brand-700" href="' + (rest.length ? url(rest) : D.url("product-compare.html")) + '">비교에서 빼기</a></th>';
     }).join("") + "</tr>";
-    var labels = [];
-    found.forEach(function (p) { (p.amounts || []).forEach(function (a) { if (labels.indexOf(a.label) < 0) labels.push(a.label); }); });
-    var amountRows = labels.map(function (lb) {
-      return row(esc(lb), found.map(function (p) { var a = (p.amounts || []).filter(function (x) { return x.label === lb; })[0]; return a ? amountText(a) : ""; }));
+    /* 같은 성분은 한 줄로: 성분 사전 id 가 있으면 id, 없으면 공백·구두점을 뺀 이름으로 맞춘다('비타민B1'·'비타민 B1') */
+    function amountKey(a) { return a.id ? "id:" + a.id : "n:" + String(a.label || "").replace(/[\s()\[\]·,._\-]/g, "").toLowerCase(); }
+    var keys = [], labelOf = {};
+    found.forEach(function (p) { (p.amounts || []).forEach(function (a) { var k = amountKey(a); if (!(k in labelOf)) { labelOf[k] = a.label; keys.push(k); } }); });
+    var amountRows = keys.map(function (k) {
+      return row(esc(labelOf[k]), found.map(function (p) { var a = (p.amounts || []).filter(function (x) { return amountKey(x) === k; })[0]; return a ? amountText(a) : ""; }));
     }).join("");
     var table = found.length ? '<div class="overflow-x-auto rounded-2xl border border-ink-100 bg-white shadow-card"><table class="w-full min-w-[36rem] border-collapse">' + "<thead>" + head + "</thead><tbody>" +
       row("제형", found.map(function (p) { return esc(p.shape || ""); })) +
