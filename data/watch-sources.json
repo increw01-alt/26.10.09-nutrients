@@ -1,0 +1,89 @@
+{
+  "_meta": {
+    "updatedAt": "2026-12-08",
+    "description": "공식 자료 변경 감시 설정 (scripts/watch_sources.py). boards: 목록 주소·글 링크 정규식(글 번호, 제목)·글 주소 틀·제목 키워드(없으면 공통 keywords, 빈 배열이면 모든 글). pubmed: 성분별 검색어 덮어쓰기(terms)·제외(skip)·성분당 최대 건수(max)."
+  },
+  "keywords": [
+    "건강기능식품",
+    "기능성 원료",
+    "기능성원료",
+    "영양성분",
+    "영양소",
+    "건기식"
+  ],
+  "boards": [
+    {
+      "id": "mfds-notice",
+      "label": "식약처 제·개정 고시",
+      "url": "https://www.mfds.go.kr/brd/m_207/list.do",
+      "link": "<a[^>]+href=\"[^\"]*view\\.do\\?seq=(\\d+)[^\"]*\"[^>]*>(.*?)</a>",
+      "view": "https://www.mfds.go.kr/brd/m_207/view.do?seq={id}"
+    },
+    {
+      "id": "mfds-preannounce",
+      "label": "식약처 입법·행정예고",
+      "url": "https://www.mfds.go.kr/brd/m_209/list.do",
+      "link": "<a[^>]+href=\"[^\"]*view\\.do\\?seq=(\\d+)[^\"]*\"[^>]*>(.*?)</a>",
+      "view": "https://www.mfds.go.kr/brd/m_209/view.do?seq={id}"
+    },
+    {
+      "id": "mfds-press",
+      "label": "식약처 보도자료",
+      "url": "https://www.mfds.go.kr/brd/m_99/list.do",
+      "link": "<a[^>]+href=\"[^\"]*view\\.do\\?seq=(\\d+)[^\"]*\"[^>]*>(.*?)</a>",
+      "view": "https://www.mfds.go.kr/brd/m_99/view.do?seq={id}"
+    },
+    {
+      "id": "kns-kdri",
+      "label": "한국영양학회 영양소 섭취기준 자료실",
+      "url": "https://www.kns.or.kr/fileroom/fileroom.asp?BoardID=Kdr",
+      "encoding": "euc-kr",
+      "link": "fn_view\\('(\\d+)'\\)\"[^>]*>(.*?)</a>",
+      "view": "https://www.kns.or.kr/fileroom/fileroom_view.asp?idx={id}&BoardID=Kdr",
+      "keywords": []
+    }
+  ],
+  "pubmed": {
+    "types": [
+      "meta-analysis",
+      "systematic review"
+    ],
+    "max": 5,
+    "maxFailures": 10,
+    "skip": [
+      "multivitamin",
+      "vitamin-b-complex",
+      "fgo",
+      "ht042",
+      "pga",
+      "lactium",
+      "cynanchum"
+    ],
+    "terms": {
+      "folate": "(folate[Title] OR \"folic acid\"[Title])",
+      "lutein": "(lutein[Title] OR zeaxanthin[Title])",
+      "omega-3": "(\"omega-3\"[Title] OR \"fish oil\"[Title])",
+      "msm": "methylsulfonylmethane[Title]",
+      "collagen": "\"collagen peptide\"[Title]",
+      "red-ginseng": "\"red ginseng\"[Title]",
+      "ginkgo": "\"ginkgo biloba\"[Title]",
+      "psyllium": "psyllium[Title]",
+      "boswellia": "boswellia[Title]",
+      "gla": "(\"gamma-linolenic acid\"[Title] OR \"evening primrose oil\"[Title])",
+      "aloe-gel": "\"aloe vera\"[Title]",
+      "green-lipped-mussel": "\"green-lipped mussel\"[Title]",
+      "sophora": "\"sophora japonica\"[Title]",
+      "phytosterol": "(phytosterol[Title] OR \"plant sterol\"[Title])",
+      "coleus-forskohlii": "(forskolin[Title] OR \"coleus forskohlii\"[Title])",
+      "pu-erh": "\"pu-erh\"[Title]",
+      "hovenia": "\"hovenia dulcis\"[Title]",
+      "apple-polyphenol": "\"apple polyphenol\"[Title]",
+      "gynostemma": "\"gynostemma pentaphyllum\"[Title]",
+      "cissus": "\"cissus quadrangularis\"[Title]",
+      "spanish-licorice": "(glabridin[Title] OR \"glycyrrhiza glabra\"[Title])",
+      "rhubarb-root": "rhubarb[Title]",
+      "ecklonia": "\"ecklonia cava\"[Title]",
+      "green-coffee-bean": "(\"green coffee\"[Title] OR \"chlorogenic acid\"[Title])"
+    }
+  }
+}

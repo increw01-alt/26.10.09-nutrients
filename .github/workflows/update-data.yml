@@ -103,6 +103,26 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/build_site.py
 
+      - name: Review candidates & collection history
+        # 원료 정보가 어제(HEAD)와 달라진 것을 성분 사전 문구와 나란히 놓은 검토 후보, 소스별 수집 건수 이력.
+        # 성분 사전은 자동으로 바뀌지 않는다. 이 단계의 실패가 데이터 커밋을 막지 않는다.
+        if: always()
+        continue-on-error: true
+        run: |
+          python scripts/review_candidates.py --baseline-ref HEAD --out review/candidates.md
+          python scripts/collect_history.py --out review/collect-report.md
+          cat review/collect-report.md review/candidates.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload review reports
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-reports
+          path: review/
+          if-no-files-found: ignore
+          retention-days: 90
+
       - name: Commit & push changes
         run: |
           git config user.name "github-actions[bot]"
