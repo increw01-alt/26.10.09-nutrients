@@ -93,6 +93,36 @@
           "total": 60
         }
       }
+    },
+    {
+      "at": "2026-12-10T16:44:26+09:00",
+      "sources": {
+        "products": {
+          "source": "mfds",
+          "updatedAt": "2026-12-10T16:41:05+09:00",
+          "total": 9404
+        },
+        "materials": {
+          "source": "mfds",
+          "updatedAt": "2026-12-10T16:35:28+09:00",
+          "total": 796
+        },
+        "recalls": {
+          "source": "none",
+          "updatedAt": "",
+          "total": 0
+        },
+        "drugs": {
+          "source": "mfds-drug",
+          "updatedAt": "2026-12-10T16:44:03+09:00",
+          "total": 6839
+        },
+        "news": {
+          "source": "live",
+          "updatedAt": "2026-12-10T16:35:22+09:00",
+          "total": 60
+        }
+      }
     }
   ]
 }
