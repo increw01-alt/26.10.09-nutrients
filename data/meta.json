@@ -1,27 +1,27 @@
 {
-  "builtAt": "2026-12-10T16:44:26+09:00",
+  "builtAt": "2026-12-11T18:20:54+09:00",
   "ingredients": 95,
   "pairs": 739,
   "guides": 94,
   "products": {
     "source": "mfds",
-    "updatedAt": "2026-12-10T16:41:05+09:00",
-    "total": 9404
+    "updatedAt": "2026-12-11T18:16:10+09:00",
+    "total": 9408
   },
   "news": {
     "source": "live",
-    "updatedAt": "2026-12-10T16:35:22+09:00",
+    "updatedAt": "2026-12-11T18:10:23+09:00",
     "total": 60
   },
   "drugs": {
     "source": "mfds-drug",
-    "updatedAt": "2026-12-10T16:44:03+09:00",
+    "updatedAt": "2026-12-11T18:20:27+09:00",
     "total": 6839,
     "withNutrients": 1436
   },
   "materials": {
     "source": "mfds",
-    "updatedAt": "2026-12-10T16:35:28+09:00",
+    "updatedAt": "2026-12-11T18:10:29+09:00",
     "total": 796,
     "matched": 416,
     "ingredients": [
