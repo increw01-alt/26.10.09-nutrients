@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-11T18:10:23+09:00",
+    "updatedAt": "2026-12-12T18:28:12+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,138 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "ae68c39a93eed828",
+      "title": "건기식이 키운 이중제형 시장, 의약품 '임팩타민' 도전장",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OLXA0dGZ1eVE1T2N0R21mWmwwNmx6Xy15TVVsTnBWdkxxc0IxYXlvWE1WbV92MUtEdG1LQzlfRmFqSWhyODlpV0puWGw0OFhFSUFmSEln?oc=5",
+      "source": "데일리팜",
+      "publishedAt": "2026-12-12T11:05:16+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "8f24d5d575a06d08",
+      "title": "피로 풀려고 영양제 먹었는데 '간손상'?…간수치 오르는 이유는",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4xTDVmQ3JWbnpTMDdJaGdVNlBYa0hIdFlTNGFieHh5ZVFfMHNPcjV0ck9FUzdoSFNLMlQzd1hyMmZzLUJTT3lZSkF1dkxmZENFcXdIRlNKS1A3b1dQSXhraDVKdVBQNjh6SUHSAW9BVV95cUxQTnJwS09tWDNhMHZXcFRoeUdwRWNXVU92d0FfVF8xa04zOVpXZUltSWM0MS1BVUhVSm9qNHg4WnRSY3c4UWROLUpQa1lrTnZMRjJERWFub0hSZVZGZ2RTODM1cXd5VG9FNGx3ZTlRMXM?oc=5",
+      "source": "머니투데이",
+      "publishedAt": "2026-12-12T09:30:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "bdaa6f9da18e045b",
+      "title": "식약처 ,어린이 ‘루테인’ 부당광고 단속 강화,‘아쉬아간다’ 2027년 수시 재평가 착수",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83XzZ4Nzg0RzdoMEUxdEdJSkpRYWNZc2gzOUdhNkdwaExtNm9fWTFCR1ZBekN6dzR0YjQ5eFVUSVFGaTBVdjNOcG9KZGlyZm1VU3U4cXRSTl93OHRUNlNCNG5ZMHdpUXBjanJZ?oc=5",
+      "source": "한국의약통신",
+      "publishedAt": "2026-12-12T07:40:32+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "dabd100ef25de682",
+      "title": "2026 반려동물 영양제 가성비 추천 TOP 5 구매 가이드",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0xSDNGZDlhQ05oQW5GMjg1TkJfRGJDV1ZDQzFnbVc0RTcyVEhrdTZYWHBTN0hnS2FoU3FBSzNHVnpNQmRLSWI3Q3FUUQ?oc=5",
+      "source": "재경일보",
+      "publishedAt": "2026-12-12T03:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "b7afcbfb0358f973",
+      "title": "빛 조건 하나가 바꾼 스피루리나, 활성 비타민 B12 함량에서 소고기를 넘어서다",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBld3R4RWctejF0V0tIYW5uamtZSndick9RMkNyQWZxSFJDUVVNeWpUSVlSVGRCWUZYWHZNeWZLcm5xbFBMVkZuQ01PRFUzaHNfeVBR?oc=5",
+      "source": "유스연합",
+      "publishedAt": "2026-12-12T01:30:38+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "b2f7ab34824b39a8",
+      "title": "[이슈&논란] 국내 이상사례 없지만 인도선 8명 중 3명 사망, 건기식 원료 뭐길래?…간 손상 보고에 내년 재평가",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCS3pvM2J3dmxuZFBPYklENnI3cldyQkZ0d2VGSzh4aU1sVG1aaE5weGZFNzNEaU43NU1mZVc5dnh1V1VFR0FHNGtUUVpLc0VPcnZsVzRyYkxwcmVGMndoYQ?oc=5",
+      "source": "뉴스스페이스",
+      "publishedAt": "2026-12-11T23:02:43+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "5a82cc0b70fde4f7",
+      "title": "버려지던 ‘식방풍’ 건강식품 원료로 재탄생",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1nWXVNSFpfdnEycTA0cFd5LXdSR3c4RHQ4VHJqYzFKNVRWMjQ5S00xelVCV2dMaTVhYmJrNmp5OUhsVzhGc0JRSzVlZVA3REs1bkJ3UUpKOWpqQ0VyRmM2Qms0c0V1SzZpOHFv?oc=5",
+      "source": "농어업경제귀농신문",
+      "publishedAt": "2026-12-11T22:22:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "6751a82586ea28cb",
+      "title": "건기식 '아쉬아간다' 먹고 간 손상?…식약처 \"국내서 보고 없어\"",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vV192N01pVnNMaVRBRExLWVpEZFEySjRQdUFoM0gzdVp2R0pGdWFvQnp1S2NQYWVOU1RXbml1VGRMdjNoZUlUakQzeDVmZDBHaVB3bG9sN2pMZ3BmWDJsSy1TdExuMGpMbnc?oc=5",
+      "source": "SBS 뉴스",
+      "publishedAt": "2026-12-11T19:31:43+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e7d371ec86456349",
+      "title": "태광푸드 ‘양념돼지갈비’ 회수…알레르기 유발물질 6종 미표시",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1zel9acVZDajhnal9ZOTBpSGpBUUJIQUhnRmJyVXVzS0VQX0Z3MHEwOV9FdFdGX2FSVGU1dy1hUWxqUlBuS3FpQzYtOUc5YnlNbkpVYjZsUnlobzhuSVlOMnU1Sm41QQ?oc=5",
+      "source": "푸드투데이",
+      "publishedAt": "2026-12-11T18:30:27+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "eb331d4b886aeda5",
+      "title": "식약처 \"건기식 원료 '아쉬아간다' 선제적 안전관리\"",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9YVlNnUm42NUlYdWVpelQ4bTkwN2FYNzg4NzRHSElRNGNOYUVVVzU0bkN3OW90X2pXQkd3V3ZrMjFFSU9qYWdVVG05MWhBWFk0MzZ2ZjFtbWFoSEZhUFpOZNIBeEFVX3lxTE1CNmFCcEZWTHd0enNkcEJaSGpMQk11VmkyX2pCODVWd0JMWWhna1FLQlhqOE9Lbm9CSTRDNVRlMTJYY0JiLXlTV2dkUXNfb19FWkgyYzM0UzZ3cFlUVDEtVFNvbGRvLWFaVTlRelpBT054NzNqYUlOQQ?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-11T18:23:38+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "fff83b3d0b7e2c65",
+      "title": "식약처 “아쉬아간다 안전성 내년 재평가…어린이용 제품 광고도 강화”",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1allnTDl6S011dklhMkNoZjk1MHd6VE9rcEhMSG9TX1RjdEJ5V1FqZFA3cEhHZkNtRV9laEx6T0gyV0VUMUhaS3VLc013NG5yY1UyRXRudldTTmdVSV9QTmloc1g2c0NTWmFiSzF3?oc=5",
+      "source": "팜이데일리",
+      "publishedAt": "2026-12-11T18:23:38+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "badc080cfe0b7cfe",
+      "title": "식약처, 간독성 우려 ‘아쉬아간다추출물’ 내년 수시 재평가",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wRExCbVBpUlBoZ05xS1F2VmNoQmV1ZVRhVzFuT0o2Wk94NVJZcXdNcmpSN3lha2lVZ3Z3OWVTenRpTEd0RWZtdUNZU0t5bi04VWlzN0JYMmVuQUZyQzJPRWNmNldJQQ?oc=5",
+      "source": "푸드투데이",
+      "publishedAt": "2026-12-11T18:09:44+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "b195e7e1bd5a9947",
       "title": "식약처 \"아쉬아간다 간독성 국내 보고 없어…내년 재평가 예정\"",
@@ -37,14 +169,14 @@
       "provider": "google"
     },
     {
-      "id": "baeaee43e30a1932",
+      "id": "55146fb214893f3f",
       "title": "식약처, ‘아쉬아간다추출물’ 내년 수시 재평가…어린이용 부당광고 건강기능식품 단속 강화",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE96NlJ1Mmw5VWliaGV5aTl6ZDB3SzF0Z2pUYTlfOWQ5QW02aGdTNnA4TWI0eXpKTDFfMHBrcjlQanhmejZRQ3djT3oyOFhqcHB5cUJwalBXZnhHbnpvSVhidUFqRVBuZVFwSjY2cA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9UQW1sQ1lEaUZFd2dhQVVEc1l3WkdIU3gyUkRPcXhoUDAyMUtvRDhWb2EwVHpWS25aVGJDWjNpZTdiWGZWdlJtbnNnMGc0OGdrVjFsT0Zob2xReEVxa0JfZk1NaHVhc0hMc3p4OVBn?oc=5",
       "source": "식품저널 foodnews",
       "publishedAt": "2026-12-11T17:39:39+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -53,17 +185,6 @@
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OWFM3VUZjVFpURWdrNldSNlJZOW9XbVlaRDVOU0oyeHUwbkFJS1hoeTFQMjRrTkxyWU8zZnpQOFlpUFBzcFE2ZUlwLTFJaDNRTjc3UTlfNnVuV2kwRWlqVVFad1V4ZGg3WDNzTTI5MA?oc=5",
       "source": "뉴스더보이스헬스케어",
       "publishedAt": "2026-12-11T17:39:29+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "9b8c9da2154e2ab3",
-      "title": "건기식이 키운 이중제형 시장, 의약품 '임팩타민' 도전장",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1fNVBaczlwSzhDN0o4OHF2MUtaaTd5YmtzVzNRdUVKNmJQRGgtQzVrZDc2SEQxenFpMGhZeFJBeXF2R2dieHozbk1yTW1YcnE5?oc=5",
-      "source": "데일리팜",
-      "publishedAt": "2026-12-11T16:10:51+09:00",
       "summary": "",
       "category": "news",
       "query": "식약처 건강기능식품",
@@ -330,7 +451,7 @@
       "publishedAt": "2026-12-10T15:35:26+09:00",
       "summary": "",
       "category": "news",
-      "query": "영양제",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -551,127 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "092b76bc6e17f4ee",
-      "title": "비오틴 원료 시장 2035년 전망: 건강기능식품 수요가 성장 이끈다 - 뉴스 및 통계",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYlNIMktEY3RUMkJlOGtJUm05R09Sb0llR1IwY015TzhGUUVHelR5NGxoQXpCYW9EZTlNMEFUOHFOUlpFTEluVDl4RklkekRNRGw2UFlFQ2xlTUJPWXpsUzVUZnFCOG5SVFl1UzdNV0RBaUFNRHNqUUJTMWlJMnJDNlQydllKWGhYY1lkc2JtYV9YT2tQWTl6bXdQcWFOMG1YV1p5Y0pJMUNSeEo2U3AtUjlSUEFFUHRoOW9tOEk3djFwdDdiS1JBOW95ZkY?oc=5",
-      "source": "IndexBox",
-      "publishedAt": "2026-12-10T04:36:07+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "fb6f95cbd6fb0dc2",
-      "title": "비타민 D 결핍은 노년층의 수면 부족과 관련이 있습니다.",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNW9ieTE0X2Jtbmd4MGViRWkwVUNsbEw5Z2hwOHJKLTdxaE9ieVlVc09QTGp6U1dQYWdzc0dGQjlzaVZEMVVGcEp5NmhFd0l3UjhuU0ZxRG9Fa25VMFVhTkM4MDY1MjItMHdtSXNtcFdNLTE5YXRvbjIwQjlDVDh1QjFQTU9yUXJibk42bVJzYjI0UQ?oc=5",
-      "source": "Vietnam.vn",
-      "publishedAt": "2026-12-10T04:11:33+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "4052699c8f653d84",
-      "title": "[Pocus 정책 해설] AI 가짜 의사 광고, 'AI 제작' 표시해도 12월 10일 의료기기까지 금지",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBZVDNTajgyb0tsTGo5TS1xMi10a3AyWjJ1bDc1WUk1WkRxSl9ldXY3TVg3N19pbXEwZmI4cmhHNVJBQmRJTHNQRHpJVjA?oc=5",
-      "source": "한국AI부동산신문",
-      "publishedAt": "2026-12-10T03:35:59+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "ce052238610c1fd3",
-      "title": "[회수] 에이밸런스 회수",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9aUWpsb0dUSjgzZER2WW1vTGhtdU1VTUU2VFpydnRmWUNJZzhFWTUtN0plZGpWdjB1WF9NOHdlMmlrdnpIOE95Mm94XzFzYkdLU3FMQUo3VkpLeTlCelFoMUlRMF9nbFdzenk2VjN4MU92eHc?oc=5",
-      "source": "스페셜타임스",
-      "publishedAt": "2026-12-09T18:02:43+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "245137fe201a98bb",
-      "title": "초고령사회 건강관리 시장 열린다…노바렉스·콜마비앤에이치, 기회와 리스크는?",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tV1hiS1o0NU9jeVlGcjAzN2ltT0FNb3NtbHd0UUpBblBocW9NVWFSOEpMb2xwMnBEZXQ5eVJSNkFTalpDeEdvbU1zMEl0VlVsT3JHRHZPRFFPbXJNQVg3cWgxZ1I2WTNvZUptcl9QOFJSU0nSAXdBVV95cUxPaWhkZ3RBVHF0UHRMNTdwVnVXQ3JhWk1FWlhGRnZUNllTMEZqcFB3RGpoZmNHMnpGMVhvUlpjYUtzUnFnRU9CWjBJN2JRS3h5MVA0VDRiemhpMFVxc0N3TEJ2clBMR2FjZFlidFJVVTh0bVZlM1NiMA?oc=5",
-      "source": "핀포인트뉴스",
-      "publishedAt": "2026-12-09T14:27:46+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "e52fbbb43962d831",
-      "title": "금산 금성면에 인삼 건강기능식품 공장 증설 추진",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBWMzZNaldNR1U4ZVZ2RDU4X0J0ZnZyY09KOWpnei1oUjc1aUtiM2F5Rm13aFhuVUhaZVFCTGJqUXYxUVJ2ME5DLXJuZXVnSXo2bE5aaW5BMXFTakhiMDZKc0hRbkphVkdwMldCems4ZHlvMGM?oc=5",
-      "source": "충남일보",
-      "publishedAt": "2026-12-09T14:27:43+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "a2fe891c842edc80",
-      "title": "연말연시 건강 선물, 생활 습관·건강 고민 맞춰 선택해야",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13TmttMDliWWlrTkNMNVl6akVVcTBWdEFnNWxvOE16aXFmR29BR1UzRUtZbUVHQXNNSk1uOW5RTndhclBISklFU3lWdEx6cEE4dU5BbUNmZXlFZVJ6SmdZNTBlUWdPck5vd1h3?oc=5",
-      "source": "퍼블릭뉴스통신",
-      "publishedAt": "2026-12-09T09:32:04+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "ad9813e75e9c45e5",
-      "title": "국산 약용작물의 과학적 가치 입증…콜마비앤에이치, 농식품 과학기술대상 장관표창",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzMmoxMlFlY1RFck0tcXViN0tfZ2tYQzAwVFpTNEZBd3MtMFMyOUh0TUFrT2dZVzFEbmQ1YjlKVGZzZmtGR2tWU3gwUDNna2loVTJfSU1yUm9GTzJQUkZIRnppYUtyM3o2RjZXR2UtTDZ1aTA0VEhIRVFWY9IBf0FVX3lxTE1QM25SWEtwc0h2OHB1bTdNVFBNaGJxS2VNVzFva0JhVTdWaDBlbmFIQVVLVTRlVkVwNlpxOUFvNk8zM3Y4emJ2Vmk2VUp0TlZOdVh6bE1DRDNBYnhhNGRkbWtUQkRkSGYwYnZ4eTNPWTFmX1h2U1NGdU9MbzNHMVU?oc=5",
-      "source": "데일리스포츠한국",
-      "publishedAt": "2026-12-09T09:26:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "497878e7c667af04",
-      "title": "건강기능식품과 의약품, 같이 먹어도 괜찮을까?",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8yT0ZFaUVrUUhiZEd4WGowRjNKRnVGeDBidDhoLXlrY0Nyazdrcy1uSU54SWJmVUQ5RngxY05TMzVJTkdLRm5rV09UVFZaMUpPY2dIMWNnbnh3STd2RnBHRkstRFo?oc=5",
-      "source": "대한민국 정책브리핑",
-      "publishedAt": "2026-12-09T09:17:28+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6bd0194f20f90607",
-      "title": "NMN 항노화 식품, 효능 근거 없고 일부는 표시 함량에도 못 미쳐",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vMm5UTVprSGgxR2Q5TWNmRkxaUDVXNDEtb2ZUV3hScWVHY0FsTVl5eTlEV1JsZG13dXlFQTNKbDFZMlZ4NnJ2MnBDUjBFeWM?oc=5",
-      "source": "CCBS뉴스",
-      "publishedAt": "2026-12-09T09:00:59+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "45971b9fc1628b05",
-      "title": "[바이오스냅] 식약처, 식품 표시제도 설명회 개최",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5jQWswYkJlVEUzRDhRN2NzVHk4NmZBeUxVc3RuU1laMzBHa1B1YjktTXNZQmhrcC1PSk43c1owR2JjQVNTX3hfMjZ1M0pfdUdLUTdzU2U1SmRRTWd3QkpCONIBYEFVX3lxTE5jQWswYkJlVEUzRDhRN2NzVHk4NmZBeUxVc3RuU1laMzBHa1B1YjktTXNZQmhrcC1PSk43c1owR2JjQVNTX3hfMjZ1M0pfdUdLUTdzU2U1SmRRTWd3QkpCOA?oc=5",
-      "source": "연합뉴스",
-      "publishedAt": "2026-12-09T08:36:46+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
       "provider": "google"
     }
   ]
