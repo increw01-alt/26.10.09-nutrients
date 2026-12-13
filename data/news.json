@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-12T18:28:12+09:00",
+    "updatedAt": "2026-12-13T16:30:55+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -15,14 +15,47 @@
   },
   "items": [
     {
-      "id": "ae68c39a93eed828",
-      "title": "건기식이 키운 이중제형 시장, 의약품 '임팩타민' 도전장",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OLXA0dGZ1eVE1T2N0R21mWmwwNmx6Xy15TVVsTnBWdkxxc0IxYXlvWE1WbV92MUtEdG1LQzlfRmFqSWhyODlpV0puWGw0OFhFSUFmSEln?oc=5",
-      "source": "데일리팜",
-      "publishedAt": "2026-12-12T11:05:16+09:00",
+      "id": "30f2d3e046b66483",
+      "title": "‘QR코드로 공식 유통 여부 확인’ 코벳, 엑소좀 반려동물 영양제 유통 본격화",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBIX3U0dzdEaVNIUmZrSXhlLVRpVld3R1p3V0c4WE8tSUo5bGdkQlZPMzM0OVdqMWpiQmhlcDZmS0Z0R0E4dHRQTHBhczdNUl9ZVmtfMUEyZllPNnc?oc=5",
+      "source": "데일리벳",
+      "publishedAt": "2026-12-13T15:27:50+09:00",
       "summary": "",
       "category": "news",
-      "query": "식약처 건강기능식품",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "a1af1f0aafb13eb0",
+      "title": "\"물 안 마시고 비타민C 고용량 먹으면\"…전문의가 알려준 영양제 고르는 법",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rbkhOVExtXzFvVnBvVnZxbXRIUGNwbi1zOEtfOXVyU2l6ZV9BdGZoeXBlcG9zVzhFTDkwbHBoQ1pfN3djSC0yN2RMNUoyQUlWVlZGYlRnSFptQWRwLUZrbNIBeEFVX3lxTE1HZ1RvYjVVcWI4c1VIaWFqM1piaHM2ZnF0eVFPaDRJaENNNFF1UHJxOXdyYnFRaTZ3M1BYa3hsMjluUUsyUW9DYnVFdVBuRExsbDZvVURjQ2dENmo0SG1zX0E0UmhabnR5QTZHM3BvM3RzRGFFY3djSg?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-13T13:46:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "6111e7c32aa002ba",
+      "title": "닥터루템, ‘이시형 박사의 인생 마그네슘 영양제’ 누적 판매 1000만 병 돌파",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1mSlE0dzBDSlhkYW4zTzllZm91a2xjWG9rR01mM203aEZaQUNJbzBuZnhLcmJZOHBSQ3lKeC1jNE5VV0NFVDVpM0lHdzF3UDNYOUg0RFFsSmtnM1dKdTNwSHlZX2Y?oc=5",
+      "source": "서울경제TV",
+      "publishedAt": "2026-12-13T09:00:05+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "343ccfb142ddc34d",
+      "title": "2035년 체중 감량 보조용 건강기능식품 시장 전망: 프리미엄화와 임상 근거가 가치 성장 견인",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOblA2YmlHN3JwMGdvVjlvbEpXSjR3TkE5WDZDWm1nZmJoUXFBN3dzcGNtckFCTFpNckVvbUlLQl9ITGtxSnBrX1BUUjVSaXUtNExIM0R2aF9Qb0N4M3BHWUxKeUNyX09ZRm5DVmhkRlJQUnRHU01mN05aZWI5RmVLdzBLRWN4MDRfbXM4eUdXVGdabDIwZlZablpDYVV1MHV0M1pEbGg4dFRORURmSHFuTU5FYUh5aE03ejRuQzdlOEw4QWVGdDZyWnFHam0tbWc?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-12-13T07:21:06+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -30,10 +63,32 @@
       "title": "피로 풀려고 영양제 먹었는데 '간손상'?…간수치 오르는 이유는",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4xTDVmQ3JWbnpTMDdJaGdVNlBYa0hIdFlTNGFieHh5ZVFfMHNPcjV0ck9FUzdoSFNLMlQzd1hyMmZzLUJTT3lZSkF1dkxmZENFcXdIRlNKS1A3b1dQSXhraDVKdVBQNjh6SUHSAW9BVV95cUxQTnJwS09tWDNhMHZXcFRoeUdwRWNXVU92d0FfVF8xa04zOVpXZUltSWM0MS1BVUhVSm9qNHg4WnRSY3c4UWROLUpQa1lrTnZMRjJERWFub0hSZVZGZ2RTODM1cXd5VG9FNGx3ZTlRMXM?oc=5",
       "source": "머니투데이",
-      "publishedAt": "2026-12-12T09:30:00+09:00",
+      "publishedAt": "2026-12-13T03:13:39+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "03497737271892ef",
+      "title": "\"임신기 비타민D 섭취, 미세먼지로 인한 태아 신장손상 완화\"",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWGhoSl9MRlhFQ2M3bkJKUl9WZEk2NFlsMkRsWGgzR29UNEtndWRaaVhsZHhNbXllNTF5OFlWeHNBQUwzdU93cHZKWGNJTzJFc0t3WXBGLWg5elpiZk5ObEVLSXdUaTFPbHctZjRyMUFQZzJqV2t5SFBTOHJUWGJGYjBjRzZ4RzdtcTNVYlNJbw?oc=5",
+      "source": "사이언스타임즈",
+      "publishedAt": "2026-12-12T18:19:49+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "ae68c39a93eed828",
+      "title": "건기식이 키운 이중제형 시장, 의약품 '임팩타민' 도전장",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OLXA0dGZ1eVE1T2N0R21mWmwwNmx6Xy15TVVsTnBWdkxxc0IxYXlvWE1WbV92MUtEdG1LQzlfRmFqSWhyODlpV0puWGw0OFhFSUFmSEln?oc=5",
+      "source": "데일리팜",
+      "publishedAt": "2026-12-12T16:20:20+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -121,13 +176,13 @@
       "publishedAt": "2026-12-11T18:23:38+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
-      "id": "fff83b3d0b7e2c65",
+      "id": "4ec670a8ae83fb42",
       "title": "식약처 “아쉬아간다 안전성 내년 재평가…어린이용 제품 광고도 강화”",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1allnTDl6S011dklhMkNoZjk1MHd6VE9rcEhMSG9TX1RjdEJ5V1FqZFA3cEhHZkNtRV9laEx6T0gyV0VUMUhaS3VLc013NG5yY1UyRXRudldTTmdVSV9QTmloc1g2c0NTWmFiSzF3?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE52VFNTN2VsS2tCTEQtZTh1YlNJQmJZMlo1ZDR5ZHV4eEVGN3d6NDI2Mjg4enk3Ujk2d1hyMlhKT2NKdUlSOVRBZVllcUlzUEpVWXJuVktOQmFTV094VkJUVUNJaW5RZEN0dXV2VHhB?oc=5",
       "source": "팜이데일리",
       "publishedAt": "2026-12-11T18:23:38+09:00",
       "summary": "",
@@ -609,69 +664,14 @@
       "provider": "google"
     },
     {
-      "id": "a6529e164371d763",
-      "title": "[약식동원] 저분자 누에고치 단백질, 실크 펩타이드",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBUMk9MR1g5N1BwTXh2MXM0UGlldG9XT1pORlFTdFVWZEoxWlVxcy1KdFNJT1ZLSWotQ28wXzdQWTdJMW1IN3hTcm1GZS1Xb0l3Z2RCeGRNaGktMjdpXzVocHpDd3RJUlBaM05HSUwwLVNaMlJfMFBpOUN1MA?oc=5",
+      "id": "6494cbc2b7d777dd",
+      "title": "와파린 복용 중? 은행잎 영양제도 확인",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9qYlg5eFljaXRVNHVPVUpoYlhURG5GNkZNMWtXUVBremFxdGMyNzRPaTQxTEthU0I2VU9UZ2VxR0dvZnRjUnFlSVdGU0k1aUJZUEFyOGV2UmpFOGV0N2EyZTRXZFY0QQ?oc=5",
       "source": "약업신문",
-      "publishedAt": "2026-12-10T10:17:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b7f8ab61599101b3",
-      "title": "식약처, 마그네슘 건기식 ‘에이밸런스’ 회수…붕해시험 부적합",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MdDdZNko0eW4yLUtpMTEwblQ3aGFCakl0VW1RVDN0OWtZVmVqNmxSQ3NVSnN2blpxZWQtR3ZBZFpXREJ2WGNoeFphbHVLbHlsSnRVS3N6T0d1bEVDTGtjSFViYldtZw?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-12-10T10:09:49+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "e2e80022219e41c1",
-      "title": "[심층분석] 정밀영양 시장, ‘평균 섭취량’에서 ‘개인별 영양 데이터’로…한국인 맞춤형 영양산업의 과제",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9fQ2ZvYXVvVEF3YnNoWGJtT1J5cUJnX0V6QUltRDJUZjU5TDhrWU9DSURHOXVPVkw5QzB4NXZnVTl4VmRwNGtfcHdqU1dWUDFaRWRValVOT3NzNkVIcG1hQ19FMW1NTVRnaEE?oc=5",
-      "source": "뉴스밸류",
-      "publishedAt": "2026-12-10T10:00:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "23b4a47a2d5d8b64",
-      "title": "JW이종호재단·JW중외제약, 당진시에 3500만원 상당 영양제 기탁",
-      "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9nYXExMW5oRFZ3aUtvWGhVZHRncDVyd2pkX3BrU2tReDJjLWNITkVicnFkR3Q1Y0s4QmlINTFPZ2pBcE5CcXc?oc=5",
-      "source": "뉴스충청인",
-      "publishedAt": "2026-12-10T09:20:28+09:00",
+      "publishedAt": "2026-12-10T10:18:00+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7ddc065e089065ad",
-      "title": "비타민D 결핍 개선, 암 사망 위험 13% 감소 가능성",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB4VHk1QU9XbldmUmNhTktsZE1YTThzTGFlWHEzLUlsd0pjUUs4SkNqcFdZVTR3RTJUWFZfNER0VF9RcXJvUnBWUWlEMFVPb09yTWUtZkVyUEhGcVczN2I5VndlekU3M3otNm56cQ?oc=5",
-      "source": "메디컬투데이",
-      "publishedAt": "2026-12-10T09:03:48+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "2142170afe0d7084",
-      "title": "마이파우치, 10일부터 건강기능식품 연말 감사전",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBMV1g1NzlHU1c0WUV3bzdiYjY2bWM2eTdYbXRkQlpCMHNwT3B2R05sWFhXa2lxanBmODdBZi11R3pnbS1zX0NteFNrczhVVDBBc1hXNVdoS0ZlN3BFaU1GZE9rSTEwQQ?oc=5",
-      "source": "비건뉴스",
-      "publishedAt": "2026-12-10T09:00:07+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
       "provider": "google"
     }
   ]
