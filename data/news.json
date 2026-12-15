@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-14T16:46:27+09:00",
+    "updatedAt": "2026-12-15T22:51:56+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -10,10 +10,219 @@
       "비타민 연구",
       "오메가3 유산균"
     ],
-    "errors": 1,
+    "errors": 0,
     "total": 60
   },
   "items": [
+    {
+      "id": "d3bb232ecfa99bf1",
+      "title": "KGC 원주공장 지역 내 아동 위해 건강기능식품 2천박스 후원",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB2NTA5RVJZWEdxdXdZazlFYTVvb0xUU01uMlg4U2UwczVmcW5SWlM3bkFzcE5TMnpmOV9ka3RFZ2pFcHU0Z040RTNzOHVIT2NEa3o2QzQ3UUlYLXc?oc=5",
+      "source": "강원일보",
+      "publishedAt": "2026-12-15T17:33:43+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "53b3f3c6925324cd",
+      "title": "식품안전정보원, 건강기능식품 이상사례집 발간",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5XTUVvdTNkZWtWcG4ySlJRNTE5bk5wMUp5UUNzeFEtRDlobm5LbE4xSVN6SEJPd2dYT1BsNGNiSFFVQmpLUlliY2RsekVIQUlVOTJHX0hGRUotMExpQnZLcHdVYWc?oc=5",
+      "source": "보건신문",
+      "publishedAt": "2026-12-15T17:26:42+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "84d824ed2db47f49",
+      "title": "건강기능식품, 많이 먹기보다 적정량 섭취가 중요",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBiR1lyazhsbGVLMnhhYzM2Z0RfXzBWcl90SEpjRU1yRGJLeDlnb1NJRUZiTmZYc2hpQmMtaG9tZnk5Y3dtbDRVLTY4VVlWVTlMaDFCd1oyV3lYTXhVRXdJbW1tVV92OW8?oc=5",
+      "source": "한국식품의약신문",
+      "publishedAt": "2026-12-15T17:15:22+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "058125768d819c21",
+      "title": "버려지던 억센 식방풍, 건강·가공식품 원료로 재탄생",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9yY3NjRWloNlU2M1lWcGFuSlNZLUg5ZVVsdkxDRG1mNDVJdER1dWxpT05rQ29pTFEzbWoweFc5RVNGQWpRdm9MdVpvT29xdk0?oc=5",
+      "source": "이뉴스코리아",
+      "publishedAt": "2026-12-15T15:47:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "995aa746a3f190f5",
+      "title": "파인네스트 ‘더파인프리미엄’, ‘2026 대한민국 존경받는 의료대상’ 혈당 관리 건강기능식품부문 수상",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE93MktKdXdaN2dsMHVVZHg1NjlPTk1ZeUd5enpZcVVid2lZaUItenBQWkptRm1OZHRCb2wyQ1o3b012c3BTcVBhSVZERXF0ODY4WXp2S1JJRnBwcFVyUmhGLURfa05CQTRMbFdMSkJTRQ?oc=5",
+      "source": "서울신문",
+      "publishedAt": "2026-12-15T15:37:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "03b7b72d8a95767e",
+      "title": "몸에 더 좋을 줄 알았는데···건강식품 ‘프리미엄’의 함정",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4yZ255QjRYZWFpMGFRU0xXMFhWT0xqYXRyQVBVR1dXNnRhOGkxWUNiRm9kNUQwRzNFbDJ0ZWlsaVZuMEFOQzI5YjNIbWQzaGpUSU1OQ2xYcHplRzAxVFA1NFY5TGUwNWdJUVZmSkdJUTfSAXRBVV95cUxPa2NGNEV4VHMyendLNU1yUlJCNUhFTldCUjBiVUVveDdEV0VIdExtZHdxVjA5a3o0blUxd21fN09RV1FicVdNX1BmOG1oekdSQ3ZOeWdIVExTSlB6c21LZFpVbEhselJ5R1IzRDQtcDhYWF93Nw?oc=5",
+      "source": "이뉴스투데이",
+      "publishedAt": "2026-12-15T14:55:58+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "f9365f71b6a45aa1",
+      "title": "뉴온 주가, 상한가... 무슨 회사길래?",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1xX1RUT0k2aVNKUE1pZ2NvYVpDZms3bm1YT29PRzZmbE85TUxWMHlBcHZDYTB4QTE4S0tXeFdrYmk1LUhpdG5GZHZMbkpWa2g0aVNielhFMWtIY0wxTVN3S1ZFVlBOdDV3?oc=5",
+      "source": "금강일보",
+      "publishedAt": "2026-12-15T13:59:30+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "584e2dfd782cd954",
+      "title": "노령묘 영양제, 안 먹어서 고민이라면… 애니픽 정영걸 의장의 견디션 캣스틱, 12월 23일까지 와디즈 펀딩",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9kT1F1VTdIOUpsTmpnRmZMWUx1NlRFNkV0V29JYlN1RjhMUnQ1cXhfV1F2a1Z4bjZaZHM1bUliMVVGT3JwQ2pjRzhuNS1Wdw?oc=5",
+      "source": "한국IT산업뉴스",
+      "publishedAt": "2026-12-15T13:10:04+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "6da730b5820d6257",
+      "title": "간만세, 전통 식물성 원료와 밀크씨슬을 결합한 간 건강기능식품",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42WFpRREt1NURtTUZXYlRtMFQ5b0hRS25qNGZpUkRYSUhZN3duMTBERlhYUk5Gd3VfWnNIS0lOT1hoWFhnbndkRzNHUERwXzVKTzhtenNhVEl6WUl3YWdfbExjU0I?oc=5",
+      "source": "https://www.entv.kr/",
+      "publishedAt": "2026-12-15T12:51:59+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "1ac0e76bdc67cb47",
+      "title": "건기식 많이 먹으면 탈 난다…일일섭취량 확인해야",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE0zbXM0RW5nejVCcFI3UkFjVm1ya3FfZzV1cVd1NERmeG9CaXgyZ09Cb0wtVXBXeXlvdmln?oc=5",
+      "source": "식약일보",
+      "publishedAt": "2026-12-15T11:46:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e18c30e805cea1cc",
+      "title": "어댑트 ‘푸드올로지’, 日 큐텐재팬 건강기능식품 부문 2년 연속 1위",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBqSjV1V1lYbGd4bjJpbmlnOEJIWkZtTjRqbHFUU2tKVEk0YW90MDZVT1RLc3RIWWpXdmV3SkRzR2RET2JtUHlTT2RZME5wY0pmbVM3dzNkNmxzc0daYTNvUlNPdzVWZlRrbXfSAW5BVV95cUxQRHMzVTRlLWtTcGNCQzBZSHpZZ0pXRU9CSElKODFzWkhWOWMyODJmWlc4b1BMQjRpaHBrTjZKSi1Qa0ZMY2x6anFMOFFHUGRudVVhcEdQeEVMS3c1MEViNm1CWWZWS19HUlhiY1VTdw?oc=5",
+      "source": "파이낸셜투데이",
+      "publishedAt": "2026-12-15T10:58:46+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c890739e15be2389",
+      "title": "건강기능식품 과다 섭취·의약품 병용 ‘주의보’…실제 이상사례 분석 가이드 공개",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1MZEtKOUpiN21LbGxTSS1DSktWZDRHZzkzdWZUU3lEUUI2YnpGbG5RcHE5ME10WEhzX3g2UlRITEtwQ2RVOHBRdnB0MUI2YlcxRFEzQld0SGdHekU0Sk9xT08tb0QyMEd4T0tXbw?oc=5",
+      "source": "식품저널 foodnews",
+      "publishedAt": "2026-12-15T10:50:00+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "820e6ebd7c7ca248",
+      "title": "글로벌 식품안전 및 식품산업 브리핑 [20261215] 일본 소비자청, 건강기능식품 경고 라벨 의무화",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MWkNTSFcySTY2OGpyMUxNaVRYSkdac1dET2JvbkR0bkREaDNUank1bHktbXFWTEtXZWhMclhmek5mM1hVUUI3YnFsZmNSUU9mWG82YVNTMVJWdDg4M0N6WVBucjNtUF9BU0JWcQ?oc=5",
+      "source": "식품저널 foodnews",
+      "publishedAt": "2026-12-15T10:01:04+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "a9643b477dc54ba3",
+      "title": "\"건강기능식품, 많이 먹는다고 더 좋은 건 아닙니다\"",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB5blZRbXI3a2VydldHdTRMYW1xd09LRTJ1cm5GS1pTSExuTTFha2FLSUxlRHhzUC1NUjFuNWtaRWRXWWhBY1ZobG50b2JrMm8tcXBQdUZB?oc=5",
+      "source": "현대건강신문",
+      "publishedAt": "2026-12-15T09:44:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c3c6aaa2b50df9f8",
+      "title": "혈압약에 오메가3, 당뇨약에 홍삼…건강기능식품 함께 먹어도 될까",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qUUFkNlMzRG1mZzRMQ3hLQXhWaE40cGZGRC04ajkwZ3RhNlotUGR2cDNGU2dKR3FIdUFLaXhXb05yNTlST0FPWHRUSU1lZkFzelNMbEJPMXJWaThFczJ5Si02ZzJvUQ?oc=5",
+      "source": "푸드투데이",
+      "publishedAt": "2026-12-15T09:31:12+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "6e81cd5d21a1ed76",
+      "title": "닥터루템, ‘이시형 박사의 인생 마그네슘 영양제’ 출시 6개월 만에 1,000만 병 판매",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAwWTZLNXo1eDZzeEZFZFIyV0FrbXR6S3ZRWXRjcGVMVWI2QmQ2ZUp4OFVSVTdzVmpHeEZlQUJDTk1QYUJtVTZWejVRVHV0dw?oc=5",
+      "source": "www.dt.co.kr",
+      "publishedAt": "2026-12-15T09:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "509aeb27b5212f55",
+      "title": "[약식동원] 잎 안쪽의 투명한 속살 알로에 겔",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5oQTN1cFhzdS12RWdPN1hOWTVkSU1zTFpwMDNoUWl6TTI3QjRkN2hiY0lVeE9xcHFvZ09FTFhkeVdwNlR3Nlc2YVo5R0lpVkZwbmtkdjNLeS01Qzc0UU8xNVl2S3U3cFhZdF8wcWpqM0Y3MUctSTA3OHdqaw?oc=5",
+      "source": "약업닷컴",
+      "publishedAt": "2026-12-15T07:58:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "4a4388cf0da8611d",
+      "title": "영양제, 많이 먹으면 좋은 줄 알았는데…이 장기에는 치명적 [김효경의 데일리 헬스]",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPeEhNbU9jSnRXdU1XdVdWc1dpY1U5S2U0UTVOY29OdndlSHg5aU9FQ2szUE5qbmxxamNVY180TkJva0hlRHN6c09MdS1JZDNtRTk3QVBEcml3Ql9qZ2RYT05WdVEwd1phcmZKalBGeUYtdWNEcVlfRVlHenpURkc3MHN2QWNqWXpmdUt6X045M1pFNE1PSE9mMzdkRHRHeFJtc1N4Q3BIa0Q1aE9XNmZpVVo4cW56SGZjVERnMzl4Vkw4alF4djdKMk41QUZvcWFWNXhpMnJ3clRfdmVfWUppTFY3bjdvWUUwRFNIVlBVUnVfS1NidTFKTGNqUHliVzE4b3dEN1h2Tm45THB6Y2QyS2dwTmVsRG5k?oc=5",
+      "source": "데일리안",
+      "publishedAt": "2026-12-15T04:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "e5d1b3177790a429",
+      "title": "부도·파산 건기식 영업자 재기 지원…1년 영업제한 완화 추진",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lbGpTMGR6VThvYjBDWkRCRktFUXAyMzVBaW1LYnhKdjJJaUhQWE8tU3dWbWJMdXJEUlNwTEliWW9WOXl0N3NYcC1fakxpU0FmdGNzeU5UUXZKLUo1bkZhTzNQNEMxQQ?oc=5",
+      "source": "푸드투데이",
+      "publishedAt": "2026-12-14T18:51:03+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "de0d4dd711e45b8b",
       "title": "신라대 I-URP 입주사 큐렌시스바이오, 박테리오파지 기반 반려동물 영양제 출시",
@@ -37,9 +246,9 @@
       "provider": "google"
     },
     {
-      "id": "2134087df29bd4d1",
+      "id": "4812b595cf1b3f11",
       "title": "건강기능식품 ‘스마트 GMP’ 제도화…적용업소, 차기 연도 평가 서류로 대체",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ock55anI1VWM3ZnZGVDFJZFdGZHlaVGM0VzNBdWxTSXhYcDE5M2lQUUFuVlU1bzF4SXZUdXI0T090bTZULV90cm9DWkZMRFJIdFlhcnBWWUtDbTFRUEVxWGlsOTYzaTdFdE1yaQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5nb0hPb0hBSlg1a1o5REhVeV9jOXJlSXhGQnNCcmNITWk5QmNZLWdHczNScTNLcHFiNkU3WUozV1hBX2RaSzJ1TjZRNFVleEtBenZVQnFXbGc2Z19FUjA5UXd2Qm1tUVNBS1E2Z2VR?oc=5",
       "source": "식품저널 foodnews",
       "publishedAt": "2026-12-14T13:07:55+09:00",
       "summary": "",
@@ -59,6 +268,17 @@
       "provider": "google"
     },
     {
+      "id": "c72f8ecfca5a8df2",
+      "title": "`한국시리즈 우승` 삼성라이온즈 류지혁, 대구 아동센터 1천만원 상당 건강식품 기부",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5aMjYwcUFleXlCdXZacF9INEZkQzRSaHVDUml4Rk9HYUVnbHBCeHJacEhYanhkeXk5V3VvRDFBLXRjcWxIUWNLV0ttVVBGRXREMUtQR3JObFhXbGVYTEU0ZGxn?oc=5",
+      "source": "매일신문",
+      "publishedAt": "2026-12-14T10:10:03+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
       "id": "d3419001af210208",
       "title": "히알루론산·강황 등 건기식 원료 9종 연말 재평가 결과 나온다",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CaEhCY212ZWxxMWY2R0FNX01FaU9rX09GclQ2SUw5Vzc2YUlGSkEydkJLMDBrWkFheC1hS0w1cUtEN2pPc0djeXQtdWF2Tk10Z3J2aEplRDctMjRyLXdnb2k2QUpna1pwV1Bz?oc=5",
@@ -66,7 +286,7 @@
       "publishedAt": "2026-12-14T09:48:10+09:00",
       "summary": "",
       "category": "news",
-      "query": "식약처 건강기능식품",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -290,9 +510,9 @@
       "provider": "google"
     },
     {
-      "id": "fff83b3d0b7e2c65",
+      "id": "4ec670a8ae83fb42",
       "title": "식약처 “아쉬아간다 안전성 내년 재평가…어린이용 제품 광고도 강화”",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA1allnTDl6S011dklhMkNoZjk1MHd6VE9rcEhMSG9TX1RjdEJ5V1FqZFA3cEhHZkNtRV9laEx6T0gyV0VUMUhaS3VLc013NG5yY1UyRXRudldTTmdVSV9QTmloc1g2c0NTWmFiSzF3?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE52VFNTN2VsS2tCTEQtZTh1YlNJQmJZMlo1ZDR5ZHV4eEVGN3d6NDI2Mjg4enk3Ujk2d1hyMlhKT2NKdUlSOVRBZVllcUlzUEpVWXJuVktOQmFTV094VkJUVUNJaW5RZEN0dXV2VHhB?oc=5",
       "source": "팜이데일리",
       "publishedAt": "2026-12-11T18:23:38+09:00",
       "summary": "",
@@ -334,9 +554,9 @@
       "provider": "google"
     },
     {
-      "id": "9553053eb8775ac4",
+      "id": "fea95f7d5d7493d0",
       "title": "수면 건강기능 원료 ‘아쉬아간다’ 간독성 우려...식약처 재평가",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4wZ3hDeGtQZHFaWHNwc2JzLUREb1N2VmR4Q2JVbFNtT0p5ck50NFFGTGU5UkdLa2NNSU9BZTBqVllaaXJFTWFXS0hTMFIydGpMY1pHbUZR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9CdGM0NGJMVkFPT3Fwekl0SlYwZ21BRGNWQzA2ZU40eHZzdDNBcDFhM2dZal9mWjVZU2dCZGVSeFdpSDRBNF9tcUhlUEc3ejB2c1EzeC1ZWXI?oc=5",
       "source": "현대건강신문",
       "publishedAt": "2026-12-11T17:44:00+09:00",
       "summary": "",
@@ -452,226 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dd798136c755e1cd",
-      "title": "흔들리는 건기식 테마 속 ‘종목 장세’…프롬바이오·그래디언트 선전 주목",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5YTVZHS2hkdHNtV2hwaU5lanNhanZJQWxxY2RuaVZ2ZXlXc1N1VHZxclRBVlZFVy1KNmVOTldvUjhwSUR0eUR2R3A2V2tacUF2d3lCVW1URHVFWnlodWxHRi02Q29mV0I1ZGZydUtTT2RzSTjSAXdBVV95cUxPTU1wbE50V1dtNUlydm1CZHNTbS00Q2J4Yjg1M2l4cnlnZ3JqQU9VNTB6OHkzcWhRbWp3N19XcjJWMVB4ajRDeW5wWm9SUFNYSlZFeUxWRW1sRkt0bEZLOU52OUpOR1VuVlZJak9KWGhUdlY4MUZxQQ?oc=5",
-      "source": "핀포인트뉴스",
-      "publishedAt": "2026-12-11T10:48:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "b6a826b630ccb21a",
-      "title": "삼성제약·에픽스에이치앤엘 공동개발 건강기능식품 2종, ‘2026 대한민국 존경받는 의료대상’ 수상",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBEbjBHSGwxWVB3SzJzWC0wQk1MajhqbnMxaTVfTExlR2d1Ty1CQ1RoVE5FMkJjMzBKVXh3NmhYWFYyNHBhb0IyZF9RWU52TUhPT19B?oc=5",
-      "source": "유스연합",
-      "publishedAt": "2026-12-11T10:47:34+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dd19e93dbb5098fe",
-      "title": "펫생각 '2026 케이펫페어 부산' 참가…오메가3 영양제 선보인다",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA3Um1yc0pOTlZPVW4xYUlWaXRkLTFiY2lPUTJpMjc4QnVKMUJnZnpUR1FtN1QxU3QwTFZyZGlrNmVrU1c2MTdTYWVmcVBma1U3UXhKU2EzVjNUTXQ1SEt6NUZNOTc?oc=5",
-      "source": "뉴스1",
-      "publishedAt": "2026-12-11T10:14:42+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "56647c9b5aa9a92f",
-      "title": "대만 ‘소재·CDMO’×한국 ‘품질·제형’…건기식 공급망 맞손",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5tUjBud2Eta29kMWJIX1I1WUF6aWlVbzc4alVDczgyb1drMFMyQkg4dTFSZl9xbFdtc3Y2bkQwTW54ck9BUV9JNkw4Nzg1dGVyc195UFNaN0F0WHl0dGRRMjVkRExkcXBhX0xRdEs5MA?oc=5",
-      "source": "식품음료신문",
-      "publishedAt": "2026-12-11T09:56:23+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "7aecdabe229a775d",
-      "title": "메디트리, 액상 활력샷 젖산 마그네슘 영양제 출시",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5HVU1DM29oQ0lpbDZPMHJYT2tpeVhXSndlSTVMMWkyYnhHZTVHa0VxaGlhMkk3eWdSVVh0azdjSmszSHhhNm1GZ01tTTlWRzJlZnBVTTVBV3JqVGM3OVhaOGhmUVA2OG_SAWtBVV95cUxNR216bmNaVDA5d2RGS19ZU0J0cDg1a0xDTl9GRlRoeXBQc2xDU3dSVWRrRUhPUlVXeGdHVWo5TmJKb19YNDdEdnZsNEhxc1dEN080VWhNY0ZXZktXa2Y4c2V4aENyY2FXYUxZWQ?oc=5",
-      "source": "이투뉴스",
-      "publishedAt": "2026-12-11T09:05:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "aee37b5d741fe5f9",
-      "title": "닥터루템 '이시형 박사의 인생 마그네슘 영양제', 누적 판매 1,000만 병 기록",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1QczJJek5jeHRVQmRxYnRZZk1YZjZoZmdGeUZ3SHVScjJhUnBOeDNNMGF6ODFFSTRaczRQcEJ2VXdBT2ZTU0kwUkF0c2NXQ2VmdVJvR01POXdMV2ItR09zd1RFMTBfc2hXRmRDYkRR?oc=5",
-      "source": "국제뉴스",
-      "publishedAt": "2026-12-11T09:05:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "46d52d7c93836307",
-      "title": "에이치피오 子 비오팜, 무역의날 '100만불 수출의 탑' 수상",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE52VTZZNWxiSzNFT0NzNzVudzA1VkxxTEtnRnRWTDJjVUVfdEpmaEh3Q3lwdy1BVEd2OHdMZXdMUXNGa0NLUzB4Wno1cUZ1VlhuV3E5OGxrNWw0QWJNWWxSetIBeEFVX3lxTE5BTVduczNNLWI1Z2N0dFJ5OVpnVkp3TkN0amZZa2EzbW51TndqX1RjVkQxREZzMk41QTdzMV83cVZ6dWNHbFFES2IxWW5aSkJIcjlhRzhOdUhXQUc1eEhqWTZtWWx2dE5IdDh2YnRGZWNvLXNCWGFqcA?oc=5",
-      "source": "뉴시스",
-      "publishedAt": "2026-12-11T08:26:25+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "013d8bdb54638294",
-      "title": "'식약처 인정' 믿었는데…해외선 '간부전 사망' 경고·국내선 방치[10조 시대, K건...",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONDBsTVE0UERYc2szUzNMcEtoa3pBWUtTUVhMa19mcVRNNVUwenRvN0xrclBGRjNSRXRMaHdaRHdCaV9MTFpRdi0zQ1dmeEdnOVhjalJlNEtRMTdaZU5MdEtHOHZfeTNXTTN3RlZVSXQ5NEFzUGhpTjBuTW1jQ0EyQQ?oc=5",
-      "source": "이데일리",
-      "publishedAt": "2026-12-11T08:01:03+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6213f2ae23ef4cc6",
-      "title": "영양제 몸에 다 좋다?…무심코 챙겨 먹다 '간손상'",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLb09jQUhwWV80WlN0ZThNcGE3dUplQVI2ZFZZeGttNjRzNnNQQjVoLWpCZGcyeVV3bWk1MUp3NzdKc3RhUkFQQm5reVJERG94LTBnaTg5c0VDdlFsclF5ZtIBeEFVX3lxTE81cjJUalZtMW1wQnpFYWxGQ2o4RUdreGRMdjNYVDVtb19WaGNIWG5DSVNsN3cwLUNKaXh2R2w0TVNIMlBxU2JBU28wRW1qRVVnUHdYWlE0Rm5PZnVkRFhzS1dIa0FxYWF1LW5pY2haQ3YwOF9UYVFXcQ?oc=5",
-      "source": "뉴시스",
-      "publishedAt": "2026-12-11T08:01:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7b5ebf0225dd7e13",
-      "title": "몸에 좋으라고 먹었는데 간이 아프다? 약·영양제 복용 주의",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YWDVYTDBLbFVmWGVzaUZVS3pLRFdCODZYNjBfaExBWWNaVktka3Zzdlh5UGowQWltZDR6NUVEMXNDVGhEZGozT1NYTC12WXpRd0JpT3Yyb1BzSVdxNzRXeU9nYUpUVUNHME5zag?oc=5",
-      "source": "약사공론",
-      "publishedAt": "2026-12-11T05:50:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "b2f84365ef63136c",
-      "title": "[펫슈머] 사료에서 '영양제'로…펫푸드, 노령·훈련·관절까지 쪼갠다",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBybTJ0VjdweG9DNjdFOTZ6eWNITzRPRzQ2bkpWck00VWRfX3EwMHlZVEoySHpucTZuTUdWbEdaSDhBNGxSQWNMSkdBb0J6N2JwcVJ6cVZpYmVOWjVCeUtZ?oc=5",
-      "source": "컨슈머뉴스",
-      "publishedAt": "2026-12-11T00:37:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "ad70bad9a5feab9a",
-      "title": "라피끄·충북대, 비타민C 안정화 연구 국제학술지 게재",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNanNJTmIwSERFRGlUNERSSmlHTDdQMEkxVWE3d2N5TlFtdE9lX1FKaUZUMjlkNVgyTlRXSXh0SXhFazJhaGF0eVZnLWVPSGtKTGh4TlVwNV9GNG0yemF1M0Z1Vy1XRVB4bGVrMGFOcGdJbVpHazgzUDl0NlJmQUVRbHVvMXdaajlZSms4eWtpVVlRdjc3ZVgzcEV1RHE?oc=5",
-      "source": "약업신문",
-      "publishedAt": "2026-12-11T00:32:48+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "2e7fe6fec0ec58af",
-      "title": "영주시, 풍기 건강기능식품 공장 인력 양성…채용까지 연계",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1TWjVXUVExUjRzbUhpQUl1aTI5RU0wcm9XR3lOYjB5VzNGQ1hFU3ZFdEVRbWpXQ1dCdWFzNmR4RnZXMFQyZmhYZmhSYWoxSUsxMEFtam9tcVJrWGsySEJCMnEzV1ljekNKZEhmajRiZw?oc=5",
-      "source": "경북일보",
-      "publishedAt": "2026-12-10T18:11:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "67a8f4c3001fcad7",
-      "title": "혈당+눈 건강 솔루션 골드2, ‘2026 대한민국 존경받는 의료대상’ 하이엔드 혈당·눈 건강기능식품 부문 대상 수상",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0tOTZtQlF3OHNRM3VOYnBNNjVhS3Q4MHhhUlpOSHRmZ3IwamtxVnJZbkxnaDZDWUdyNUY4eFVLNmpPbUhzOFlLbTBUQm5nNk5aNzJoem4yZ3I3Q2x1TnhJRU1hTUY3aGJqbmFJQ0c2WDlmMEtsb1HSAWZBVV95cUxNdTJ5YlBJNzBmQzdRVGVnM0RjWUZkcU9UZXl5cHJPc19pNFMtOVhUMWVVZWdoX0FtVGtoV0RGNTBLYmdPQmNpb0oxb1Rrbm1ZOHc4VGNiRXR5cWZvYVdSOEswbmxIUkE?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-10T18:10:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f41314802913d4d9",
-      "title": "영양제·진통제도 간 손상 원인…‘약인성 간 손상’ 주의해야",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBpSEdNUHRCaVVtWjZMYzdYNjdYR25MN3MtblpZMmhmTTdrRHBoTzA4b1ZycU1sV3RBc3NYQWFMLTVoSFNTN1BXWWp6VzlvZ0t5LTV3Z1FmRm9oTjl4Sk40WkptZHFmTjlGOTRlag?oc=5",
-      "source": "라포르시안",
-      "publishedAt": "2026-12-10T16:15:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "ccc66fc412d7c4df",
-      "title": "팜스빌, 초록우산에 3억원 상당 건강기능식품 기부",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QdkI5aEJqWTdYZ3pIUVlVQUM0Z1JTLWNtZlFkd20wbnZJNWZEcGI4VFFub0stYmxBRjVwdVl3Z1pCaXZTTzJfYy03VDhqNXRLU3pydWpoWUpwUQ?oc=5",
-      "source": "파이낸셜뉴스",
-      "publishedAt": "2026-12-10T15:49:25+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "5ff6646c155759e8",
-      "title": "건강 챙기려 먹은 영양제가 독으로…‘약인성 간손상’ 주의",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9wUkluSWRJeWlhRFdpM2F3ZWZMOW1BSlQxOHl1ZVlZWloxX3RYUDZUMFVuNkljQXpjMFFtRkh1Vk9xU21BRjRvNTBzTlRmWENVWjdkekg2cWxwUDBJNU1DU1BRZW01TE9HZEVQRzN3?oc=5",
-      "source": "아시아투데이",
-      "publishedAt": "2026-12-10T15:35:26+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7c9e5f2109dd9441",
-      "title": "영양제 안 먹어도 손해 볼 일 없지만…굳이 하나만 고른다면? [건강팩트체크]",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmMHMtekFHdEhnTmJvbm1XbWpqOC0zanRKYXJjMG9meEJzam1TWUdBYkZKQ3UxSHZXcmlkdVEycF82dzBRWW1KR3ZBR2Mtd1dyZWtueU8xM1NNVm14NDRNUTY4c1ZLOUE4VmRjSUptd9IBZkFVX3lxTE11blN6YUs4TlhkRlRuUnljc1BKd3M3QllNYmR2b2o3eTQ5aXJ5OFBPbWNmYU5MbmNNRDdjcVpleTVpdmtEMTJFcDU1cm1WVjdfS2ZoWm9uQVF6RXZhYkhYR0NxaThwZw?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-10T15:04:06+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7c9e5f2109dd9441",
-      "title": "영양제 필수 아니지만…하나쯤 먹고 싶다면 선택은?[건강팩트체크]",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmMHMtekFHdEhnTmJvbm1XbWpqOC0zanRKYXJjMG9meEJzam1TWUdBYkZKQ3UxSHZXcmlkdVEycF82dzBRWW1KR3ZBR2Mtd1dyZWtueU8xM1NNVm14NDRNUTY4c1ZLOUE4VmRjSUptd9IBZkFVX3lxTE11blN6YUs4TlhkRlRuUnljc1BKd3M3QllNYmR2b2o3eTQ5aXJ5OFBPbWNmYU5MbmNNRDdjcVpleTVpdmtEMTJFcDU1cm1WVjdfS2ZoWm9uQVF6RXZhYkhYR0NxaThwZw?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-10T15:04:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "05d7d1511d4016b3",
-      "title": "[2026 건강기능식품 결산③] 내년 눈 건강·근력 주목…단백질은 음료·간식으로",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5WRUNqUzRLaHRkQ2RjS3kyb0Ytcm1rRUl0WV9MaUdxbmVNbi1qemplVVlPbjAta25NbkwyUVU1N0I3c3ZJU0pmMTQ0dzNJaThhSnE2cHZ0UWhvMW41WXotSENFaDJKQQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-12-10T14:43:57+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
       "provider": "google"
     }
   ]
