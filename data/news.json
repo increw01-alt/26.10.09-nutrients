@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-16T17:29:19+09:00",
+    "updatedAt": "2026-12-17T08:58:55+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,94 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "75f218ece5f4cae0",
+      "title": "코스맥스그룹, 임원 24명 인사…미국·중국 현지 경영진 전진 배치",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9xb3REU1Z1ZVJYMExrR1JLMWtVNnVjVTZfMHNxNDRmam5CbVVBMTBZVFNWcmtGT2FMZEVZWWpLTXpVWHBENGJxYUFJN0JDQTV1WkF5TWdYV1M?oc=5",
+      "source": "더트래커",
+      "publishedAt": "2026-12-17T08:49:28+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "b7a963f45a454e47",
+      "title": "NS홈쇼핑, ‘건강기능식품 표시·광고 실무교육’ 실시",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1vSXFnak9XM3RxUVl0d2hXR2pNZXRrNTdqQ1RWX29aNTBWd3d2RlRZSUZ5R09PQjNlMTFaajRjd19FUTRnZ2pCM00tYk9QRXlJX1N5SEJXMzg5dlA1ME5TTDBhcFpuNlY5cEkyVQ?oc=5",
+      "source": "뉴스웰",
+      "publishedAt": "2026-12-17T08:25:35+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "cd837f93b3ed6600",
+      "title": "NS홈쇼핑, 건강기능식품 표시·광고 실무교육 진행",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1UQ2NGZ1B4czVzZmNuM0I4OWpESDY4U1Y0Vlo2U1lwZXhaRk53dHJrd3ZNTzR1M1B2NXVpTWp0cDAzcURiTXBuNW5EWUhyc2ZxYUJodU05OVlKSzhWZ2Y3TjVweFRZLU83OS1z?oc=5",
+      "source": "라이센스뉴스",
+      "publishedAt": "2026-12-17T07:59:22+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "881b1a34dbf42f4a",
+      "title": "더파마, 세이브더칠드런에 1900만원 상당 어린이 건강기능식품 후원",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1ZNm82OF9PTDJrdkRaSlZZaGRBRU9mYkpzLU03aGJqbWMtb3hFSWRPY0FhY211Ynd2MEQ2NkFqM19XTjcwOThFSE1R?oc=5",
+      "source": "뉴스N연합",
+      "publishedAt": "2026-12-16T23:29:26+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "79e7142ec889640b",
+      "title": "코트니 카다시안의 젤리 영양제 브랜드 Lemme, 약 10억달러에 독일 기업에 매각",
+      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPNXlzaHdRZFJMRFVhRWhhZkV2d2pWaTBZQVJzem1SVmRDOVU3d3E5eTlEa2ZOQVA2X2N3VXpiQXg4ZzNwREl0SVRjSjQ5Z01BcHpHZUZqWmJiUE9LMTlQcFBKdi14MWRKWjV4WE5aYnBCMkRfcmxjd1FtWGV1eDF0MzhnN0JlOUNpU01VRFhzclh4VFJuVHRnZjdpLWI4bjBaMlBzWkhmdjg1ejRfQ25pZXV1THFHVGN2X0lJajluSEs5T3RybkZWMWZLU0FkaWVGNU0ycHBWMlM5cmZQQnFMWFBiVndmRVZBSmZvWUJyTUh1Q0RBSGx1Vlk0bUtURWNpaW5BbmtSNWpLN3RfRzJCN0FwT1JEWl9URG13WmJ5dEdUcVlOOEF3aDR3?oc=5",
+      "source": "Martin Cid Magazine",
+      "publishedAt": "2026-12-16T20:57:05+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "8d8c14e18696c2fe",
+      "title": "식약처, 비타민B6 함량 미달 ‘쏘팔메토 스트롱 M’ 판매 중단·회수",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaeHBNMTlVR0lUb1c4bWNTMW13S19XcF91MnY2MWdNcVIwTDFKeXdDNlZGWmNaT2RxVW9VaTVDbXJBMlRLem5hemlFN3hqdThDSWluMUxjZ05RZ3N6YVpTWFdobEZLUQ?oc=5",
+      "source": "푸드투데이",
+      "publishedAt": "2026-12-16T18:10:13+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "4e563ffa0866143e",
+      "title": "[회수] 쏘팔메토 스트롱 M 회수",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9FNjlUWGxIOUZCUzhzblBibUUyekx3ODFqT1V5cXRGMGk0aUpHWmxUSEd5djRQckFhdEtvdDh5WnV4NURPYXFkR2JQX2lkSXc5aUV3SnZ3ZmhFWjJtTXFfSkNBOFJYV0RLbTlDTlFtaFVyak0?oc=5",
+      "source": "스페셜타임스",
+      "publishedAt": "2026-12-16T18:01:16+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "8bc09c3af8d5bb64",
+      "title": "건강기능식품, TV·라디오에 광고하는 법…준콤, 모델 섭외부터 심의·송출까지 한 번에",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBRaGc0Nm9wVUpCT0dXaDB0UmMwUHcyQ0QwclVQSzVxSUFHenBSM1pvTEt1SUxmQXpZNXVkRFYwWW9BODZTTHZ4UnotYjhYQQ?oc=5",
+      "source": "한국IT산업뉴스",
+      "publishedAt": "2026-12-16T17:48:20+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "2251d3660e7521aa",
       "title": "비케이바이오, ‘다이어트엔 락티스컷 CAB701’ 출시…“보장균수 1000억 체지방 감소”",
@@ -584,94 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "03497737271892ef",
-      "title": "\"임신기 비타민D 섭취, 미세먼지로 인한 태아 신장손상 완화\"",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWGhoSl9MRlhFQ2M3bkJKUl9WZEk2NFlsMkRsWGgzR29UNEtndWRaaVhsZHhNbXllNTF5OFlWeHNBQUwzdU93cHZKWGNJTzJFc0t3WXBGLWg5elpiZk5ObEVLSXdUaTFPbHctZjRyMUFQZzJqV2t5SFBTOHJUWGJGYjBjRzZ4RzdtcTNVYlNJbw?oc=5",
-      "source": "사이언스타임즈",
-      "publishedAt": "2026-12-12T18:19:49+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "ae68c39a93eed828",
-      "title": "건기식이 키운 이중제형 시장, 의약품 '임팩타민' 도전장",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5OLXA0dGZ1eVE1T2N0R21mWmwwNmx6Xy15TVVsTnBWdkxxc0IxYXlvWE1WbV92MUtEdG1LQzlfRmFqSWhyODlpV0puWGw0OFhFSUFmSEln?oc=5",
-      "source": "데일리팜",
-      "publishedAt": "2026-12-12T16:20:20+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "bdaa6f9da18e045b",
-      "title": "식약처 ,어린이 ‘루테인’ 부당광고 단속 강화,‘아쉬아간다’ 2027년 수시 재평가 착수",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83XzZ4Nzg0RzdoMEUxdEdJSkpRYWNZc2gzOUdhNkdwaExtNm9fWTFCR1ZBekN6dzR0YjQ5eFVUSVFGaTBVdjNOcG9KZGlyZm1VU3U4cXRSTl93OHRUNlNCNG5ZMHdpUXBjanJZ?oc=5",
-      "source": "한국의약통신",
-      "publishedAt": "2026-12-12T07:40:32+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "dabd100ef25de682",
-      "title": "2026 반려동물 영양제 가성비 추천 TOP 5 구매 가이드",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0xSDNGZDlhQ05oQW5GMjg1TkJfRGJDV1ZDQzFnbVc0RTcyVEhrdTZYWHBTN0hnS2FoU3FBSzNHVnpNQmRLSWI3Q3FUUQ?oc=5",
-      "source": "재경일보",
-      "publishedAt": "2026-12-12T03:01:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "b7afcbfb0358f973",
-      "title": "빛 조건 하나가 바꾼 스피루리나, 활성 비타민 B12 함량에서 소고기를 넘어서다",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBld3R4RWctejF0V0tIYW5uamtZSndick9RMkNyQWZxSFJDUVVNeWpUSVlSVGRCWUZYWHZNeWZLcm5xbFBMVkZuQ01PRFUzaHNfeVBR?oc=5",
-      "source": "유스연합",
-      "publishedAt": "2026-12-12T01:30:38+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "b2f7ab34824b39a8",
-      "title": "[이슈&논란] 국내 이상사례 없지만 인도선 8명 중 3명 사망, 건기식 원료 뭐길래?…간 손상 보고에 내년 재평가",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCS3pvM2J3dmxuZFBPYklENnI3cldyQkZ0d2VGSzh4aU1sVG1aaE5weGZFNzNEaU43NU1mZVc5dnh1V1VFR0FHNGtUUVpLc0VPcnZsVzRyYkxwcmVGMndoYQ?oc=5",
-      "source": "뉴스스페이스",
-      "publishedAt": "2026-12-11T23:02:43+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "5a82cc0b70fde4f7",
-      "title": "버려지던 ‘식방풍’ 건강식품 원료로 재탄생",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1nWXVNSFpfdnEycTA0cFd5LXdSR3c4RHQ4VHJqYzFKNVRWMjQ5S00xelVCV2dMaTVhYmJrNmp5OUhsVzhGc0JRSzVlZVA3REs1bkJ3UUpKOWpqQ0VyRmM2Qms0c0V1SzZpOHFv?oc=5",
-      "source": "농어업경제귀농신문",
-      "publishedAt": "2026-12-11T22:22:18+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6751a82586ea28cb",
-      "title": "건기식 '아쉬아간다' 먹고 간 손상?…식약처 \"국내서 보고 없어\"",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vV192N01pVnNMaVRBRExLWVpEZFEySjRQdUFoM0gzdVp2R0pGdWFvQnp1S2NQYWVOU1RXbml1VGRMdjNoZUlUakQzeDVmZDBHaVB3bG9sN2pMZ3BmWDJsSy1TdExuMGpMbnc?oc=5",
-      "source": "SBS 뉴스",
-      "publishedAt": "2026-12-11T19:31:43+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
       "provider": "google"
     }
   ]
