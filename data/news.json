@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-19T06:53:46+09:00",
+    "updatedAt": "2026-12-20T06:12:15+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,116 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "26733a86b4ded56e",
+      "title": "흔한 비타민 B3, 치명적 소아 유전병 'NAXD 결핍증' 환아 생존 길 열었다",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE04TmlrR18tNGhHT0dDMWdabnE4ODE2THBnZWpUVkVCNHZWYkFPRDFYZ25YcEdvSUcxdjdDbmE0dWZzYjA?oc=5",
+      "source": "한국공공정책신문",
+      "publishedAt": "2026-12-20T01:35:08+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
+      "id": "a4f81c6d88285934",
+      "title": "인지기능 원료로 인정받은 차즈기추출물, 기관지 분야로 연구 확대",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1aR29OUS1vRG1HUkVnWkZjWnJ1NWhTQVFOaHQwZndiWXJPRFhQbV9IVzk4b2dyWVJVX1VUNlV5ajdGR1BxVjBDWk1pVjJETTFJWmRQYU9CNVpMaVhQTTlDbUc3THk3QjBSLWM2Ni1R?oc=5",
+      "source": "한국영농신문",
+      "publishedAt": "2026-12-19T23:02:35+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "a8a27e791067295d",
+      "title": "난임 부부 절박함 노린 167억원대 ‘가짜 임신 식품’…식약처, 38곳 고발",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9hRHZQX09GLU9OX3pkWTV2X1VWTmZKYThyd1pkSUpaU1RRa1o4WGF3SW9uZG9OMHpnYm14NlJqNzNsLUhzbExUSGpvNFZCWF9zYTB0ZA?oc=5",
+      "source": "더글로벌기빙뉴스",
+      "publishedAt": "2026-12-19T21:13:00+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "1bebd84c03a2c51c",
+      "title": "[이슈&논란] 영양제 구독했더니 카드번호·상담기록 유출됐다…핏타민 유출이 드러낸 정보 보관의 빈틈",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5WMEJSUHI4QWlFQTZ5QmFhdDRBUEdiUC1UZ3lnZE5LeGFkOHkwZV96ZUM5dm5DakpUa3FuU3BsZ3hrTk1CLXlMeEgzRFNKeWlHcGVhSFNDY1RpZUxCa0c0VA?oc=5",
+      "source": "뉴스스페이스",
+      "publishedAt": "2026-12-19T20:54:56+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "e86035996377e045",
+      "title": "\"난임 탈출\" 내세워 167억 원어치 판매…식품 판매업소 38곳 적발",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZVUxwOGJ1SnJWMFQwR194WFpqT1VZaEJtMFBQcG00Zy12Q2w2N0RqOEJfYVBOZ2VYTFFuNzlWS1NZQi14OWgyZVhMSC1OVzl5ZjRfWjNDVmFjZUZIREUtcGVWdmd2cVE3WWtrbnZn?oc=5",
+      "source": "간호사신문",
+      "publishedAt": "2026-12-19T15:39:09+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e7f432380eecd2e1",
+      "title": "\"하루 4알씩\"…건기식, '권장량 2배' 먹은후 생긴일",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qZld2VnJQaGs5MjdJNHlObllLYWhWVGdKQ3dIUFY2UXRybVB3U3hxR3F0em1tMmRMcUFrR1dva3hSV0w1MGFrcUdlenlud216RXVxeFEtakhRWi1lYkN0ZNIBeEFVX3lxTFBNbnpZTHUtLXk5LWZlTU1idDJ0ZW9LNkk3VzQ1Q24zNm8xM0l5bWpBdUV2eHRvaXNDSHg2dV9iOFIzY1pkaDdZWlFNeXBSRFNQN29pVjhRUEFKWkFWN2FQZ0hmV3Mwbk9xZGZobEFzQ2NQSThrVV9ZQg?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-19T15:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "d5651f5631092ad2",
+      "title": "뇌영양제 처방 세계 1등?…‘기억력 좋아지는 약은 없다’ [닥터한방]",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02cHpseVRoMXFkbzkzVnVkcUtOU21aejdDUFBCR3h1TnZRX0s1a1RManRfZ0EtUWh6TFpab09mMEZUSENVOFhVc2JpcHV0S21ramRPcDdGWGNteUU?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-19T14:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "d380fddb03322aea",
+      "title": "[데일리-경제만평] 식약처, 일반 식품을 “난임 탈출·임신 성공” 등…거짓 광고로 167억 챙긴 업체 38곳 적발",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1VVEE0OTZDR25icFZWMlRhMzVzQUxaN090ai1XcmNCSTJFZ2tWdnFHU2JSZ2VOdDliZ3RuMEZoMmtUNHM2Qjk0TUhXZ01yc0xkTS0zaGl3V0YzRjNtZlZUN0tpeHVlemtNOFJQRzJmeEdKaFJNczNZaUQyYw?oc=5",
+      "source": "데일리매거진",
+      "publishedAt": "2026-12-19T13:33:27+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "13f115e6de042a0e",
+      "title": "‘난임 탈출’ ‘임신 성공’…간절한 마음 노린 식품 부당광고 주의보",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xbEhONndVNUhHWlZCb0NNUkJNX0ctTDlXMXpZTXRUWEVQWjd1NnE0S3g4NmZZRGZTZE02OXVYQi15SVVEQnliSHZISEtIbWNjTUo2d3BjTUh1NVJraXk2MnM2YXRRZVF6MzYw?oc=5",
+      "source": "헬스경향",
+      "publishedAt": "2026-12-19T10:55:47+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "ae74757fa8beddd8",
+      "title": "[급변하는 외교시장: 네덜란드 건강기능식품시장] 네덜란드 건강기능식품시장 8억6000만 유로…홍삼·유산균 등 K건강식품 진출 기회",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1hYXl1elpWY2RRRWxhREFyRnR3VlpUY3RzNlJYdjhHd2N1WHVNejFDWE1LWHNLdW5uR2UzbzB5MVRfeVdPa3o3YkV3d2JJTG1XdmJadGdSRjN6X2dFZzZkOVE2V1dScVBGNG5vM3hn?oc=5",
+      "source": "코리아포스트 한글판",
+      "publishedAt": "2026-12-19T09:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "cc5cb1839da65d02",
       "title": "맞춤형 영양제 서비스 '핏타민', 해킹으로 카드번호 16자리·병력 등 유출",
@@ -70,6 +180,17 @@
       "provider": "google"
     },
     {
+      "id": "09ecfee52515b390",
+      "title": "[보도참고] 식약처, 맞춤형 건강기능식품 제도 운영 현황 실태조사",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBRRFFJLXhNSUJwQldjUGhmbzU1N2l0UnE2UnY2MEdQY3A4VWV0ZFpSSjZzNlRfaXdJM3RwdHNLNXZQNEVBWUM5bDJkVl84aWJfaFBSTDNvQVRER2pBTVNCVEdQdk5iYXN1ckVfZE5xV1c5ZjFaZEtQOUQ2WQ?oc=5",
+      "source": "서울Pn",
+      "publishedAt": "2026-12-18T20:46:04+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
       "id": "0cbb9814a3f56f1a",
       "title": "\"자궁 나이 28세로\"…난임 소비자 속인 '가짜 영양제 광고' 38곳 적발",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOM0w4TWtXYzVlc2RScm5kX3dDMEt2LWRRZXVzVm5hajhrUjM0bkZlYjRNb0hxSEpYSDRWUWNTcEczb1VLa3prVDNJZmFYRWNqXzF5dzV4VUVEX2xKZWRhekxwM1JOQUpLeFR6UHNBRnBTYUVSOWppM29KbnRWWGpWdw?oc=5",
@@ -77,7 +198,18 @@
       "publishedAt": "2026-12-18T19:35:03+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "74659afd6dbbabf3",
+      "title": "“먹다가 임신 성공”…난임부부 두 번 울린 부당광고 업체 38곳 적발",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fR1AteUVndFJ3VjVpMEJQMzlBV0ppODJ2ZG96YVplWDVYdFJuVUVPRnlPSEQwbmZjZDR0RFBicDl2TFJ2UlJBQWFIM2ItekJsWElGWlVyU0ZUUDVMZUpNdV83RmtxQU5ha3lHOUZmMNIBc0FVX3lxTE1TZFFIMEZEbGtSNjJFaXdfc0lvay13WnBPUDF0V2RnWG1MUDNHTkxWOFQ1Mlo5LW1fYzk0Tm5tOWxReGVYNXo1OE9uZHNfVUpTS3FqMV9xSVgyeVN1MDFEWENHMTZmbHpnWlNpMzh2N0tCbEU?oc=5",
+      "source": "여성신문",
+      "publishedAt": "2026-12-18T18:30:42+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -99,7 +231,7 @@
       "publishedAt": "2026-12-18T18:22:23+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -231,7 +363,7 @@
       "publishedAt": "2026-12-18T15:41:57+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -297,7 +429,7 @@
       "publishedAt": "2026-12-18T15:19:00+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -330,7 +462,7 @@
       "publishedAt": "2026-12-18T14:40:33+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -350,6 +482,17 @@
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9iYnhDNExEd2xfY1FmbVRoSUljUUdxYjJQVzVXUXRkZU9UVmVlZGktLTNXWWdDWThSbjRwSTdxS0tfM3MtZ0I1SXpTMA?oc=5",
       "source": "재경일보",
       "publishedAt": "2026-12-18T14:18:31+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "76fcd48c5c8bd8a5",
+      "title": "\"난임 개선에 효과\"...일반식품 부당 광고 38곳 적발",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sTkJKS1BWNm5kRTgxblFEdXR1RVI4RC1KSEVHa05PU3lSbEctVDkzVlUxSGFCRm12VTVTYUxnNVYxSkZtVGRHaXJyaDI5d3pSOFR1bHpiTkstM3lPSkE?oc=5",
+      "source": "YTN",
+      "publishedAt": "2026-12-18T14:02:00+09:00",
       "summary": "",
       "category": "news",
       "query": "식약처 건강기능식품",
@@ -378,10 +521,10 @@
       "provider": "google"
     },
     {
-      "id": "8bb6fa8105260b52",
+      "id": "b41bbbfe7ce3f082",
       "title": "일반식품인데, 먹으면 ‘난임 탈출’? 부당광고로 167억 어치 팔았다",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9yWk1kT0R0STFZWkEtTlpMQVlOZG9wM0tzWWdSWm9fSHFya3M3bE1KWm5jRk9UWERja21tWGNHUm01UjhVTmVrS3pRSWlTcTVJZTFQaHdR?oc=5",
-      "source": "중앙일보",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE56V25SR3h5X1d3OWlTZFRZRnQ0eGdzR3RLczRRYlZZU3YwTVJPMDZHM0Y0X1lmMzVfM2tyQlN1WGUzQ1IwemQtcGhJMjloY1kzWVdHM0x2UW9Ba21HdUk1M1Fn?oc=5",
+      "source": "미주중앙일보",
       "publishedAt": "2026-12-18T14:00:00+09:00",
       "summary": "",
       "category": "news",
@@ -488,11 +631,11 @@
       "provider": "google"
     },
     {
-      "id": "6b22ea8b3dfad7f5",
-      "title": "[보도참고] 식약처, 맞춤형 건강기능식품 제도 운영 현황 실태조사",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1xaXhpODQyQ3hfYnpCd0NmMGpZdTFzOXBVb2lNbWZFajFBUmxzaHdxUFZ2a01lT3N6alFTZkF3RlJLOE1vOXo4UHI0Qks5N0xVQVZpV1A1d1JYV040T21IdWp4SmRjaE0zeEJNWVUtQjlmQ0RURHpnQmp1VQ?oc=5",
+      "id": "2f000564696fad4d",
+      "title": "[보도참고] 식약처, 2027년 건강기능식품 기능성 원료 재평가 대상 10종 선정",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPb0hXdW1vVzJyUVZMekZURGxOZzRHZHg2UmhiLUlBNHJITGt2MTJPNWw2TjBncFdkQ25HUS1lRUZ5eEJzRXRiTjZlMHlFQm9nZ25zTWlpWGUwdC1JOEV4cklnRXVrWTZudUpfRkFQMTZZV3MyaWtDOEVJNHFOUFNSZXNIY0FaS0RfbVVr?oc=5",
       "source": "서울Pn",
-      "publishedAt": "2026-12-18T10:24:22+09:00",
+      "publishedAt": "2026-12-18T10:21:46+09:00",
       "summary": "",
       "category": "mfds",
       "query": "식약처 건강기능식품",
@@ -529,149 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "d347ddc211e59c2b",
-      "title": "메디어스, 취약계층 지원 위해 지파운데이션에 영양제 기부",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5abWRBRHp1V2VJYW40Q2hDdXVWV1d0alpOa2FQZ3Y4RlhoNFhweVQyMzE0UHVUODdrUGc1NGdzTlJiSDlTd3Fhb1YzbmRiRFczbEl0REh4cmtpZ29vbzBKeVowZzhqc2JrTHhrcdIBckFVX3lxTE5qVGk2ZVRjTjRxSkRodEI3c3FEd1l2Rm5JZkxmRVZsT0pSQWJHOEtoYnB3NFBOSFZqNmZ4QVJrRmZWU0ZfS1RzOUtTNTZKQ1o2X3Q1cGx6NUlNWkdQMFh6MkFRX1FMal9TUDI0bElTdFFHQQ?oc=5",
-      "source": "머니투데이",
-      "publishedAt": "2026-12-17T17:59:34+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "c0464570d833d713",
-      "title": "NS홈쇼핑, 건강기능식품 방송 관계자 50명 대상 표시·광고 교육",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE85QWQ3YTJDRmYtbER0dTVlNTNzb2h3MjFBMmZaNW9ld1IyYmZHZE1UWEk2YWdTQU1Vc1djTEJETWF5STZYUkJ6ay1uOFdCenlEdlVkaW10RkpWeTdqQWlJd0JDdDNXWmpjdDlmSVlfX1RtblpGY0ZQaHR3?oc=5",
-      "source": "로이슈",
-      "publishedAt": "2026-12-17T17:33:10+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c509cd11dfe062e4",
-      "title": "성주군, 일조량 부족 참외농가에 영양제 긴급 지원",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jRUZhWUpMVWUwVGFTSS1YY3FiSGllSWZUa2lINVQtd0lKT2hYQy1KWmkwNVJ4WU1qczZIeG5vZHctUGpYMGc4M1dZNVU2NDREN0pzb0Y1SlZGdl9fa2hKdWpIVDZkU2hiRlVB?oc=5",
-      "source": "CNB뉴스",
-      "publishedAt": "2026-12-17T16:27:34+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "128e58ec56d12ad4",
-      "title": "디어유, 임시주총서 정관 변경 가결…건강기능식품·AI 콘텐츠 사업목적 추가",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJbktTTmMzLTdSbGZCTTVkd0xmM0hqMzdzZUdNSnV2VWlUdDVINDVQSzRqQS0yT1FtZlRpWUtBNm1SaF9ucExyOVFQVUdWemd4ZEcwQWZwRkFyY1BHNE1aTEU4RGg0U0ZUR04wR0h5Vnp5alJSUHBuMHVTOA?oc=5",
-      "source": "디지털투데이",
-      "publishedAt": "2026-12-17T15:53:03+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "bde3a862b474c1fb",
-      "title": "NS홈쇼핑, 건강기능식품 방송 표시·광고 실무교육",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1UMEUtWWxFYTJKdEFvSHhvc1lyQ2U0WEVlOTBsdnFWb2puT1poZGNvVUZxOGJISno1RjFGUld5X3RDTlBPRVpQWWhZRnZfTE5TQ1NCT253S0dJRlg4Q3RrNlgtbFhWTTVKVC1j?oc=5",
-      "source": "내외경제TV",
-      "publishedAt": "2026-12-17T14:58:39+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "efd084bbd0cb7bbb",
-      "title": "부모님께 드린 관절통 약이 스테로이드?…식약처 해외직구 주의보",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE40MHQzdjNtakRXUkI1dzJsTy03RExsWEVZUzFRb0JMdzZwNFpMaXAtWVdvUi1IQzN6aWd4Wi1sNUZ1ODYwSEhQSjdDYmNFNzdyTjZmeHhTcHpIZm8tekNMZGRrWFdDczMwNVBN?oc=5",
-      "source": "헬스경향",
-      "publishedAt": "2026-12-17T13:53:24+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f171f39ac187bab7",
-      "title": "NS홈쇼핑, 건강기능식품협회와 표시·광고 교육 진행",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BQjFZXzNtVG13dkt3UU9ZSzRYVERRQ3ZBdERDVUpQUV9UeEhRdDNzTllFNks0ekppdUdXZzRSeXVMZTR3c2J5MWZ1TXd5aTJSOGJtNXh5QUhrMF91OVIwXzlycGJzekx1SUE?oc=5",
-      "source": "컨슈머타임스",
-      "publishedAt": "2026-12-17T13:21:26+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "1b42e2bf4e0aac97",
-      "title": "NS홈쇼핑, 건강기능식품 표시·광고 실무교육…방송 관계자 50명 참여",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9SVG54SjJZaVd4UnN6b3lSSjVaWGxUWlNySDlNcnpLSndmNVV3cWxxWTdvY3JNM2Z4Zi0wZktqSGpUTDk2Yzk5M3drcEp4dy0welZMYjdVQ3VLS0ozV3ByRmQtTnRQa2dO?oc=5",
-      "source": "공감신문",
-      "publishedAt": "2026-12-17T10:16:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c3b268733e265a9a",
-      "title": "NS홈쇼핑, 건강기능식품 표시·광고 실무교육…방송 전문성 강화",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBZZ05SRm9SaGJCSkRDam4zLXBNTXBVR3paaW1jT3N3OWVCQ2kxZjJITGZRWnJHazJvTUYwVEIyWENiZWxncEZRY085V2lmZw?oc=5",
-      "source": "전자신문",
-      "publishedAt": "2026-12-17T10:10:30+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "ade2dcf462eaa277",
-      "title": "NS홈쇼핑, 건기식 표시·광고 실무교육…방송 관계자 50여명 참여",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1QdFhsd0hIT09SVndQSjZWZ0pJUGk2V2lGb0dpck1xTjdUUExvQmxqdWtITDNNM1Q0WU91anJEZm11V3lyZVpEVjlPV2JBZ2FoN2pkSXpUMmNBOTQwZ1U2NjZmcUlvOXlxZnpkZmJpQQ?oc=5",
-      "source": "뉴스퀘스트",
-      "publishedAt": "2026-12-17T10:07:47+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "d1e199a4dedc1066",
-      "title": "식이섬유 풍부한 식탁, 깊은 잠과 건강한 몸 만든다…건강기능식품은 '적정량'이 중요",
-      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5ESHZkOWJhN3NsQUNqWUZFSWtEdFVJbEhtb2t1Z2ZGNFhzX0VFUzg1SHZXa0tUYi1xdl9xSVNIVlh2YVlUcDV1Sl9n?oc=5",
-      "source": "얼리어답터뉴스",
-      "publishedAt": "2026-12-17T09:57:29+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f66c6ce857f02e26",
-      "title": "NS홈쇼핑, 건강기능식품 방송 전문성 강화...표시·광고 실무교육 진행",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1lcWdSMXhERGR1V0RGQ3EteGJFbkE2MzJVTlIxR0JWVXJCU1RIWU1ZSk02S25sMGdDYTQxLU9heFJCWjZTeGNSQTBQNElqZExMMkxUdkNuQzZsMUxDQUVhU2otdDlhTDBQNVI1dDhn0gFyQVVfeXFMTVM2VHdzMEtGeFZSNWhyeXFLZmRQTkkzMHdLRUVWcktBX1luUmxoMFJENVVnS1ZMTXlUY3FwUVE1MXo0djRYeVZRSDBGaWRlNGNHcjRJUlYzYVhUMklCQnc1YU8zNVBXR245aFFydUUzRnln?oc=5",
-      "source": "팝콘뉴스",
-      "publishedAt": "2026-12-17T09:33:04+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6cd68037526774fc",
-      "title": "NS홈쇼핑 건기식 표시·광고 실무교육…전문성 강화",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBadnc0WlByZUtWQkVDNUFOcFE2VlluWmJoQnJGV2FPYllNbDhURmNSRmhwLXNrN2JjZU5zMFB0alpFZEY1VFRVbDIwNG5FWng4Zl9NQzhScnZoWFVpeUhZ?oc=5",
-      "source": "뉴스1",
-      "publishedAt": "2026-12-17T09:15:08+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
       "provider": "google"
     }
   ]
