@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-20T06:12:15+09:00",
+    "updatedAt": "2026-12-21T06:29:57+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,61 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "ba90b25405787b65",
+      "title": "자궁 나이 43세가 28세로?…난임부부의 간절함 파고든 167억원의 상술",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1nNW44Q05GWGd6WDdNNHZQMW9NYTJPS2lCdTRJN2pzWm96YU9hVWFsUHR4VnBFWUlPS1pVMi1PY2M1ODNaNTJxM1gzSGZZX195RklBTHBVRzd4VE8zQjlfUVRtUS0?oc=5",
+      "source": "용인신문",
+      "publishedAt": "2026-12-20T17:11:58+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "725bdae231413e49",
+      "title": "건강기능식품 수요에 힘입어 프로안토시아니딘 추출물 시장, 2035년까지 성장 전망 - 뉴스 및 통계",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYmh0bk5UZzJkRGk2X3dtNlhicXhSX2tkYTRWZUxKT2JpUkpLNTZTM2hLaWwtRmJENkZJSU5pUVViR0RjalRJMFkxcVZtVUlXemlYUkRtUnpYSnhRcWJGXzBuS1hDT1RERUEwaXEzckE2S0hobXJGaWZDWWs5UHFrTlRzTjY0cm80T195LS1va1NnRUVzbXFBRFRBa21hajVGSVRSMmRSbDN1ZnAyTkt6QTkyUGtGUnNXV05NNUZQYndZLUFFWXFJeUJZai0?oc=5",
+      "source": "IndexBox",
+      "publishedAt": "2026-12-20T11:56:19+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "0e721811aa57dc21",
+      "title": "[단독] 규제 앞둔 창고형 약국…메가타운, ‘모두타운’으로 간판 교체",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EcDgwODVXNUhFbjVGWVBTNTRIUlpqUVd0NS1ta2tKS2xzSVoyeS1XOG1GSHV4VXVhY0N0XzBaSXdvTU9BZnpyZUtoeU5xdjdsSmtxVTFmY1h1Y2pIbDlHSUhXNHgzVFBIbTRNTmhWMUQzYU5q?oc=5",
+      "source": "부산일보",
+      "publishedAt": "2026-12-20T11:37:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "f16d311771a17102",
+      "title": "[청년발언대] \"영양제, 많이 먹을수록 좋다(?)\"…오남용은 오히려 \"독\"",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1FZ2hFZXpqYkRGR01PN1dnM0dhM1FacTdsUGY2V3JVdVJjanhnWlhncm9nVWp6VHowMGxOZmszRWVrRE90b2RGcEtLbHBtSmVrNnFla0ZRY2NwTjl5OTVzR1MyeEhmNDA?oc=5",
+      "source": "청년일보",
+      "publishedAt": "2026-12-20T11:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "66fb05be24fe741a",
+      "title": "흔한 비타민 B3가 치명적 소아 희귀 유전병 'NAXD 결핍증' 치료 열쇠로 부상",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBiQ0QtRkdXQ0Z5MVFhOGREbnBPZ1huNWlYck9NRmRydnVuT2tRTmdqeEJWenFrYkFjblFCdDNyaHUzU0E?oc=5",
+      "source": "한국공공정책신문",
+      "publishedAt": "2026-12-20T07:37:29+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
     {
       "id": "26733a86b4ded56e",
       "title": "흔한 비타민 B3, 치명적 소아 유전병 'NAXD 결핍증' 환아 생존 길 열었다",
@@ -235,6 +290,17 @@
       "provider": "google"
     },
     {
+      "id": "9e618df438aab7d0",
+      "title": "장애인 선택권 보장 ‘개인예산제’ 영양제·가전제품 구매? “부적절”",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zSkJNSEVyWXpXLUFjeWIxQzhLVzczVzZNdzdEWmpvSWVzUWdHbkVOZFk5ck12Z3dCVVFBQmFfbUhtUU1UUHVwSUhCUGxMN3otOHVqeTlCbDA3em94RG5WR1VBNEgyb1hNV185Y3Fn0gFyQVVfeXFMT0NWc25DQXhpQTdyYnpMWEJLZHdfY3JmNGNOczAtbzZVN25rRkZPR3dYUlV0WUl1YWxBSkZPX0x1S1FOMDBpTWRiNFB2cFVwM082SjdRT2ZyYmhFNENCZlBiNHJCblVsVENiOVRRXzR5MDFB?oc=5",
+      "source": "에이블뉴스",
+      "publishedAt": "2026-12-18T18:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
       "id": "8d543d5d90bcd44a",
       "title": "＂자궁 나이 43세→28세로＂…167억원어치 팔린 영양제의 반전",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAxWmt4Zk80bU5yZ01jcVV2TkNkbFRMYjg2cl9OSUZqcDY2SHdQb3o4VHliQmRnY004V0NBZUhZam9fUjRVSnZ0LUlkNFNNQ3JMYk84OU9pTUg4N19rcEtfZDhjeEJHbDNoWVFFWmJibmVLRDAyWlJJ?oc=5",
@@ -320,6 +386,17 @@
       "summary": "",
       "category": "news",
       "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "2af7940f96b9cdb2",
+      "title": "수암빌딩, 종로종합사회복지관에 건강기능식품 300개 후원",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1KU25pcWlLU0dqWThNTzFSMDZKaUV6aGVJMFphb293OGVyMkdhZ1RJazVZdWJCVWl0cFk4ODNHUHpueEtITGVfYW5wMndtWTltTXNXbnZNUDVyRlRaOUEwaXlvX0ZwTHJGblVF?oc=5",
+      "source": "https://www.jongnonews.com/",
+      "publishedAt": "2026-12-18T16:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -592,83 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5neW84MzFncWhvcXYyWVVfNWI0MUJKdUszdi1EbE1sRlZ3clJOdFBkdFNDeUY0d1pBblUybG8zWFNtWUdsWnY4TTRaU254elFzdlRpeVNlZw?oc=5",
       "source": "성주신문",
       "publishedAt": "2026-12-18T12:14:23+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "a5ecfe4f3bc910aa",
-      "title": "성주군, 참외 자조금 활용해 생육 촉진 영양제 보급에 앞장서!",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wZEZ4bFBiVDZGcTZES08tQ3hMZlBLb2c0Q0VzZFM0RnBLZjZ3T3JXeGxNa191bU04dEthZGVKQXp3SVV4YlJiTG1KUlV0UTMybFFHVWdTUC1rQ2c2bXF5TDhKNXhKZWEyXzFjVdIBcEFVX3lxTE8zSVFQWTVMV3VBRFRvREZoeG5mZVk1ZDlGUkphb0pHRHI3WnFLSUtnUTJ0TEtzZm1NZUJvTGhobzJ2aTZBRkpGMEpkX21keWduWTFCUFRZZHg2RGtxcmpvMlU1RWNma0hYZFRIS2s0aUs?oc=5",
-      "source": "내외뉴스통신",
-      "publishedAt": "2026-12-18T11:59:24+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "fbdedaa449b63795",
-      "title": "일반식품을 ‘난소영양제’로 둔갑 … 소비자 체험기 활용도 빈번",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBGT1dCbXQzZXBUTlA1VzZFRE12am5UbzN6MkkxVEh5bzJjbzdJYzFVVnkwQ0pUMnhYSlRUb2dONXhqTThiX0M2ZmlyaTNLYVNvbFlVdGJ2bnI?oc=5",
-      "source": "헬스오",
-      "publishedAt": "2026-12-18T11:53:16+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "f9e577c18e2e2b17",
-      "title": "고려은단, 건기식 브랜드 보조인지도 81.6%…협회 조사 6년 연속 1위",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uM1ZPTzA1bXY1ZjZkTXRqTDhqbU5PajlMWHMtMGtvMk93aThwX2ZKZndCNmlydFhzRjJTMWRvZHNQMVJQOVVoZEJORzNITndjYnhvanlaOFFFaFpXWXE5ek5lSWpSazlKaUJHUg?oc=5",
-      "source": "뉴스탭",
-      "publishedAt": "2026-12-18T11:33:46+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2f000564696fad4d",
-      "title": "[보도참고] 식약처, 2027년 건강기능식품 기능성 원료 재평가 대상 10종 선정",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPb0hXdW1vVzJyUVZMekZURGxOZzRHZHg2UmhiLUlBNHJITGt2MTJPNWw2TjBncFdkQ25HUS1lRUZ5eEJzRXRiTjZlMHlFQm9nZ25zTWlpWGUwdC1JOEV4cklnRXVrWTZudUpfRkFQMTZZV3MyaWtDOEVJNHFOUFNSZXNIY0FaS0RfbVVr?oc=5",
-      "source": "서울Pn",
-      "publishedAt": "2026-12-18T10:21:46+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "e9afa8b09e310879",
-      "title": "‘먹는 화장품’으로 글로벌 공략",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSWU5MzRrOFhiaGJUVWlfd3M3OGpEYWNUUjJtTVFENEY0a29VYTA2Z3Bibnp3bDVkUjlkY1EyYTVGMUdneElJLTVjQnB3VVA4STIxcXhKTHhZQm1BZTNnaHBsblFKUFZJeDVheXBLU0NaQ2p0RF9oVkJxTnJIZk4zNUFLMA?oc=5",
-      "source": "조선일보",
-      "publishedAt": "2026-12-18T00:38:03+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "915715572f466ce2",
-      "title": "\"당 떨어져서 그런가\" 괜히 하는 말 아니네…스트레스와 혈당의 관계 [매일비타민]",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFA4cTBkeUNEblMzWWFWZWVTYW5QaWVTelVwZ0lCWFVwVnA2Yjl4bjIyWU0xbV9pYkZ2VVVHS3o4NXd6NlEzZmMwdVZCWFVwRlNNeW14V3h1Y2FReTdDNjQ0YW9n?oc=5",
-      "source": "매일신문",
-      "publishedAt": "2026-12-17T21:00:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "비타민 연구",
-      "provider": "google"
-    },
-    {
-      "id": "aecd54fcc8c837cf",
-      "title": "성주군, 참외 자조금 활용해 생육 촉진 영양제 긴급 지원",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5uekFRb0Yya3pDcDFxT2c1NEJBUHY0VmhEb2NVcXRfbmtaWEhSUl9GakIzbGIySXdyajRWS1g2UHBtQTduTzhjbnhjTWhRdEVLUk9CT3ctNmhVWnZrZDR0YWpqd2ItN1RtNkJGVG5GTFQtQQ?oc=5",
-      "source": "웹이코노미",
-      "publishedAt": "2026-12-17T20:13:37+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
