@@ -13,6 +13,11 @@ on:
         description: "제품 수집 행 수 (비우면 기본 15,000 = 최근 약 5년. 0 = 전체 약 46,000건, 20~30분 — 과거 제품까지 검색하려면 한 번만 0 으로 실행)"
         required: false
         default: ""
+      allow_drop:
+        description: "데이터 급감 허용 (식약처가 실제로 대량 정리한 것을 확인했을 때만 켬)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -89,6 +94,12 @@ jobs:
           COUPANG_SUB_ID: ${{ vars.COUPANG_SUB_ID }}
         run: python scripts/build_affiliate_links.py
 
+      - name: Check collected data (비정상 데이터는 수집 전으로 되돌림)
+        # 빈 응답·깨진 파일·급감이 있는 묶음만 어제 데이터로 되돌리고 나머지는 계속 갱신한다. 되돌렸으면 마지막 단계가 실행을 실패로 표시해 알린다.
+        env:
+          ALLOW_DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
+        run: python scripts/check_data_health.py --baseline-ref HEAD --restore $ALLOW_DROP --out review/restored.md
+
       - name: Apply scheduled standard changes (시행일이 된 식약처 기준)
         # data/scheduled-changes.json 의 시행일(KST)이 되면 성분 사전·가이드 문구를 새 기준으로 바꾼다. 실패해도 수집 결과 커밋은 막지 않는다.
         continue-on-error: true
@@ -108,6 +119,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/build_site.py
 
+      - name: Check built site
+        # 깨진 링크·sitemap 불일치·JSON-LD 오류가 있으면 여기서 멈춰 커밋하지 않는다 (기존 배포 유지).
+        run: python scripts/check_site.py
+
       - name: Review candidates & collection history
         # 원료 정보가 어제(HEAD)와 달라진 것을 성분 사전 문구와 나란히 놓은 검토 후보, 소스별 수집 건수 이력.
         # 성분 사전은 자동으로 바뀌지 않는다. 이 단계의 실패가 데이터 커밋을 막지 않는다.
@@ -116,6 +131,7 @@ jobs:
         run: |
           python scripts/review_candidates.py --baseline-ref HEAD --out review/candidates.md
           python scripts/collect_history.py --out review/collect-report.md
+          if [ -f review/restored.md ]; then cat review/restored.md >> "$GITHUB_STEP_SUMMARY"; fi
           cat review/collect-report.md review/candidates.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload review reports
@@ -139,3 +155,12 @@ jobs:
           fi
           git commit -m "chore(data): 자동 데이터 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
+
+      - name: Report restored data
+        # 커밋까지 끝난 뒤 실패로 표시한다 → GitHub 이 저장소 주인에게 메일을 보낸다
+        run: |
+          if [ -f review/restored.md ]; then
+            cat review/restored.md
+            echo "::error title=일부 데이터를 갱신하지 못함::비정상 데이터를 수집 전 상태로 되돌렸습니다. 나머지는 정상 반영했습니다."
+            exit 1
+          fi
