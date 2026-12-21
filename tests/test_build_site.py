@@ -1,4 +1,5 @@
 """scripts/build_site.py 의 PWA 관련 순수 함수 테스트. 실행: python -m unittest tests.test_build_site -v"""
+import json
 import re
 import sys
 import unittest
@@ -206,6 +207,30 @@ class SafetyNoticeTests(unittest.TestCase):
     def test_overseas_pages_link_official_import_block_list(self):
         for path in ("overseas.html", "en/overseas.html"):
             self.assertIn("https://allbaro.mfds.go.kr/blocked-ingredients", (B.ROOT / path).read_text(encoding="utf-8"), path)
+
+
+class CodexDosageTests(unittest.TestCase):
+    """고시형 원료의 일일섭취량은 「건강기능식품의 기준 및 규격」(고시 제2026-43호) 제3 개별 기준과 같아야 한다."""
+
+    def test_daily_and_upper_match_official_text(self):
+        root = Path(__file__).resolve().parent.parent
+        items = {i["id"]: i for i in json.loads((root / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        expected = {
+            "garcinia": ("750~1,500mg", "1,500mg"), "glucosamine": ("황산염으로서 1,500mg", "1,500mg"),
+            "propolis": ("20~40mg", "40mg"), "octacosanol": ("10~40mg", "40mg"), "cla": ("1.4~4.2g", "4.2g"),
+            "chondroitin": ("1,200~1,500mg", "1,500mg"), "saw-palmetto": ("70~115mg", "115mg"),
+            "aloe-gel": ("110~420mg", "420mg"), "theanine": ("200~250mg", "250mg"),
+        }
+        for iid, (daily, upper) in expected.items():
+            self.assertIn(daily, items[iid]["dosage"]["daily"], iid)
+            self.assertIn(upper, items[iid]["dosage"]["upper"], iid)
+
+    def test_old_values_not_reused_in_articles(self):
+        root = Path(__file__).resolve().parent.parent
+        for name in ("guides", "compares", "form-compares", "glossary"):
+            text = (root / f"data/{name}.json").read_text(encoding="utf-8")
+            for old in ("2,800mg", "글루코사민 1,500~2,000mg", "'글루코사민으로서'", "1.4~4.0g", "7~40mg"):
+                self.assertNotIn(old, text, name)
 
 
 class BannedIngredientsPageTests(unittest.TestCase):
