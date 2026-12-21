@@ -18,7 +18,7 @@
       (g.companyCount ? '<div><dt class="inline font-bold text-ink-500">인정 업체</dt> <dd class="inline">' + esc((g.companies || []).slice(0, 3).join(", ")) + (g.companyCount > 3 ? ' 외 ' + (g.companyCount - 3) + '곳' : "") + '</dd></div>' : "") +
       '</dl>' +
       (g.caution ? '<details class="mt-2 text-xs"><summary class="cursor-pointer font-semibold text-amber-700">섭취 시 주의사항</summary><p class="mt-1 whitespace-pre-line text-ink-600">' + esc(g.caution) + '</p></details>' : "") +
-      (ings.length ? '<div class="mt-3 flex flex-wrap gap-1.5">' + ings.map(function (i) { return '<a href="' + D.ingredientUrl(i.id) + '" class="rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700 hover:bg-brand-100">' + esc(i.name) + ' 사전 →</a>'; }).join("") + '</div>' : "") +
+      (ings.length ? '<div class="mt-3 flex flex-wrap gap-1.5">' + ings.map(function (i) { return '<a href="' + D.ingredientUrl(i.id) + '" class="rounded-md bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700 hover:bg-brand-100">' + esc(i.name) + ' 사전 →</a>'; }).join("") + '</div>' : "") +
       '</article>';
   }
 

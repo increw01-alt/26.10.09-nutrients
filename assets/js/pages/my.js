@@ -137,7 +137,7 @@
     return '<section class="my-section" id="my-list"><h2><i data-lucide="pill"></i>먹고 있는 영양제 <span class="my-count">' + state.items.length + '개</span></h2>' +
       '<p class="my-sub">시간대는 성분의 권장 시간과 궁합 간격 규칙으로 자동 배정돼요. 직접 고르면 그 시간대로 고정됩니다. 영양제는 많이 먹는다고 좋지 않으니 제품 라벨의 1일 섭취량을 지켜 주세요.</p>' +
       (rows || empty) +
-      '<div class="my-search"><i data-lucide="search"></i><input id="my-search" type="text" autocomplete="off" role="combobox" aria-expanded="' + (ui.open ? "true" : "false") + '" aria-controls="my-search-list" placeholder="성분·제품 이름으로 추가 (예: 마그네슘, 센트룸)" value="' + esc(ui.q) + '"><div id="my-search-list" role="listbox" aria-label="추가할 성분·제품"></div></div>' +
+      '<div class="my-search"><i data-lucide="search"></i><input id="my-search" type="text" aria-label="성분·제품 이름으로 추가" autocomplete="off" role="combobox" aria-expanded="' + (ui.open ? "true" : "false") + '" aria-controls="my-search-list" placeholder="성분·제품 이름으로 추가 (예: 마그네슘, 센트룸)" value="' + esc(ui.q) + '"><div id="my-search-list" role="listbox" aria-label="추가할 성분·제품"></div></div>' +
       "</section>";
   }
   /* 검색 결과: 성분(최대 6) + 제품(최대 4). 제품 색인은 처음 입력할 때 받고, 받기 전에는 성분만 */

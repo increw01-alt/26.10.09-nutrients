@@ -223,6 +223,33 @@ class MobileLayoutTests(unittest.TestCase):
             self.assertIn(needle, js)
 
 
+class ColorContrastTests(unittest.TestCase):
+    """가장 연한 글자색(ink-400)도 사이트에서 쓰는 밝은 배경 위에서 읽을 수 있어야 한다 (WCAG AA 4.5:1)."""
+
+    @staticmethod
+    def ratio(a, b):
+        def lum(h):
+            v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, bl = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+            return .2126 * r + .7152 * g + .0722 * bl
+        hi, lo = sorted((lum(a), lum(b)), reverse=True)
+        return (hi + .05) / (lo + .05)
+
+    def test_lightest_text_colors_are_readable(self):
+        cfg = (B.ROOT / "tailwind.config.cjs").read_text(encoding="utf-8")
+        ink = re.search(r"ink: \{([^}]*)\}", cfg).group(1)
+        for shade in ("400", "500"):
+            color = re.search(shade + r': "(#[0-9a-f]{6})"', ink).group(1)
+            for bg in ("#ffffff", "#f8faf5", "#f6f7f3", "#eff5ec"):
+                self.assertGreaterEqual(self.ratio(color, bg), 4.5, (shade, bg))
+
+    def test_scroll_tables_contain_hidden_text(self):
+        # position: relative 가 없으면 표 안의 .sr-only 가 휴대폰에서 페이지 폭을 늘린다
+        css = (B.ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        for name in ("chart-matrix-wrap", "timing-table-wrap"):
+            self.assertIn("." + name + " { position: relative; overflow-x: auto", css)
+
+
 class CodexDosageTests(unittest.TestCase):
     """고시형 원료의 일일섭취량은 「건강기능식품의 기준 및 규격」(고시 제2026-43호) 제3 개별 기준과 같아야 한다."""
 
