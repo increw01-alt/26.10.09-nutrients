@@ -181,6 +181,33 @@ class DsldMapTests(unittest.TestCase):
             self.assertNotIn(word, page)
         self.assertNotIn("data-query", page)   # 해외 제품에는 쇼핑 버튼을 넣지 않는다
 
+class SafetyNoticeTests(unittest.TestCase):
+    """약 병용 주의 4건(2026-12-21 근거 확인)·이상사례 신고 번호·해외직구 반입차단 안내."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.items = {i["id"]: i for i in B.read_json(B.DATA_DIR / "ingredients.json")["items"]}
+        cls.rules = {r["id"]: r for r in B.read_json(B.DATA_DIR / "drug-pairings.json")["rules"]}
+
+    def test_drug_cautions_name_the_drug_and_have_sources(self):
+        for iid, word, source in (("green-tea-extract", "나돌롤", "pubmed-24419562"), ("l-carnitine", "INR", "fda-levocarnitine"),
+                                  ("cranberry", "INR", "pubmed-18516070"), ("ginkgo", "오메프라졸", "pubmed-15608563")):
+            self.assertTrue(any(word in s for s in self.items[iid]["drugCautions"]), iid)
+            self.assertIn(source, self.items[iid]["review"]["sources"])
+
+    def test_drug_rules_cover_new_cautions(self):
+        self.assertTrue({"cranberry", "l-carnitine"} <= {c["id"] for c in self.rules["warfarin"]["caution"]})
+        self.assertTrue({"cranberry", "ginkgo"} <= {c["id"] for c in self.rules["acid-suppressant"]["caution"]})
+
+    def test_adverse_event_line_on_ingredient_product_and_help(self):
+        for path in ("i/ginkgo.html", "assets/js/pages/product.js", "help.html"):
+            self.assertIn("1577-2488", (B.ROOT / path).read_text(encoding="utf-8"), path)
+
+    def test_overseas_pages_link_official_import_block_list(self):
+        for path in ("overseas.html", "en/overseas.html"):
+            self.assertIn("https://allbaro.mfds.go.kr/blocked-ingredients", (B.ROOT / path).read_text(encoding="utf-8"), path)
+
+
 class EnglishPagesTests(unittest.TestCase):
     """영문 페이지(en/): 건강 정보 번역 없이 소개·라벨 조회만. 한국어 짝과 hreflang 으로 서로 가리킨다."""
 

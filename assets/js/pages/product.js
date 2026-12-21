@@ -107,7 +107,7 @@
       section("sec-warn", "시간을 띄우거나 주의할 조합", "clock-alert", warnHtml) +
       section("sec-info", "식약처 신고 정보", "database",
         '<dl class="kv-table mt-3">' + kv("기능성", p.function || p.f) + kv("섭취방법", p.intake) + kv("주의사항", p.caution) + kv("원재료", p.rawMaterials) + kv("신고번호", p.reportNo) + kv("신고일", p.registeredAt ? D.fmtDate(p.registeredAt) : "") + kv("유통기한", p.shelfLife) + kv("정보 갱신", p.lastUpdated ? D.fmtDate(p.lastUpdated) : "") + '</dl>' + amountsHtml(core, p) +
-        '<p class="mt-3 text-xs text-ink-400">출처: 식품의약품안전처 식품안전나라 건강기능식품 품목제조신고. 신고 내용은 변경될 수 있으며 실제 제품 라벨이 우선합니다.</p>') +
+        '<p class="mt-3 text-xs text-ink-400">출처: 식품의약품안전처 식품안전나라 건강기능식품 품목제조신고. 신고 내용은 변경될 수 있으며 실제 제품 라벨이 우선합니다.</p><p class="mt-2 text-xs text-ink-500">먹은 뒤 이상 증상이 의심되면 섭취를 멈추고 전문가와 상담하세요. 건강기능식품 이상사례 신고는 <a class="whitespace-nowrap font-semibold underline" href="tel:1577-2488">1577-2488</a>(식약처 안내 번호)에서 받습니다.</p>') +
       section("sec-shop", esc(p.name) + " 구매처 찾기", "shopping-cart",
         '<p class="mt-2 text-sm text-ink-500">쇼핑몰에서 "' + esc(query) + '" 검색 결과로 이동합니다. 함량·형태·가격은 각 쇼핑몰에서 확인하세요.</p><div class="mt-4">' + window.Affiliate.buttonsHtml(query, {}) + '</div><p class="mt-3 text-[11px] text-ink-400">' + esc(window.Affiliate.disclosure()) + '</p>') +
       '<p class="text-xs text-ink-400">이 정보는 일반적인 건강 정보이며 의학적 진단·처방을 대신하지 않습니다. 약을 복용 중이거나 질환이 있다면 의사·약사와 상담하세요.</p>';
