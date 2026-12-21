@@ -285,6 +285,23 @@ class AccessibilityTests(unittest.TestCase):
         self.assertRegex(css, r"main:not\(\.home\) textarea:focus-visible \{ outline: 2px")
 
 
+class IngredientFaqTests(unittest.TestCase):
+    def test_popular_ingredients_have_enough_questions(self):
+        by = {i["id"]: i for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        for iid in ("vitamin-c", "vitamin-d", "vitamin-b12", "folate", "vitamin-b-complex", "biotin", "calcium", "magnesium", "zinc", "iron", "omega-3", "probiotics", "lutein",
+                    "coq10", "milk-thistle", "red-ginseng", "glucosamine", "msm", "collagen", "arginine", "theanine", "multivitamin", "psyllium", "propolis"):
+            self.assertGreaterEqual(len(by[iid]["faq"]), 3, iid)
+        for i in by.values():
+            self.assertEqual(len({f["q"] for f in i["faq"]}), len(i["faq"]), i["id"])
+
+    def test_theanine_advice_matches_official_caution(self):
+        """식약처 주의사항(카페인 음료와 함께 먹는 것에 주의)과 어긋나게 권하지 않는다"""
+        pairs = json.loads((B.ROOT / "data/interactions.json").read_text(encoding="utf-8"))["pairs"]
+        self.assertEqual([p["type"] for p in pairs if set(p["pair"]) == {"theanine", "green-tea-extract"}], ["caution"])
+        for f in ("guides", "compares", "ingredients"):
+            self.assertNotRegex((B.ROOT / f"data/{f}.json").read_text(encoding="utf-8"), "테아닌과는 궁합이 좋|카페인의 각성 부작용", f)
+
+
 class TitleLengthTests(unittest.TestCase):
     """검색 결과에서 잘리지 않도록 색인 페이지의 <title> 은 사이트 이름까지 45자 이내."""
 
