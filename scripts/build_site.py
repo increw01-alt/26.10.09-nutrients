@@ -305,20 +305,21 @@ def static_lists(core: dict, products: dict, news: dict, materials: dict) -> dic
     by_id = core["by_id"]
     chips = lambda ids, suffix="": "".join(f'<a href="i/{esc(i)}.html" class="rounded-md bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700 hover:bg-brand-100">{esc(by_id[i]["name"])}{suffix}</a>' for i in ids if i in by_id)  # noqa: E731
     wrap = lambda c: f'<div class="mt-3 flex flex-wrap gap-1.5">{c}</div>' if c else ""  # noqa: E731
+    flat = lambda v: esc(re.sub(r"\s+", " ", str(v or "")).strip())   # 원문의 CR·빈 줄이 남으면 Windows 와 CI 의 생성 결과가 달라진다  # noqa: E731
     ings = sorted(by_id.values(), key=lambda i: (not "가" <= i["name"][0] <= "힣", i["name"]))   # 한글 먼저 (localeCompare "ko" 와 같은 순서)
     prods = sorted(products.get("items", []), key=lambda p: str(p.get("registeredAt") or ""), reverse=True)[:STATIC_ROWS]
     rows = sorted(news.get("items", []), key=lambda n: str(n.get("publishedAt") or ""), reverse=True)[:STATIC_ROWS]
     prod_html = "".join(
-        f'<article class="flex flex-col rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h2 class="font-extrabold leading-snug text-ink-900"><a class="hover:text-brand-700" href="product.html?id={esc(p["id"])}">{esc(p["name"])}</a></h2>'
+        f'<article class="flex flex-col rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h2 class="font-extrabold leading-snug text-ink-900"><a class="hover:text-brand-700" href="product.html?id={esc(p["id"])}">{flat(p["name"])}</a></h2>'
         f'<p class="mt-1 text-xs text-ink-500">{esc(" · ".join(x for x in (p.get("company"), p.get("shape"), _dot_date(p.get("registeredAt")) + " 신고") if x))}</p>'
-        f'<p class="mt-3 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-ink-600">{esc(p.get("f") or p.get("function") or "")}</p>{wrap(chips((p.get("ingredients") or [])[:5]))}</article>' for p in prods)
+        f'<p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-600">{flat(p.get("f") or p.get("function"))}</p>{wrap(chips((p.get("ingredients") or [])[:5]))}</article>' for p in prods)
     news_html = "".join(
-        f'<a href="{esc(n["link"])}" target="_blank" rel="noopener" class="card-hover flex flex-col gap-2 rounded-2xl border border-[#e3ebdc] bg-white p-5 shadow-card"><h2 class="font-bold leading-snug text-ink-900">{esc(n["title"])}</h2>'
+        f'<a href="{esc(n["link"])}" target="_blank" rel="noopener" class="card-hover flex flex-col gap-2 rounded-2xl border border-[#e3ebdc] bg-white p-5 shadow-card"><h2 class="font-bold leading-snug text-ink-900">{flat(n["title"])}</h2>'
         f'<p class="text-xs font-semibold text-ink-400">{esc(n.get("source") or "출처 미상")} · {_dot_date(n.get("publishedAt"))}</p></a>' for n in rows if str(n.get("link", "")).startswith("https://"))
     mat_html = "".join(
-        f'<article class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><p class="text-xs text-ink-400">{esc(g["type"])}{" · " + _dot_date(g.get("recognizedAt")) + " 인정" if g.get("recognizedAt") else ""}</p><h2 class="mt-2 font-extrabold leading-snug text-ink-900">{esc(g["name"])}</h2>'
-        + (f'<p class="mt-2 text-sm leading-relaxed text-ink-700">{esc(g["function"])}</p>' if g.get("function") else "")
-        + (f'<p class="mt-3 text-xs text-ink-600"><b>1일 섭취량</b> {esc(g["intake"])}</p>' if g.get("intake") else "")
+        f'<article class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><p class="text-xs text-ink-400">{esc(g["type"])}{" · " + _dot_date(g.get("recognizedAt")) + " 인정" if g.get("recognizedAt") else ""}</p><h2 class="mt-2 font-extrabold leading-snug text-ink-900">{flat(g["name"])}</h2>'
+        + (f'<p class="mt-2 text-sm leading-relaxed text-ink-700">{flat(g["function"])}</p>' if g.get("function") else "")
+        + (f'<p class="mt-3 text-xs text-ink-600"><b>1일 섭취량</b> {flat(g["intake"])}</p>' if g.get("intake") else "")
         + wrap(chips(g.get("ingredients") or [], " 사전 →")) + "</article>" for g in materials.get("items", [])[:STATIC_ROWS])
     total = lambda d: (d.get("_meta") or {}).get("total") or len(d.get("items", []))  # noqa: E731
     return {"ingredients.html": ("".join(static_ingredient_card(i, core["categories"], core.get("photos")) for i in ings), "result-count", f"{len(ings)}개 성분"),

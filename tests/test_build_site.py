@@ -274,6 +274,12 @@ class StaticListTests(unittest.TestCase):
         self.assertNotIn('?a="b', out["news.html"][0])
         self.assertNotIn("<img", out["products.html"][0])
 
+    def test_line_breaks_are_flattened(self):
+        # 원문의 CRLF 가 남으면 Windows 로컬과 CI 의 결과가 달라 푸시마다 자동 커밋이 생긴다
+        out = B.static_lists({"by_id": {}, "categories": {}}, {"items": [{"id": "1", "name": "가\r\n나", "f": "(1) 뼈\r\n\r\n(2) 근육"}]}, {}, {})["products.html"][0]
+        self.assertIn("(1) 뼈 (2) 근육", out)
+        self.assertNotRegex(out, r"[\r\n]")
+
 
 class CodexDosageTests(unittest.TestCase):
     """고시형 원료의 일일섭취량은 「건강기능식품의 기준 및 규격」(고시 제2026-43호) 제3 개별 기준과 같아야 한다."""
