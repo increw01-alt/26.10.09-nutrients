@@ -250,6 +250,31 @@ class ColorContrastTests(unittest.TestCase):
             self.assertIn("." + name + " { position: relative; overflow-x: auto", css)
 
 
+class StaticListTests(unittest.TestCase):
+    """목록 페이지는 스크립트를 실행하지 않는 검색 로봇에도 내용이 보여야 한다."""
+
+    def test_list_pages_have_content_without_script(self):
+        ids = {i["id"] for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        for page, item in (("ingredients.html", '<a href="i/'), ("products.html", '<a class="hover:text-brand-700" href="product.html?id='),
+                           ("news.html", 'target="_blank" rel="noopener" class="card-hover'), ("materials.html", "<article ")):
+            s = (B.ROOT / page).read_text(encoding="utf-8")
+            body = s.split(B.LIST_START, 1)[1].split(B.LIST_END, 1)[0]
+            self.assertGreaterEqual(body.count(item), len(ids) if page == "ingredients.html" else 20, page)
+            self.assertNotIn("skeleton", body)
+            if page == "ingredients.html":
+                self.assertEqual(set(re.findall(r'href="i/([\w-]+)\.html"', body)), ids)
+
+    def test_collected_text_is_escaped_and_links_are_https(self):
+        core = {"by_id": {}, "categories": {}}
+        news = {"items": [{"title": "<script>x</script>", "link": "https://e.com/?a=\"b", "publishedAt": "2026-12-21"}, {"title": "나쁜 링크", "link": "javascript:alert(1)"}]}
+        products = {"items": [{"id": "1", "name": "<img onerror=x>", "ingredients": ["없는-성분"]}]}
+        out = B.static_lists(core, products, news, {})
+        self.assertNotIn("<script>", out["news.html"][0])
+        self.assertNotIn("javascript:", out["news.html"][0])
+        self.assertNotIn('?a="b', out["news.html"][0])
+        self.assertNotIn("<img", out["products.html"][0])
+
+
 class CodexDosageTests(unittest.TestCase):
     """고시형 원료의 일일섭취량은 「건강기능식품의 기준 및 규격」(고시 제2026-43호) 제3 개별 기준과 같아야 한다."""
 

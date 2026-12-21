@@ -32,6 +32,8 @@ gh workflow run release-ios.yml       # iOS 서명 → IPA → TestFlight 업로
 
 자동 수집은 `.github/workflows/update-data.yml` 이 매일 03:15 KST 에 실행하며, 수집 결과 커밋(`chore(data): 자동 데이터 갱신`)이 원격에 쌓이므로 작업 전 `git pull` 을 먼저 한다.
 
+`ingredients.html`·`products.html`·`news.html`·`materials.html` 의 `<!-- static-list:start -->` 마커 안(목록 첫 화면)과 건수·분류 버튼은 빌드 `inject_static_lists` 가 채우므로 손으로 고치지 않는다. 성분 카드 모양을 바꾸면 `pages/ingredients.js` 의 `card()`·`Illus.ingBand` 와 `build_site.py` 의 `static_ingredient_card` 를 함께 고친다.
+
 수집 결과는 커밋 전에 `python scripts/check_data_health.py --baseline-ref HEAD --restore` 가 점검한다: 빈 목록·깨진 파일·급감·성분 연결 소실이 있는 묶음(`GROUPS`)만 수집 전으로 되돌리고 나머지는 갱신, 되돌렸으면 마지막 단계가 실행을 실패로 표시한다. 새 수집 데이터를 더하면 `GROUPS` 에도 넣는다. 로컬에서는 `--restore` 없이 점검만 한다(커밋하지 않은 데이터 변경이 사라짐). 푸시·PR 은 `validate-site.yml` 이 읽기 전용으로 검사하며 Cloudflare 배포를 막지는 않는다.
 
 ## 구조 요약

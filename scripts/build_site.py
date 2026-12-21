@@ -273,6 +273,78 @@ def inject_verification(cfg: dict) -> None:
         log.info("index.html 소유 확인 메타태그 %d개 반영, 성분 수 표기 %d곳 → %d가지", len(tags), n_rep, n_ing)
 
 
+LIST_START, LIST_END = "<!-- static-list:start -->", "<!-- static-list:end -->"
+STATIC_ROWS = 24   # 제품·뉴스·원료 목록에서 미리 그리는 건수 (전체는 페이지 스크립트가 받아 그린다)
+
+
+def _dot_date(v) -> str:
+    """data.js fmtDate 와 같은 2026.12.21 모양"""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(v or ""))
+    return ".".join(m.groups()) if m else ""
+
+
+def static_ingredient_card(it: dict, cats: dict, photos: dict | None = None) -> str:
+    """성분 사전 목록 카드 — pages/ingredients.js card() + Illus.ingBand 와 같은 모양이어야 한다(스크립트가 이 카드를 그대로 쓴다)."""
+    cat, base = cats.get(it["category"], {}), "assets/images/ingredients/"
+    stem = "_default" if ((photos or {}).get("files") or {}).get(it["id"]) == "_default.webp" else it["id"]   # 사진이 아직 없는 성분은 처음부터 기본 사진
+    m, full = f"{base}{stem}-m.webp", f"{base}{stem}.webp"
+    fall = f"this.onerror=null;this.srcset='{base}_default-m.webp';this.src='{base}_default-m.webp'"
+    tags = "".join(f'<span class="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-ink-500 ring-1 ring-[#e3ebdc]">#{esc(t)}</span>' for t in (it.get("tags") or [])[:3])
+    en = f'<p class="ing-band-en">{esc(it["en"])}</p>' if it.get("en") else ""
+    return (f'<a href="i/{esc(it["id"])}.html" class="ing-card ing-card-photo group fade-up">'
+            f'<div class="ing-band"><img class="ing-band-img" src="{m}" srcset="{m} 360w, {full} 640w" sizes="(min-width: 768px) 360px, 100vw" alt="" width="360" height="360" loading="lazy" decoding="async" onerror="{fall}">'
+            f'<span class="ing-band-badge"><span class="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold ring-1 {cat_class(cat.get("color", ""))}">{esc(cat.get("label", ""))}</span></span>'
+            f'<div class="ing-band-title"><h2 class="ing-band-name">{esc(it["name"])}</h2>{en}</div></div>'
+            f'<div class="ing-card-body"><p class="line-clamp-2 text-sm leading-relaxed text-ink-600">{esc(it["summary"])}</p><div class="mt-3 flex flex-wrap gap-1.5">{tags}</div>'
+            f'<div class="mt-auto flex items-center justify-between border-t border-[#ece9df] pt-3 text-xs text-ink-500"><span class="inline-flex items-center gap-1"><i data-lucide="clock" class="h-3.5 w-3.5"></i>{esc(it["timing"]["label"])}</span>'
+            f'<span class="inline-flex items-center gap-1 font-bold text-brand-700">성분 정보 보기 <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition group-hover:translate-x-0.5"></i></span></div></div></a>')
+
+
+def static_lists(core: dict, products: dict, news: dict, materials: dict) -> dict[str, tuple[str, str, str]]:
+    """{페이지: (목록 HTML, 건수 span id, 건수 문구)}. 목록을 스크립트로만 그리면 스크립트를 실행하지 않는 검색 로봇에는 빈 페이지이므로 첫 화면을 HTML 에 넣는다."""
+    by_id = core["by_id"]
+    chips = lambda ids, suffix="": "".join(f'<a href="i/{esc(i)}.html" class="rounded-md bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700 hover:bg-brand-100">{esc(by_id[i]["name"])}{suffix}</a>' for i in ids if i in by_id)  # noqa: E731
+    wrap = lambda c: f'<div class="mt-3 flex flex-wrap gap-1.5">{c}</div>' if c else ""  # noqa: E731
+    ings = sorted(by_id.values(), key=lambda i: (not "가" <= i["name"][0] <= "힣", i["name"]))   # 한글 먼저 (localeCompare "ko" 와 같은 순서)
+    prods = sorted(products.get("items", []), key=lambda p: str(p.get("registeredAt") or ""), reverse=True)[:STATIC_ROWS]
+    rows = sorted(news.get("items", []), key=lambda n: str(n.get("publishedAt") or ""), reverse=True)[:STATIC_ROWS]
+    prod_html = "".join(
+        f'<article class="flex flex-col rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h2 class="font-extrabold leading-snug text-ink-900"><a class="hover:text-brand-700" href="product.html?id={esc(p["id"])}">{esc(p["name"])}</a></h2>'
+        f'<p class="mt-1 text-xs text-ink-500">{esc(" · ".join(x for x in (p.get("company"), p.get("shape"), _dot_date(p.get("registeredAt")) + " 신고") if x))}</p>'
+        f'<p class="mt-3 line-clamp-3 whitespace-pre-line text-sm leading-relaxed text-ink-600">{esc(p.get("f") or p.get("function") or "")}</p>{wrap(chips((p.get("ingredients") or [])[:5]))}</article>' for p in prods)
+    news_html = "".join(
+        f'<a href="{esc(n["link"])}" target="_blank" rel="noopener" class="card-hover flex flex-col gap-2 rounded-2xl border border-[#e3ebdc] bg-white p-5 shadow-card"><h2 class="font-bold leading-snug text-ink-900">{esc(n["title"])}</h2>'
+        f'<p class="text-xs font-semibold text-ink-400">{esc(n.get("source") or "출처 미상")} · {_dot_date(n.get("publishedAt"))}</p></a>' for n in rows if str(n.get("link", "")).startswith("https://"))
+    mat_html = "".join(
+        f'<article class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><p class="text-xs text-ink-400">{esc(g["type"])}{" · " + _dot_date(g.get("recognizedAt")) + " 인정" if g.get("recognizedAt") else ""}</p><h2 class="mt-2 font-extrabold leading-snug text-ink-900">{esc(g["name"])}</h2>'
+        + (f'<p class="mt-2 text-sm leading-relaxed text-ink-700">{esc(g["function"])}</p>' if g.get("function") else "")
+        + (f'<p class="mt-3 text-xs text-ink-600"><b>1일 섭취량</b> {esc(g["intake"])}</p>' if g.get("intake") else "")
+        + wrap(chips(g.get("ingredients") or [], " 사전 →")) + "</article>" for g in materials.get("items", [])[:STATIC_ROWS])
+    total = lambda d: (d.get("_meta") or {}).get("total") or len(d.get("items", []))  # noqa: E731
+    return {"ingredients.html": ("".join(static_ingredient_card(i, core["categories"], core.get("photos")) for i in ings), "result-count", f"{len(ings)}개 성분"),
+            "products.html": (prod_html, "product-count", f"{total(products):,}개 제품"),
+            "news.html": (news_html, "news-count", f"{len(news.get('items', []))}건"),
+            "materials.html": (mat_html, "material-count", f"{total(materials):,}건")}
+
+
+def inject_static_lists(core: dict) -> None:
+    data = [read_json(DATA_DIR / f"{n}.json", {}) or {} for n in ("products", "news", "materials")]
+    for page, (body, count_id, count) in static_lists(core, *data).items():
+        path = ROOT / page
+        s = path.read_text(encoding="utf-8")
+        if LIST_START not in s or LIST_END not in s:
+            raise SystemExit(f"{page} 에 static-list 마커가 없습니다")
+        head, rest = s.split(LIST_START, 1)
+        new = head + LIST_START + body + LIST_END + rest.split(LIST_END, 1)[1]
+        new = re.sub(rf'(<span id="{count_id}">)[^<]*', lambda m: m.group(1) + count, new)
+        if page == "ingredients.html":   # 분류 버튼도 미리 넣는다 — 늦게 나타나며 카드를 밀어내지 않게
+            btns = '<button type="button" class="chip active" data-cat="">전체</button>' + "".join(
+                f'<button type="button" class="chip" data-cat="{esc(k)}"><i data-lucide="{esc(c["icon"])}" class="h-3.5 w-3.5"></i>{esc(c["label"])}</button>' for k, c in core["categories"].items())
+            new = re.sub(r'(<div id="category-filters"[^>]*>).*?</div>', lambda m: m.group(1) + btns + "</div>", new, count=1, flags=re.S)
+        if new != s:
+            path.write_text(new, encoding="utf-8")
+
+
 PWA_START, PWA_END = "<!-- pwa:start -->", "<!-- pwa:end -->"
 PWA_THEME = "#246d4b"
 ICON_V = "2"   # 아이콘 파일 주소에 붙는 버전 — /assets/images/* 는 7일 캐시(_headers)라 아이콘을 바꾸면 올려서 엣지·브라우저 캐시를 피한다 (manifest.webmanifest·index.html·layout.js 의 ?v= 도 함께)
@@ -3080,6 +3152,7 @@ def main() -> int:
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
     inject_pwa_tags()
+    inject_static_lists(core)   # 성분 사전·제품·뉴스·원료 목록의 첫 화면을 HTML 에 (검색 로봇용)
     build_product_names()
     validate_drug_pairings(set(core["by_id"].keys()))
     ensure_drug_index()

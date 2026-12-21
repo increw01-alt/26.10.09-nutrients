@@ -80,6 +80,7 @@ body.has-menu .go-results, body.has-menu .pwa-banner { visibility: hidden; }
 
 /* 등장 애니메이션 */
 .fade-up { animation: fadeUp .5s ease both; }
+.is-prerendered .fade-up { animation: none; }   /* 빌드가 미리 그린 목록 — 다시 그릴 때 깜빡이지 않게 */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fade-up, .card-hover, .skeleton { animation: none !important; transition: none !important; } }
 
@@ -500,6 +501,7 @@ body.has-tabbar { padding-bottom: calc(var(--tabbar-h) + 12px + var(--floating-a
 /* 헤더·푸터 워드마크 (실사형 메인 리뉴얼과 통일) */
 :root { --header-h: 68px; }
 @media (min-width: 768px) { :root { --header-h: 84px; } }
+#site-header:empty { height: calc(var(--header-h) + 1px); }   /* 스크립트가 헤더를 그리기 전에도 자리를 잡아 본문이 밀리지 않게 (1px 은 아래 테두리) */
 /* 앱 모드: iOS 웹뷰(와 edge-to-edge 안드로이드)는 상태바·다이내믹 아일랜드 아래까지 그리므로 헤더 위에 안전 영역만큼 여백을 둔다(헤더 배경이 상태바 뒤까지 채워짐).
    env() 는 viewport-fit=cover 가 있어야 0 이 아니다. 고정 탭(.detail-tabs 등)의 기준 높이도 함께 올린다. 탭 바는 이미 safe-area-inset-bottom 을 쓴다 */
 html.is-app { --header-h: calc(68px + env(safe-area-inset-top, 0px)); }

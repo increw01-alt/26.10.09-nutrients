@@ -24,7 +24,10 @@
     if (state.q.trim()) {
       var hits = D.search(items, state.q, 100); items = hits;
     } else items.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
-    list.innerHTML = items.map(function (i) { return card(i, core.categories); }).join("");
+    var first = !list.hasAttribute("data-live"); list.setAttribute("data-live", "");
+    // 빌드가 HTML 에 넣어 둔 카드(build_site.py static_ingredient_card)가 이미 전체 목록이면 다시 그리지 않는다
+    var keep = first && !state.q.trim() && !state.category && !state.tag && list.querySelectorAll("a.ing-card").length === items.length;
+    if (!keep) list.innerHTML = items.map(function (i) { return card(i, core.categories); }).join("");
     count.textContent = items.length + "개 성분";
     empty.classList.toggle("hidden", items.length > 0);
     document.querySelectorAll("[data-cat]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-cat") === state.category); b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.category ? "true" : "false"); });
