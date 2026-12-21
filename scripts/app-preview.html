@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>영양제.kr 앱 화면 검수</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,sans-serif}
+    header{padding:16px 24px;border-bottom:1px solid currentColor}h1{font-size:20px;margin:0 0 6px}p{line-height:1.6;margin:8px 0;font-size:14px}
+    main{display:grid;grid-template-columns:250px 1fr;gap:24px;padding:20px}aside{display:grid;align-content:start;gap:12px}
+    label{display:grid;gap:6px;font-size:14px}select,button,a.action{font:inherit;padding:10px;border:1px solid var(--brand);border-radius:8px;background:var(--bg);color:var(--ink)}button,a.action{cursor:pointer;text-align:center;text-decoration:none}
+    button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--brand)}.canvas{display:grid;place-items:start center;overflow:auto;min-width:0}.frame{position:relative;background:var(--bg);box-shadow:0 0 0 2px var(--ink);border-radius:12px;overflow:hidden}iframe{border:0;transform-origin:top left;display:block;background:var(--bg)}#current{overflow-wrap:anywhere;font-size:12px}small{font-size:12px;line-height:1.5}
+    @media(max-width:700px){main{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.canvas{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+  <header><h1>영양제.kr 앱 화면 검수</h1><p>화면 안에서 클릭·스크롤해 보세요. 이 컴퓨터의 테스트 저장소를 사용하며 휴대폰 데이터에는 영향을 주지 않습니다.</p></header>
+  <main>
+    <aside>
+      <label>화면 크기<select id="device"><option value="393,851">휴대폰 393 × 851</option><option value="360,640">작은 휴대폰 360 × 640</option><option value="320,568">최소 폭 320 × 568</option><option value="851,393">가로 화면 851 × 393</option><option value="768,1024">태블릿 768 × 1024</option></select></label>
+      <label>글자·간격 확대<select id="font"><option value="16">기본</option><option value="20">125%</option><option value="24">150%</option></select></label>
+      <label>하단 안전 여백<select id="inset"><option value="0">없음</option><option value="34">34px 재현</option></select></label>
+      <button data-page="index.html">홈</button><button data-page="my.html">내 영양제</button><button data-page="today.html">오늘 복용</button><button data-page="compatibility.html?items=vitamin-d,calcium,magnesium,vitamin-c,iron">궁합 5개 선택</button>
+      <button id="refresh">현재 화면 새로고침</button><button id="restart">앱 첫 실행 다시 확인</button>
+      <a class="action" id="external" href="/index.html?app=1" target="_blank" rel="noopener">새 탭에서 열기</a>
+      <p id="current" aria-live="polite"></p>
+      <small>알림 수신·백그라운드 실행·시스템 키보드는 실제 Android 앱 또는 에뮬레이터에서 확인해야 합니다. 글자 확대는 CSS 재현이며 휴대폰의 글꼴 설정과 완전히 같지는 않습니다.</small>
+    </aside>
+    <section class="canvas" aria-label="앱 미리보기"><div class="frame" id="frame"><iframe id="phone" title="앱 화면"></iframe></div></section>
+  </main>
+  <script>
+    const local = ['127.0.0.1','localhost'].includes(location.hostname);
+    const phone=document.getElementById('phone'), frame=document.getElementById('frame');
+    function size(){const [w,h]=document.getElementById('device').value.split(',').map(Number); const area=document.querySelector('.canvas'); const scale=Math.max(.35,Math.min(1,(area.clientWidth-8)/w,(innerHeight-135)/h)); phone.style.width=w+'px';phone.style.height=h+'px';phone.style.transform='scale('+scale+')';frame.style.width=w*scale+'px';frame.style.height=h*scale+'px';}
+    function settings(){try{const root=phone.contentDocument.documentElement;root.style.fontSize=document.getElementById('font').value+'px';root.style.setProperty('--safe-bottom',document.getElementById('inset').value+'px');const u=phone.contentWindow.location;document.getElementById('current').textContent=u.pathname+u.search;document.getElementById('external').href=u.href;}catch(e){}}
+    function go(path){phone.src='/'+path+(path.includes('?')?'&':'?')+'app=1';}
+    if(local){localStorage.setItem('appDev','1');sessionStorage.setItem('yj.started','1');go('index.html');}
+    else{document.querySelector('main').hidden=true;document.querySelector('header p').textContent='로컬 전용 도구입니다. 프로젝트의 app-preview.bat를 실행해 주세요.';}
+    phone.addEventListener('load',()=>{size();settings();});
+    document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+    document.getElementById('device').addEventListener('change',size);window.addEventListener('resize',size);
+    ['font','inset'].forEach(id=>document.getElementById(id).addEventListener('change',settings));
+    document.getElementById('refresh').addEventListener('click',()=>phone.contentWindow.location.reload());
+    document.getElementById('restart').addEventListener('click',()=>{sessionStorage.removeItem('yj.started');go('today.html');});
+  </script>
+</body>
+</html>

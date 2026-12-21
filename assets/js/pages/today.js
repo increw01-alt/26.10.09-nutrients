@@ -1,4 +1,4 @@
-/* 오늘 홈(today.html) — 앱의 첫 화면. 저장한 영양제가 없으면 시작 안내, 있으면 인사·다음 복용·오늘 시간표·오늘의 한 줄·바로가기.
+/* 오늘 복용(today.html) — 내 영양제에서 여는 복용 요약. 저장한 영양제가 없으면 시작 안내, 있으면 인사·다음 복용·오늘 시간표·오늘의 한 줄·바로가기.
    로직은 today.js(순수), 상태는 store.js. '먹었어요'는 my.html 의 체크와 같은 기록(markDue + toggleDone). 알림 버튼 동작은 app.js 가 my.html 로 보낸다. */
 (function () {
   "use strict";
@@ -10,8 +10,7 @@
   function wantSplash() {
     try {
       if (/[?&]splash=1/.test(location.search)) return true;
-      if (!isApp() || sessionStorage.getItem("yj.splashShown")) return false;
-      sessionStorage.setItem("yj.splashShown", "1"); return true;
+      return false;   // 복용 화면 진입을 시작 애니메이션으로 가리지 않는다. ?splash=1은 미리보기용.
     } catch (e) { return false; }
   }
   function showSplash() {

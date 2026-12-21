@@ -3,6 +3,54 @@
   "use strict";
   var D = window.Data, S = window.SITE || {}, esc = D.esc;
   var page = "";
+  var menuOpen = false, menuShade = null, menuBackground = [];
+  var scrollLocks = {}, savedScroll = null;
+  function lockScroll(owner) {
+    if (scrollLocks[owner]) return;
+    if (!Object.keys(scrollLocks).length) {
+      var s = document.body.style;
+      savedScroll = { y: window.scrollY, position: s.position, top: s.top, width: s.width, overflow: s.overflow };
+      s.position = "fixed"; s.top = -savedScroll.y + "px"; s.width = "100%"; s.overflow = "hidden";
+    }
+    scrollLocks[owner] = true;
+  }
+  function unlockScroll(owner) {
+    delete scrollLocks[owner];
+    if (Object.keys(scrollLocks).length || !savedScroll) return;
+    var s = document.body.style, previous = savedScroll, root = document.documentElement;
+    savedScroll = null;
+    ["position", "top", "width", "overflow"].forEach(function (k) { s[k] = previous[k]; });
+    var behavior = root.style.scrollBehavior; root.style.scrollBehavior = "auto";
+    window.scrollTo(0, previous.y); root.style.scrollBehavior = behavior;
+  }
+  function setMenu(open, restoreFocus) {
+    var menu = document.getElementById("mobile-menu"), btn = document.getElementById("open-menu");
+    if (!menu || !btn || menuOpen === open) return;
+    menuOpen = open;
+    menu.hidden = !open; menu.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    document.getElementById("site-header").classList.toggle("menu-is-open", open);
+    document.body.classList.toggle("has-menu", open);
+    if (menuShade) menuShade.hidden = !open;
+    if (open) {
+      lockScroll("menu");
+      menuBackground = Array.from(document.querySelectorAll("main, #site-footer, .tabbar")).map(function (el) {
+        var was = el.inert; el.inert = true; return { el: el, was: was };
+      });
+    } else {
+      menuBackground.forEach(function (item) { item.el.inert = item.was; }); menuBackground = [];
+      unlockScroll("menu");
+      if (restoreFocus) btn.focus({ preventScroll: true });
+    }
+  }
+  function trapFocus(e, region) {
+    if (e.key !== "Tab") return;
+    var nodes = Array.from(region.querySelectorAll('a[href],button,input,[tabindex="0"]')).filter(function (el) { return !el.disabled && el.getClientRects().length; });
+    if (!nodes.length) return;
+    var first = nodes[0], last = nodes[nodes.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !region.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !region.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  }
   var NAV = [
     { key: "home", label: "홈", href: "index.html", desktop: false },
     { key: "ingredients", label: "성분 사전", href: "ingredients.html" },
@@ -29,7 +77,7 @@
         '<div class="mx-auto flex h-[68px] max-w-7xl items-center gap-3 px-4 sm:px-6 md:h-[84px] md:gap-6">' +
           '<a href="' + D.url("index.html") + '" class="wordmark" aria-label="' + esc(S.name) + ' 홈"><img class="brand-mark" src="' + D.url("assets/images/favicon.svg") + '?v=2" alt="" width="32" height="32" decoding="async"><span>' + brandWord() + '</span></a>' +
           '<span class="brand-description hidden xl:block">' + esc(S.tagline) + '</span>' +
-          '<nav class="main-nav ml-auto hidden items-center gap-0.5 md:flex" aria-label="주요 메뉴">' +
+          '<nav class="main-nav ml-auto hidden items-center gap-0.5 lg:flex" aria-label="주요 메뉴">' +
             NAV.filter(function (n) { return n.desktop !== false; }).map(function (n) {
               var active = n.key === page;
               return '<a href="' + D.url(n.href) + '" class="' + (active ? "active" : "") + '"' + (active ? ' aria-current="page"' : "") + '>' + esc(n.label) + '</a>';
@@ -38,10 +86,10 @@
           '<div class="header-actions ml-auto flex items-center gap-1 md:ml-0 md:gap-2">' +
             '<button type="button" id="open-search" class="icon-button" aria-label="성분 검색 열기" title="검색 ( / )"><i data-lucide="search"></i></button>' +
             '<a href="' + D.url("compatibility.html") + '" class="header-cta hidden sm:inline-flex">궁합 체크 <i data-lucide="arrow-right"></i></a>' +
-            '<button type="button" id="open-menu" class="icon-button md:hidden" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu"></i></button>' +
+            '<button type="button" id="open-menu" class="icon-button lg:hidden" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu"></i></button>' +
           '</div>' +
         '</div>' +
-        '<div id="mobile-menu" class="mobile-menu md:hidden border-t border-ink-100 bg-white"><nav class="mx-auto max-w-7xl px-4 py-2" aria-label="모바일 메뉴">' +
+        '<div id="mobile-menu" class="mobile-menu lg:hidden border-t border-ink-100 bg-white" hidden><nav class="mx-auto max-w-7xl px-4 py-2" aria-label="모바일 메뉴">' +
           NAV.map(function (n) {
             var active = n.key === page;
             return '<a href="' + D.url(n.href) + '" class="flex items-center justify-between rounded-lg px-3 py-3 text-[15px] font-semibold ' + (active ? "bg-brand-50 text-brand-700" : "text-ink-700") + '">' + esc(n.label) + '<i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a>';
@@ -52,18 +100,23 @@
       '</div>';
     var btn = document.getElementById("open-menu"), menu = document.getElementById("mobile-menu");
     if (btn && menu) btn.addEventListener("click", function () {
-      var open = menu.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      setMenu(!menuOpen);
     });
+    menuShade = document.createElement("div"); menuShade.className = "menu-shade"; menuShade.hidden = true; menuShade.setAttribute("aria-hidden", "true");
+    document.body.appendChild(menuShade);
+    menuShade.addEventListener("click", function () { setMenu(false, true); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1024) setMenu(false); });
+    window.addEventListener("pageshow", function () { setMenu(false); });
     ["open-search", "open-search-m"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", openSearch); });
   }
 
   /* 모바일 하단 탭 바 */
   function renderTabbar() {
     var inApp = !!(window.AppBridge && window.AppBridge.isNative());
-    /* 앱: 홈(오늘 today.html)·내 영양제·궁합·가이드·성분 — '제품'은 헤더 메뉴에만(앱은 쇼핑 버튼을 숨기므로). 웹 모바일: 홈·성분·궁합·가이드·제품 */
+    /* 앱 홈도 검색·궁합 메인(index.html). 오늘 복용은 내 영양제 안에서 연다. */
     var TABS = inApp ? [
-      { key: "home", label: "홈", href: "today.html", icon: "house" },
+      { key: "home", label: "홈", href: "index.html", icon: "house" },
       { key: "my", label: "내 영양제", href: "my.html", icon: "pill" },
       { key: "compat", label: "궁합", href: "compatibility.html", icon: "heart-handshake" },
       { key: "guides", label: "가이드", href: "guides.html", icon: "compass" },
@@ -75,12 +128,26 @@
       { key: "guides", label: "가이드", href: "guides.html", icon: "compass" },
       { key: "products", label: "제품", href: "products.html", icon: "shopping-bag" }
     ];
-    var active = (inApp && page === "today") ? "home" : page;   // 오늘 홈은 앱에서 홈 탭
+    var active = (inApp && page === "today") ? "my" : page;
     var nav = document.createElement("nav");
     nav.className = "tabbar no-print"; nav.setAttribute("aria-label", "하단 메뉴");
     nav.innerHTML = TABS.map(function (t) { return '<a href="' + D.url(t.href) + '" class="' + (t.key === active ? "active" : "") + '"' + (t.key === active ? ' aria-current="page"' : "") + '><i data-lucide="' + t.icon + '"></i>' + esc(t.label) + '</a>'; }).join("");
     document.body.appendChild(nav); document.body.classList.add("has-tabbar");
     D.icons(nav);
+    function measureBars() {
+      document.documentElement.style.setProperty("--tabbar-h", nav.getBoundingClientRect().height + "px");
+      var header = document.getElementById("site-header");
+      if (header) document.documentElement.style.setProperty("--header-h", header.getBoundingClientRect().height + "px");
+      var action = document.getElementById("go-results"), actionHeight = action ? action.getBoundingClientRect().height : 0;
+      document.documentElement.style.setProperty("--floating-action-space", (actionHeight ? actionHeight + (window.innerWidth >= 1024 ? 36 : 12) : 0) + "px");
+    }
+    measureBars();
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(measureBars); observer.observe(nav);
+      var header = document.getElementById("site-header"); if (header) observer.observe(header);
+      var action = document.getElementById("go-results"); if (action) observer.observe(action);
+    }
+    window.addEventListener("resize", measureBars);
   }
 
   /* 푸터 '바로가기': 자주 쓰는 FOOTER_SHOW 개만 먼저 보이고 나머지는 '더 보기'로 펼친다(웹·앱 모두 — 하단이 너무 길지 않게) */
@@ -162,6 +229,7 @@
   var overlay = null, focusIdx = -1;
   function openSearch() {
     if (overlay) return;
+    setMenu(false);
     overlay = document.createElement("div");
     overlay.className = "search-overlay";
     overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true"); overlay.setAttribute("aria-label", "성분 검색");
@@ -174,7 +242,7 @@
         '<div class="flex items-center justify-between border-t border-ink-100 px-5 py-2.5 text-[11px] text-ink-400"><span>↑↓ 이동 · Enter 열기</span><a class="font-semibold text-brand-700" href="' + D.url("ingredients.html") + '">전체 성분 보기 →</a></div>' +
       '</div>';
     document.body.appendChild(overlay);
-    document.body.style.overflow = "hidden";
+    lockScroll("search");
     D.icons(overlay);
     var input = overlay.querySelector("#global-search-input"), results = overlay.querySelector("#global-search-results");
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSearch(); });
@@ -244,10 +312,13 @@
   }
   function closeSearch() {
     if (!overlay) return;
-    overlay.remove(); overlay = null; document.body.style.overflow = "";
+    overlay.remove(); overlay = null; unlockScroll("search");
+    var trigger = document.getElementById("open-search"); if (trigger) trigger.focus({ preventScroll: true });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") { closeSearch(); setMenu(false, true); }
+    if (overlay) trapFocus(e, overlay);
+    else if (menuOpen) trapFocus(e, document.getElementById("site-header"));
     if (e.key === "/" && !overlay && !/input|textarea|select/i.test((e.target && e.target.tagName) || "")) { e.preventDefault(); openSearch(); }
   });
 

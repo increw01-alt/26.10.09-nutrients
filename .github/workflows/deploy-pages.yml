@@ -24,9 +24,28 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
+      - run: npm ci
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Validate before upload
+        run: python scripts/validate_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: "."
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Failure summary
+        if: failure()
+        run: |
+          echo 'GitHub Pages 검증·배포 실패: 실패 단계 로그를 확인하세요. 검증 실패 시 업로드하지 않습니다.' >> "$GITHUB_STEP_SUMMARY"

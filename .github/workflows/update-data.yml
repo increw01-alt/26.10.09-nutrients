@@ -10,7 +10,7 @@ on:
         required: false
         default: "manual"
       products_max_rows:
-        description: "제품 수집 행 수 (비우면 기본 15,000 = 최근 약 5년. 0 = 전체 약 46,000건, 20~30분 — 과거 제품까지 검색하려면 한 번만 0 으로 실행)"
+        description: "제품 수집 행 수 (기본 15,000). 전체 백필은 0을 명시한 수동 실행만 최대 70분; 나머지 실행은 10분 제한."
         required: false
         default: ""
 
@@ -18,13 +18,17 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-data
-  cancel-in-progress: false
+  group: site-write-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    # 정기 실행은 10분. 기존 전체 백필 기능은 명시적 수동 실행(0)에만 보존.
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.products_max_rows == '0' && 70 || 10 }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -36,26 +40,29 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ci.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements-ci.txt
 
       - name: Fetch news
-        timeout-minutes: 5
+        timeout-minutes: 1
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: python scripts/fetch_news.py
 
       - name: Fetch functional materials (MFDS)
-        timeout-minutes: 10
+        timeout-minutes: 1
         env:
           CI: "true"
           FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
         run: python scripts/fetch_materials.py
 
       - name: Fetch products (MFDS)
-        timeout-minutes: 40
+        timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.products_max_rows == '0' && 40 || 4 }}
         env:
           CI: "true"
           FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
@@ -64,10 +71,11 @@ jobs:
         run: python scripts/fetch_products.py
 
       - name: Fetch drugs (MFDS e약은요 · 허가정보)
-        timeout-minutes: 25   # 스크립트 시간 예산(DRUG_TIME_BUDGET 기본 1200초) + 저장 여유
+        timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.products_max_rows == '0' && 25 || 5 }}
         env:
           CI: "true"
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          DRUG_TIME_BUDGET: ${{ github.event_name == 'workflow_dispatch' && inputs.products_max_rows == '0' && '1200' || '240' }}
           DRUG_API_BUDGET: ${{ vars.DRUG_API_BUDGET }}
           DRUG_EASY_SERVICE: ${{ vars.DRUG_EASY_SERVICE }}       # API 경로가 바뀌면 Variables 로 덮어쓰기 (기본 DrbEasyDrugInfoService/getDrbEasyDrugList)
           DRUG_PERMIT_SERVICE: ${{ vars.DRUG_PERMIT_SERVICE }}   # 기본 DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnInq08 (06 폐기)
@@ -75,7 +83,7 @@ jobs:
         run: python scripts/fetch_drugs.py
 
       - name: Build Coupang deeplinks
-        timeout-minutes: 5
+        timeout-minutes: 1
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
@@ -87,23 +95,28 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Rebuild Tailwind CSS & icon bundle
-        timeout-minutes: 5
-        run: npm ci && npm run assets
-
-      - name: Build static pages & sitemap
+      - run: npm ci
+      - name: Validate before committing (data · tests · build · links)
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python scripts/build_site.py
+        run: python scripts/validate_site.py --baseline-ref HEAD
 
       - name: Commit & push changes
         run: |
+          set -euo pipefail
+          # 다른 푸시가 있으면 재배치로 검증 결과를 섞지 않고 다음 실행에 맡긴다.
+          git fetch origin "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || { echo '원격 변경 발견: 게시 중단'; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A   # 데이터뿐 아니라 그 데이터로 다시 그린 생성 페이지(guide/·function/·compare/·drug-guide/·term/·허브·sw.js·해시 스탬프)까지 함께 커밋
+          git add -A -- data assets/css/tailwind.css assets/js/icons.js '*.html' sitemap.xml sw.js
           if git diff --cached --quiet; then
             echo "변경 사항 없음"
             exit 0
           fi
           git commit -m "chore(data): 자동 데이터 갱신 $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
+      - name: Failure summary
+        if: failure() || cancelled()
+        run: |
+          echo '수집·검증·푸시 중단: 이번 실행의 미커밋 데이터는 배포되지 않습니다. 실패 단계 로그와 data/meta.json 수집 시각을 확인하세요. 재현: python scripts/validate_site.py --baseline-ref HEAD' >> "$GITHUB_STEP_SUMMARY"

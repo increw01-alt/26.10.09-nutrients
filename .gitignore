@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 node_modules/
+.playwright-mcp/
 .DS_Store
 *.tmp
 .superpowers/

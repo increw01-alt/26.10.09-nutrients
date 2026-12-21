@@ -132,7 +132,7 @@ project/
 - Secrets: `FOODSAFETY_API_KEY`, (선택) `DATA_GO_KR_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`, `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY`
 - Variables(선택): `SITE_URL`, `COUPANG_SUB_ID`, `FOODSAFETY_SERVICE`(기본 C003), `FOODSAFETY_MAX_ROWS`(기본 15000), `DRUG_API_BUDGET`(실행당 의약품 API 호출 상한, 기본 900), `DRUG_EASY_SERVICE`·`DRUG_PERMIT_SERVICE`(공공데이터포털 API 경로가 바뀌었을 때만)
 
-`update-data.yml` 이 매일 03:15 KST 에 실행되어 뉴스 → 기능성 원료 → 제품 → 의약품 → 딥링크 → 정적 페이지 순으로 갱신하고 변경이 있을 때만 커밋합니다.
+`update-data.yml` 이 매일 03:15 KST 로 예약되어(실제 시작 시각은 지연 가능) 뉴스 → 기능성 원료 → 제품 → 의약품 → 딥링크 → 정적 페이지 순으로 갱신하고 변경이 있을 때만 커밋합니다.
 Actions 탭에서 **Run workflow** 로 즉시 실행할 수도 있습니다. 키가 없는 단계는 건너뛰며 기존 데이터를 유지합니다.
 
 ### 로컬에서 수동 실행
@@ -198,9 +198,13 @@ python scripts/build_site.py
 - `build_site.py` 가 ID 참조·중복·분류 오류를 검증합니다.
 
 ## 배포
+
+앱 화면을 PC에서 확인하려면 프로젝트 루트의 `app-preview.bat`를 실행한다. 휴대폰 크기·글자 확대·하단 안전 여백을 바꿔 볼 수 있다. [앱 수정 내역·미리보기 사용법](docs/APP-UI-REVIEW-2026-11-12.md).
+
+로컬/CI 공통 검증: `python -m pip install -r requirements-ci.txt` 및 `npm ci` 준비 후 `python scripts/validate_site.py`. 수집 결과 검사에는 `--baseline-ref HEAD` 추가. [운영 절차](docs/CI-DEPLOYMENT.md).
 ### Cloudflare Pages (권장)
-- Git 연결 → Build command: **(비움)** → Build output directory: **`/`**
-- 환경변수 불필요 (데이터 갱신은 GitHub Actions 가 커밋하면 자동 재배포)
+- 기존 Git 연결은 빌드 명령 비움·출력 `/`. 2026-11-12 공통 검증 도입안: Build command를 **`python -m pip install -r requirements-ci.txt && npm ci && python scripts/validate_site.py`**로 설정하고 출력 `/` 유지. **Cloudflare 설정 적용 전에는 검증 차단이 활성화되지 않음.** [적용 상태·절차](docs/CI-DEPLOYMENT.md).
+- 검증 빌드 런타임: `PYTHON_VERSION=3.12`, `NODE_VERSION=22`, `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8`. 수집 API 키는 Cloudflare에 추가하지 않고 기존 GitHub Secrets에 유지. 데이터 갱신 커밋도 Cloudflare 검증을 거친 뒤 배포하도록 설정한다.
 ### GitHub Pages
 - Settings → Pages → Source: **GitHub Actions** → `deploy-pages.yml` 이 `main` 푸시마다 배포
 - 프로젝트 페이지(`/repo/`) 경로로 쓰는 경우 `404.html` 의 절대 경로(`/assets/...`)만 상대 경로로 바꿔 주세요.

@@ -3,7 +3,7 @@
    로컬 확인: localhost 에서 주소에 ?app=1 을 붙이면 localStorage appDev=1 로 앱을 흉내 낸다(dev 모드, 런타임은 싣지 않음), ?app=0 으로 끈다. 운영 도메인에서는 무시.
    다른 스크립트는 window.AppBridge.isNative() 로 앱 모드를 묻고, 플러그인은 AppBridge.ready() 뒤 AppBridge.plugin("LocalNotifications") 로 얻는다.
    앱을 열 때 하던 일(웹뷰 저장소가 비면 Preferences 복제본에서 복원, 알림창의 우리 알림 정리, 알림 버튼 종류 등록, 알림이 켜져 있으면 한 번 동기화)은
-   여기(ready → startup)서 모든 앱 화면에서 한다 — 시작 주소가 /today 라 내 영양제 페이지를 거치지 않아도 되게. 복원은 ready() 안에서 끝나므로
+   여기(ready → startup)서 모든 앱 화면에서 한다 — 시작 주소가 메인(/)이라 내 영양제 페이지를 거치지 않아도 되게. 복원은 ready() 안에서 끝나므로
    페이지 스크립트는 AppBridge.ready() 뒤에 Store.load() 하면 복원된 상태를 읽는다. */
 (function () {
   "use strict";
@@ -104,13 +104,13 @@
   }
   if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", function () { startup(); });
 
-  /* 앱 첫 실행(세션당 한 번): 옛 빌드는 시작 주소가 /my 라 내 영양제로 열리므로 홈(today.html)으로 보낸다 — 순수(tests/app.test.mjs).
+  /* 앱 첫 실행(세션당 한 번): 옛 빌드의 /my·/today 시작 주소를 메인(index.html)으로 보낸다 — 순수(tests/app.test.mjs).
      my.html head 의 인라인 스크립트가 같은 판정을 페이지가 그려지기 전에 먼저 하고, 여기는 그것이 못 돈 경우(저장소 예외 등)의 보강이다.
      env = { native, page(data-page), started(sessionStorage yj.started), hash(location.hash+search) }. 가져오기 링크(#import=)는 그대로 둔다 */
   function coldStartTarget(env) {
     if (!env || !env.native || env.started) return null;
     if (/[?&#]import=/.test(env.hash || "")) return null;
-    return env.page === "my" ? "today.html" : null;
+    return env.page === "my" || env.page === "today" ? "index.html" : null;
   }
   function coldStart(root) {
     try {
