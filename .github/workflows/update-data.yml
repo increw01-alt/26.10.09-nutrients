@@ -101,9 +101,10 @@ jobs:
         run: python scripts/check_data_health.py --baseline-ref HEAD --restore $ALLOW_DROP --out review/restored.md
 
       - name: Apply scheduled standard changes (시행일이 된 식약처 기준)
-        # data/scheduled-changes.json 의 시행일(KST)이 되면 성분 사전·가이드 문구를 새 기준으로 바꾼다. 실패해도 수집 결과 커밋은 막지 않는다.
+        # data/scheduled-changes.json 의 시행일(KST)이 되면 성분 사전·가이드 문구를 새 기준으로 바꾼다. 실패하거나 못 찾은 문구가 있어도 수집 결과 커밋은 막지 않고, 마지막 단계가 실행을 실패로 표시해 알린다.
+        id: scheduled
         continue-on-error: true
-        run: python scripts/apply_scheduled.py
+        run: python scripts/apply_scheduled.py --strict
 
       - name: Set up Node (Tailwind CSS · icons)
         uses: actions/setup-node@v5
@@ -164,3 +165,9 @@ jobs:
             echo "::error title=일부 데이터를 갱신하지 못함::비정상 데이터를 수집 전 상태로 되돌렸습니다. 나머지는 정상 반영했습니다."
             exit 1
           fi
+
+      - name: Report failed standard change
+        if: ${{ !cancelled() && steps.scheduled.outcome == 'failure' }}
+        run: |
+          echo "::error title=예정된 식약처 기준 변경을 다 반영하지 못함::'Apply scheduled standard changes' 단계 기록에서 빠진 문구를 확인하고 data/scheduled-changes.json 을 고치세요."
+          exit 1

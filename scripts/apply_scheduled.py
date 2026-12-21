@@ -75,6 +75,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--date", default=datetime.now(KST).strftime("%Y-%m-%d"))
     ap.add_argument("--root", type=Path, default=ROOT)
+    ap.add_argument("--strict", action="store_true", help="못 찾은 문구가 있으면 나머지를 적용한 뒤 종료 코드 1")
     args = ap.parse_args()
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", args.date):
         ap.error("--date 는 YYYY-MM-DD 형식입니다")
@@ -82,7 +83,7 @@ def main() -> int:
     print(f"시행일이 된 기준 변경 {res['applied']}건 반영 ({args.date})")
     for m in res["missing"]:
         print(f"::warning::예정된 문구를 찾지 못함 — {m}")
-    return 0
+    return 1 if args.strict and res["missing"] else 0
 
 
 if __name__ == "__main__":
