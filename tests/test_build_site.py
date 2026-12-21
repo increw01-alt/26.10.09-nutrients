@@ -209,6 +209,20 @@ class SafetyNoticeTests(unittest.TestCase):
             self.assertIn("https://allbaro.mfds.go.kr/blocked-ingredients", (B.ROOT / path).read_text(encoding="utf-8"), path)
 
 
+class MobileLayoutTests(unittest.TestCase):
+    """모바일 메뉴·하단 탭 바·떠 있는 버튼은 같은 경계(1024px)와 실제 탭 높이를 써야 서로 겹치지 않는다."""
+
+    def test_breakpoints_and_tabbar_offset(self):
+        css = (B.ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        js = (B.ROOT / "assets/js/layout.js").read_text(encoding="utf-8")
+        for rule in (".tabbar { display: none; }", ".go-results { bottom: 24px; }", ".pwa-banner { left: auto;"):
+            self.assertIn("@media (min-width: 1024px) { " + rule, css)
+        self.assertRegex(css, r"\.go-results \{[^}]*bottom: calc\(var\(--tabbar-h\) \+ 12px\)")
+        self.assertRegex(css, r"\.mobile-menu \{[^}]*overflow-y: auto")
+        for needle in ("md:gap-2 lg:ml-0", "mobile-menu lg:hidden", "icon-button lg:hidden", "lg:bottom-5", "innerWidth >= 1024"):
+            self.assertIn(needle, js)
+
+
 class CodexDosageTests(unittest.TestCase):
     """고시형 원료의 일일섭취량은 「건강기능식품의 기준 및 규격」(고시 제2026-43호) 제3 개별 기준과 같아야 한다."""
 
