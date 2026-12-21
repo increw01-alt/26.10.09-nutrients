@@ -22,7 +22,7 @@
     document.getElementById("news-list").innerHTML = items.map(item).join("");
     document.getElementById("news-count").textContent = items.length + "건";
     document.getElementById("news-empty").classList.toggle("hidden", items.length > 0);
-    document.querySelectorAll("[data-cat]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-cat") === state.cat); });
+    document.querySelectorAll("[data-cat]").forEach(function (b) { var on = b.getAttribute("data-cat") === state.cat; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     D.icons(document.getElementById("news-list"));
   }
 

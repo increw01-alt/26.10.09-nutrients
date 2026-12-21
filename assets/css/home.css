@@ -47,7 +47,7 @@
 .home .search-label { display:block;font-size:13px;font-weight:700;margin-top:23px;margin-bottom:8px }
 .home .search-area { position:relative;z-index:30;max-width:475px }
 .home .search-form { height:54px;display:flex;align-items:center;gap:11px;background:#fffffff5;border:1px solid #cfdcc9;border-radius:17px;padding:6px 8px 6px 16px;box-shadow:0 4px 9px #3b4f2804 }
-.home .search-form:focus-within { border-color:#5e8f60;box-shadow:0 0 0 3px #4b824817 }
+.home .search-form:focus-within { border-color:#246d4b;box-shadow:0 0 0 2px #246d4b }
 .home .search-form>.icon { height:20px;width:20px;color:#567056 }
 .home .search-form input { border:0;outline:0!important;background:transparent;flex:1;height:100%;font-size:12px;min-width:0;width:100%;color:var(--ink) }
 .home .search-form input::placeholder { color:#7c8b79;opacity:1 }

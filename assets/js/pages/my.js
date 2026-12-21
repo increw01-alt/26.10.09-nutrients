@@ -203,7 +203,11 @@
   }
   function nIngsOf(row) { return row && row.ings ? row.ings.length : 0; }
   function closeSheet(focusKey) {
-    ui.sheet = null; renderSheet();
+    var was = ui.sheet; ui.sheet = null; renderSheet();
+    if (!focusKey && was) {   // 창을 닫으면 방금 추가한 항목으로 초점을 돌린다 (사라진 창에 초점이 남지 않게)
+      var back = Array.from(document.querySelectorAll("select.my-slot")).filter(function (x) { return x.getAttribute("data-id") === was; })[0];
+      if (back) back.focus({ preventScroll: true });
+    }
     if (focusKey) {
       var sel = document.querySelector('select.my-slot[data-id="' + focusKey + '"]');
       if (sel) { sel.scrollIntoView({ block: "center", behavior: "smooth" }); sel.focus({ preventScroll: true }); }
@@ -554,7 +558,9 @@
         var t = e.target.closest("[data-sheet-close],[data-sheet-slot]"); if (!t) return;
         if (t.hasAttribute("data-sheet-slot")) closeSheet(t.getAttribute("data-sheet-slot")); else closeSheet(null);
       });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ui.sheet) { e.preventDefault(); closeSheet(null); } });
+      document.addEventListener("keydown", function (e) { if (!ui.sheet) return;
+        if (e.key === "Escape") { e.preventDefault(); closeSheet(null); } else window.Layout.trapFocus(e, sheet);
+      });
     }
   }
 

@@ -345,7 +345,7 @@ def inject_static_lists(core: dict) -> None:
             raise SystemExit(f"{page} 에 static-list 마커가 없습니다")
         head, rest = s.split(LIST_START, 1)
         new = head + LIST_START + body + LIST_END + rest.split(LIST_END, 1)[1]
-        new = re.sub(rf'(<span id="{count_id}">)[^<]*', lambda m: m.group(1) + count, new)
+        new = re.sub(rf'(<span id="{count_id}"[^>]*>)[^<]*', lambda m: m.group(1) + count, new)
         if page == "ingredients.html":   # 분류 버튼도 미리 넣는다 — 늦게 나타나며 카드를 밀어내지 않게
             btns = '<button type="button" class="chip active" data-cat="">전체</button>' + "".join(
                 f'<button type="button" class="chip" data-cat="{esc(k)}"><i data-lucide="{esc(c["icon"])}" class="h-3.5 w-3.5"></i>{esc(c["label"])}</button>' for k, c in core["categories"].items())
@@ -3005,7 +3005,7 @@ def render_glossary_hub(model: dict, cfg: dict) -> str:
       <div class="mt-6 max-w-xl"><label for="term-filter" class="sr-only">용어 검색</label><input id="term-filter" type="search" placeholder="용어·영문·설명으로 찾기 (예: rTG, 상한, 보장균수)" autocomplete="off" class="w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-[15px] shadow-card focus:border-brand-600 focus:outline-none"></div>
       <div class="mt-4 flex flex-wrap gap-2">{chips}</div>
       <div class="mt-4 flex flex-wrap gap-2">{cat_chips}</div>
-      <p class="mt-4 text-xs text-ink-400">표시 <span id="term-count">{n}</span> / {n} · 제도·단위·사실 관계를 설명하는 일반 정보이며 의학적 조언이 아닙니다</p>
+      <p class="mt-4 text-xs text-ink-400"><span role="status">표시 <span id="term-count">{n}</span> / {n}</span> · 제도·단위·사실 관계를 설명하는 일반 정보이며 의학적 조언이 아닙니다</p>
     </div></section>
     <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
       <p id="term-empty" class="hidden rounded-2xl border border-dashed border-ink-200 bg-white p-6 text-sm text-ink-600">검색어에 맞는 용어가 없습니다. 성분 이름은 <a class="font-bold text-brand-700 underline" href="ingredients.html">성분 사전</a>에서, 제품·의약품은 <a class="font-bold text-brand-700 underline" href="search.html">통합 검색</a>에서 찾아보세요.</p>

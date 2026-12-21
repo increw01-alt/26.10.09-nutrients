@@ -266,6 +266,25 @@ class DescriptionTests(unittest.TestCase):
                 self.assertRegex(desc, r"[.!?)…]$", path.name)
 
 
+class AccessibilityTests(unittest.TestCase):
+    """걸러 보기 결과가 화면낭독기에 전달되고, 키보드 초점이 보인다."""
+
+    def test_result_counts_are_announced(self):
+        for page, iid in (("ingredients", "result-count"), ("products", "product-count"), ("news", "news-count"), ("materials", "material-count"),
+                          ("search", "search-summary"), ("compatibility", "compat-status")):
+            self.assertRegex((B.ROOT / f"{page}.html").read_text(encoding="utf-8"), rf'id="{iid}"[^>]*role="status"', page)
+        self.assertIn('<span role="status">표시 <span id="term-count">', (B.ROOT / "glossary.html").read_text(encoding="utf-8"))
+
+    def test_filter_buttons_expose_state(self):
+        for page in ("ingredients", "news", "materials"):
+            self.assertIn('setAttribute("aria-pressed"', (B.ROOT / f"assets/js/pages/{page}.js").read_text(encoding="utf-8"), page)
+
+    def test_inputs_show_focus(self):
+        css = (B.ROOT / "assets/css/style.css").read_text(encoding="utf-8")
+        self.assertIn(".search-panel input:focus-visible { outline: 2px", css)
+        self.assertRegex(css, r"main:not\(\.home\) textarea:focus-visible \{ outline: 2px")
+
+
 class TitleLengthTests(unittest.TestCase):
     """검색 결과에서 잘리지 않도록 색인 페이지의 <title> 은 사이트 이름까지 45자 이내."""
 

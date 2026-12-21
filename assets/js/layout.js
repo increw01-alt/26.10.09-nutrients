@@ -188,11 +188,11 @@
               '<p class="mt-4 text-sm leading-relaxed text-ink-500">' + esc(S.description) + '</p>' +
               '<p class="mt-4 text-xs leading-relaxed text-ink-400" id="footer-updated"></p>' +
             '</div>' +
-            '<div class="md:col-span-3"><h3 class="text-sm font-bold text-ink-900">바로가기</h3><ul id="footer-links" class="footer-links is-collapsed mt-3 space-y-2 text-sm text-ink-600">' +
+            '<div class="md:col-span-3"><h2 class="text-sm font-bold text-ink-900">바로가기</h2><ul id="footer-links" class="footer-links is-collapsed mt-3 space-y-2 text-sm text-ink-600">' +
               links.map(function (l) { return '<li><a class="hover:text-brand-700" href="' + D.url(l.href) + '">' + esc(l.label) + '</a></li>'; }).join("") +
             '</ul>' +
             '<button type="button" class="footer-more" data-footer-more aria-expanded="false" aria-controls="footer-links"><i data-lucide="chevron-down"></i><span>' + moreLabel(true) + '</span></button></div>' +
-            '<div class="md:col-span-4"><h3 class="text-sm font-bold text-ink-900">데이터 출처</h3><ul class="mt-3 space-y-2 text-sm text-ink-600">' +
+            '<div class="md:col-span-4"><h2 class="text-sm font-bold text-ink-900">데이터 출처</h2><ul class="mt-3 space-y-2 text-sm text-ink-600">' +
               '<li><a class="hover:text-brand-700" href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식품안전나라(식품의약품안전처) 건강기능식품 정보</a></li>' +
               '<li><a class="hover:text-brand-700" href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a></li>' +
               '<li>한국인 영양소 섭취기준(2020) · 건강기능식품 기능성 원료 고시</li>' +
@@ -483,5 +483,5 @@
     page = document.body.getAttribute("data-page") || "";
     renderHeader(); renderFooter(); renderTabbar(); fixMeta(); fillContact(); topButton(); initInstallBanner(); initMyAddButtons(); D.icons();
   });
-  window.Layout = { openSearch: openSearch, closeSearch: closeSearch, shouldShowInstallBanner: shouldShowInstallBanner, isIosSafari: isIosSafari, shouldRegisterSw: shouldRegisterSw };
+  window.Layout = { openSearch: openSearch, closeSearch: closeSearch, trapFocus: trapFocus, shouldShowInstallBanner: shouldShowInstallBanner, isIosSafari: isIosSafari, shouldRegisterSw: shouldRegisterSw };
 })();

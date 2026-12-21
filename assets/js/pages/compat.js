@@ -41,7 +41,7 @@
   function showToast(msg) {
     var t = document.createElement("div");
     t.className = "fixed bottom-36 left-1/2 z-50 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white shadow-lg md:bottom-20";
-    t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200);
+    t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200);
   }
 
   /* 결과 보기 플로팅 버튼 (결과 영역이 화면에 없을 때만) */
@@ -130,13 +130,13 @@
     var wrap = document.getElementById("matrix-wrap");
     if (selected.length < 3) { wrap.classList.add("hidden"); return; }
     wrap.classList.remove("hidden");
-    var head = '<tr><th></th>' + selected.map(function (id) { return '<th scope="col"><span class="line-clamp-2">' + esc(core.byId[id].name) + '</span></th>'; }).join("") + "</tr>";
+    var head = '<tr><td></td>' + selected.map(function (id) { return '<th scope="col"><span class="line-clamp-2">' + esc(core.byId[id].name) + '</span></th>'; }).join("") + "</tr>";
     var rows = selected.map(function (ra) {
       return '<tr><th scope="row" class="text-left"><span class="line-clamp-2">' + esc(core.byId[ra].name) + '</span></th>' + selected.map(function (cb) {
         if (ra === cb) return '<td class="cell-self"></td>';
         var p = D.resolvePair(core, ra, cb); var type = p ? p.type : "unknown";
         var sym = { synergy: "○", caution: "△", avoid: "✕", neutral: "–", unknown: "·" }[type];
-        return '<td class="cell-' + type + '"><a href="#' + pairAnchor(ra, cb) + '" title="' + esc(core.byId[ra].name + " + " + core.byId[cb].name + (p ? ": " + p.title : "")) + '">' + sym + "</a></td>";
+        return '<td class="cell-' + type + '"><a href="#' + pairAnchor(ra, cb) + '" title="' + esc(core.byId[ra].name + " + " + core.byId[cb].name + (p ? ": " + p.title : "")) + '" aria-label="' + esc(core.byId[ra].name + ", " + core.byId[cb].name + ": " + ((core.types[type] || {}).short || "알려진 상호작용 없음")) + '">' + sym + "</a></td>";
       }).join("") + "</tr>";
     }).join("");
     document.getElementById("matrix").innerHTML = "<thead>" + head + "</thead><tbody>" + rows + "</tbody>";
@@ -218,7 +218,13 @@
     D.icons();
   }
 
-  function update() { renderPicker(); renderResults(); syncUrl(); }
+  function announce() {   // 화면낭독기에 고른 개수와 결과 요약을 알린다 (결과는 화면 아래쪽에 그려져 보지 않으면 알 수 없다)
+    var el = document.getElementById("compat-status"); if (!el) return;
+    var n = {}; if (selected.length > 1) pairResults().forEach(function (r) { n[r.type] = (n[r.type] || 0) + 1; });
+    var parts = ["synergy", "caution", "avoid", "neutral"].filter(function (t) { return n[t]; }).map(function (t) { return ((core.types[t] || {}).short || t) + " " + n[t] + "쌍"; });
+    el.textContent = selected.length ? selected.length + "개 선택" + (parts.length ? ". 궁합 결과: " + parts.join(", ") : "") : "";
+  }
+  function update() { renderPicker(); renderResults(); syncUrl(); announce(); }
 
   document.addEventListener("DOMContentLoaded", function () {
     D.core().then(function (c) {
