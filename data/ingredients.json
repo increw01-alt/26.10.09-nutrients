@@ -64,7 +64,8 @@
       "fda-levocarnitine": {"title": "미국 FDA 레보카르니틴(카르니틴 의약품) 허가사항", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/018948s026,019257s012,020182s013lbl.pdf"},
       "pubmed-2722133": {"title": "Gin 외, 구아검과 메트포르민 흡수 시험 (Horm Metab Res 1989)", "url": "https://pubmed.ncbi.nlm.nih.gov/2722133/"},
       "guar-digoxin-penicillin": {"title": "Huupponen 외, 구아검과 디곡신·페니실린 흡수 시험 (Eur J Clin Pharmacol 1984)", "url": "https://link.springer.com/article/10.1007/BF00630301"},
-      "guar-review-1990": {"title": "구아검의 약리·약물 상호작용 종설 (Drugs 1990)", "url": "https://link.springer.com/article/10.2165/00003495-199039060-00007"}
+      "guar-review-1990": {"title": "구아검의 약리·약물 상호작용 종설 (Drugs 1990)", "url": "https://link.springer.com/article/10.2165/00003495-199039060-00007"},
+      "pubmed-30039387": {"title": "크랜베리 정제와 소변 옥살산 배출 시험 (PubMed 30039387, 2018)", "url": "https://pubmed.ncbi.nlm.nih.gov/30039387/"}
     }
   },
   "items": [
@@ -5886,9 +5887,10 @@
       "id": "cranberry",
       "review": {
         "at": "2026-12-21",
-        "scope": "와파린 병용 시험 · 기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황) 는 2026-12-08 대조",
+        "scope": "와파린 병용·소변 옥살산 시험 · 기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황) 는 2026-12-08 대조",
         "sources": [
           "pubmed-18516070",
+          "pubmed-30039387",
           "mfds-materials"
         ]
       },
@@ -5925,7 +5927,8 @@
       "fatSoluble": false,
       "cautions": [
         "일일섭취량을 지켜 섭취 (식약처 인정 시 주의사항)",
-        "정해진 섭취량 이상 먹으면 설사가 있을 수 있음 (식약처 인정 시 주의사항)"
+        "정해진 섭취량 이상 먹으면 설사가 있을 수 있음 (식약처 인정 시 주의사항)",
+        "신장결석을 앓은 적이 있으면 피하거나 먼저 상담 — 크랜베리 정제를 먹은 소규모 시험에서 소변의 옥살산이 늘어남"
       ],
       "drugCautions": [
         "와파린·쿠마딘 등 항응고제, 오메프라졸 등 위산분비 억제제와 함께 섭취하지 않기 (파크랜 크랜베리 분말 인정 시 주의사항)",

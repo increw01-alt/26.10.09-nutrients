@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-21",
     "note": "기능성별 허브(functions.html, function/<id>.html)의 정규화 표. 식약처 인정 기능성 문구(성분 사전 mfdsFunction·원료 인정현황 function·신고 제품 function)를 공백을 뺀 문자열에 match(정규식, OR)로 맞추고 exclude 에 걸리면 제외한다. claim 은 대표 인정 문구(원문 그대로), intro 는 중립 설명. guides 는 관련 가이드 slug(성분 겹침으로 자동 보강). 빌드(scripts/build_site.py validate_functions)가 id·정규식·가이드 slug·아이콘을 검증한다. 수정 뒤 python scripts/build_site.py.",
     "groups": {
       "metabolism": {
@@ -196,6 +196,7 @@
         "배뇨"
       ],
       "guides": [
+        "urinary-health",
         "prostate",
         "50s-plus"
       ],

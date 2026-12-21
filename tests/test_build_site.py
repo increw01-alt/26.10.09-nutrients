@@ -397,6 +397,7 @@ class FinderBuildTests(unittest.TestCase):
         self.assertTrue({"omega-3", "ginkgo", "garlic", "vitamin-e", "red-ginseng", "curcumin"} <= set(surgery["avoid"]))
         by = {tuple(r["if"].get("meds") or []): r for r in self.data["rules"]}   # 식약처 인정 시 주의사항(약 병용)이 셀프체크 제외에 반영되는지
         self.assertIn("gynostemma", by[("anticoagulant",)]["avoid"])
+        self.assertIn("cranberry", by[("ppi",)]["avoid"])   # 위산분비 억제제와 함께 섭취하지 않기(파크랜 인정 시 주의사항)
         for med in ("antidepressant", "antihistamine"):   # 졸음을 유발할 수 있는 약
             self.assertIn("ashwagandha", by[(med,)]["avoid"])
         self.assertTrue({"memory", "bone", "blood-pressure"} <= {o["id"] for q in self.data["questions"] if q["id"] == "concern" for o in q["options"]})
