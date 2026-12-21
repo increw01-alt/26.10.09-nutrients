@@ -66,6 +66,8 @@ class ClaimedOnlyTests(unittest.TestCase):
         self.assertIn("ashwagandha", ids(row("스트레스 오프 아쉬아간다")))
         self.assertIn("cranberry", ids(row("요로엔", "", "요로의 유해균 흡착 억제로 요로건강에 도움을 줄 수 있음")))
         self.assertNotIn("cranberry", ids(row("석류 크랜베리 젤리", "크랜베리농축액")))
+        self.assertNotIn("guar-gum", ids(row("간 건강 정제", "밀크씨슬추출물, 구아검가수분해물(고시형)", "간 건강에 도움을 줄 수 있음")))   # 부원료
+        self.assertIn("guar-gum", ids(row("식이섬유 스틱", "", "구아검/구아검가수분해물 : 배변활동 원활에 도움을 줄 수 있음")))
         self.assertNotIn("apple-polyphenol", ids(row("풋사과 농축분말 뷰티", "", "풋사과 농축분말 : 피부 보습에 도움을 줄 수 있음")))   # 다른 원료(APPLOZIN)
 
 

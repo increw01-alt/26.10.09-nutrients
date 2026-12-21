@@ -233,7 +233,7 @@
       }
       function has(id) { return a === id || b === id; }
       function other(id) { return a === id ? B : A; }   // id 의 상대 성분
-      var FIBER = { psyllium: 1, "indigestible-dextrin": 1, chitosan: 1 };
+      var FIBER = { psyllium: 1, "indigestible-dextrin": 1, chitosan: 1, "guar-gum": 1 };
       if (FIBER[a] && FIBER[b]) {
         return mk("neutral", 0, "식이섬유 계열끼리 — 물을 충분히",
           J(na, "과와") + " " + J(nb, "은는") + " 서로 흡수를 방해하지 않지만, 둘 다 장에서 부푸는 식이섬유 계열이라 함께 먹으면 포만감·가스가 늘 수 있습니다.",

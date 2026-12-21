@@ -164,6 +164,7 @@ HERBAL_RULES: dict[str, tuple[list[str], list[str]]] = {
     "pu-erh": (["보이차추출물", "보이차 추출물", "보이차추출분말"], []),   # '보이차' 단독은 차 음료 오탐 가능
     "creatine": (["크레아틴"], ["근력 운동 시에 운동수행능력"]),
     "fgo": (["유산균발효굴", "fgo"], []),   # '발효굴추출물' 단독은 FSO(근력)와 겹침
+    "guar-gum": (["구아검"], []),   # 점증제·정제 부원료로 흔해 CLAIMED_ONLY — 제품명·기능성 문구에 적힌 제품만
     "ht042": (["황기추출물 등 복합물", "황기추출물등복합물", "ht042"], []),
 }
 MULTIVITAMIN_MIN = 5           # 영양소 5종 이상이면 종합비타민·미네랄로도 분류
@@ -171,7 +172,7 @@ B_SINGLE_IDS = {"vitamin-b1", "vitamin-b2", "niacin", "pantothenic-acid"}   # B�
 # 비타민C·E 는 산화방지제(첨가물)로도 쓰여 원재료 뒷부분에 '비타민C', 'd-α-토코페롤'로 흔히 등장한다.
 # 기능성 문구에 이름이 없고 공유 문구(유해산소…)만 있을 때는 (고시형) 표기·주원료 범위·'혼합제제'(영양 프리믹스)일 때만 영양 성분으로 본다.
 # 원재료 목록만으로는 잡지 않는 성분 — 제품명이나 기능성 문구에 적혀 있어야 한다(다른 제품에 부원료로 조금 든 경우 제외)
-CLAIMED_ONLY = {"ashwagandha", "rhubarb-root", "apple-polyphenol", "cranberry", "green-coffee-bean", "gynostemma", "cissus", "spanish-licorice"}
+CLAIMED_ONLY = {"ashwagandha", "rhubarb-root", "apple-polyphenol", "cranberry", "green-coffee-bean", "gynostemma", "cissus", "spanish-licorice", "guar-gum"}
 ADDITIVE_PRONE = {"vitamin-c", "vitamin-e"}
 _TAG_RE = r"[^,;()]{0,12}\((?:고시형|개별인정형|개별인정|고시)\)"
 _SHORT_ASCII_RE = re.compile(r"^[a-z0-9\-]{1,4}$")
