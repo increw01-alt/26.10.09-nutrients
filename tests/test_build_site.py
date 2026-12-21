@@ -208,6 +208,23 @@ class SafetyNoticeTests(unittest.TestCase):
             self.assertIn("https://allbaro.mfds.go.kr/blocked-ingredients", (B.ROOT / path).read_text(encoding="utf-8"), path)
 
 
+class BannedIngredientsPageTests(unittest.TestCase):
+    """사용할 수 없는 원료 안내 — 일부만 실은 목록임을 밝히고 공식 고시로 연결한다."""
+
+    def test_page_is_indexed_partial_list_with_official_links(self):
+        self.assertIn("banned-ingredients.html", B.STATIC_PAGES)
+        page = (B.ROOT / "banned-ingredients.html").read_text(encoding="utf-8")
+        for text in ('rel="canonical" href="https://xn--og5b1hx9c.kr/banned-ingredients"', "전체가 아니라 일부", "admRulSeq=2100000280574", "제2026-43호", "allbaro.mfds.go.kr/blocked-ingredients"):
+            self.assertIn(text, page)
+        self.assertNotIn("data-query", page)
+        for path in ("overseas.html", "materials.html", "assets/js/layout.js"):
+            self.assertIn("banned-ingredients.html", (B.ROOT / path).read_text(encoding="utf-8"), path)
+
+    def test_overlap_script_is_loaded_where_used(self):
+        for path in ("my.html", "compatibility.html"):
+            self.assertIn("assets/js/overlap.js", (B.ROOT / path).read_text(encoding="utf-8"), path)
+
+
 class EnglishPagesTests(unittest.TestCase):
     """영문 페이지(en/): 건강 정보 번역 없이 소개·라벨 조회만. 한국어 짝과 hreflang 으로 서로 가리킨다."""
 

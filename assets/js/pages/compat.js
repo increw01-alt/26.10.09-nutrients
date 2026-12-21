@@ -4,7 +4,7 @@
   var D = window.Data, esc = D.esc;
   var MAX = 8;
   var selected = [];
-  var core = null;
+  var core = null, funcs = [];
   var tabsReady = false, resultsInView = false;
   var TABS = [["sec-results", "궁합 결과"], ["matrix-wrap", "한눈에 보기"], ["sec-schedule", "복용 시간표"], ["sec-shop", "제품 찾기"], ["sec-legend", "등급 안내"]];
 
@@ -204,6 +204,10 @@
       '<div class="min-w-0 flex-1"><p class="text-xs font-bold uppercase tracking-wide text-white/80">' + selected.length + '개 성분 · ' + res.length + '개 조합 분석</p><h3 class="mt-1 text-xl font-extrabold sm:text-2xl">' + esc(verdict) + '</h3>' +
       '<div class="mt-3 flex flex-wrap gap-2 text-xs font-bold">' + [["synergy", "좋은 궁합"], ["caution", "주의"], ["avoid", "피하기"], ["neutral", "무난"], ["unknown", "정보 없음"]].map(function (x) { return cnt[x[0]] ? '<span class="rounded-full bg-white/20 px-2.5 py-1">' + x[1] + " " + cnt[x[0]] + "</span>" : ""; }).join("") + "</div></div></div></div>";
     if (window.Store) summary.insertAdjacentHTML("beforeend", '<div class="mt-3"><button type="button" id="save-my" class="btn-outline btn-sm"><i data-lucide="pill"></i>내 영양제로 저장</button></div>');   // 선택한 성분을 기기 내 '내 영양제'에 저장 (my.html)
+    var same = window.Overlap ? window.Overlap.find(funcs, selected, core.byId) : [];   // 인정 기능성이 같은 성분 (overlap.js)
+    if (same.length) summary.insertAdjacentHTML("beforeend", '<div id="same-function" class="mt-4 rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h3 class="text-sm font-bold text-ink-900">기능성이 겹치는 성분</h3><ul class="mt-2 space-y-1 text-sm text-ink-700">' +
+      same.map(function (g) { return '<li><a class="font-bold text-brand-700 hover:underline" href="' + D.url("function/" + g.id + ".html") + '">' + esc(g.label) + '</a> — ' + g.items.map(function (x) { return esc(x.name); }).join(" + ") + '</li>'; }).join("") +
+      '</ul><p class="mt-2 text-xs text-ink-500">식약처 인정 기능성이 같은 성분이에요. 겹친다고 꼭 문제가 되는 것은 아니지만 목적이 같은 제품을 여러 개 먹는지 확인해 보세요. 관련 약을 먹고 있다면 약사·의사와 상담하세요. 비타민·미네랄은 세지 않습니다.</p></div>');
     list.innerHTML = res.map(resultCard).join("");
     renderMatrix(); renderSchedule(); renderTabs();
     var shopEl = document.getElementById("shop-list");
@@ -247,7 +251,8 @@
           io.observe(document.getElementById("results-wrap"));
         } catch (e) { /* 구형 브라우저 무시 */ }
       }
-      window.Affiliate.ready().then(update);
+      var needFuncs = D.functions().then(function (r) { funcs = r.items || []; }).catch(function () { /* 받지 못하면 기능성 중복 안내 없이 */ });
+      Promise.all([window.Affiliate.ready(), needFuncs]).then(update);
     }).catch(function () { document.getElementById("picker-grid").innerHTML = '<p class="text-sm text-rose-600">데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>'; });
   });
 })();

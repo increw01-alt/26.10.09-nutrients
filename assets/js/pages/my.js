@@ -332,6 +332,24 @@
       (t.unknown.length ? '<p class="my-sub">표시 함량을 읽지 못한 제품: ' + esc(t.unknown.join(", ")) + ' — 제품 라벨을 확인해 주세요.</p>' : "") + "</section>";
   }
 
+  /* ---- 기능성 중복: 저장한 항목 가운데 인정 기능성이 같은 것 (overlap.js, 기능성 색인은 한 번만 받는다) ---- */
+  var funcs = null, funcsAsked = false;
+  function sectionOverlap() {
+    if (!window.Overlap || !core) return "";
+    if (!funcsAsked && S.entries(state).length > 1) {
+      funcsAsked = true;
+      D.functions().then(function (r) { funcs = r.items || []; render(); }).catch(function () { /* 받지 못하면 이 섹션 없이 */ });
+    }
+    var found = window.Overlap.find(funcs, S.entries(state), core.byId);
+    if (!found.length) return "";
+    return '<section class="my-section" id="my-overlap"><h2><i data-lucide="layers"></i>기능성이 겹치는 항목 <span class="my-count">' + found.length + '가지</span></h2>' +
+      '<p class="my-sub">성분의 식약처 인정 기능성이 같은 항목이에요. 겹친다고 꼭 문제가 되는 것은 아니지만, 비슷한 목적의 제품을 여러 개 먹고 있는지 확인해 보세요. 관련 약을 먹고 있다면 약사·의사와 상담하세요. 비타민·미네랄은 여기서 세지 않아요.</p>' +
+      found.map(function (g) {
+        return '<div class="my-lt"><b><a href="' + D.url("function/" + g.id + ".html") + '">' + esc(g.label) + '</a></b><p>' +
+          g.items.map(function (x) { return esc(x.name) + (x.ings.length ? " (" + x.ings.map(esc).join("·") + ")" : ""); }).join(" + ") + '</p></div>';
+      }).join("") + '</section>';
+  }
+
   /* ---- 대상별 확인 항목: 내 정보(셀프체크 답)에 해당하는 주의 문장을 저장한 성분의 사전 문장에서 그대로 고른다 ---- */
   function sectionChecks() {
     if (!window.Checks || !state.profile) return "";
@@ -460,7 +478,7 @@
     }
     var keep = focusKey(document.activeElement);
     app.innerHTML = (ui.notice ? '<div class="my-notice" role="status">' + esc(ui.notice) + "</div>" : "") +
-      sectionImport() + sectionRecall() + sectionAskLog() + sectionList(sched) + sectionIntake() + sectionChecks() + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
+      sectionImport() + sectionRecall() + sectionAskLog() + sectionList(sched) + sectionIntake() + sectionOverlap() + sectionChecks() + sectionLongTerm() + sectionProfile() + sectionSchedule(sched) + sectionLog(sched) + sectionReminders(sched) + sectionTransfer();
     ui.renderedDay = tk;
     loadProductInfo();   // 제품 목록이 바뀌었으면 표시 함량·회수 목록을 받아 다시 그린다
     D.icons(app);
