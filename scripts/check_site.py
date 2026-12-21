@@ -7,7 +7,7 @@
   [실패] 내부 링크(href·src)가 가리키는 파일 존재 · sitemap.xml ↔ 생성 HTML 일치(noindex 제외) · JSON-LD 파싱 · 제목 중복
          · 홈 탭(home.js GUIDE_GROUPS)이 모든 가이드를 포함 · data/guides-index.json 이 guides.json 과 같은 수
          · manifest.webmanifest 존재·파싱·아이콘 파일 존재 · 색인 페이지마다 rel="manifest" 링크(build_site.py 가 주입)
-  [경고] <title> 95자 초과 · meta description 없음 또는 50자 미만(noindex 제외) · 가이드 핵심 성분에 한 번도 연결되지 않은 성분
+  [경고] <title> 45자 초과 · meta description 없음 또는 50자 미만(noindex 제외) · 가이드 핵심 성분에 한 번도 연결되지 않은 성분
          · 궁합 3쌍 이하 성분 · 다른 가이드의 related 에 한 번도 등장하지 않는 가이드 · 숫자로 끝나는 성분명의 조사(Q10는·B6는·D3는·B1는)
          · '미인정·기능성 원료 아님·인정한 원료 없음' 단정 문장 중 식약처 인정현황(data/materials.json)에 이름이 보이는 것
 점검 기준은 docs/PROJECT-STATUS.md '다음 할 일' 6번 참고. 새 점검을 추가하면 이 docstring 도 함께 고친다."""
@@ -73,8 +73,8 @@ def check_html() -> None:
         t = re.search(r"<title>(.*?)</title>", s, re.S)
         title = t.group(1).strip() if t else ""
         titles.setdefault(title, []).append(name)
-        if len(title) > 95:
-            warn(f"제목 95자 초과({len(title)}): {name}")
+        if name[:-5] not in noindex and len(html.unescape(title)) > 45:   # build_site.py 의 TITLE_MAX 와 같은 값
+            warn(f"제목 45자 초과({len(html.unescape(title))}): {name}")
         d = re.search(r'<meta name="description" content="([^"]*)"', s)
         if name[:-5] not in noindex and name != "404.html" and not name.startswith("naver"):
             if not d:

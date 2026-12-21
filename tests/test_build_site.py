@@ -250,6 +250,22 @@ class ColorContrastTests(unittest.TestCase):
             self.assertIn("." + name + " { position: relative; overflow-x: auto", css)
 
 
+class TitleLengthTests(unittest.TestCase):
+    """검색 결과에서 잘리지 않도록 색인 페이지의 <title> 은 사이트 이름까지 45자 이내."""
+
+    def test_indexed_titles_fit(self):
+        import html
+        for path in [p for d in ("", "guide", "i", "compare", "drug-guide", "function", "term", "en") for p in (B.ROOT / d).glob("*.html")]:
+            head = path.read_text(encoding="utf-8").split("</head>")[0]
+            m = re.search(r"<title>(.*?)</title>", head, re.S)
+            if m and not re.search(r'name="robots"\s+content="[^"]*noindex', head):
+                self.assertLessEqual(len(html.unescape(m[1])), B.TITLE_MAX, f"{path.name}: {m[1]}")
+
+    def test_long_names_use_shorter_frame(self):
+        self.assertEqual(B.fit_title("가" * 45, "짧게"), "가" * 45)
+        self.assertEqual(B.fit_title("가" * 46, "짧게"), "짧게")
+
+
 class StaticListTests(unittest.TestCase):
     """목록 페이지는 스크립트를 실행하지 않는 검색 로봇에도 내용이 보여야 한다."""
 

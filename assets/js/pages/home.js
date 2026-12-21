@@ -145,7 +145,7 @@
         var maker = (extra.drugs.c || [])[pp[5]] || "";
         return { title: pp[1], html: D.markMatch(pp[1], q), type: "의약품", icon: "pill-bottle", href: D.drugUrl(pp[0]), subHtml: (maker ? '<span class="maker">' + esc(maker) + '</span> · ' : "") + esc(sub || "식약처 허가 의약품") };
       });
-      var gs = (extra.guides || []).filter(function (g) { return D.has([g.title, g.h1, (g.keywords || []).join(" ")].join(" "), q); }).slice(0, 2)
+      var gs = D.guideMatches(extra.guides, q).slice(0, 2)
         .map(function (g) { return { title: String(g.h1 || g.title || "").split(" — ")[0], type: "가이드", icon: "book-open", href: D.guideUrl(g.slug) }; });
       // 성분 4 · 제품 3 · 가이드 2 · 의약품 2 까지 먼저 채우고, 자리가 남으면 제품·의약품 예시를 더 보여준다 (최대 11)
       var list = ings.concat(prods.slice(0, 3), gs, meds.slice(0, 2));

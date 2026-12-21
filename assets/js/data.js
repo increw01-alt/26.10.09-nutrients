@@ -319,6 +319,14 @@
     jamo: jamo,
     chosung: chosung,
     isChosung: function (q) { return /^[ㄱ-ㅎ]+$/.test(String(q || "").replace(/\s+/g, "")); },
+    guideMatches: function (guides, q) {   // 제목·키워드가 맞는 가이드 먼저, 그다음 설명문에만 있는 가이드 (제목은 45자 이내라 약 이름 등이 설명에만 있을 수 있다)
+      var top = [], rest = [];
+      (guides || []).forEach(function (g) {
+        if (Data.has([g.title, g.h1, (g.keywords || []).join(" ")].join(" "), q)) top.push(g);
+        else if (String(q).trim().length > 1 && Data.has(g.description || "", q)) rest.push(g);
+      });
+      return top.concat(rest);
+    },
     has: function (text, q) {   // text 안에 q 가 (자모 기준으로) 들어 있는가
       var key = Data.isChosung(q) ? String(q).replace(/\s+/g, "") : jamo(q);
       return !!key && (Data.isChosung(q) ? chosung(text) : jamo(text)).indexOf(key) >= 0;

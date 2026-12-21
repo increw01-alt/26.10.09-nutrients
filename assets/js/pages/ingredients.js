@@ -61,7 +61,7 @@
         var it = core.items[i], cat = core.categories[it.category] || {};
         out.push({ html: esc(it.name), sub: (cat.label || cat.name || "") + (it.en ? " · " + it.en : ""), type: "비슷한 이름", href: D.ingredientUrl(it.id) });
       });
-      (guides || []).filter(function (g) { return D.has([g.title, g.h1, (g.keywords || []).join(" ")].join(" "), q); }).slice(0, 2).forEach(function (g) {
+      D.guideMatches(guides, q).slice(0, 2).forEach(function (g) {
         out.push({ html: esc(String(g.h1 || g.title || "").split(" — ")[0]), sub: "영양제 추천 가이드", type: "가이드", href: D.guideUrl(g.slug) });
       });
       out.push({ html: "‘" + esc(q) + "’ 전체 검색 결과 보기", sub: "제품·의약품·용어까지", type: "검색", href: D.searchUrl(q), all: true });

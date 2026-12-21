@@ -273,6 +273,14 @@ def inject_verification(cfg: dict) -> None:
         log.info("index.html 소유 확인 메타태그 %d개 반영, 성분 수 표기 %d곳 → %d가지", len(tags), n_rep, n_ing)
 
 
+TITLE_MAX = 45   # <title> 글자 수 상한(사이트 이름 포함) — 검색 결과에서 뒤가 잘리지 않게. check_site.py 가 같은 값으로 경고한다
+
+
+def fit_title(title: str, shorter: str) -> str:
+    """이름이 긴 항목만 짧은 틀을 쓴다."""
+    return title if len(title) <= TITLE_MAX else shorter
+
+
 LIST_START, LIST_END = "<!-- static-list:start -->", "<!-- static-list:end -->"
 STATIC_ROWS = 24   # 제품·뉴스·원료 목록에서 미리 그리는 건수 (전체는 페이지 스크립트가 받아 그린다)
 
@@ -452,7 +460,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
     기기·실시간 데이터가 필요한 부분(쇼핑 버튼·신고 제품·분류 그림·탭 표시)만 덧붙인다. '내 영양제에 추가' 상태는 layout.js 공통 처리."""
     cats = core["categories"]
     cat = cats.get(it["category"], {})
-    title = f"{it['name']} 효능·권장량·궁합·먹는 시간 | {cfg['name']}"
+    title = fit_title(f"{it['name']} 효능·권장량·궁합·먹는 시간 | {cfg['name']}", f"{it['name']} 효능·권장량·먹는 시간 | {cfg['name']}")
     fn_model = core.get("functions") or {}
     fn_meta = {e["fn"]["id"]: e["fn"] for e in fn_model.get("items", [])}
     fns = [f for f in (fn_model.get("by_ingredient") or {}).get(it["id"], []) if f in fn_meta]
@@ -1103,7 +1111,7 @@ def render_compat_chart(core: dict, cfg: dict) -> str:
     by_id, cats, types = core["by_id"], core["categories"], core["types"]
     n, total = m["counts"], m["total"]
     tool = "compatibility.html"
-    title = f"영양제 궁합표 — 같이 먹으면 좋은 조합·시간을 나눠야 할 조합 한눈에 | {cfg['name']}"
+    title = f"영양제 궁합표 — 같이 먹으면 좋은 조합·나눠 먹을 조합 | {cfg['name']}"
     desc = (f"성분 {len(by_id)}종 사이 조합 {total}쌍의 영양제 궁합표. 함께 먹으면 좋은 궁합 {n['synergy']}쌍, 시간을 띄우거나 용량에 주의할 궁합 {n['caution']}쌍을 "
             f"한눈에 보는 표와 성분별 목록으로 정리했습니다. 칼슘과 철분, 비타민 D와 칼슘처럼 자주 묻는 조합을 바로 확인하고 궁합 체크로 이어집니다.")
     faq_items = [
@@ -1210,7 +1218,7 @@ def render_timing_chart(core: dict, cfg: dict) -> str:
     by_id, cats = core["by_id"], core["categories"]
     tm = timing_model(list(by_id.values()), cats)
     rows, slots = tm["rows"], tm["slots"]
-    title = f"영양제 복용 시간표 — 아침·점심·저녁·공복·식후, 성분별 먹는 시간 한눈에 | {cfg['name']}"
+    title = f"영양제 복용 시간표 — 아침·저녁·공복·식후 성분별 정리 | {cfg['name']}"
     desc = (f"성분 {len(rows)}종의 영양제 복용 시간표. 아침 공복·아침 식후·식전·점심 식후·저녁 식후·취침 전 여섯 시간대로 나눠 기본 시간대와 대체 시간대, 지용성 여부를 정리했습니다. "
             f"내 영양제에 저장하면 궁합 간격까지 반영한 하루 시간표가 만들어집니다.")
 
@@ -1330,7 +1338,7 @@ def render_finder(data: dict, core: dict, cfg: dict) -> str:
     """나에게 맞는 영양제 찾기 — 질문 폼은 정적 HTML(검색엔진·JS 없는 환경), 결과는 pages/finder.js 가 그린다."""
     by_id = core["by_id"]
     questions = data.get("questions", [])
-    title = f"나에게 맞는 영양제 추천 — 1분 셀프체크로 성분·궁합·복용 시간표까지 | {cfg['name']}"
+    title = f"나에게 맞는 영양제 추천 — 1분 셀프체크로 성분·궁합까지 | {cfg['name']}"
     desc = (f"연령·성별·고민·생활 습관·복용 중인 약·이미 먹는 영양제를 고르면 가이드 {len(core.get('guides') or [])}편의 핵심 성분에서 나에게 맞는 영양제 성분을 추천하고, "
             "추천 조합의 궁합과 하루 복용 시간표까지 한 번에 보여줍니다. 답변은 저장되지 않으며 결과는 링크로 공유할 수 있습니다.")
     faq_items = [
@@ -1709,7 +1717,7 @@ def render_function(entry: dict, model: dict, core: dict, cfg: dict, guides_type
     n_i, n_m, n_p = len(ings), len(mats), prods["total"]
     st = {"used": set(), "exclude": set()}
     intro_html = term_html(core, it["intro"], st)
-    title = f"{it['label']} 영양제 — 식약처 인정 기능성 성분·원료·신고 제품 총정리 | {cfg['name']}"
+    title = f"{it['label']} 영양제 — 식약처 인정 성분·원료·제품 | {cfg['name']}"
     desc = f"식약처 인정 기능성 '{_fn_claim_short(it)}'을 표시할 수 있는 성분 {n_i}종, 개별인정 원료 {n_m}종, 신고 제품 {n_p:,}건을 한 장에 정리했습니다. {it['intro']}"[:300]
     ids = [i["id"] for i in ings]
     faq_items = [
@@ -1813,7 +1821,7 @@ def render_functions_hub(model: dict, data: dict, core: dict, cfg: dict) -> str:
     groups = (data.get("_meta") or {}).get("groups") or {}
     items = model["items"]
     n = len(items)
-    title = f"기능성별 영양제 — 식약처 인정 기능성 {n}가지로 찾는 성분·원료·제품 | {cfg['name']}"
+    title = f"기능성별 영양제 — 식약처 인정 기능성 {n}가지 성분·제품 | {cfg['name']}"
     desc = f"체지방 감소·혈당·콜레스테롤·간·장·면역·눈·피부·뼈·관절·수면·기억력 등 식약처 인정 기능성 {n}가지별로 성분 사전의 성분, 개별인정 원료, 신고 제품 수를 한눈에 보고 각 기능성 페이지로 이동합니다."
     faq_items = [
         ("기능성 문구가 같으면 제품도 같은 효과인가요?", "같은 기능성 문구라도 원료와 1일 섭취량, 작용 방식이 다릅니다. 라벨의 원료명과 함량이 인정 기준에 맞는지 확인하고, 성분 사전에서 권장 섭취량·주의사항을 보세요."),
@@ -2654,7 +2662,7 @@ def render_drug_guides_hub(model: dict, data: dict, core: dict, cfg: dict) -> st
     n = len(items)
     otc = [e for e in items if not e["dg"].get("rx")]
     rx = [e for e in items if e["dg"].get("rx")]
-    title = f"약별 영양제 가이드 — 약 먹을 때 같이 먹어도 되는 영양제·주의 성분·간격 {n}종 | {cfg['name']}"
+    title = f"약별 영양제 가이드 — 약과 같이 먹어도 되는 영양제 {n}종 | {cfg['name']}"
     desc = "타이레놀·소염진통제·제산제·위산억제제·감기약·변비약·피임약 같은 일반의약품부터 스타틴·갑상선약·와파린·항생제·골다공증약·메트포르민·이뇨제·스테로이드 같은 처방약까지, 약 분류별로 함께 챙기면 좋은 영양 성분, 시간을 띄워야 하는 성분, 복용 요령, 해당 식약처 허가 의약품을 정리했습니다."
     faq_items = [
         ("약을 먹는 동안 영양제를 아예 끊어야 하나요?", "대부분은 아닙니다. 흡수를 방해하는 조합은 시간을 띄우면 되고, 작용이 겹치는 조합만 용량을 조정하거나 피합니다. 다만 와파린·갑상선약·메토트렉세이트처럼 민감한 약은 새 영양제를 시작하기 전에 반드시 의사·약사와 상의하세요."),
@@ -2899,7 +2907,7 @@ def render_term(entry: dict, model: dict, core: dict, cfg: dict, guides_types: d
     cat = cats.get(t["category"], {})
     path = f"term/{t['slug']}.html"
     en = (t.get("en") or "").strip()
-    title = f"{t['term']} 뜻 · 영양제 용어 사전 | {cfg['name']}"
+    title = fit_title(f"{t['term']} 뜻 · 영양제 용어 사전 | {cfg['name']}", f"{re.sub(r'[(][^()]*[)]$', '', t['term'])} 뜻 | {cfg['name']}")
     paras = [p.strip() for p in str(t["body"]).split("\n\n") if p.strip()]
     first = re.split(r"(?<=[.다])\s", paras[0], maxsplit=1)[0] if paras else ""
     desc = (t["short"] + " " + first)[:300]
@@ -2956,7 +2964,7 @@ def render_glossary_hub(model: dict, cfg: dict) -> str:
     items = model["items"]
     cats = model["categories"]
     n = len(items)
-    title = f"영양제 용어 사전 — rTG·생체이용률·상한섭취량·보장균수 등 용어 {n}개 뜻 | {cfg['name']}"
+    title = f"영양제 용어 사전 — rTG·상한섭취량·보장균수 등 {n}개 뜻 | {cfg['name']}"
     desc = f"영양제 라벨과 가이드에 나오는 용어 {n}개를 제형·흡수, 성분 형태, 섭취 기준·라벨, 제도·인증, 작용·상호작용, 검사·수치로 나눠 한 줄 뜻과 자세한 설명, 라벨에서 보는 법, 관련 성분·가이드로 정리했습니다."
     faq_items = [
         ("영양제 라벨에서 가장 먼저 봐야 할 용어는 무엇인가요?", "기능성 내용(식약처 인정 문구), 1일 섭취량(기능성 원료 기준 범위), 지표성분 함량, 상한섭취량과의 비교입니다. 이 네 가지만 읽어도 광고 문구와 실제 함량을 구분할 수 있습니다."),
