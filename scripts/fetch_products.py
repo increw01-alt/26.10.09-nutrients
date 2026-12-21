@@ -231,6 +231,22 @@ def match_ingredients(row: dict, matchers) -> list[str]:
     return found
 
 
+def match_row(row: dict, matchers) -> list[str]:
+    """API 행은 match_ingredients 그대로. --rebuild 행은 기능성·원재료 문구가 잘려 저장된 경우에만 기존 연결(_INGREDIENTS)을 합친다
+    — 잘려 나간 뒷부분의 성분은 다시 찾을 수 없기 때문. 성분 사전에서 빠진 id 는 버리고, 순서와 종합비타민 판정은 match_ingredients 와 같다.
+    (잘린 레코드에서는 규칙을 좁혀도 옛 연결이 남으며, 원문으로 매칭하는 다음 수집에서 정리된다.)"""
+    found = match_ingredients(row, matchers)
+    saved = row.get("_INGREDIENTS")
+    if not saved:
+        return found
+    nut, herb = matchers
+    ids = set(found) | set(saved)
+    merged = [i for i in (*nut, *herb) if i in ids]
+    if "multivitamin" in ids or sum(1 for i in merged if i in nut and i not in B_SINGLE_IDS) >= MULTIVITAMIN_MIN:
+        merged.append("multivitamin")
+    return merged
+
+
 def api_get(key: str, service: str, start: int, end: int) -> dict:
     url = f"{API_BASE}/{key}/{service}/json/{start}/{end}"
     safe_url = url.replace(key, "***")
@@ -383,12 +399,14 @@ def load_full_records(data_dir: Path) -> dict[str, dict]:
 
 
 def item_to_row(p: dict) -> dict:
-    """저장된 레코드를 API 행 형식으로 되돌림 (--rebuild 용)."""
+    """저장된 레코드를 API 행 형식으로 되돌림 (--rebuild 용). 매칭에 쓰는 문구가 clip 으로 잘렸으면('…') 기존 연결도 넘긴다(match_row)."""
+    truncated = any((p.get(k) or "").endswith("…") for k in ("function", "rawMaterials"))
     return {
         "PRDLST_NM": p.get("name", ""), "BSSH_NM": p.get("company", ""), "PRDLST_REPORT_NO": p.get("reportNo") or p.get("id", ""),
         "PRMS_DT": (p.get("registeredAt") or "").replace("-", ""), "LAST_UPDT_DTM": (p.get("lastUpdated") or "").replace("-", ""),
         "PRIMARY_FNCLTY": p.get("function", ""), "RAWMTRL_NM": p.get("rawMaterials", ""), "NTK_MTHD": p.get("intake", ""),
         "IFTKN_ATNT_MATR_CN": p.get("caution", ""), "PRDT_SHAP_CD_NM": p.get("shape", ""), "POG_DAYCNT": p.get("shelfLife", ""), "_AMOUNTS": p.get("amounts") or [],
+        "_INGREDIENTS": (p.get("ingredients") or []) if truncated else [],
     }
 
 
@@ -496,7 +514,7 @@ def main() -> int:
 
     items: dict[str, dict] = {}
     for row in rows:
-        ids = match_ingredients(row, matchers)
+        ids = match_row(row, matchers)
         if not ids:
             continue
         p = normalize(row, ids, label_ids)

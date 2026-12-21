@@ -71,5 +71,41 @@ class ClaimedOnlyTests(unittest.TestCase):
         self.assertNotIn("apple-polyphenol", ids(row("풋사과 농축분말 뷰티", "", "풋사과 농축분말 : 피부 보습에 도움을 줄 수 있음")))   # 다른 원료(APPLOZIN)
 
 
+class RebuildIngredientTests(unittest.TestCase):
+    """--rebuild 는 잘려 저장된 문구로 다시 매칭하므로, 잘린 레코드의 기존 성분 연결을 잃지 않아야 한다."""
+    MATCHERS = (P.NUTRIENT_RULES, P.HERBAL_RULES)
+
+    def rebuild(self, rec, matchers=None):
+        return P.match_row(P.item_to_row(rec), matchers or self.MATCHERS)
+
+    def saved(self, r):
+        return P.normalize(r, P.match_row(r, self.MATCHERS))
+
+    def test_truncated_function_keeps_links_in_same_order(self):
+        rec = self.saved(row("올인원", "", "비타민D : " + "뼈의 형성과 유지에 필요 " * 50 + "아연 : 정상적인 면역기능에 필요, 비오틴 : 체내 에너지 생성에 필요"))
+        self.assertTrue(rec["function"].endswith("…"))
+        self.assertLessEqual({"zinc", "biotin"}, set(rec["ingredients"]))
+        self.assertNotIn("biotin", P.match_ingredients(P.item_to_row(rec), self.MATCHERS))   # 잘린 문구만으로는 찾지 못함
+        self.assertEqual(self.rebuild(rec), rec["ingredients"])
+
+    def test_truncated_raw_materials_keep_links(self):
+        rec = self.saved(row("항산화 포뮬러", "정제수, " * 400 + "비타민C(고시형)", "유해산소로부터 세포를 보호하는데 필요"))
+        self.assertTrue(rec["rawMaterials"].endswith("…"))
+        self.assertIn("vitamin-c", rec["ingredients"])
+        self.assertEqual(self.rebuild(rec), rec["ingredients"])
+
+    def test_untruncated_record_follows_new_rules(self):
+        rec = P.normalize(row("아연 정", "산화아연", "아연 : 정상적인 면역기능에 필요"), ["zinc", "biotin"])
+        self.assertEqual(self.rebuild(rec), ["zinc"])
+
+    def test_truncated_record_gains_new_rules_and_drops_removed_ingredients(self):
+        rec = P.normalize(row("아연 정", "산화아연", "아연 : 정상적인 면역기능에 필요 " * 50), ["biotin", "removed-id"])
+        self.assertEqual(set(self.rebuild(rec)), {"zinc", "biotin"})
+
+    def test_multivitamin_is_recounted_after_merge(self):
+        rec = P.normalize(row("아연 정", "산화아연", "아연 : 정상적인 면역기능에 필요 " * 50), ["vitamin-a", "vitamin-d", "vitamin-e", "biotin"])
+        self.assertEqual(self.rebuild(rec)[-1], "multivitamin")
+
+
 if __name__ == "__main__":
     unittest.main()
