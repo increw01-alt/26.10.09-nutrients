@@ -49,19 +49,20 @@ window.AFFILIATE = {
     enabled: false,                              // TODO: 쿠팡 파트너스 승인 후 true (딥링크는 스크립트로 생성)
     subId: "yeongyangje"                          // 서브 ID (채널 구분용)
   },
+  // color 는 흰 글씨가 읽히도록 브랜드 색을 어둡게 맞춘 값(대비 4.5:1 이상, 테스트가 확인).
   // 표시할 쇼핑몰 목록 (순서대로 버튼 노출). searchUrl 은 검색어로 상품 목록을 여는 주소
   shops: [
-    { key: "coupang", label: "쿠팡", short: "쿠팡", color: "#e5322d", network: "coupang",
+    { key: "coupang", label: "쿠팡", short: "쿠팡", color: "#df211c", network: "coupang",
       searchUrl: function (q) { return "https://www.coupang.com/np/search?q=" + encodeURIComponent(q); } },
-    { key: "11st", label: "11번가", short: "11번가", color: "#ff0038", network: "linkprice",
+    { key: "11st", label: "11번가", short: "11번가", color: "#e30032", network: "linkprice",
       searchUrl: function (q) { return "https://search.11st.co.kr/Search.tmall?kwd=" + encodeURIComponent(q); } },
-    { key: "gmarket", label: "G마켓", short: "G마켓", color: "#00c73c", network: "linkprice",
+    { key: "gmarket", label: "G마켓", short: "G마켓", color: "#008428", network: "linkprice",
       searchUrl: function (q) { return "https://browse.gmarket.co.kr/search?keyword=" + encodeURIComponent(q); } },
     { key: "wellife", label: "웰라이프몰", short: "웰라이프", color: "#6b4fbb", network: "linkprice",   // 대상웰라이프 공식몰(뉴케어·락피도·건강식품), 검색 결과 /products/result?query=
       searchUrl: function (q) { return "https://www.wellife.co.kr/products/result?query=" + encodeURIComponent(q); } },
-    { key: "iherb", label: "아이허브", short: "아이허브", color: "#458500", network: "linkprice",
+    { key: "iherb", label: "아이허브", short: "아이허브", color: "#438000", network: "linkprice",
       searchUrl: function (q) { return "https://kr.iherb.com/search?kw=" + encodeURIComponent(q); } },
-    { key: "naver", label: "네이버쇼핑", short: "네이버", color: "#03c75a", network: null,
+    { key: "naver", label: "네이버쇼핑", short: "네이버", color: "#02833b", network: null,
       searchUrl: function (q) { return "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(q); } }
   ],
   // 제휴 고지 문구 (쿠팡 파트너스 운영 정책상 필수 문구 포함)

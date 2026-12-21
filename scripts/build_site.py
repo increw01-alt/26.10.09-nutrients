@@ -471,7 +471,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
     dgs = ((core.get("drug_guides") or {}).get("by_ingredient") or {}).get(it["id"], [])
     dg_chips = ('<div class="mt-2 flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-ink-500">약과 함께:</span>' + "".join(f'<a class="chart-chip chart-chip-{"synergy" if d["kind"] == "good" else "caution"}" href="../drug-guide/{esc(d["id"])}.html"><i data-lucide="pill" class="h-3.5 w-3.5"></i>{esc(d["short"])}</a>' for d in dgs) + '</div>') if dgs else ""
     fn_chips = ('<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-ink-500">기능성별 페이지:</span>' + "".join(f'<a class="chart-chip" href="../function/{esc(f)}.html"><i data-lucide="{esc(fn_meta[f]["icon"])}" class="h-3.5 w-3.5"></i>{esc(fn_meta[f]["label"])}</a>' for f in fns) + '</div>') if fns else ""
-    desc = it["summary"][:150]
+    desc = it["summary"]   # 길이는 meta_desc 가 문장 끝에서 맞춘다
     st = {"used": set(), "exclude": set()}   # 용어 자동 링크 상태 (페이지 순서대로: 요약 → 권장량 메모 → 시간 메모 → 주의 → FAQ)
     summary_html = term_html(core, it["summary"], st)
     dnote_html = term_html(core, it["dosage"].get("note", ""), st)
@@ -677,6 +677,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
 
 
 META_DESC_MAX = 160
+META_DESC_MIN = 60   # 이보다 짧아지면 문장 끝 대신 낱말 경계에서 자르고 … 를 붙인다
 
 
 def meta_desc(text: str, limit: int = META_DESC_MAX) -> str:
@@ -687,7 +688,7 @@ def meta_desc(text: str, limit: int = META_DESC_MAX) -> str:
         return text
     head = text[:limit]
     end = max(head.rfind(". "), head.rfind(".") if head.endswith(".") else -1)
-    if end >= limit // 2:
+    if end >= META_DESC_MIN:
         return head[:end + 1]
     head = text[:limit - 1]
     cut = max(head.rfind(", "), head.rfind(" · "), head.rfind(" "))
@@ -2909,8 +2910,7 @@ def render_term(entry: dict, model: dict, core: dict, cfg: dict, guides_types: d
     en = (t.get("en") or "").strip()
     title = fit_title(f"{t['term']} 뜻 · 영양제 용어 사전 | {cfg['name']}", f"{re.sub(r'[(][^()]*[)]$', '', t['term'])} 뜻 | {cfg['name']}")
     paras = [p.strip() for p in str(t["body"]).split("\n\n") if p.strip()]
-    first = re.split(r"(?<=[.다])\s", paras[0], maxsplit=1)[0] if paras else ""
-    desc = (t["short"] + " " + first)[:300]
+    desc = (t["short"] + " " + (paras[0] if paras else "")).strip()   # 길이는 meta_desc 가 문장 끝에서 맞춘다
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},

@@ -243,11 +243,27 @@ class ColorContrastTests(unittest.TestCase):
             for bg in ("#ffffff", "#f8faf5", "#f6f7f3", "#eff5ec"):
                 self.assertGreaterEqual(self.ratio(color, bg), 4.5, (shade, bg))
 
+    def test_shop_buttons_are_readable(self):
+        colors = re.findall(r'key: "(\w+)".*?color: "(#[0-9a-f]{6})"', (B.ROOT / "assets/js/config.js").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(colors), 6)
+        for key, color in colors:
+            self.assertGreaterEqual(self.ratio("#ffffff", color), 4.5, key)
+
     def test_scroll_tables_contain_hidden_text(self):
         # position: relative 가 없으면 표 안의 .sr-only 가 휴대폰에서 페이지 폭을 늘린다
         css = (B.ROOT / "assets/css/style.css").read_text(encoding="utf-8")
         for name in ("chart-matrix-wrap", "timing-table-wrap"):
             self.assertIn("." + name + " { position: relative; overflow-x: auto", css)
+
+
+class DescriptionTests(unittest.TestCase):
+    """성분·용어 페이지의 설명문이 낱말이나 문장 중간에서 끊긴 채 끝나지 않는다."""
+
+    def test_descriptions_end_cleanly(self):
+        for d in ("i", "term"):
+            for path in (B.ROOT / d).glob("*.html"):
+                desc = re.search(r'<meta name="description" content="([^"]*)"', path.read_text(encoding="utf-8"))[1]
+                self.assertRegex(desc, r"[.!?)…]$", path.name)
 
 
 class TitleLengthTests(unittest.TestCase):
