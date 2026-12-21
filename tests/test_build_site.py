@@ -395,6 +395,10 @@ class FinderBuildTests(unittest.TestCase):
         self.assertIn("bleeding", rule["flags"])
         surgery = next(r for r in self.data["rules"] if (r.get("if") or {}).get("meds") == ["surgery"])
         self.assertTrue({"omega-3", "ginkgo", "garlic", "vitamin-e", "red-ginseng", "curcumin"} <= set(surgery["avoid"]))
+        by = {tuple(r["if"].get("meds") or []): r for r in self.data["rules"]}   # 식약처 인정 시 주의사항(약 병용)이 셀프체크 제외에 반영되는지
+        self.assertIn("gynostemma", by[("anticoagulant",)]["avoid"])
+        for med in ("antidepressant", "antihistamine"):   # 졸음을 유발할 수 있는 약
+            self.assertIn("ashwagandha", by[(med,)]["avoid"])
         self.assertTrue({"memory", "bone", "blood-pressure"} <= {o["id"] for q in self.data["questions"] if q["id"] == "concern" for o in q["options"]})
         by_meds = {tuple((r.get("if") or {}).get("meds") or ()): r for r in self.data["rules"] if "meds" in (r.get("if") or {})}
         self.assertIn("potassium", by_meds[("hypertension",)]["avoid"])   # 혈압약(ACE 억제제·ARB·칼륨보존 이뇨제) — 칼륨 보충제 제외

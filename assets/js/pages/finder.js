@@ -118,7 +118,7 @@
 
     // 약·수술 때문에 추천에서 뺀 성분 (규칙 avoid) — 이미 먹고 있으면 따로 경고
     var avoided = r.avoided || [], avoidedHave = r.avoidedHave || [];
-    var avoidedHtml = avoided.length ? '<p class="mt-3 text-sm text-ink-700"><span class="font-bold text-amber-800">복용 중인 약·수술 때문에 추천에서 뺀 성분:</span> ' + avoided.map(function (id) { return '<a class="chip chip-sm" href="' + D.ingredientUrl(id) + '">' + esc(core.byId[id].name) + "</a>"; }).join(" ") + ' <span class="text-xs text-ink-500">— 출혈 경향이나 약효 변화와 관련된 성분이라 새로 시작하기 전에 의사·약사와 상의하세요.</span></p>' : "";
+    var avoidedHtml = avoided.length ? '<p class="mt-3 text-sm text-ink-700"><span class="font-bold text-amber-800">복용 중인 약·수술 때문에 추천에서 뺀 성분:</span> ' + avoided.map(function (id) { return '<a class="chip chip-sm" href="' + D.ingredientUrl(id) + '">' + esc(core.byId[id].name) + "</a>"; }).join(" ") + ' <span class="text-xs text-ink-500">— 출혈 경향·졸음·약효 변화와 관련된 성분이라 새로 시작하기 전에 의사·약사와 상의하세요.</span></p>' : "";
     if (avoidedHave.length) avoidedHtml += '<p class="mt-2 text-sm font-bold text-amber-800">이미 드시는 성분 가운데 ' + esc(avoidedHave.map(function (id) { return core.byId[id].name; }).join(", ")) + ' — 복용 중인 약·수술과 관련해 주의가 필요한 성분입니다. 중단 여부를 의사·약사와 상의하세요.</p>';
     // 추천 성분
     html += '<section class="mt-8"><h3 class="text-lg font-extrabold text-ink-900">추천 성분</h3><div class="mt-3 grid gap-3 md:grid-cols-2">' + rec.map(function (id, n) {

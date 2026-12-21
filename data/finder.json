@@ -110,16 +110,16 @@
     { "if": { "meds": ["ppi"] }, "guides": ["ppi-users"], "weight": 2, "flags": ["meds"] },
     { "if": { "meds": ["contraceptive"] }, "guides": ["contraceptive-users"], "weight": 2, "flags": ["meds"] },
     { "if": { "meds": ["antibiotics"] }, "guides": ["antibiotics"], "weight": 2, "flags": ["meds"] },
-    { "if": { "meds": ["antidepressant"] }, "guides": ["antidepressant-users"], "weight": 2, "flags": ["meds"] },
+    { "if": { "meds": ["antidepressant"] }, "guides": ["antidepressant-users"], "weight": 2, "flags": ["meds"], "avoid": ["ashwagandha"] },
     { "if": { "meds": ["osteoporosis"] }, "guides": ["osteoporosis-meds"], "weight": 2, "flags": ["meds"] },
     { "if": { "meds": ["gout"] }, "guides": ["gout-meds"], "weight": 2, "flags": ["meds"] },
-    { "if": { "meds": ["antihistamine"] }, "guides": ["antihistamine-users"], "weight": 2, "flags": ["meds"] },
+    { "if": { "meds": ["antihistamine"] }, "guides": ["antihistamine-users"], "weight": 2, "flags": ["meds"], "avoid": ["ashwagandha"] },
     { "if": { "meds": ["hair-loss"] }, "guides": ["hair-loss-meds"], "weight": 2, "flags": ["meds"] },
     { "if": { "meds": ["weight-loss"] }, "guides": ["weight-loss-drugs"], "weight": 2, "flags": ["meds"] },
     { "if": { "meds": ["cancer"] }, "guides": ["cancer-treatment"], "weight": 3, "flags": ["meds", "cancer"] },
     { "if": { "meds": ["kidney"] }, "guides": ["kidney", "dialysis"], "weight": 3, "flags": ["meds", "kidney"], "avoid": ["potassium", "magnesium", "vitamin-a"] },
     { "if": { "meds": ["liver-disease"] }, "guides": ["liver-disease"], "weight": 3, "flags": ["meds"] },
     { "if": { "meds": ["surgery"] }, "guides": ["surgery"], "weight": 3, "flags": ["meds", "surgery"], "avoid": ["bilberry", "cla", "coleus-forskohlii", "curcumin", "cynanchum", "garlic", "ginkgo", "ginseng", "gla", "green-lipped-mussel", "msm", "nattokinase", "omega-3", "policosanol", "pycnogenol", "red-ginseng", "sophora", "vitamin-e"] },
-    { "if": { "meds": ["anticoagulant"] }, "guides": ["with-medication"], "weight": 3, "flags": ["meds", "bleeding"], "avoid": ["bilberry", "chitosan", "chlorella", "chondroitin", "cla", "coleus-forskohlii", "coq10", "cranberry", "curcumin", "cynanchum", "garlic", "ginkgo", "ginseng", "gla", "glucosamine", "green-lipped-mussel", "l-carnitine", "msm", "nattokinase", "omega-3", "policosanol", "pycnogenol", "red-ginseng", "sophora", "vitamin-a", "vitamin-e", "vitamin-k"] }
+    { "if": { "meds": ["anticoagulant"] }, "guides": ["with-medication"], "weight": 3, "flags": ["meds", "bleeding"], "avoid": ["bilberry", "chitosan", "chlorella", "chondroitin", "cla", "coleus-forskohlii", "coq10", "cranberry", "curcumin", "cynanchum", "garlic", "ginkgo", "ginseng", "gla", "glucosamine", "green-lipped-mussel", "gynostemma", "l-carnitine", "msm", "nattokinase", "omega-3", "policosanol", "pycnogenol", "red-ginseng", "sophora", "vitamin-a", "vitamin-e", "vitamin-k"] }
   ]
 }
