@@ -1,0 +1,198 @@
+{
+  "_meta": {
+    "note": "시행일이 정해진 기준 변경. scripts/apply_scheduled.py 가 매일 자동 수집 때 시행일(KST)이 된 규칙의 before 를 after 로 바꾼다. item 은 그 성분 id 의 항목 안에서만 바꾸라는 뜻. 데이터 문구를 고치면 여기 before 도 맞춘다(테스트가 확인)."
+  },
+  "items": [
+    {
+      "id": "mfds-2027-01",
+      "effective": "2027-01-01",
+      "source": "식약처 고시 제2026-43호(2026-06-11)·제2026-32호(2026-04-13) 부칙 제1조·제2조·제3조 — 시행 뒤 제조·수입한 제품부터 적용, 이전 제품은 소비기한까지 판매",
+      "changes": [
+        {
+          "file": "data/ingredients.json",
+          "item": "garcinia",
+          "before": "(식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)",
+          "after": "(식약처 고시 제2026-43호 주의사항)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "garcinia",
+          "before": "(같은 고시, 2027년 1월 1일 시행)",
+          "after": "(같은 고시)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "astaxanthin",
+          "before": "아스타잔틴으로서 4~12mg (현행 건강기능식품 일일섭취량) · 2027년 1월 1일부터 6~12mg (식약처 고시 제2026-43호)",
+          "after": "아스타잔틴으로서 6~12mg (건강기능식품 일일섭취량, 식약처 고시 제2026-43호) · 2026년까지 만든 제품은 4~12mg 기준"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "astaxanthin",
+          "before": "임신·수유부·어린이는 섭취 자료가 부족해 전문가 상담 — 2027년 1월 1일 시행 고시는 '어린이, 임산부 및 수유부는 섭취를 피할 것'으로 정함",
+          "after": "어린이·임산부·수유부는 섭취를 피하기 (식약처 고시 제2026-43호 주의사항)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "soy-isoflavone",
+          "before": "하루 24~27mg 이 현행 기준이며, 2027년 1월 1일부터 37~45mg 으로 바뀝니다(식약처 고시 제2026-43호).",
+          "after": "하루 37~45mg 이 기준입니다(식약처 고시 제2026-43호). 2026년까지 만든 제품에는 이전 기준인 24~27mg 이 적혀 있을 수 있습니다."
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "soy-isoflavone",
+          "before": "이소플라본 비배당체로서 24~27mg (현행 건강기능식품 일일섭취량) · 2027년 1월 1일부터 37~45mg (식약처 고시 제2026-43호)",
+          "after": "이소플라본 비배당체로서 37~45mg (건강기능식품 일일섭취량, 식약처 고시 제2026-43호) · 2026년까지 만든 제품은 24~27mg 기준"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "soy-isoflavone",
+          "before": "비배당체 27mg (현행 일일섭취량 최대) · 2027년 1월 1일부터 45mg",
+          "after": "비배당체 45mg (건강기능식품 일일섭취량 최대)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "soy-isoflavone",
+          "before": "(식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)",
+          "after": "(식약처 고시 제2026-43호 주의사항)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "soy-isoflavone",
+          "before": "비배당체 24~27mg 기준 제품에",
+          "after": "비배당체 37~45mg 기준 제품에"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "소·상어 연골에서 얻는 '뮤코다당·단백'(고시형)",
+          "after": "돼지·닭·상어 연골에서 얻는 '뮤코다당·단백'(고시형)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "1.2~1.5g(2027년 1월 1일부터 2g)이며",
+          "after": "2g(2026년까지 만든 제품은 1.2~1.5g)이며"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "뮤코다당·단백으로서 1,200~1,500mg (현행 건강기능식품 일일섭취량) · 2027년 1월 1일부터 2,000mg (식약처 고시 제2026-43호) · 개별인정",
+          "after": "뮤코다당·단백으로서 2,000mg (건강기능식품 일일섭취량, 식약처 고시 제2026-43호) · 2026년까지 만든 제품은 1,200~1,500mg 기준 · 개별인정"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "뮤코다당·단백 1,500mg (현행 일일섭취량 최대) · 2027년 1월 1일부터 2,000mg",
+          "after": "뮤코다당·단백 2,000mg (건강기능식품 일일섭취량)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "뮤코다당·단백 1,200mg 을 뜻합니다.",
+          "after": "뮤코다당·단백 1,200mg 을 뜻하며, 2026년까지의 기준에 맞춘 제품입니다."
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "(식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)",
+          "after": "(식약처 고시 제2026-43호 주의사항)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "소·상어 연골 유래 — 해당 원료 알레르기 주의",
+          "after": "돼지·닭·상어 등 연골 유래 — 해당 원료 알레르기 주의, 원재료는 제품 표시로 확인"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chondroitin",
+          "before": "식약처 기준 규격을 통과한 원료만 건강기능식품에 쓰입니다. 소 유래 원료가 걱정되면 상어 연골이나 발효 유래 콘드로이친 제품을 고르세요.",
+          "after": "2027년 1월 1일 이후 만드는 뮤코다당·단백 제품은 원재료가 돼지·닭·상어의 연골로 정해졌습니다(식약처 고시 제2026-43호). 그 전에 만든 제품에는 소 연골이 쓰였을 수 있으니 원재료 표시를 확인하세요."
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chitosan",
+          "before": "키토산 3.0~4.5g 또는 키토올리고당 3g (건강기능식품 일일섭취량)",
+          "after": "키토산 3.0~4.5g 또는 키토올리고당 3g · 식후 혈당 상승 억제: 키토바이오스 18% 이상 키토올리고당 750mg (건강기능식품 일일섭취량)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chitosan",
+          "before": "2027년 1월 1일부터 키토바이오스 18% 이상 키토올리고당(750mg)에 '식후 혈당 상승 억제' 기능성이 추가됩니다(식약처 고시 제2026-32호).",
+          "after": "'식후 혈당 상승 억제에 도움' 기능성은 키토바이오스가 18% 이상인 키토올리고당에만 해당하니 제품의 기능성 표시를 확인하세요(식약처 고시 제2026-32호)."
+        },
+        {
+          "file": "data/guides.json",
+          "before": "1,200~1,500mg(2027년 1월 1일부터 2,000mg)",
+          "after": "2,000mg(2026년까지 만든 제품은 1,200~1,500mg)"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "24~27mg(2027년 1월 1일부터 37~45mg)",
+          "after": "37~45mg(2026년까지 만든 제품은 24~27mg)"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "비배당체 24~27mg, 2027년 1월 1일부터 37~45mg)",
+          "after": "비배당체 37~45mg, 2026년까지 만든 제품은 24~27mg)"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "(비배당체 24~27mg)",
+          "after": "(비배당체 37~45mg, 2026년까지 만든 제품은 24~27mg)"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "4~12mg(2027년 1월 1일부터 6~12mg)",
+          "after": "6~12mg(2026년까지 만든 제품은 4~12mg)"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "하루 4~12mg(아스타잔틴으로서)이 기준입니다",
+          "after": "하루 6~12mg(아스타잔틴으로서)이 기준입니다"
+        },
+        {
+          "file": "data/guides.json",
+          "before": "뻑뻑하고 피로한 눈에 4~12mg 을",
+          "after": "뻑뻑하고 피로한 눈에 6~12mg 을"
+        },
+        {
+          "file": "data/compares.json",
+          "before": "(고시 제2026-43호, 2027년 1월 1일 시행)",
+          "after": "(고시 제2026-43호)"
+        },
+        {
+          "file": "data/compares.json",
+          "before": "4~12mg, 2027년 1월 1일부터 6~12mg (추출물 mg 과 구분)",
+          "after": "6~12mg, 2026년까지 만든 제품은 4~12mg (추출물 mg 과 구분)"
+        },
+        {
+          "file": "data/compares.json",
+          "before": "뮤코다당·단백 1,200~1,500mg·MSM",
+          "after": "뮤코다당·단백 2,000mg·MSM"
+        },
+        {
+          "file": "data/interactions.json",
+          "before": "(고시 제2026-43호, 2027년 1월 1일 시행)",
+          "after": "(고시 제2026-43호)"
+        },
+        {
+          "file": "data/interactions.json",
+          "before": "식약처 주의사항입니다(2027년 1월 1일 시행).",
+          "after": "식약처 주의사항입니다(고시 제2026-43호)."
+        },
+        {
+          "file": "data/glossary.json",
+          "before": "'비배당체(아글리콘)로서' 24~27mg 이므로",
+          "after": "'비배당체(아글리콘)로서' 37~45mg(2026년까지 만든 제품은 24~27mg)이므로"
+        },
+        {
+          "file": "updates.html",
+          "before": "<!-- scheduled:2027-01-01 -->",
+          "after": "<article class=\"rounded-2xl border border-ink-100 bg-white p-6 shadow-card\">\n          <p class=\"text-xs font-bold text-brand-700\"><time datetime=\"2027-01-01\">2027.01.01</time></p>\n          <h2 class=\"mt-1 text-lg font-extrabold text-ink-900\">2027년 시행 식약처 기준으로 일일섭취량 전환</h2>\n          <p class=\"mt-2 text-sm leading-relaxed text-ink-700\">오늘부터 시행되는 고시 제2026-43호·제2026-32호에 맞춰 대두이소플라본(비배당체 37~45mg), 아스타잔틴(6~12mg), 콘드로이친(뮤코다당·단백 2,000mg)의 일일섭취량과 가르시니아 섭취 시 주의사항, 키토올리고당의 기능성을 바꿨습니다. 2026년까지 만들거나 수입한 제품은 소비기한까지 판매되므로 라벨에 이전 기준이 적혀 있을 수 있습니다.</p>\n          <p class=\"mt-3 flex flex-wrap gap-3 text-sm\"><a class=\"font-bold text-brand-700 hover:underline\" href=\"ingredients.html\">성분 사전 보기</a></p>\n        </article>"
+        }
+      ]
+    }
+  ]
+}

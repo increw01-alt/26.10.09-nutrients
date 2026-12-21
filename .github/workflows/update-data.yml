@@ -89,6 +89,11 @@ jobs:
           COUPANG_SUB_ID: ${{ vars.COUPANG_SUB_ID }}
         run: python scripts/build_affiliate_links.py
 
+      - name: Apply scheduled standard changes (시행일이 된 식약처 기준)
+        # data/scheduled-changes.json 의 시행일(KST)이 되면 성분 사전·가이드 문구를 새 기준으로 바꾼다. 실패해도 수집 결과 커밋은 막지 않는다.
+        continue-on-error: true
+        run: python scripts/apply_scheduled.py
+
       - name: Set up Node (Tailwind CSS · icons)
         uses: actions/setup-node@v5
         with:

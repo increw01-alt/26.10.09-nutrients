@@ -214,11 +214,13 @@ class CodexDosageTests(unittest.TestCase):
 
     def test_daily_and_upper_match_official_text(self):
         root = Path(__file__).resolve().parent.parent
-        items = {i["id"]: i for i in json.loads((root / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        data = json.loads((root / "data/ingredients.json").read_text(encoding="utf-8"))
+        items = {i["id"]: i for i in data["items"]}
+        switched = data["_meta"]["updatedAt"] >= "2027-01-01"   # data/scheduled-changes.json 이 시행일에 바꾸는 값
         expected = {
             "garcinia": ("750~1,500mg", "1,500mg"), "glucosamine": ("황산염으로서 1,500mg", "1,500mg"),
             "propolis": ("20~40mg", "40mg"), "octacosanol": ("10~40mg", "40mg"), "cla": ("1.4~4.2g", "4.2g"),
-            "chondroitin": ("1,200~1,500mg", "1,500mg"), "saw-palmetto": ("70~115mg", "115mg"),
+            "chondroitin": ("2,000mg", "2,000mg") if switched else ("1,200~1,500mg", "1,500mg"), "saw-palmetto": ("70~115mg", "115mg"),
             "aloe-gel": ("110~420mg", "420mg"), "theanine": ("200~250mg", "250mg"),
         }
         for iid, (daily, upper) in expected.items():

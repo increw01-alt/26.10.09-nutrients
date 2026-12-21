@@ -28,6 +28,8 @@ python scripts/build_store_assets.py [--screens 폴더] [--ios-phone 폴더] [--
 gh workflow run release-android.yml   # 서명된 release AAB(플레이 업로드용) — GitHub Secrets ANDROID_* 4개 필요, 절차는 docs/app-release.md
 gh workflow run release-ios.yml       # iOS 서명 → IPA → TestFlight 업로드 — GitHub Secrets ASC_*·APPLE_TEAM_ID 4개 필요, 절차는 docs/app-release-ios.md
 ```
+시행일이 정해진 식약처 기준 변경은 `data/scheduled-changes.json` 에 규칙(effective·file·item·before·after)으로 넣으면 `scripts/apply_scheduled.py` 가 자동 수집 때 그날부터 적용한다. 규칙에 걸린 문구를 고치면 before 도 맞춘다(`tests/test_apply_scheduled.py`).
+
 자동 수집은 `.github/workflows/update-data.yml` 이 매일 03:15 KST 에 실행하며, 수집 결과 커밋(`chore(data): 자동 데이터 갱신`)이 원격에 쌓이므로 작업 전 `git pull` 을 먼저 한다.
 
 ## 구조 요약

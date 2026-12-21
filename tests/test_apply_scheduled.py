@@ -1,0 +1,70 @@
+"""시행일이 정해진 기준 변경(data/scheduled-changes.json)의 규칙과 적용 스크립트"""
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import apply_scheduled as A  # noqa: E402
+
+
+class ScheduledChangesTests(unittest.TestCase):
+    def setUp(self):
+        self.rules = json.loads((ROOT / "data/scheduled-changes.json").read_text(encoding="utf-8"))["items"]
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.files = sorted({c["file"] for r in self.rules for c in r["changes"]})
+        for f in self.files + ["data/scheduled-changes.json"]:
+            (self.root / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / f, self.root / f)
+
+    def read(self):
+        return {f: (self.root / f).read_bytes() for f in self.files}
+
+    def test_every_rule_still_matches_the_data(self):
+        """데이터 문구를 고치면서 규칙을 그대로 두면 시행일에 조용히 빠지므로 여기서 잡는다"""
+        for r in self.rules:
+            self.assertRegex(r["effective"], r"^\d{4}-\d\d-\d\d$")
+            for c in r["changes"]:
+                self.assertNotEqual(A.state((ROOT / c["file"]).read_text(encoding="utf-8"), c), "missing", c["before"][:60])
+
+    def test_nothing_changes_before_effective_date(self):
+        before = self.read()
+        self.assertEqual(A.run(self.root, "2026-12-31")["applied"], 0)
+        self.assertEqual(self.read(), before)
+
+    def test_applies_on_effective_date_once(self):
+        res = A.run(self.root, "2027-01-01")
+        self.assertEqual(res["missing"], [])
+        after = self.read()
+        for f in self.files:
+            text = after[f].decode("utf-8")
+            if f.endswith(".json"):
+                json.loads(text)
+                self.assertNotRegex(text, r"2027년 1월 1일부터|2027년 1월 1일 시행", f)   # 규칙에서 빠진 예고 문구가 없어야 함
+                self.assertGreaterEqual(re.search(r'"updatedAt": "(\d{4}-\d\d-\d\d)', text)[1], "2027-01-01")
+        self.assertEqual(A.run(self.root, "2027-01-02"), {"applied": 0, "missing": []})
+        self.assertEqual(self.read(), after)
+
+    def test_values_match_the_notice(self):
+        A.run(self.root, "2027-01-01")
+        by = {i["id"]: i for i in json.loads((self.root / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        for iid, val in (("soy-isoflavone", "37~45mg"), ("astaxanthin", "6~12mg"), ("chondroitin", "2,000mg")):
+            self.assertIn(val, by[iid]["dosage"]["daily"][:40], iid)   # 가이드 카드는 앞 40자만 보여 준다
+
+    def test_item_scope_and_missing(self):
+        text = '{\n  "items": [\n    {\n      "id": "a",\n      "x": "옛값"\n    },\n    {\n      "id": "b",\n      "x": "옛값"\n    }\n  ]\n}'
+        c = {"item": "b", "before": "옛값", "after": "새값"}
+        out = A.apply_text(text, c)
+        self.assertEqual([i["x"] for i in json.loads(out)["items"]], ["옛값", "새값"])
+        self.assertEqual(A.state(out, c), "done")
+        self.assertEqual(A.state(text, {**c, "before": "없는 말"}), "missing")
+
+
+if __name__ == "__main__":
+    unittest.main()
