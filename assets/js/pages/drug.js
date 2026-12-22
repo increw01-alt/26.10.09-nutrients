@@ -70,10 +70,15 @@
       var it = core.byId[g.id];
       return ingCard(core, it, '<p class="mt-1.5 text-sm leading-relaxed text-ink-700">' + esc(g.why) + '</p>');
     }).join("") + '</div>';
-    if (pr.caution.length) body += '<p class="mt-5 text-sm font-bold text-ink-800">같이 먹을 때 주의할 영양제</p><ul class="mt-2 space-y-2">' + pr.caution.map(function (c) {
-      var it = core.byId[c.id];
-      return '<li class="flex flex-wrap items-start gap-2 rounded-xl border p-3 card-caution"><span class="badge badge-caution">주의</span><span class="min-w-0 flex-1 text-sm text-ink-700"><a class="font-bold text-ink-900 hover:text-brand-700" href="' + D.ingredientUrl(it.id) + '">' + esc(it.name) + '</a> — ' + esc(c.why) + (c.hours ? ' <span class="text-xs font-bold text-amber-700">(' + c.hours + '시간 이상 간격)</span>' : "") + '</span></li>';
-    }).join("") + '</ul>';
+    if (pr.caution.length) {   // 많으면 앞 8종만 펼치고 나머지는 이름만 보인 채 설명을 접는다 (약별 가이드와 같은 규칙: build_site.py DG_CAUTION_TOP)
+      var cautionLi = function (c) {
+        var it = core.byId[c.id];
+        return '<li class="flex flex-wrap items-start gap-2 rounded-xl border p-3 card-caution"><span class="badge badge-caution">주의</span><span class="min-w-0 flex-1 text-sm text-ink-700"><a class="font-bold text-ink-900 hover:text-brand-700" href="' + D.ingredientUrl(it.id) + '">' + esc(it.name) + '</a> — ' + esc(c.why) + (c.hours ? ' <span class="text-xs font-bold text-amber-700">(' + c.hours + '시간 이상 간격)</span>' : "") + '</span></li>';
+      }, TOP = 8, more = pr.caution.slice(TOP);
+      body += '<p class="mt-5 text-sm font-bold text-ink-800">같이 먹을 때 주의할 영양제</p><ul class="mt-2 space-y-2">' + pr.caution.slice(0, TOP).map(cautionLi).join("") + '</ul>';
+      if (more.length) body += '<p class="mt-3 text-sm leading-relaxed text-ink-700"><strong class="text-amber-800">그 밖에 주의할 성분 ' + more.length + '종:</strong> ' + more.map(function (c) { return esc(core.byId[c.id].name); }).join(", ") + '</p>' +
+        '<details class="mt-3 rounded-2xl border border-ink-100 bg-white p-4"><summary class="cursor-pointer font-bold text-brand-700">나머지 주의 성분 ' + more.length + '종의 이유 펼치기</summary><ul class="mt-3 space-y-2">' + more.map(cautionLi).join("") + '</ul></details>';
+    }
     if (pr.notes.length) body += '<ul class="list-warn mt-4 text-sm text-ink-600">' + pr.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join("") + '</ul>';
     return section("sec-pairing", picked.length ? "선택한 영양제와의 조합 · 함께 챙기면 좋은 영양제" : "이 약과 함께 챙기면 좋은 영양제", "sparkles", body);
   }

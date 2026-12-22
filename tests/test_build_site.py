@@ -226,10 +226,50 @@ class SafetyNoticeTests(unittest.TestCase):
 
     def test_drug_rules_cover_new_cautions(self):
         self.assertTrue({"cranberry", "l-carnitine"} <= {c["id"] for c in self.rules["warfarin"]["caution"]})
-        # 성분 사전이 항응고제 주의를 적은 성분은 와파린 규칙에도 모두 있다 (12-22: 23종이 빠져 궁합 체크·가이드에 주의가 안 나오던 문제)
-        noted = {i["id"] for i in B.read_json(B.DATA_DIR / "ingredients.json")["items"] if any(re.search("항응고|와파린|항혈전", t) for t in i["cautions"] + i["drugCautions"])}
-        self.assertEqual(noted - {c["id"] for c in self.rules["warfarin"]["caution"]}, set())
         self.assertTrue({"cranberry", "ginkgo"} <= {c["id"] for c in self.rules["acid-suppressant"]["caution"]})
+
+    # 약 규칙 id → 성분 사전 문장에서 그 약을 가리키는 표현, 규칙에 넣지 않는 성분과 까닭
+    DRUG_WORDS = {
+        "warfarin": (r"항응고|와파린|쿠마딘|항혈전", {}),
+        "nsaid": (r"아스피린|항혈소판|소염|NSAID|항염증제", {}),
+        "antihypertensive": (r"혈압약|혈압조절제|혈압강하|고혈압", {}),
+        "antidiabetic": (r"당뇨약|혈당약|혈당강하|인슐린", {"vitamin-b12": "메트포르민 규칙", "guar-gum": "메트포르민 규칙"}),
+        "metformin": (r"메트포르민", {}),
+        "antidepressant": (r"항우울|SSRI|세로토닌|MAO", {"vitamin-b2": "약이 요구량을 높임"}),
+        "thyroid": (r"레보티록신|갑상선약|갑상선호르몬제", {}),
+        "statin": (r"스타틴|고지혈|콜레스테롤약", {}),
+        "acid-suppressant": (r"위산억제|위산분비 억제|PPI|H2차단제|오메프라졸", {}),
+        "antacid": (r"제산제", {}),
+        "sleep-aid": (r"수면제|진정제|졸음", {}),
+        "contraceptive": (r"피임약", {"vitamin-b6": "약이 요구량을 높임", "vitamin-b2": "약이 지표를 낮춤"}),
+        "antibiotic-chelate": (r"퀴놀론|테트라사이클린", {}),
+        "bisphosphonate": (r"비스포스포네이트", {}),
+        "diuretic": (r"이뇨제", {"aloe-gel": "전잎 제품만 해당"}),
+        "hair-loss": (r"탈모약|전립선약", {}),
+        "gout": (r"통풍약|알로푸리놀", {}),
+        "methotrexate": (r"메토트렉세이트", {}),
+        "anticonvulsant": (r"항경련제", {"vitamin-b-complex": "약이 요구량을 높임"}),
+    }
+
+    def test_every_dictionary_drug_caution_reaches_its_drug_rule(self):
+        """성분 사전에 약 주의를 적으면 약별 규칙에도 있어야 한다 — 빠지면 가이드·의약품 상세·궁합 체크에 주의가 안 나온다.
+        실패하면 data/drug-pairings.json 의 그 규칙에 성분을 넣거나, 넣지 않을 까닭을 위 표에 적는다."""
+        missing = []
+        for rid, (words, skip) in self.DRUG_WORDS.items():
+            known = {x["id"] for x in self.rules[rid]["caution"] + self.rules[rid].get("good", [])}
+            for iid, it in self.items.items():
+                hit = [t for t in it["cautions"] + it["drugCautions"] if re.search(words, t)]
+                if hit and iid not in known and iid not in skip:
+                    missing.append(f"{rid} ← {iid}: {hit[0]}")
+        self.assertEqual(missing, [])
+
+    def test_long_caution_lists_show_every_name_and_fold_reasons(self):
+        html = (B.ROOT / "drug-guide/warfarin.html").read_text(encoding="utf-8")
+        summary = html[html.index('id="summary"'):html.index('id="caution"')]
+        for c in self.rules["warfarin"]["caution"]:
+            self.assertIn(f'../i/{c["id"]}.html', summary, c["id"])   # 이름은 접지 않는다
+            self.assertEqual(html.count(f'href="../i/{c["id"]}.html"'), 2, c["id"])
+        self.assertIn("<details", html[html.index('id="caution"'):])
 
     def test_adverse_event_line_on_ingredient_product_and_help(self):
         for path in ("i/ginkgo.html", "assets/js/pages/product.js", "help.html"):

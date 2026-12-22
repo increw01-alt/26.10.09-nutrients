@@ -2553,6 +2553,9 @@ def _dg_hours(h) -> str:
     return f"{h}시간 이상 간격" if h else ""
 
 
+DG_CAUTION_TOP = 8   # 약별 가이드에서 설명까지 펼쳐 두는 주의 성분 수 (나머지는 이름만 보이고 설명은 접음)
+
+
 def render_drug_guide(entry: dict, core: dict, cfg: dict, guides_types: dict, updated: str) -> str:
     dg, rule, good, caution = entry["dg"], entry["rule"], entry["good"], entry["caution"]
     by_id, cats = core["by_id"], core["categories"]
@@ -2582,10 +2585,12 @@ def render_drug_guide(entry: dict, core: dict, cfg: dict, guides_types: dict, up
             ingr_ko.append(ko)
     ingr_ko = ingr_ko[:8]
 
-    rows = [('<span class="badge badge-synergy">함께 챙기면 좋아요</span>', g) for g in good] + [('<span class="badge badge-caution">주의</span>', c) for c in caution]
+    rows = [('<span class="badge badge-synergy">함께 챙기면 좋아요</span>', g) for g in good] + [('<span class="badge badge-caution">주의</span>', c) for c in caution[:DG_CAUTION_TOP]]
+    more = caution[DG_CAUTION_TOP:]
+    more_names = (f'<p class="mt-3 text-sm leading-relaxed text-ink-700"><strong class="text-amber-800">그 밖에 주의할 성분 {len(more)}종:</strong> ' + ", ".join(f'<a class="underline hover:text-brand-700" href="../i/{esc(c["id"])}.html">{esc(c["name"])}</a>' for c in more) + ' — <a class="font-bold text-brand-700 underline" href="#caution">이유 보기</a></p>') if more else ""
     summary_html = (f'<div class="timing-table-wrap"><table class="timing-table dg-table"><caption class="sr-only">{esc(dg["short"])}와 영양 성분 조합 요약</caption><thead><tr><th scope="col">영양 성분</th><th scope="col">판정</th><th scope="col">간격</th><th scope="col">이유</th></tr></thead><tbody>'
                     + "".join(f'<tr><th scope="row"><a href="../i/{esc(x["id"])}.html">{esc(x["name"])}</a></th><td>{badge}</td><td>{esc(_dg_hours(x.get("hours")) or "—")}</td><td class="timing-note">{term_html(core, x["why"], st)}</td></tr>' for badge, x in rows)
-                    + '</tbody></table></div>') if rows else \
+                    + '</tbody></table></div>' + more_names) if rows else \
         '<p class="rounded-2xl border border-dashed border-ink-200 bg-white p-5 text-sm leading-relaxed text-ink-600">이 분류의 약과 특별히 겹치거나 시간을 띄워야 하는 영양 성분으로 정리된 것은 없습니다. 아래 복용 요령과 성분 사전의 주의사항을 확인하고, 약을 복용 중이면 새 영양제를 시작하기 전에 약사·의사와 상의하세요.</p>'
 
     def good_card(g: dict) -> str:
@@ -2600,9 +2605,14 @@ def render_drug_guide(entry: dict, core: dict, cfg: dict, guides_types: dict, up
                 f'</div></div></article>')
     good_html = (f'<section id="good" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 챙기면 좋은 영양 성분</h2><p class="mt-1 text-sm text-ink-500">이 약을 오래 먹을 때 부족해지기 쉽거나 같은 목적으로 흔히 함께 챙기는 성분입니다. 시작 전에 의사·약사와 상의하세요.</p>'
                  f'<div class="mt-4 grid gap-4 md:grid-cols-2">{"".join(good_card(g) for g in good)}</div></section>') if good else ""
+    def caution_li(c: dict) -> str:
+        return f'<li class="finder-pair finder-pair-caution"><span class="badge badge-caution">주의</span><div><p class="font-bold text-ink-900"><a class="hover:text-brand-700" href="../i/{esc(c["id"])}.html">{esc(c["name"])}</a>{(" · " + esc(_dg_hours(c["hours"]))) if c.get("hours") else ""}</p><p class="text-sm text-ink-600">{term_html(core, c["why"], st)}</p></div></li>'
+
     caution_html = (f'<section id="caution" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">같이 먹을 때 주의할 영양 성분</h2><p class="mt-1 text-sm text-ink-500">흡수를 방해하거나 작용이 겹치는 성분입니다. 간격이 적힌 것은 시간을 띄우면 되고, 나머지는 용량·검사·상담이 필요합니다.</p><ul class="mt-3 space-y-2">'
-                    + "".join(f'<li class="finder-pair finder-pair-caution"><span class="badge badge-caution">주의</span><div><p class="font-bold text-ink-900"><a class="hover:text-brand-700" href="../i/{esc(c["id"])}.html">{esc(c["name"])}</a>{(" · " + esc(_dg_hours(c["hours"]))) if c.get("hours") else ""}</p><p class="text-sm text-ink-600">{term_html(core, c["why"], st)}</p></div></li>' for c in caution)
-                    + '</ul></section>') if caution else ""
+                    + "".join(caution_li(c) for c in caution[:DG_CAUTION_TOP])
+                    + '</ul>'
+                    + (f'<details class="mt-3 rounded-2xl border border-ink-100 bg-white p-4"><summary class="cursor-pointer font-bold text-brand-700">나머지 주의 성분 {len(more)}종의 이유 펼치기</summary><ul class="mt-3 space-y-2">' + "".join(caution_li(c) for c in more) + '</ul></details>' if more else "")
+                    + '</section>') if caution else ""
     howto_html = ('<ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">' + "".join(f"<li>{term_html(core, t, st)}</li>" for t in dg["timing"]) + "</ul>"
                   + (f'<div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"><strong>메모</strong> — {esc(entry["note"])}</div>' if entry["note"] else ""))
     drugs_list = '<ul class="list-dot mt-3 text-sm leading-relaxed text-ink-700">' + "".join(f"<li>{esc(x)}</li>" for x in dg["drugs"]) + "</ul>"
