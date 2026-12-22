@@ -634,6 +634,7 @@
     },
     {
       "id": "biotin",
+      "review": {"at": "2026-12-22", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
       "name": "비오틴",
       "en": "Biotin (Vitamin B7)",
       "aliases": [
@@ -1682,6 +1683,7 @@
     },
     {
       "id": "collagen",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "콜라겐 (저분자 콜라겐펩타이드)",
       "en": "Collagen Peptide",
       "aliases": [
@@ -1827,6 +1829,7 @@
     },
     {
       "id": "curcumin",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "커큐민 (강황)",
       "en": "Curcumin (Turmeric)",
       "aliases": [
@@ -1903,6 +1906,7 @@
     },
     {
       "id": "arginine",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "L-아르기닌",
       "en": "L-Arginine",
       "aliases": [
@@ -2393,6 +2397,7 @@
     },
     {
       "id": "boswellia",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "보스웰리아",
       "en": "Boswellia Serrata",
       "aliases": [
@@ -2932,6 +2937,7 @@
     },
     {
       "id": "policosanol",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "폴리코사놀",
       "en": "Policosanol",
       "aliases": [
@@ -2942,17 +2948,17 @@
       ],
       "category": "herbal",
       "icon": "heart-pulse",
-      "summary": "사탕수수 왁스에서 얻은 지방족 알코올 혼합물로, 식약처가 혈중 콜레스테롤 개선 기능성을 인정한 원료입니다. 인정 원료는 쿠바산 사탕수수왁스알코올이며, 혈액 응고에 관련된 약과의 병용에 주의가 필요합니다.",
-      "mfdsFunction": "혈중 콜레스테롤 개선에 도움을 줄 수 있음",
+      "summary": "사탕수수 왁스에서 얻은 지방족 알코올 혼합물로, 식약처가 혈중 콜레스테롤 개선 기능성을 인정한 개별인정형 원료입니다. 인정 원료는 폴리코사놀-사탕수수왁스알코올(제2006-4호)과 사탕수수왁스알코올(제2025-19호) 두 가지이며, 혈액 응고에 관련된 약과의 병용에 주의가 필요합니다.",
+      "mfdsFunction": "혈중 콜레스테롤 개선에 도움을 줄 수 있음 (개별인정형)",
       "benefits": [
         "혈중 콜레스테롤 개선 (식약처 인정 기능성)",
         "오메가3와 함께 혈중 지질 관리 조합",
         "저녁 식후 1회 섭취로 간편"
       ],
       "dosage": {
-        "daily": "5~20mg (건강기능식품 일일섭취량)",
+        "daily": "5~20mg (제2006-4호 원료) · 20mg (제2025-19호 원료)",
         "upper": "원료 기준 20mg",
-        "note": "식약처 인정 원료는 '폴리코사놀-사탕수수왁스알코올'(쿠바산)입니다. 일반 식품으로 파는 폴리코사놀 함유 즙·가루는 같은 기능성이 인정되지 않았습니다."
+        "note": "제품 원재료명에서 인정번호(제2006-4호 또는 제2025-19호)를 확인하세요. 일반 식품으로 파는 폴리코사놀 함유 즙·가루는 같은 기능성이 인정되지 않았습니다."
       },
       "timing": {
         "label": "저녁 식후",
@@ -2964,8 +2970,8 @@
       },
       "fatSoluble": false,
       "cautions": [
-        "출혈 경향을 높일 수 있어 수술 2주 전에는 중단",
-        "임신·수유부·어린이는 섭취 자료가 부족해 피하기",
+        "출혈 경향을 높일 수 있어 수술 2주 전에는 중단하고, 혈액응고장애가 있으면 전문가와 상담",
+        "임산부·수유부·어린이·청소년은 섭취를 피하기 (식약처 인정 시 주의사항, 원료별 상이)",
         "효과 판단에는 보통 8주 이상 꾸준한 섭취가 필요"
       ],
       "drugCautions": [
@@ -2990,7 +2996,7 @@
         },
         {
           "q": "쿠바산이어야 하나요?",
-          "a": "식약처가 기능성을 인정한 원료는 쿠바산 사탕수수에서 얻은 '폴리코사놀-사탕수수왁스알코올'입니다. 제품 뒷면 원료명에 이 표기가 있는지, 함량이 5~20mg 인지 확인하세요."
+          "a": "원산지보다 인정번호를 확인하세요. 식약처가 기능성을 인정한 원료는 '폴리코사놀-사탕수수왁스알코올'(제2006-4호, 하루 5~20mg)과 '사탕수수왁스알코올(폴리코사놀)'(제2025-19호, 하루 20mg)입니다. 제품 원재료명이나 기능성 표시에 이 번호가 있는지 보면 됩니다."
         },
         {
           "q": "수술을 앞두고 폴리코사놀을 먹어도 되나요?",
@@ -3615,6 +3621,7 @@
     },
     {
       "id": "bitter-melon",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "여주 추출물",
       "en": "Bitter melon (Momordica charantia) extract",
       "aliases": [
@@ -3885,6 +3892,7 @@
     },
     {
       "id": "green-lipped-mussel",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "초록입홍합 추출오일 (리프리놀)",
       "en": "Green-lipped mussel oil (Lyprinol)",
       "aliases": [
@@ -4082,6 +4090,7 @@
     },
     {
       "id": "cynanchum",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "백수오 등 복합추출물",
       "en": "Cynanchum wilfordii complex extract",
       "aliases": [
@@ -4147,6 +4156,7 @@
     },
     {
       "id": "ecklonia",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "감태 추출물",
       "en": "Ecklonia cava extract",
       "aliases": [
@@ -4214,6 +4224,7 @@
     },
     {
       "id": "pomegranate",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "석류 추출물",
       "en": "Pomegranate extract",
       "aliases": [
@@ -4347,6 +4358,7 @@
     },
     {
       "id": "pycnogenol",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황) · 갱년기 여성 건강 문구는 신고 제품의 기능성 표시로 확인", "sources": ["mfds-materials"]},
       "name": "피크노제놀 (프랑스해안송껍질추출물)",
       "en": "Pycnogenol (French maritime pine bark extract)",
       "aliases": [
@@ -4831,6 +4843,7 @@
     },
     {
       "id": "pu-erh",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "보이차추출물",
       "en": "Pu-erh tea extract",
       "aliases": [
@@ -5526,6 +5539,7 @@
     },
     {
       "id": "fgo",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "유산균발효굴추출물 (FGO)",
       "en": "Lactobacillus-fermented oyster extract (FGO)",
       "aliases": [
@@ -5593,6 +5607,7 @@
     },
     {
       "id": "ht042",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "황기추출물 등 복합물 (HT042)",
       "en": "Astragalus complex extract (HT042)",
       "aliases": [
@@ -5796,6 +5811,7 @@
     },
     {
       "id": "glutamine",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "L-글루타민",
       "en": "L-Glutamine",
       "aliases": [
@@ -5864,6 +5880,7 @@
     },
     {
       "id": "nattokinase",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "나토키나제 (HK나토배양물)",
       "en": "Nattokinase (Natto Culture)",
       "aliases": [
@@ -5933,6 +5950,7 @@
     },
     {
       "id": "hovenia",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "헛개나무과병추출분말",
       "en": "Hovenia dulcis Fruit Stalk Extract",
       "aliases": [
@@ -6002,6 +6020,7 @@
     },
     {
       "id": "lactoferrin",
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (개별인정 원료 인정현황)", "sources": ["mfds-materials"]},
       "name": "락토페린",
       "en": "Lactoferrin",
       "aliases": [
