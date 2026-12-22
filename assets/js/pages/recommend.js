@@ -83,8 +83,8 @@
       (flags ? '<div class="mt-4 space-y-3">' + flags + "</div>" : "");
     if (!rec.length && !haveScored.length) html += '<div class="rec-empty"><p>답변과 연결되는 가이드가 아직 없어요. 고민이나 생활 상황을 하나 이상 골라 보세요.</p></div>';
     html += '<div class="rec-grid">' + rec.map(function (id) { return card(id, r, ans, false); }).join("") + haveScored.map(function (id) { return card(id, r, ans, true); }).join("") + "</div>";
-    if (avoided.length) html += '<p class="rec-note"><b>복용 중인 약·수술 때문에 추천에서 뺀 성분:</b> ' + esc(avoided.join(", ")) + "</p>";
-    if (avoidedHave.length) html += '<p class="rec-note is-warn"><b>이미 드시는 성분 가운데 ' + esc(avoidedHave.join(", ")) + "</b> — 복용 중인 약·수술과 관련해 의사·약사와 상의하세요.</p>";
+    if (avoided.length) html += '<p class="rec-note"><b>나이·약·건강 상태 때문에 추천에서 뺀 성분:</b> ' + esc(avoided.join(", ")) + "</p>";
+    if (avoidedHave.length) html += '<p class="rec-note is-warn"><b>이미 드시는 성분 가운데 ' + esc(avoidedHave.join(", ")) + "</b> — 나이·약·건강 상태와 관련해 의사·약사와 상의하세요.</p>";
     if (r.recommended.length > rec.length) html += '<p class="rec-note">그다음으로 점수가 높은 성분: ' + esc(r.recommended.slice(8, 13).map(function (id) { return core.byId[id].name; }).join(", ")) + "</p>";
     return html + "</section>";
   }

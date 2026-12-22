@@ -152,3 +152,41 @@ test("FLAG_TEXT: 규칙의 flags 가 모두 문구를 갖고, 각 문구에 titl
   const flags = new Set(); data.rules.forEach(r => (r.flags || []).forEach(f => flags.add(f)));
   for (const f of flags) { const t = F.FLAG_TEXT[f]; assert.ok(t, f); assert.ok(t.title && t.body && t.link, f); }
 });
+
+/* 식약처 주의사항·성분 사전의 '피하기'와 어긋나는 추천이 어떤 고민·생활 조합에서도 나오지 않는다 (12-22: 출산 후에 은행잎·글루코사민 등이 추천되던 문제) */
+function everyRecommended(base) {
+  const opts = (q) => data.questions.find((x) => x.id === q).options.filter((o) => !o.exclusive).map((o) => o.id);
+  const out = new Set();
+  for (const c of opts("concern")) for (const l of [null, ...opts("life")]) {
+    if (["pregnant", "breastfeeding", "postpartum"].includes(l)) continue;
+    const a = { age: ["40s"], sex: ["f"], ...base, concern: [c] };
+    a.life = [...(base.life || []), ...(l ? [l] : [])];
+    for (const id of F.score(a, data, guides, core).recommended) out.add(id);
+  }
+  return [...out];
+}
+const texts = (id) => [...core.byId[id].cautions, ...core.byId[id].drugCautions];
+
+test("임신·수유·출산 후·10대·어린이에게 '피하기' 성분을 추천하지 않는다", () => {
+  for (const [base, who] of [[{ life: ["pregnant"] }, /임신|임산부/], [{ life: ["breastfeeding"] }, /수유/], [{ life: ["postpartum"] }, /수유/], [{ age: ["teens"] }, /어린이|청소년/], [{ age: ["kids"] }, /어린이/]]) {
+    const ids = everyRecommended(base);
+    assert.ok(ids.length >= 3);
+    for (const id of ids) for (const t of texts(id)) assert.ok(!(who.test(t) && /피하기|피할 것|섭취하지 않기|삼가/.test(t) && !/알레르기/.test(t)), `${JSON.stringify(base)} ${id}: ${t}`);
+  }
+});
+
+test("질환·수술: 식약처 주의사항이 상담·회피를 요구하는 성분은 추천에서 뺀다", () => {
+  for (const [med, re] of [["liver-disease", /간 ?질환/], ["kidney", /신장 ?질환/], ["surgery", /수술/], ["anticoagulant", /항응고제/], ["hypertension", /고혈압|혈압조절제/], ["diabetes", /당뇨/]])
+    for (const id of everyRecommended({ meds: [med] })) for (const t of texts(id)) assert.ok(!(re.test(t) && /식약처/.test(t)), `${med} ${id}: ${t}`);
+});
+
+test("약별 가이드가 '주의 성분'으로 실은 성분은 그 약에서 추천하지 않는다", () => {
+  const full = J("guides.json").items;
+  for (const r of data.rules.filter((x) => x["if"].meds)) {
+    const ids = everyRecommended({ meds: r["if"].meds });
+    for (const s of r.guides) for (const i of full.find((g) => g.slug === s).ingredients)
+      if (/^주의 성분/.test(i.why)) assert.ok(!ids.includes(i.id), `${r["if"].meds} ${i.id}`);
+  }
+  assert.ok(!everyRecommended({ meds: ["thyroid"] }).includes("iodine"));
+  assert.ok(!everyRecommended({ meds: ["diabetes"] }).includes("chromium"));
+});
