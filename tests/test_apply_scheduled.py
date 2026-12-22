@@ -61,12 +61,16 @@ class ScheduledChangesTests(unittest.TestCase):
         import contextlib
         import io
         from unittest import mock
+        # 실제 데이터는 시행일이 지나면 이미 바뀌어 있으므로 따로 만든 규칙·문구로 확인한다
         f = self.root / "data/ingredients.json"
-        f.write_bytes(f.read_bytes().replace("비배당체 27mg (현행".encode(), "비배당체 27mg (고친".encode()))
+        f.write_text('{"items": [{"x": "고친 문구"}, {"y": "옛값"}]}', encoding="utf-8")
+        changes = [{"file": "data/ingredients.json", "before": b, "after": a} for b, a in (("없는 문구", "새 문구"), ("옛값", "새값"))]
+        (self.root / "data/scheduled-changes.json").write_text(
+            json.dumps({"items": [{"effective": "2027-01-01", "changes": changes}]}, ensure_ascii=False), encoding="utf-8")
         with mock.patch("sys.argv", ["x", "--date", "2027-01-01", "--root", str(self.root), "--strict"]), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(A.main(), 1)
         self.assertIn("예정된 문구를 찾지 못함", out.getvalue())
-        self.assertIn("37~45mg (건강기능식품", f.read_text(encoding="utf-8"))
+        self.assertIn("새값", f.read_text(encoding="utf-8"))
 
     def test_workflow_notifies_when_change_fails(self):
         wf = (ROOT / ".github/workflows/update-data.yml").read_text(encoding="utf-8")

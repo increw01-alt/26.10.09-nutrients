@@ -301,6 +301,8 @@ class IngredientFaqTests(unittest.TestCase):
         for word in ("근력", "관절", "인지기능"):
             self.assertIn(word, by["curcumin"]["mfdsFunction"])
         self.assertNotIn("300~500mg", by["boswellia"]["dosage"]["daily"])
+        self.assertIn("1~4g", by["collagen"]["dosage"]["daily"])
+        self.assertTrue(any("항혈전제" in c for c in by["pomegranate"]["drugCautions"]))
         for iid in ("cla", "cissus", "garcinia"):
             self.assertTrue([f for f in by[iid]["faq"] if "가르시니아" in f["a"] and "함께 먹지 말고 하나만" in f["a"]], iid)
         rules = {r["id"]: r for r in json.loads((B.ROOT / "data/drug-pairings.json").read_text(encoding="utf-8"))["rules"]}
