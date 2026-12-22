@@ -113,6 +113,24 @@
         {
           "file": "data/ingredients.json",
           "item": "chitosan",
+          "before": "\"mfdsFunction\": \"혈중 콜레스테롤 개선·체지방 감소에 도움을 줄 수 있음\"",
+          "after": "\"mfdsFunction\": \"혈중 콜레스테롤 개선·체지방 감소에 도움을 줄 수 있음 · 식후 혈당 상승 억제에 도움을 줄 수 있음(키토바이오스 18% 이상 키토올리고당만)\""
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chitosan",
+          "before": "기능성을 인정했습니다. 일일섭취량이",
+          "after": "기능성을 인정했습니다. 키토바이오스가 18% 이상인 키토올리고당은 '식후 혈당 상승 억제에 도움' 기능성도 인정됩니다. 일일섭취량이"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chitosan",
+          "before": "(식약처 고시 제2026-32호, 2027년 1월 1일 시행 주의사항)",
+          "after": "(식약처 고시 제2026-32호 주의사항)"
+        },
+        {
+          "file": "data/ingredients.json",
+          "item": "chitosan",
           "before": "키토산 3.0~4.5g 또는 키토올리고당 3g (건강기능식품 일일섭취량)",
           "after": "키토산 3.0~4.5g 또는 키토올리고당 3g · 식후 혈당 상승 억제: 키토바이오스 18% 이상 키토올리고당 750mg (건강기능식품 일일섭취량)"
         },
