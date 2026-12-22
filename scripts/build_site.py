@@ -20,13 +20,14 @@ from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
+from amount_stats import MIN_PRODUCTS, amount_stats, fmt as fmt_amount  # noqa: E402
 from brand_priority import load_brand_priority  # noqa: E402
 from drug_ingr_ko import to_korean  # noqa: E402
 from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json  # noqa: E402
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -559,6 +560,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
               f'<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("daily"))}</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("upper"))}</dd></div></dl>'
               + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>{dnote_html}</p>' if it["dosage"].get("note") else "")
               + f'<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">{esc(it["timing"].get("label"))}</p><p class="mt-0.5 text-sm text-brand-900/80">{tnote_html}</p></div></div>'
+              + amount_line(core, it["id"])
               + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
         + sec("이런 분께 추천해요", "user", ul(it.get("whoFor", []), "list-dot"))
         + sec("섭취 시 주의사항", "triangle-alert", caut_html + (('<h3 class="mt-5 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else "") + '<p class="mt-4 text-xs text-ink-400">질환이 있거나 약을 복용 중이라면 섭취 전 의사·약사와 상담하세요. 먹은 뒤 이상 증상이 의심되면 섭취를 멈추고 전문가와 상담하세요. 건강기능식품 이상사례 신고는 <a class="whitespace-nowrap font-semibold underline" href="tel:1577-2488">1577-2488</a>(식약처 안내 번호)에서 받습니다.</p>', "ring-1 ring-amber-100")
@@ -3072,10 +3074,114 @@ def write_glossary(core: dict, cfg: dict, guides: dict) -> list[str]:
     return [e["t"]["slug"] for e in model["items"]]
 
 
+AMOUNT_STATS_PATH = "amount-stats.html"
+
+
+def prepare_amount_stats(core: dict) -> None:
+    """신고 제품의 하루 표시 함량 통계 — 성분 페이지의 한 줄과 통계 페이지가 함께 쓴다."""
+    products = core.get("products_detail")
+    if products is None:
+        products = core["products_detail"] = load_products_detail()
+    core["amount_stats"] = amount_stats(products, core["by_id"])
+    log.info("하루 표시 함량 통계: 성분 %d종 · 제품 %d건", len(core["amount_stats"]["items"]), core["amount_stats"]["products"])
+
+
+def amount_line(core: dict, iid: str) -> str:
+    """성분 페이지 '권장 섭취량'에 붙는 신고 제품 함량 한 줄. 통계가 없으면 빈 문자열."""
+    e = ((core.get("amount_stats") or {}).get("items") or {}).get(iid)
+    if not e:
+        return ""
+    what = f'{e["label"]} ' if e["label"] not in core["by_id"][iid]["name"].replace(" ", "") else ""
+    return (f'<p class="mt-3 text-sm leading-relaxed text-ink-600">신고 제품 {e["n"]:,}건의 하루 표시 함량은 {esc(what)}<strong>{fmt_amount(e["mode"])}{e["unit"]}</strong>이 가장 많고({e["mode_pct"]}%), 열에 여덟은 {fmt_amount(e["low"])}~{fmt_amount(e["high"])}{e["unit"]} 안에 있습니다. '
+            f'<a class="font-bold text-brand-700 hover:underline" href="../{AMOUNT_STATS_PATH}#{esc(iid)}">제품 함량 통계 보기</a></p>') if e["low"] != e["high"] else \
+           (f'<p class="mt-3 text-sm leading-relaxed text-ink-600">신고 제품 {e["n"]:,}건의 하루 표시 함량은 {esc(what)}<strong>{fmt_amount(e["mode"])}{e["unit"]}</strong>이 가장 많습니다({e["mode_pct"]}%). '
+            f'<a class="font-bold text-brand-700 hover:underline" href="../{AMOUNT_STATS_PATH}#{esc(iid)}">제품 함량 통계 보기</a></p>')
+
+
+def render_amount_stats(core: dict, cfg: dict) -> str:
+    """영양제 함량 통계 — 식약처 신고 제품의 하루 표시 함량을 성분별로 집계한 페이지."""
+    st, by_id = core["amount_stats"], core["by_id"]
+    items = sorted(st["items"].values(), key=lambda e: (-e["n"], e["id"]))
+    nutrients, others = [e for e in items if "dv" in e], [e for e in items if "dv" not in e]
+    title = f"영양제 함량 통계: 신고 제품의 하루 섭취량 비교 | {cfg['name']}"
+    desc = (f"식약처에 신고된 건강기능식품 {st['products']:,}건의 하루 표시 함량을 성분 {len(items)}종별로 집계했습니다. 가장 많은 함량, 대부분의 제품이 드는 범위, 1일 영양성분 기준치와의 비교를 표로 봅니다.")
+    nm = lambda e: by_id[e["id"]]["name"]
+    val = lambda v, e: f'{fmt_amount(v)}{e["unit"]}'
+    rng = lambda e: val(e["high"], e) if e["low"] == e["high"] else f'{fmt_amount(e["low"])}~{val(e["high"], e)}'
+    date = str((read_json(DATA_DIR / "products.json", {}) or {}).get("_meta", {}).get("updatedAt") or "")[:10]
+
+    # 숫자가 스스로 말하는 것만 문장으로 — 해석·우열은 쓰지 않는다
+    facts = []
+    same = sorted((e for e in nutrients if e["same"] >= 40), key=lambda e: (-e["same"], e["id"]))[:5]
+    if same:
+        facts.append(("기준치를 그대로 맞춘 제품이 많은 성분", ", ".join(f"{nm(e)} {e['same']}%" for e in same) + ". 하루 함량이 1일 영양성분 기준치와 같은 제품의 비율입니다."))
+    small = sorted((e for e in nutrients if e["minimum"] >= 15), key=lambda e: (-e["minimum"], e["id"]))[:4]
+    if small:
+        facts.append(("기준치의 30%만 담은 제품이 많은 성분", ", ".join(f"{nm(e)} {e['minimum']}%({val(e['dv'] * .3, e)})" for e in small) + ". 비타민·무기질은 기준치의 30% 이상을 담아야 하므로 이 값이 고시가 정한 최소 함량입니다."))
+    wide = sorted((e for e in nutrients if e["low"] > 0 and e["high"] / e["low"] >= 20), key=lambda e: (-e["high"] / e["low"], e["id"]))[:4]
+    if wide:
+        facts.append(("제품마다 함량 차이가 큰 성분", ", ".join(f"{nm(e)} {fmt_amount(e['low'])}~{val(e['high'], e)}" for e in wide) + ". 같은 성분이라도 라벨의 숫자를 꼭 확인해야 합니다."))
+    over = sorted((e for e in nutrients if e.get("over_limit", 0) >= 5), key=lambda e: (-e["over_limit"], e["id"]))
+    if over:
+        facts.append(("한 제품만으로 상한섭취량을 넘는 경우", ", ".join(f"{nm(e)} {e['over_limit']:,}건" for e in over) + ". 2025 한국인 영양소 섭취기준의 성인 상한섭취량과 비교했습니다. 고함량 제품은 먹기 전에 의사·약사와 상의하세요."))
+    fact_html = "".join(f'<div class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h3 class="text-base font-extrabold text-ink-900">{esc(h)}</h3><p class="mt-2 text-sm leading-relaxed text-ink-700">{esc(t)}</p></div>' for h, t in facts)
+
+    def row(e: dict) -> str:
+        sub = "" if e["label"] in nm(e).replace(" ", "") else f' <span class="text-xs font-normal text-ink-500">{esc(e["label"])} 기준</span>'
+        cells = f'<th scope="row"><a href="i/{esc(e["id"])}.html">{esc(nm(e))}</a>{sub}</th><td>{e["n"]:,}건</td><td><strong>{val(e["mode"], e)}</strong> ({e["mode_pct"]}%)</td><td>{val(e["median"], e)}</td><td>{rng(e)}</td>'
+        if "dv" in e:
+            lim = f'{val(e["limit"], e)} · 초과 {e["over_limit"]:,}건' if "limit" in e else "—"
+            cells += f'<td>{val(e["dv"], e)}</td><td>적음 {e["below"]}% · 같음 {e["same"]}% · 많음 {e["above"]}%</td><td>{lim}</td>'
+        return f'<tr id="{esc(e["id"])}" class="scroll-mt-28">{cells}</tr>'
+
+    def table(rows: list[dict], cap: str, extra: list[str]) -> str:
+        ths = "".join(f'<th scope="col">{esc(h)}</th>' for h in ["성분", "제품 수", "가장 많은 함량", "중앙값", "가운데 80% 범위", *extra])
+        return f'<div class="timing-table-wrap"><table class="timing-table"><caption class="sr-only">{esc(cap)}</caption><thead><tr>{ths}</tr></thead><tbody>{"".join(row(e) for e in rows)}</tbody></table></div>'
+
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "영양제 함량 통계", "item": page_url(cfg, AMOUNT_STATS_PATH)}]},
+        {"@type": "Dataset", "name": "건강기능식품 신고 제품의 성분별 하루 표시 함량 통계", "description": desc, "url": page_url(cfg, AMOUNT_STATS_PATH), "inLanguage": "ko", **({"dateModified": date} if date else {}),
+         "creator": {"@type": "Organization", "name": cfg["name"], "url": f"{cfg['url']}/"}, "isBasedOn": "https://www.foodsafetykorea.go.kr/"}]}
+    head = head_html(cfg, title=title, desc=desc, path=AMOUNT_STATS_PATH, root="./", keywords="영양제 함량, 영양제 함량 비교, 아연 함량, 비타민D 함량, 마그네슘 함량, 건강기능식품 통계", og_type="website", ld=ld)
+    body = f"""
+<body data-page="guides" data-path="{AMOUNT_STATS_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <span class="text-ink-800">영양제 함량 통계</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="table"></i> 식약처 신고 자료 집계</p>
+      <h1 class="page-title mt-3">영양제 함량 통계: 다른 제품은 얼마나 들어 있을까</h1>
+      <p class="page-lead mt-4 max-w-3xl">식약처에 신고된 건강기능식품 가운데 하루 섭취량 기준 함량이 확인된 <strong>{st['products']:,}건</strong>을 성분 {len(items)}종별로 집계했습니다. 갖고 있는 제품의 라벨 숫자가 흔한 양인지, 많은 편인지 견줘 보세요.</p>
+      <div class="mt-5 flex flex-wrap gap-2"><a href="#facts" class="chip">눈에 띄는 점</a><a href="#nutrients" class="chip">비타민·미네랄</a><a href="#materials" class="chip">기능성 원료</a><a href="#method" class="chip">집계 방법</a></div>
+      <p class="mt-4 text-xs text-ink-400">신고 자료 기준일 {esc(date) or "확인 중"} · 많이 들어 있다고 더 좋은 제품이라는 뜻은 아닙니다</p>
+    </div></section>
+    <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
+      <section id="facts" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">눈에 띄는 점</h2><div class="mt-4 grid gap-4 md:grid-cols-2">{fact_html}</div></section>
+      <section id="nutrients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">비타민·미네랄 {len(nutrients)}종의 하루 함량</h2><p class="mt-1 text-sm text-ink-500">종합비타민처럼 여러 성분이 든 제품도 성분마다 한 번씩 셌습니다. '기준치와 비교'는 1일 영양성분 기준치보다 적거나, 같거나, 많은 제품의 비율입니다.</p><div class="mt-4">{table(nutrients, "비타민·미네랄별 신고 제품의 하루 함량", ["1일 기준치", "기준치와 비교", "성인 상한섭취량"])}</div></section>
+      <section id="materials" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">기능성 원료 {len(others)}종의 하루 함량</h2><p class="mt-1 text-sm text-ink-500">추출물은 원료 무게가 아니라 라벨에 적는 기준 성분(예: 밀크씨슬의 실리마린)의 양입니다.</p><div class="mt-4">{table(others, "기능성 원료별 신고 제품의 하루 함량", [])}</div></section>
+      <section id="method" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">집계 방법과 한계</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>식품안전나라에 공개된 품목제조신고의 기준규격에서 '표시량(함량/기준량)'으로 적힌 줄만 읽었습니다. 2021년 4월 이후 신고 제품 중 이 사이트의 성분 사전과 연결된 제품이 대상입니다.</li>
+        <li>함량을 읽은 제품 {st['total']:,}건 가운데 기준량이 하루 섭취량임을 섭취 방법으로 확인한 {st['products']:,}건만 셌습니다. 하루 여러 번 먹는 제품은 1회분 무게가 적혀 있을 때만 들어 있습니다. 이름에 수출용이라고 적힌 제품은 뺐습니다.</li>
+        <li>제품이 {MIN_PRODUCTS}건 이상인 성분만 실었습니다. 비타민A·비타민E·나이아신·엽산은 환산 단위가 섞여 있어 넣지 않았습니다.</li>
+        <li>신고된 제품 수이며 판매량이 아닙니다. 지금은 팔지 않는 제품이 있을 수 있고, 신고 자료에 잘못 적힌 숫자가 섞여 있을 수 있습니다.</li>
+        <li>1일 영양성분 기준치는 식약처 '건강기능식품의 기준 및 규격' 별표 2, 상한섭취량은 2025 한국인 영양소 섭취기준(성인)입니다. 내게 맞는 양은 나이·식사·질환·복용 중인 약에 따라 다릅니다.</li></ul>
+        <p class="mt-4 text-sm text-ink-700">이 통계는 출처(영양제.kr)와 기준일을 밝히고 인용할 수 있습니다. <a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 상한섭취량</a> · <a class="font-bold text-brand-700 underline" href="guide/total-intake.html">여러 제품을 먹을 때 합산하는 법</a> · <a class="font-bold text-brand-700 underline" href="term/daily-value.html">영양성분 기준치(%)란</a></p></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+    return head + body
+
+
 def build_charts(core: dict, cfg: dict) -> None:
     """영양제 궁합표·복용 시간표 정적 페이지 생성 (루트, sitemap 은 STATIC_PAGES 로)."""
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
+    (ROOT / AMOUNT_STATS_PATH).write_text(render_amount_stats(core, cfg), encoding="utf-8")
     log.info("영양제 궁합표·복용 시간표 생성 (%s · %s)", CHART_PATH, TIMING_PATH)
 
 
@@ -3116,6 +3222,7 @@ def main() -> int:
     core["guides"] = guides_data.get("items", [])
     core["guide_types"] = (guides_data.get("_meta") or {}).get("types", {})
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
+    prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
     prepare_compares(core, core["guides"])    # 성분 비교 모델 (성분 페이지의 비교 글 칩, 기능성 모델 뒤)
     prepare_drug_guides(core, core["guides"])  # 약별 영양제 가이드 모델 (성분 페이지의 '약과 함께' 칩)
     prepare_glossary(core, core["guides"])     # 용어 사전 모델 + 본문 자동 링크기 (가이드·성분·비교·약별·기능성 페이지가 쓴다)

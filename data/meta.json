@@ -1,12 +1,12 @@
 {
-  "builtAt": "2026-12-22T14:06:58+09:00",
+  "builtAt": "2026-12-22T14:26:25+09:00",
   "ingredients": 96,
   "pairs": 782,
   "guides": 95,
   "products": {
     "source": "mfds",
     "updatedAt": "2026-12-22T09:36:28+09:00",
-    "total": 9432
+    "total": 9431
   },
   "news": {
     "source": "live",

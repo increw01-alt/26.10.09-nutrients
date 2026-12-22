@@ -41,17 +41,26 @@ class ParseStandardTests(unittest.TestCase):
         self.assertEqual([r["amount"] for r in rows], [8.5])
 
 
-class DailyMassTests(unittest.TestCase):
-    def test_times_count_unit_mass(self):
-        self.assertEqual(S.daily_mass_mg("1일 3회, 1회2캡슐(250mg/1캡슐) 식전 또는 식후에 물과 함께 섭취"), 1500)
-        self.assertEqual(S.daily_mass_mg("1일 1회, 1회 2정(1g/정)을 물과 함께 섭취"), 2000)
+class DailyBaseTests(unittest.TestCase):
+    def yes(self, per, s): self.assertTrue(S.is_daily_base(per, s), s)
+    def no(self, per, s): self.assertFalse(S.is_daily_base(per, s), s)
 
-    def test_unknown_when_anything_is_missing_or_ranged(self):
-        self.assertIsNone(S.daily_mass_mg("1일 3회, 1회 3캡슐을 물과 함께 섭취"))            # 1개 중량 없음
-        self.assertIsNone(S.daily_mass_mg("1일 1~2회, 1회 2정(500mg/1정)"))                 # 범위
-        self.assertIsNone(S.daily_mass_mg("1일 1회, 1회 1포를 식후에 물이나 음용수와 함께 섭취"))
-        self.assertIsNone(S.daily_mass_mg("1일 2회, 1회 1정(500mg/1캡슐)"))                 # 단위가 서로 다름
-        self.assertIsNone(S.daily_mass_mg(None))
+    def test_mass_must_match(self):
+        self.yes(1500, "1일 3회, 1회2캡슐(250mg/1캡슐) 식전 또는 식후에 물과 함께 섭취")
+        self.yes(2000, "1일 1회, 1회 2정(1g/정)을 물과 함께 섭취")
+        self.yes(11000, "1일 2회, 1회 1포(5.5g)을 물과 함께 섭취")
+        self.yes(3000, "1일 1회 3g씩 동봉된 스푼으로 섭취하십시오.")
+        self.no(3200, "1일 2회, 1회 2정(3,200mg)을 충분한 물과 함께 섭취하십시오.")      # 1회분 기준
+        self.no(500, "1일 1회, 1회 2정(500mg/정)")                                       # 한 정 기준
+
+    def test_once_a_day_without_mass(self):
+        self.yes(700, "1일 1회, 1회 1정을 물과 함께 섭취한다.")
+        self.yes(1200, "1일 1회, 1회 2정을 물과 함께 섭취하십시오.")
+
+    def test_unknown_when_missing_ranged_or_conditional(self):
+        for s in ("1일 3회, 1회 3캡슐을 물과 함께 섭취", "1일 1~2회, 1회 2정(500mg/1정)", "1일 1회, 1회 1~2정", "1일 1회, 1회 1정 또는 2정", "1일 1회 섭취",
+                  "성인 1일 1회 1회 2정, 어린이 1일 1회 1회 1정", "1일 1회, 1회 1병(액상 25g + 정제 500mg)", "", None):
+            self.no(1000, s)
 
 
 class ProductAmountTests(unittest.TestCase):
@@ -63,6 +72,15 @@ class ProductAmountTests(unittest.TestCase):
     def test_not_daily_when_intake_unreadable_or_different(self):
         self.assertFalse(S.product_amounts(GINSENG, "1일 3회, 1회 3캡슐을 물과 함께 섭취", IDS)[0]["daily"])
         self.assertFalse(S.product_amounts(CALCIUM, "1일 1회, 1회 2캡슐(250mg/1캡슐)", IDS)[0]["daily"])   # 500mg ≠ 1500mg — 환산하지 않는다
+
+    def test_mixed_denominators_are_components(self):
+        rows = S.product_amounts("1. 아연 : 표시량(8.5mg/500mg)의 80~150%\n2. 비타민C : 표시량(100mg/900mg)의 80~150%", "1일 1회, 1회 1정을 섭취", IDS)
+        self.assertEqual([r["daily"] for r in rows], [False, False])
+
+    def test_reclean_rejudges_daily_with_intake(self):
+        old = [{"label": "아연", "amount": 8.5, "unit": "mg", "per": 600.0, "perUnit": "mg", "daily": False}]
+        self.assertTrue(S.reclean_amounts(old, None, "1일 1회, 1회 1정")[0]["daily"])
+        self.assertFalse(S.reclean_amounts(old, None, "1일 2회, 1회 1정")[0]["daily"])
 
     def test_label_cleanup(self):
         for raw, want in [("-아연", "아연"), ('"뮤코다당.단백', "뮤코다당.단백"), ("㉑ 몰리브덴", "몰리브덴"), (". 크롬", "크롬"), ("* 칼슘", "칼슘"), ("(7} 비타민 B1", "비타민 B1"),

@@ -6,8 +6,8 @@
     4. 칼슘 : 표시량(285.9mg/1500mg)의 80~150%
     2. 진세노사이드 Rg1, Rb1 및 Rg3 의 합 : 표시량(9.0mg/2.25g)의 80% 이상
 
-괄호 안은 '함량/기준량'이고, 기준량이 섭취 방법(NTK_MTHD)에서 계산한 1일 섭취량과 같을 때만 '하루 기준(daily)'으로 표시한다.
-섭취 방법을 읽지 못했거나 기준량이 다르면 함량은 그대로 두되 daily 를 False 로 둔다 — 추정해서 환산하지 않는다.
+괄호 안은 '함량/기준량'이고, 기준량이 1일 섭취량임이 섭취 방법(NTK_MTHD)으로 확인될 때만 '하루 기준(daily)'으로 표시한다(is_daily_base).
+확인하지 못했거나 기준량이 다르면 함량은 그대로 두되 daily 를 False 로 둔다 — 숫자를 환산하지 않는다.
 읽지 못한 줄은 버린다(틀린 숫자보다 빈칸이 낫다). 순수 함수만 있으며 tests/test_parse_standard.py 가 검증한다.
 """
 from __future__ import annotations
@@ -61,8 +61,9 @@ def _link_id(label: str, label_ids: dict[str, str] | None) -> str | None:
     return t.get(norm_label(label)) or t.get(norm_label(re.sub(r"\(\s*또는[^)]*\)", "", label)))
 
 
-def reclean_amounts(amounts: list[dict], label_ids: dict[str, str] | None = None) -> list[dict]:
-    """저장돼 있던 표시 함량(--rebuild 는 기준규격 원문이 없다)에 지금의 이름 정리 규칙을 다시 적용한다. 숫자는 건드리지 않는다."""
+def reclean_amounts(amounts: list[dict], label_ids: dict[str, str] | None = None, intake: str | None = None) -> list[dict]:
+    """저장돼 있던 표시 함량(--rebuild 는 기준규격 원문이 없다)에 지금의 이름 정리 규칙을 다시 적용한다. 숫자는 건드리지 않는다.
+    intake(섭취 방법)를 주면 하루 기준 여부도 지금 규칙으로 다시 판정한다."""
     out, seen = [], set()
     for a in amounts or []:
         label = clean_label(a.get("label", ""))
@@ -74,6 +75,8 @@ def reclean_amounts(amounts: list[dict], label_ids: dict[str, str] | None = None
         if iid:
             e["id"] = iid
         out.append(e)
+    if intake is not None and out:
+        _mark_daily(out, intake)
     return out
 
 
@@ -100,21 +103,49 @@ def parse_standard(text: str) -> list[dict]:
     return out
 
 
+_UNITS = r"캡슐|캅셀|정|포|알|환|스틱|병|앰플|개|구미|젤리|매|팩"
 _TIMES = re.compile(r"1\s*일\s*(\d{1,2})\s*회")
-_PER_TIME = re.compile(r"1\s*회\s*(\d{1,2})\s*(캡슐|정|포|알|환|스틱|병|앰플|개|구미|젤리)")
-_UNIT_MASS = re.compile(r"\(\s*" + _NUM + r"\s*(mg|g|㎎)\s*/\s*1?\s*(캡슐|정|포|알|환|스틱|병|앰플|개|구미|젤리)\s*\)")
+_PER_TIME = re.compile(r"1\s*회\s*(\d{1,2})\s*(" + _UNITS + r")")
+_MASS = re.compile(_NUM + r"\s*(mg|㎎|g)(?![a-zA-Z])")
+_UNIT_MASS = re.compile(_NUM + r"\s*(?:mg|㎎|g)\s*/\s*1?\s*(" + _UNITS + r")|1\s*(?:" + _UNITS + r")\s*(?:당|[:：])\s*" + _NUM)   # '한 개의 무게'임이 분명한 표기
+_DAY_COUNT = re.compile(r"1\s*일\s*(\d{1,2})\s*(?:" + _UNITS + r")")
+_CONDITIONAL = re.compile(r"\d\s*[~∼～\-]\s*\d|(?:또는|혹은)[^.]*\d|이하|이상|어린이|소아|\d\s*세|주\s*\d\s*회|격일")
 
 
-def daily_mass_mg(intake: str) -> float | None:
-    """섭취 방법 문장에서 1일 섭취량(mg)을 계산 — '1일 3회, 1회 2캡슐(250mg/1캡슐)' → 1500.
-    횟수·개수·1개 중량 셋이 모두 한 번씩 분명히 적혀 있을 때만. 범위('1~2정')·조건문이 있으면 None."""
+def is_daily_base(per_mg: float, intake: str) -> bool:
+    """기준량(mg)이 1일 섭취량인지 섭취 방법 문장으로 확인한다.
+
+    ① 무게가 적혀 있으면 '횟수 × (개수 ×) 무게'가 기준량과 같아야 한다 — '1일 2회, 1회 1포(5.5g)' ↔ 11g.
+    ② 무게가 없으면 '1일 1회, 1회 n개' 제품만 인정한다. 2026-12-22 신고 자료에서 하루 한 번 제품 중 무게가 한 가지로 적힌 1,161건을 대조했을 때
+       기준량이 하루 섭취량과 어긋난 단일 제형 제품은 없었다(어긋난 30건은 액상+정제 묶음처럼 무게가 나뉘어 적힌 것).
+       하루 2회 이상은 1회분을 기준으로 적은 예(18건)가 있어 무게 없이는 인정하지 않는다.
+    범위('1~2정')·대상별·조건 문장, 횟수가 여러 번 적힌 문장은 인정하지 않는다."""
     s = intake or ""
-    if re.search(r"\d\s*[~∼\-]\s*\d\s*(회|캡슐|정|포|알|환)", s):
-        return None
-    t, n, w = _TIMES.findall(s), _PER_TIME.findall(s), _UNIT_MASS.findall(s)
-    if len(t) != 1 or len(n) != 1 or len(w) != 1 or n[0][1] != w[0][2]:
-        return None
-    return int(t[0]) * int(n[0][0]) * _num(w[0][0]) * _TO_MG[_unit(w[0][1])]
+    times, counts = _TIMES.findall(s), _PER_TIME.findall(s)
+    if per_mg <= 0 or len(times) != 1 or len(counts) > 1 or _CONDITIONAL.search(s):
+        return False
+    t, n = int(times[0]), int(counts[0][0]) if counts else None
+    if t < 1 or n == 0 or any(int(c) != t * (n or 1) for c in _DAY_COUNT.findall(s)):
+        return False
+    masses = [_num(v) * _TO_MG[_unit(u)] for v, u in _MASS.findall(s)]
+    if masses:
+        if len(set(masses)) != 1:
+            return False
+        w = masses[0]
+        if _UNIT_MASS.search(s):
+            options = [t * n * w] if n else []
+        else:                                        # '1회 2정(1,200mg)' 의 무게는 1회분일 수도, 한 정일 수도 있다
+            options = [t * w] + ([t * n * w] if n else [])
+        return any(abs(per_mg - x) <= x * 0.01 for x in options)
+    return t == 1 and n is not None
+
+
+def _mark_daily(rows: list[dict], intake: str) -> None:
+    """기준량이 모두 같은 제품만 판정한다 — 줄마다 다르면 묶음 제품의 구성품별 기준량이다."""
+    pers = {round(r["per"] * _TO_MG[r["perUnit"]], 6) for r in rows}
+    ok = len(pers) == 1 and is_daily_base(next(iter(pers)), intake)
+    for r in rows:
+        r["daily"] = ok
 
 
 def product_amounts(standard: str, intake: str, label_ids: dict[str, str] | None = None) -> list[dict]:
@@ -123,11 +154,11 @@ def product_amounts(standard: str, intake: str, label_ids: dict[str, str] | None
     rows = parse_standard(standard)
     if not rows:
         return []
-    daily = daily_mass_mg(intake)
+    _mark_daily(rows, intake)
     out = []
     for r in rows:
         e = {"label": r["label"], "amount": r["amount"], "unit": r["unit"], "per": r["per"], "perUnit": r["perUnit"],
-             "daily": bool(daily and abs(r["per"] * _TO_MG[r["perUnit"]] - daily) <= daily * 0.01)}
+             "daily": r["daily"]}
         iid = _link_id(r["label"], label_ids)
         if iid:
             e["id"] = iid
