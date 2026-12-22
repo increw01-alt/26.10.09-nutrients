@@ -151,6 +151,22 @@ class IngredientSourceTests(unittest.TestCase):
                 B.validate_sources({"_meta": meta, "items": [item]})
 
 
+class KdriWordingTests(unittest.TestCase):
+    """2025 한국인 영양소 섭취기준으로 바뀐 숫자의 옛 값과 잘못된 출처 표기가 글에 다시 들어오지 않게 한다."""
+    STALE = {
+        r"식약처 (성인 )?상한섭취량": "상한섭취량은 한국인 영양소 섭취기준(보건복지부·한국영양학회)",
+        r"상한섭취량은[^.]*니코틴(산)?아미드 1,000mg": "니코틴아미드 상한은 850mg NE",
+        r"상한(섭취량은)?[^.(]{0,12} 2,500mg(?!\))[^.]{0,6}(을 넘|입니다)": "칼슘 상한은 30세 이상 여성 2,000mg 도 함께",
+    }
+
+    def test_no_stale_reference_values(self):
+        for name in ("ingredients", "guides", "compares", "form-compares", "drug-guides", "drug-pairings", "interactions", "glossary", "longterm", "tips"):
+            text = (B.ROOT / "data" / f"{name}.json").read_text(encoding="utf-8")
+            for pat, why in self.STALE.items():
+                m = re.search(pat, text)
+                self.assertIsNone(m, f"{name}: {m and m.group(0)} — {why}")
+
+
 class PairBasisTests(unittest.TestCase):
     def test_basis_must_be_known_value(self):
         B.validate_pair_basis({"pairs": [{"pair": ["a", "b"]}, {"pair": ["a", "c"], "basis": "rule"}]})
