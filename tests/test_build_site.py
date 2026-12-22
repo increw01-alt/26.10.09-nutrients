@@ -226,6 +226,9 @@ class SafetyNoticeTests(unittest.TestCase):
 
     def test_drug_rules_cover_new_cautions(self):
         self.assertTrue({"cranberry", "l-carnitine"} <= {c["id"] for c in self.rules["warfarin"]["caution"]})
+        # 성분 사전이 항응고제 주의를 적은 성분은 와파린 규칙에도 모두 있다 (12-22: 23종이 빠져 궁합 체크·가이드에 주의가 안 나오던 문제)
+        noted = {i["id"] for i in B.read_json(B.DATA_DIR / "ingredients.json")["items"] if any(re.search("항응고|와파린|항혈전", t) for t in i["cautions"] + i["drugCautions"])}
+        self.assertEqual(noted - {c["id"] for c in self.rules["warfarin"]["caution"]}, set())
         self.assertTrue({"cranberry", "ginkgo"} <= {c["id"] for c in self.rules["acid-suppressant"]["caution"]})
 
     def test_adverse_event_line_on_ingredient_product_and_help(self):

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 const req = createRequire(import.meta.url);
 const C = req("../assets/js/checks.js"), I = req("../assets/js/intake.js");
 const byId = {
@@ -30,4 +31,26 @@ test("합계와 상한 비교: 질량 합계가 상한을 넘을 때만 over, IU
   assert.equal(I.compare({ unit: "IU", total: 9999 }, { mg: 0.1 }), null);
   assert.equal(I.compare({ unit: "mg", total: 40 }, null), null);
   assert.equal(I.compare({ unit: "mg", total: 40 }, { mg: 0 }), null);
+});
+
+const J = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
+const real = J("ingredients.json").items, realById = Object.fromEntries(real.map((i) => [i.id, i])), allIds = real.map((i) => i.id);
+
+test("셀프체크의 모든 약·질환 답에 확인 항목이 있고, 실제 사전에서 문장을 찾는다", () => {
+  const meds = J("finder.json").questions.find((q) => q.id === "meds").options.filter((o) => o.id !== "none");
+  for (const o of meds) {
+    const r = C.find({ meds: [o.id] }, allIds, realById);
+    assert.equal(r.length, 1, o.id + ": 확인 항목 없음");
+  }
+});
+
+test("식약처 주의사항의 질환 문장을 놓치지 않는다", () => {
+  const has = (p, id) => C.find(p, [id], realById).length === 1;
+  assert.ok(has({ meds: ["liver-disease"] }, "red-yeast-rice"));
+  assert.ok(has({ meds: ["kidney"] }, "creatine"));
+  assert.ok(has({ meds: ["diabetes"] }, "chromium"));
+  assert.ok(has({ meds: ["hypertension"] }, "coleus-forskohlii"));
+  assert.ok(has({ meds: ["anticoagulant"] }, "pomegranate"));
+  assert.ok(has({ life: ["drinker"] }, "garcinia"));
+  assert.ok(!has({ meds: ["thyroid"] }, "vitamin-d"));   // '부갑상선 질환' 은 갑상선약 문장이 아님
 });

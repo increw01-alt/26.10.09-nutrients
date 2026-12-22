@@ -169,6 +169,7 @@
         (r.caution || []).forEach(function (c) { if (seen.caution[c.id] || (core && !core.byId[c.id])) return; seen.caution[c.id] = true; out.caution.push({ id: c.id, why: c.why, hours: c.hours, label: r.label }); });
         if (r.note) out.notes.push(r.note);
       });
+      out.good = out.good.filter(function (g) { return !seen.caution[g.id]; });   // 복합제가 두 규칙에 걸려 엇갈리면 주의만 남긴다
       return out;
     },
     drugDetail: function (id) {
