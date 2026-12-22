@@ -297,6 +297,10 @@ class IngredientFaqTests(unittest.TestCase):
         by = {i["id"]: i for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
         self.assertIn("체지방 감소", by["l-carnitine"]["mfdsFunction"])   # 개별인정 제2010-50호·제2012-19호
         self.assertNotIn("지구력", by["l-carnitine"]["mfdsFunction"])
+        self.assertNotIn("간 건강", by["curcumin"]["mfdsFunction"])   # 강황추출물 인정은 근력·관절·인지기능 (간은 발효울금 3등급뿐)
+        for word in ("근력", "관절", "인지기능"):
+            self.assertIn(word, by["curcumin"]["mfdsFunction"])
+        self.assertNotIn("300~500mg", by["boswellia"]["dosage"]["daily"])
         for iid in ("cla", "cissus", "garcinia"):
             self.assertTrue([f for f in by[iid]["faq"] if "가르시니아" in f["a"] and "함께 먹지 말고 하나만" in f["a"]], iid)
         rules = {r["id"]: r for r in json.loads((B.ROOT / "data/drug-pairings.json").read_text(encoding="utf-8"))["rules"]}
