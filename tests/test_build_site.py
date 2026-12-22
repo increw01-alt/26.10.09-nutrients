@@ -151,6 +151,18 @@ class IngredientSourceTests(unittest.TestCase):
                 B.validate_sources({"_meta": meta, "items": [item]})
 
 
+class DuplicateKeyTests(unittest.TestCase):
+    def test_data_files_have_no_duplicate_keys(self):
+        """같은 키가 두 번 있으면 json 이 앞의 값을 조용히 버린다 (12-22 은행잎·녹차 review 유실)."""
+        for path in sorted((Path(__file__).resolve().parent.parent / "data").glob("*.json")):
+            def check(pairs, name=path.name):
+                keys = [k for k, _ in pairs]
+                dup = {k for k in keys if keys.count(k) > 1} if len(set(keys)) != len(keys) else set()
+                self.assertFalse(dup, f"{name}: 중복 키 {dup}")
+                return dict(pairs)
+            json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=check)
+
+
 class KdriWordingTests(unittest.TestCase):
     """2025 한국인 영양소 섭취기준으로 바뀐 숫자의 옛 값과 잘못된 출처 표기가 글에 다시 들어오지 않게 한다."""
     STALE = {

@@ -71,7 +71,7 @@
   "items": [
     {
       "id": "vitamin-c",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 C",
       "en": "Vitamin C (Ascorbic acid)",
       "aliases": [
@@ -106,6 +106,7 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "신장질환이 있으면 섭취 전 전문가와 상담 (식약처 주의사항)",
         "고용량(2,000mg 이상) 섭취 시 설사·복통·속쓰림 가능",
         "신장결석 병력이 있으면 고용량 장기 섭취 전 전문가 상담",
         "일부 혈당 측정기에서 수치 오류를 일으킬 수 있음"
@@ -147,7 +148,7 @@
     },
     {
       "id": "vitamin-d",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 D",
       "en": "Vitamin D (Cholecalciferol)",
       "aliases": [
@@ -182,6 +183,7 @@
       },
       "fatSoluble": true,
       "cautions": [
+        "고칼슘혈증이 있거나 약을 복용 중이면 전문가와 상담 (식약처 주의사항)",
         "지용성이라 체내 축적되므로 고용량 장기 섭취 시 고칼슘혈증 위험",
         "신장질환·부갑상선 질환·사르코이드증 환자는 전문가 상담"
       ],
@@ -221,7 +223,7 @@
     },
     {
       "id": "vitamin-a",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 A",
       "en": "Vitamin A (Retinol / Beta-carotene)",
       "aliases": [
@@ -289,7 +291,7 @@
     },
     {
       "id": "vitamin-e",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 E",
       "en": "Vitamin E (Tocopherol)",
       "aliases": [
@@ -355,7 +357,7 @@
     },
     {
       "id": "vitamin-k",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 K",
       "en": "Vitamin K (K1 / K2-MK7)",
       "aliases": [
@@ -424,7 +426,7 @@
     },
     {
       "id": "vitamin-b-complex",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 B군 (B 컴플렉스)",
       "en": "Vitamin B Complex",
       "aliases": [
@@ -498,7 +500,7 @@
     },
     {
       "id": "vitamin-b12",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 B12",
       "en": "Vitamin B12 (Cobalamin)",
       "aliases": [
@@ -565,7 +567,7 @@
     },
     {
       "id": "folate",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "엽산",
       "en": "Folate / Folic acid",
       "aliases": [
@@ -634,7 +636,7 @@
     },
     {
       "id": "biotin",
-      "review": {"at": "2026-12-22", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비오틴",
       "en": "Biotin (Vitamin B7)",
       "aliases": [
@@ -700,7 +702,7 @@
     },
     {
       "id": "calcium",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "칼슘",
       "en": "Calcium",
       "aliases": [
@@ -771,7 +773,7 @@
     },
     {
       "id": "magnesium",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "마그네슘",
       "en": "Magnesium",
       "aliases": [
@@ -844,7 +846,7 @@
     },
     {
       "id": "zinc",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "아연",
       "en": "Zinc",
       "aliases": [
@@ -913,7 +915,7 @@
     },
     {
       "id": "iron",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "철분",
       "en": "Iron",
       "aliases": [
@@ -950,6 +952,7 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "6세 이하는 특히 과량 섭취하지 않도록 주의 (식약처 주의사항)",
         "변비·검은 변·속쓰림 흔함",
         "어린이 과량 섭취 시 중독 위험 — 손 닿지 않는 곳 보관",
         "혈색소증 등 철 과잉 질환자 금기"
@@ -988,7 +991,7 @@
     },
     {
       "id": "selenium",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "셀레늄",
       "en": "Selenium",
       "aliases": [
@@ -1053,7 +1056,7 @@
     },
     {
       "id": "copper",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "구리",
       "en": "Copper",
       "aliases": [
@@ -1117,7 +1120,7 @@
     },
     {
       "id": "omega-3",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "오메가3 (EPA·DHA)",
       "en": "Omega-3 (EPA/DHA)",
       "aliases": [
@@ -1199,7 +1202,7 @@
     },
     {
       "id": "probiotics",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "프로바이오틱스 (유산균)",
       "en": "Probiotics",
       "aliases": [
@@ -1274,7 +1277,7 @@
     },
     {
       "id": "lutein",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "루테인·지아잔틴",
       "en": "Lutein / Zeaxanthin",
       "aliases": [
@@ -1309,7 +1312,7 @@
       "cautions": [
         "어린이·임산부·수유부는 섭취를 피하기 (식약처 주의사항)",
         "장기 고용량 섭취 시 피부가 노랗게 변할 수 있음(카로틴혈증, 무해)",
-        "흡연자는 베타카로틴 고용량 병용 제품에 주의"
+        "흡연자는 전문가와 상담 (식약처 주의사항) — 베타카로틴 고용량 병용 제품은 특히 주의"
       ],
       "drugCautions": [
         "알려진 중대한 약물 상호작용은 없음",
@@ -1343,7 +1346,7 @@
     },
     {
       "id": "coq10",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "코엔자임 Q10",
       "en": "Coenzyme Q10 (Ubiquinone / Ubiquinol)",
       "aliases": [
@@ -1418,7 +1421,7 @@
     },
     {
       "id": "milk-thistle",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "밀크씨슬 (실리마린)",
       "en": "Milk Thistle (Silymarin)",
       "aliases": [
@@ -1453,7 +1456,7 @@
       "cautions": [
         "어린이·임산부·수유부는 섭취를 피하기 (식약처 주의사항)",
         "국화과 알레르기가 있으면 주의",
-        "드물게 설사·복부 불편"
+        "설사·위통·복부팽만이 나타나면 섭취에 주의 (식약처 주의사항)"
       ],
       "drugCautions": [
         "간에서 대사되는 약물(CYP 효소)과 상호작용 가능성 — 만성질환 약 복용자는 상담"
@@ -1486,7 +1489,7 @@
     },
     {
       "id": "red-ginseng",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "홍삼",
       "en": "Korean Red Ginseng",
       "aliases": [
@@ -1559,7 +1562,7 @@
     },
     {
       "id": "glucosamine",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "글루코사민",
       "en": "Glucosamine",
       "aliases": [
@@ -1625,7 +1628,7 @@
     },
     {
       "id": "msm",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "MSM (식이유황)",
       "en": "MSM (Methylsulfonylmethane)",
       "aliases": [
@@ -1759,7 +1762,7 @@
     },
     {
       "id": "green-tea-extract",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문) · 나돌롤 병용 주의", "sources": ["mfds-standard", "pubmed-24419562"]},
       "name": "녹차추출물 (카테킨)",
       "en": "Green Tea Extract (Catechin / EGCG)",
       "aliases": [
@@ -1792,9 +1795,10 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "간 질환이 있거나 약을 복용 중이면 전문가와 상담 (식약처 주의사항)",
         "어린이·임산부·수유부는 섭취를 피하기 (식약처 주의사항)",
-        "공복 고용량 섭취 시 간 부담 가능",
-        "카페인 민감자는 불면·두근거림",
+        "공복 고용량 섭취 시 간 부담 가능 — 식사 후 섭취 (식약처 주의사항)",
+        "카페인이 들어 있어 초조감·불면이 나타날 수 있음 — 카페인 식품과 함께 먹을 때 주의 (식약처 주의사항)",
         "철분(비헴철) 흡수 저하"
       ],
       "drugCautions": [
@@ -1826,14 +1830,7 @@
           "q": "녹차추출물을 먹으면 안 되는 사람이 있나요?",
           "a": "식약처 주의사항은 어린이·임산부·수유부가 섭취를 피하도록 정하고 있습니다. 간 질환이 있거나 혈압약 나돌롤, 항응고제를 복용 중이라면 먹기 전에 상담하고, 카페인에 민감하면 불면·두근거림이 생길 수 있으니 주의하세요."
         }
-      ],
-      "review": {
-        "at": "2026-12-21",
-        "scope": "나돌롤 병용 주의",
-        "sources": [
-          "pubmed-24419562"
-        ]
-      }
+      ]
     },
     {
       "id": "curcumin",
@@ -1985,7 +1982,7 @@
     },
     {
       "id": "theanine",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "L-테아닌",
       "en": "L-Theanine",
       "aliases": [
@@ -2050,7 +2047,7 @@
     },
     {
       "id": "saw-palmetto",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "쏘팔메토",
       "en": "Saw Palmetto",
       "aliases": [
@@ -2083,6 +2080,9 @@
       },
       "fatSoluble": true,
       "cautions": [
+        "수술 전후이거나 출혈성 질환이 있거나 항응고제 등을 복용 중이면 전문가와 상담 (식약처 주의사항)",
+        "메스꺼움·설사가 생길 수 있어 식사 후 섭취 (식약처 주의사항)",
+        "알레르기 체질은 과민반응이 나타날 수 있음 (식약처 주의사항)",
         "성인 남성만 섭취 (식약처 주의사항)",
         "전립선암 검사(PSA) 수치에 영향 가능 — 검사 전 의사에게 복용 사실 알리기",
         "여성·임산부 섭취 비권장"
@@ -2117,7 +2117,7 @@
     },
     {
       "id": "garcinia",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "가르시니아 (HCA)",
       "en": "Garcinia Cambogia (HCA)",
       "aliases": [
@@ -2150,8 +2150,10 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "간·신장·심장질환, 알레르기, 천식이 있거나 약을 복용 중이면 전문가와 상담 (식약처 주의사항)",
+        "남성은 과다 섭취 피하기 (식약처 주의사항)",
         "드물게 간 손상 사례 보고 — 간 질환자 주의",
-        "임산부·수유부 비권장", "섭취 기간 중 음주 피하기 — 드물게 간에 해를 끼칠 수 있음 (식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)", "체지방 감소 기능성의 다른 건강기능식품과 함께 먹지 않기 (같은 고시, 2027년 1월 1일 시행)"
+        "어린이·임산부·수유부는 섭취를 피하기 (식약처 주의사항)", "섭취 기간 중 음주 피하기 — 드물게 간에 해를 끼칠 수 있음 (식약처 고시 제2026-43호, 2027년 1월 1일 시행 주의사항)", "체지방 감소 기능성의 다른 건강기능식품과 함께 먹지 않기 (같은 고시, 2027년 1월 1일 시행)"
       ],
       "drugCautions": [
         "당뇨약과 병용 시 저혈당 주의",
@@ -2182,7 +2184,7 @@
     },
     {
       "id": "ginkgo",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문) · 오메프라졸 병용 주의", "sources": ["mfds-standard", "pubmed-15608563"]},
       "name": "은행잎 추출물",
       "en": "Ginkgo Biloba Extract",
       "aliases": [
@@ -2249,18 +2251,11 @@
           "q": "은행잎 영양제와 은행잎 약을 같이 먹어도 되나요?",
           "a": "같은 은행잎 성분이 의약품으로도 나와 있어 겹쳐 먹으면 양이 많아집니다. 약을 이미 먹고 있다면 영양제를 더하지 말고 의사·약사와 상의하세요."
         }
-      ],
-      "review": {
-        "at": "2026-12-21",
-        "scope": "오메프라졸 병용 주의",
-        "sources": [
-          "pubmed-15608563"
-        ]
-      }
+      ]
     },
     {
       "id": "psyllium",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "차전자피 (식이섬유)",
       "en": "Psyllium Husk",
       "aliases": [
@@ -2470,7 +2465,7 @@
     },
     {
       "id": "phosphatidylserine",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "포스파티딜세린 (PS)",
       "en": "Phosphatidylserine",
       "aliases": [
@@ -2536,7 +2531,7 @@
     },
     {
       "id": "propolis",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "프로폴리스",
       "en": "Propolis",
       "aliases": [
@@ -2665,7 +2660,7 @@
     },
     {
       "id": "chromium",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "크롬",
       "en": "Chromium",
       "aliases": [
@@ -2737,7 +2732,7 @@
     },
     {
       "id": "vitamin-b6",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 B6",
       "en": "Vitamin B6 (Pyridoxine)",
       "aliases": [
@@ -2810,7 +2805,7 @@
     },
     {
       "id": "hyaluronic-acid",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "히알루론산",
       "en": "Hyaluronic Acid",
       "aliases": [
@@ -2877,7 +2872,7 @@
     },
     {
       "id": "astaxanthin",
-      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "아스타잔틴",
       "en": "Astaxanthin (Haematococcus extract)",
       "aliases": [
@@ -3015,7 +3010,7 @@
     },
     {
       "id": "rhodiola",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "홍경천 추출물",
       "en": "Rhodiola rosea extract",
       "aliases": [
@@ -3085,7 +3080,7 @@
     },
     {
       "id": "gla",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "감마리놀렌산 (달맞이꽃종자유)",
       "en": "Gamma-linolenic acid (Evening primrose oil)",
       "aliases": [
@@ -3156,7 +3151,7 @@
     },
     {
       "id": "aloe-gel",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "알로에 겔",
       "en": "Aloe vera gel",
       "aliases": [
@@ -3225,7 +3220,7 @@
     },
     {
       "id": "cla",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "공액리놀레산 (CLA)",
       "en": "Conjugated linoleic acid",
       "aliases": [
@@ -3293,7 +3288,7 @@
     },
     {
       "id": "red-yeast-rice",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "홍국 (모나콜린K)",
       "en": "Red yeast rice",
       "aliases": [
@@ -3362,7 +3357,7 @@
     },
     {
       "id": "fos",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "프락토올리고당",
       "en": "Fructooligosaccharides (FOS)",
       "aliases": [
@@ -3429,7 +3424,7 @@
     },
     {
       "id": "banaba",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "바나바잎 추출물",
       "en": "Banaba leaf extract (Corosolic acid)",
       "aliases": [
@@ -3496,7 +3491,7 @@
     },
     {
       "id": "indigestible-dextrin",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "난소화성말토덱스트린 (수용성 식이섬유)",
       "en": "Indigestible dextrin",
       "aliases": [
@@ -3566,7 +3561,7 @@
     },
     {
       "id": "garlic",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "마늘 (흑마늘)",
       "en": "Garlic (Allium sativum)",
       "aliases": [
@@ -3705,7 +3700,7 @@
     },
     {
       "id": "octacosanol",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "옥타코사놀",
       "en": "Octacosanol",
       "aliases": [
@@ -3772,7 +3767,7 @@
     },
     {
       "id": "soy-isoflavone",
-      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "대두이소플라본",
       "en": "Soy isoflavones",
       "aliases": [
@@ -3839,7 +3834,7 @@
     },
     {
       "id": "chondroitin",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "콘드로이친 (뮤코다당·단백)",
       "en": "Chondroitin sulfate (Mucopolysaccharide-protein)",
       "aliases": [
@@ -3975,7 +3970,7 @@
     },
     {
       "id": "sophora",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "회화나무열매 추출물",
       "en": "Sophora japonica fruit extract",
       "aliases": [
@@ -4009,7 +4004,7 @@
       "fatSoluble": false,
       "cautions": [
         "유방암·자궁내막증 등 호르몬 의존성 질환 병력이 있으면 섭취 전 상담",
-        "임신·수유부는 섭취하지 않기",
+        "어린이·임산부·수유부는 섭취하지 않기",
         "부정 출혈 등 변화가 있으면 중단하고 진료"
       ],
       "drugCautions": [
@@ -4041,7 +4036,7 @@
     },
     {
       "id": "lactium",
-      "review": {"at": "2026-12-08", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "락티움 (유단백가수분해물)",
       "en": "Lactium (milk protein hydrolysate)",
       "aliases": [
@@ -4308,7 +4303,7 @@
     },
     {
       "id": "chitosan",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "키토산 (키토올리고당)",
       "en": "Chitosan",
       "aliases": [
@@ -4442,7 +4437,7 @@
     },
     {
       "id": "pga",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "폴리감마글루탐산",
       "en": "Poly-gamma-glutamic acid (γ-PGA)",
       "aliases": [
@@ -4509,7 +4504,7 @@
     },
     {
       "id": "ginseng",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "인삼",
       "en": "Panax ginseng",
       "aliases": [
@@ -4543,6 +4538,7 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "알레르기 체질은 과민반응이 나타날 수 있음 (식약처 주의사항)",
         "열이 많은 체질에서 두통·두근거림·불면 보고",
         "고혈압·자가면역질환자는 상담 후에",
         "임신·수유부·어린이는 상담 후에"
@@ -4578,7 +4574,7 @@
     },
     {
       "id": "spirulina",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "스피루리나",
       "en": "Spirulina",
       "aliases": [
@@ -4649,7 +4645,7 @@
     },
     {
       "id": "chlorella",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "클로렐라",
       "en": "Chlorella",
       "aliases": [
@@ -4720,7 +4716,7 @@
     },
     {
       "id": "phytosterol",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "식물스테롤 (식물스테롤에스테르)",
       "en": "Plant sterols",
       "aliases": [
@@ -4755,9 +4751,9 @@
       },
       "fatSoluble": true,
       "cautions": [
-        "시토스테롤혈증·뇌건성황색종증 등 유전 질환이 있으면 섭취하지 않기 (식약처 주의사항)",
-        "임신·수유부는 섭취를 삼가기 (식약처 주의사항)",
-        "베타카로틴 흡수를 방해할 수 있어 채소·과일을 충분히",
+        "시토스테롤혈증·뇌건성황색종증 등 유전 질환이 있으면 섭취하지 않기",
+        "임신·수유부는 자료가 부족해 섭취를 삼가기",
+        "베타카로틴 흡수를 방해할 수 있음 (식약처 주의사항) — 채소·과일을 충분히",
         "하루 3g 을 넘기지 않기",
         "콜레스테롤이 정상인 사람은 먹을 이유가 적음"
       ],
@@ -4792,7 +4788,7 @@
     },
     {
       "id": "coleus-forskohlii",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "콜레우스포스콜리 추출물",
       "en": "Coleus forskohlii extract",
       "aliases": [
@@ -4825,8 +4821,8 @@
       },
       "fatSoluble": false,
       "cautions": [
-        "임산부·수유부·어린이는 섭취에 주의 (식약처 주의사항)",
-        "항응고제 또는 혈압조절제 복용자, 혈압이 낮은 분은 섭취에 주의 (식약처 주의사항)",
+        "어린이·임산부·수유부는 섭취를 피하기 (식약처 주의사항)",
+        "항응고제·혈압조절제를 복용하거나 혈압이 낮으면 전문가와 상담 (식약처 주의사항)",
         "위산 분비를 늘릴 수 있어 위염·위궤양이 있으면 피하기",
         "이상사례 발생 시 섭취를 중단하고 전문가와 상담",
         "다른 체지방 감소 원료와 겹쳐 먹어도 효과가 더해지지 않음"
@@ -4931,7 +4927,7 @@
     },
     {
       "id": "manganese",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "망간",
       "en": "Manganese",
       "aliases": [
@@ -5001,7 +4997,7 @@
     },
     {
       "id": "molybdenum",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "몰리브덴",
       "en": "Molybdenum",
       "aliases": [
@@ -5065,7 +5061,7 @@
     },
     {
       "id": "iodine",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "요오드",
       "en": "Iodine",
       "aliases": [
@@ -5137,7 +5133,7 @@
     },
     {
       "id": "potassium",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "칼륨",
       "en": "Potassium",
       "aliases": [
@@ -5171,6 +5167,7 @@
       },
       "fatSoluble": false,
       "cautions": [
+        "신장질환·위장관질환이 있으면 섭취 전 전문가와 상담 (식약처 주의사항)",
         "신장 기능 저하(만성 신장병·투석)에서는 칼륨 보충제·염분 대체 소금·칼륨 강화 제품 금지 — 고칼륨혈증은 부정맥 위험",
         "ACE 억제제·ARB·스피로노락톤 등 칼륨을 올리는 혈압약 복용자는 보충제를 피함",
         "고용량 칼륨 정제는 위장 자극·궤양 보고 — 물과 함께 식후에",
@@ -5208,7 +5205,7 @@
     },
     {
       "id": "vitamin-b1",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 B1 (티아민)",
       "en": "Vitamin B1 (Thiamine)",
       "aliases": [
@@ -5278,7 +5275,7 @@
     },
     {
       "id": "vitamin-b2",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "비타민 B2 (리보플라빈)",
       "en": "Vitamin B2 (Riboflavin)",
       "aliases": [
@@ -5346,7 +5343,7 @@
     },
     {
       "id": "niacin",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "나이아신 (비타민 B3)",
       "en": "Niacin (Vitamin B3)",
       "aliases": [
@@ -5367,7 +5364,7 @@
         "니코틴산아미드는 플러싱 없는 형태"
       ],
       "dosage": {
-        "daily": "니코틴산 4.5~23mg NE · 니코틴산아미드 4.5~670mg NE (건강기능식품 일일섭취량) · 권장섭취량 남 14mg NE·여 13mg NE",
+        "daily": "니코틴산 4.5~23mg · 니코틴산아미드 4.5~670mg (건강기능식품 일일섭취량) · 권장섭취량 남 14mg NE·여 13mg NE",
         "upper": "니코틴산 35mg NE · 니코틴산아미드 850mg NE (한국인 영양소 섭취기준 2025)",
         "note": "제품 라벨의 형태(니코틴산/니코틴산아미드)를 확인하세요. 종합비타민·B군·에너지 음료에 겹치면 니코틴산 상한을 쉽게 넘깁니다. NMN·NR 은 나이아신과 다른 물질이며 국내 건강기능식품 기능성 원료가 아닙니다."
       },
@@ -5419,7 +5416,7 @@
     },
     {
       "id": "pantothenic-acid",
-      "review": {"at": "2026-12-08", "scope": "섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·섭취 시 주의사항 (고시 전문)·섭취기준 수치(권장·충분·상한섭취량)", "sources": ["kdri-2025", "mfds-standard"]},
       "name": "판토텐산 (비타민 B5)",
       "en": "Pantothenic acid (Vitamin B5)",
       "aliases": [
@@ -5486,7 +5483,7 @@
     },
     {
       "id": "creatine",
-      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard"]},
       "name": "크레아틴",
       "en": "Creatine",
       "aliases": [
@@ -5692,7 +5689,7 @@
     },
     {
       "id": "lycopene",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "리코펜 (토마토추출물)",
       "en": "Lycopene (Tomato Extract)",
       "aliases": [
@@ -5762,7 +5759,7 @@
     },
     {
       "id": "bilberry",
-      "review": {"at": "2026-12-21", "scope": "일일섭취량·섭취 시 주의사항", "sources": ["mfds-2026-43"]},
+      "review": {"at": "2026-12-22", "scope": "기능성 문구·일일섭취량·섭취 시 주의사항 (고시 전문)", "sources": ["mfds-standard", "mfds-2026-43"]},
       "name": "빌베리추출물",
       "en": "Bilberry Extract",
       "aliases": [
