@@ -81,7 +81,7 @@
      "related": ["active-form", "sublingual", "deficiency"], "ingredients": ["vitamin-b12"], "guides": ["ppi-users", "diabetes-meds", "vegan"]},
     {"slug": "methylfolate", "term": "메틸폴레이트(활성 엽산)", "en": "5-MTHF", "aliases": ["메틸폴레이트", "5-MTHF", "활성 엽산", "활성엽산", "메틸테트라히드로엽산"], "category": "component",
      "short": "엽산이 몸에서 바뀐 뒤의 활성 형태. 전환 효소(MTHFR) 기능이 약한 사람에게 쓰인다.",
-     "body": "합성 엽산(폴산)은 간에서 여러 단계를 거쳐 5-메틸테트라히드로엽산(5-MTHF)으로 바뀌어 작용합니다. MTHFR 유전자 변이가 있으면 이 전환이 느려 메틸폴레이트를 직접 먹는 제품이 나왔습니다.\n\n식약처 엽산의 영양소 기능 표시와 1일 섭취량 기준은 '엽산으로서'의 양이며, 임신 준비·임신 중 권장량(400µg 안팎)은 어느 형태로든 채우면 됩니다. 고용량 엽산은 비타민B12 결핍을 가릴 수 있어 상한(1,000µg)을 넘기지 않습니다.",
+     "body": "합성 엽산(폴산)은 간에서 여러 단계를 거쳐 5-메틸테트라히드로엽산(5-MTHF)으로 바뀌어 작용합니다. MTHFR 유전자 변이가 있으면 이 전환이 느려 메틸폴레이트를 직접 먹는 제품이 나왔습니다.\n\n식약처 엽산의 영양소 기능 표시와 1일 섭취량 기준은 '엽산으로서'의 양이며, 임신을 준비할 때는 보충제로 하루 400µg 이 권장되고 임신 중 권장섭취량은 식사를 포함해 620µg DFE 입니다. 고용량 엽산은 비타민B12 결핍을 가릴 수 있어 상한(1,000µg)을 넘기지 않습니다.",
      "related": ["active-form", "homocysteine", "ul"], "ingredients": ["folate", "vitamin-b12"], "guides": ["pregnancy", "contraceptive-users"]},
     {"slug": "heme-iron", "term": "헴철", "en": "Heme iron", "aliases": ["헴철"], "category": "component",
      "short": "동물의 혈액·근육에서 온 철분. 흡수가 좋고 위장 부담이 적지만 1회 함량이 낮다.",
