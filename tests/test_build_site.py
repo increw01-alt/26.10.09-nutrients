@@ -286,13 +286,23 @@ class AccessibilityTests(unittest.TestCase):
 
 
 class IngredientFaqTests(unittest.TestCase):
-    def test_popular_ingredients_have_enough_questions(self):
+    def test_every_ingredient_has_enough_questions(self):
         by = {i["id"]: i for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
-        for iid in ("vitamin-c", "vitamin-d", "vitamin-b12", "folate", "vitamin-b-complex", "biotin", "calcium", "magnesium", "zinc", "iron", "omega-3", "probiotics", "lutein",
-                    "coq10", "milk-thistle", "red-ginseng", "glucosamine", "msm", "collagen", "arginine", "theanine", "multivitamin", "psyllium", "propolis"):
-            self.assertGreaterEqual(len(by[iid]["faq"]), 3, iid)
         for i in by.values():
+            self.assertGreaterEqual(len(i["faq"]), 3, i["id"])
             self.assertEqual(len({f["q"] for f in i["faq"]}), len(i["faq"]), i["id"])
+
+    def test_advice_does_not_contradict_official_cautions(self):
+        """가르시니아 + 체지방 감소 원료, 아쉬아간다 + 졸음 유발 약, 비타민E 상한 (식약처 주의사항·섭취기준과 같은 안내)"""
+        by = {i["id"]: i for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        self.assertIn("체지방 감소", by["l-carnitine"]["mfdsFunction"])   # 개별인정 제2010-50호·제2012-19호
+        self.assertNotIn("지구력", by["l-carnitine"]["mfdsFunction"])
+        for iid in ("cla", "cissus", "garcinia"):
+            self.assertTrue([f for f in by[iid]["faq"] if "가르시니아" in f["a"] and "함께 먹지 말고 하나만" in f["a"]], iid)
+        rules = {r["id"]: r for r in json.loads((B.ROOT / "data/drug-pairings.json").read_text(encoding="utf-8"))["rules"]}
+        for rid in ("sleep-aid", "cold"):
+            self.assertIn("ashwagandha", {c["id"] for c in rules[rid]["caution"]}, rid)
+        self.assertNotIn("400mg α-TE", (B.ROOT / "data/interactions.json").read_text(encoding="utf-8"))
 
     def test_theanine_advice_matches_official_caution(self):
         """식약처 주의사항(카페인 음료와 함께 먹는 것에 주의)과 어긋나게 권하지 않는다"""
