@@ -9,7 +9,7 @@
       if (shop.network === "linkprice" && A.linkprice && A.linkprice.enabled && A.linkprice.merchants[shop.key]) {
         return A.linkprice.buildUrl(A.linkprice.merchants[shop.key], targetUrl);
       }
-      if (shop.network === "coupang" && deeplinkCache && deeplinkCache.coupang && deeplinkCache.coupang[query]) {
+      if (shop.network === "coupang" && A.coupang && A.coupang.enabled && deeplinkCache && deeplinkCache.coupang && deeplinkCache.coupang[query]) {
         return deeplinkCache.coupang[query];
       }
     } catch (e) { console.warn("[affiliate] 링크 생성 실패, 일반 링크 사용:", e); }
@@ -39,7 +39,7 @@
       var size = opts.size === "sm" ? "px-2.5 py-1.5 text-xs" : "px-3.5 py-2 text-sm";
       return '<div class="flex flex-wrap gap-2 shop-buttons" data-query="' + esc(query) + '">' +
         Affiliate.links(query).map(function (l) {
-          return '<a href="' + esc(l.url) + '" target="_blank" rel="nofollow sponsored noopener" ' +
+          return '<a href="' + esc(l.url) + '" target="_blank" rel="nofollow ' + (l.affiliated ? "sponsored " : "") + 'noopener" ' +
             'class="shop-btn inline-flex items-center gap-1.5 rounded-lg font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow ' + size + '" ' +
             'style="background:' + esc(l.color) + '" aria-label="' + esc(l.label) + '에서 ' + esc(query) + ' 검색">' +
             '<i data-lucide="shopping-cart" class="h-3.5 w-3.5"></i>' + esc(opts.short ? l.short : l.label) + '</a>';

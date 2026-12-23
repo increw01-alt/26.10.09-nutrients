@@ -178,7 +178,7 @@ python scripts/build_site.py
 - `assets/js/affiliate.js` 가 각 성분·제품의 검색어로 쇼핑몰 검색 URL 을 만들고
   - 링크프라이스 머천트(11번가·G마켓·옥션)는 `click.linkprice.com` 딥링크로 감쌉니다 (`config.js` 의 `buildUrl` 형식은 링크프라이스 관리자 "딥링크 생성" 형식과 맞춰 주세요).
   - 쿠팡은 `data/deeplinks.json` 에 생성된 파트너스 단축 링크가 있으면 사용하고, 없으면 일반 검색 링크로 연결합니다.
-- 모든 쇼핑 링크는 `rel="nofollow sponsored noopener"` 이며, 푸터·소개·제품 영역에 쿠팡 파트너스 필수 고지 문구가 포함되어 있습니다.
+- 2026-12-23 부터 제휴 링크는 꺼져 있고(`linkprice.enabled`·`coupang.enabled` 가 false) 쇼핑 버튼은 일반 검색 링크입니다. 제휴 링크일 때만 `rel="sponsored"` 가 붙으며, 다시 켤 때는 푸터·소개·가이드 등의 안내 문구를 제휴 고지로 함께 바꿔야 합니다.
 
 ## 가이드 페이지 추가·수정
 - `data/guides.json` 의 `items` 에 항목을 추가하면 `python scripts/build_site.py` 가 `guide/<slug>.html` 과 `guides.html` 을 다시 생성합니다.

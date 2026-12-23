@@ -27,7 +27,7 @@ window.SITE = {
  * --------------------------------------------------------- */
 window.AFFILIATE = {
   linkprice: {
-    enabled: true,                               // 2026-10-16 링크프라이스 승인 (사이트 영양제.kr 등록)
+    enabled: false,                              // 2026-12-23 중지: 광고 심의 확인 전까지 일반 링크만 쓴다 (승인은 2026-10-16). 켤 때 아래 disclosure·소개·가이드·궁합 체크·개인정보처리방침 문구도 함께 바꾼다
     affiliateId: "A100708741",                   // 링크프라이스 어필리에이트 ID (링크에 그대로 노출되는 값)
     // 머천트 코드 (링크프라이스 머천트 목록 2026-10-16 기준). 여기 있는 shop key 만 제휴 링크로 바뀌고, 없는 쇼핑몰은 일반 검색 링크로 간다.
     // 승인완료: gmarket(G마켓)·auction(옥션)·dswellife(대상웰라이프 웰라이프몰, 최대 7%)·iherb(아이허브)·lotteon·cjbrand·pulmuone·emart
@@ -65,6 +65,6 @@ window.AFFILIATE = {
     { key: "naver", label: "네이버쇼핑", short: "네이버", color: "#02833b", network: null,
       searchUrl: function (q) { return "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(q); } }
   ],
-  // 제휴 고지 문구 (쿠팡 파트너스 운영 정책상 필수 문구 포함)
-  disclosure: "이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크프라이스 등 다른 제휴 프로그램 링크도 포함되며, 수수료는 구매 가격에 영향을 주지 않습니다."
+  // 쇼핑 링크 안내 문구 — 제휴 링크를 다시 켜면 쿠팡 파트너스 필수 문구가 든 제휴 고지로 되돌린다
+  disclosure: "쇼핑몰 버튼은 일반 검색 링크입니다. 이 버튼으로 구매하셔도 사이트가 받는 수수료는 없습니다."
 };
