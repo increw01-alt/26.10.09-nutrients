@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-23T07:58:52+09:00",
+    "updatedAt": "2026-12-24T07:51:38+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,182 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "3cccef6e81de655a",
+      "title": "\"곤충, 꼭 먹어야 합니다\"…20억 쏟아붓더니 일냈다",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE52ZVVYc2x2Uk1fVjd1TkF5dXNxVURjMmsyVndZVUhzQnhmS1hqajJNZHowMHltYmdhWVhGMmdpRE5jbXJ0N1RmdmNsRjBtUEJNT2gyLV9JVGZQQQ?oc=5",
+      "source": "한국경제",
+      "publishedAt": "2026-12-24T07:00:02+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "f3fe876b4de39cbd",
+      "title": "KT&G, 건강기능식품 브랜드평판 1위…LG생활건강·HK이노엔 順",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9fR0NxSURvbkxGZ0VPSHlNQmJvZFdMSEQ1b2FOS3RoYVBNcnFzOFVEYl9zOXI5aUZwOHkzNjMtcklzbmZucnpvV2xsMGRhSkIzdDNoVXlfM3ZxeGt5MjJDYmlFeGoxX28zT2daWlRNTTY1M0HSAXdBVV95cUxNQVZfMktzNXowb1NaaFlkRjltYzFIblpGOGNuMFBjMUxJS1RDV2w3b3d0aW0wcVpsNDgzOTNiSkZnRHFZeFN3bkhpajBGeVFEdFgxMXhrY1poS2I0T1BXVTc3bmpPSTNraU9aaW5vcFJkWXlTUDhSMA?oc=5",
+      "source": "핀포인트뉴스",
+      "publishedAt": "2026-12-24T06:52:28+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e4d86d6d5f6a1528",
+      "title": "조윈 · 뉴트리원, 건기식에 보험 더한 '헬스인슈' 라이선스 계약",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1mNVpIR1U5eXlMMnN6OGtuSFIteFQxOUUtUnlfMmU2STc1cTJTUEF6MTFHOEdBRy1ndGF1VTNfYl9uRm1ITGVTbDZXRkVESllTOFY0a2N0Q2d4NllHWllFOG9NMV9lMm1aeHhVVTRqbw?oc=5",
+      "source": "약업닷컴",
+      "publishedAt": "2026-12-24T06:22:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "aeb81ed006ebab1c",
+      "title": "[칼럼] 폴리코사놀: 또 하나의 기능성, 혈압조절",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkS28wY21CZzNiN3FyV09vamt2Zm55Znd1SXBpRG81LXJxNHRjSzhUbTNRSTEtYXlLZkZfUWUxOXpST0V1VXhUQ1J5bFQ3UFlBcDlkTzBpRTA5RGRDcW45SmVLLTdtOTVrZHNoUQ?oc=5",
+      "source": "팜뉴스",
+      "publishedAt": "2026-12-24T05:55:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e1536c89b6426624",
+      "title": "[빅데이터로본다] 건강기능식품 상장기업 2026년 12월 브랜드평판... 1위 KT&G, 2위 LG생활건강, 3위 HK이노엔",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBXVlhsa3B3aEZ0N0dRa2ktRGZJUE5IN3ViU0hWb0VjdnR3UjRGRjlZVVJhRGJSZDJoWmhPaGt1am9FUTJMUnEwWGxUSUtwaGZZem9zcWs4S1pDVEtGWlNTUlZNNC11cms1c2c4?oc=5",
+      "source": "일간투데이",
+      "publishedAt": "2026-12-24T04:21:52+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "7bf23f94a34b0659",
+      "title": "대구서부교육지원청, 지역사회 후원으로 초·중학생에게 영양제 지원",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA1Y2l3S3ZfN0NibzNvZHM0ZE9oSlQyUnFILURWd1ZCSjBxOWdScnRsQk8tQnRwMzdZalpxOGgxcG5JbGhRc1A1cWp4a3cxNFQxRUlzd1dmZUQ3b2dnNHhHMHB4OA?oc=5",
+      "source": "시사뉴스",
+      "publishedAt": "2026-12-24T00:25:32+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "8be8b1b197d2afa9",
+      "title": "온라인 식품 게시물 334건 적발, 러너도 영양제 표현보다 제품 정보 확인",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5mMENpMFNXTnpxVWRZLWFpVExNMHZkQkVDdWJ1ZXExeGVKazhnTVJEZmFVWGkzTGZoV0tnTUlGNlc2dEh1REFqelVR?oc=5",
+      "source": "뉴스N연합",
+      "publishedAt": "2026-12-23T22:42:23+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "423da8d63379fe16",
+      "title": "대원제약, 체지방 감소·혈당 조절 건기식 도전 [뉴스큐]",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fTUdUYTI2dUItTjdUU3Q5LUd5bHJCWkFtUy1RaHJXd0ppLTdLNEJmUFNTbWpBdzMyWFJ5MlFBb2tXX0Y5R3g2Sjh0cmFtaGFtYk5SblNVQVpSX3lTYk9SZm5YWmphenlKZVE?oc=5",
+      "source": "www.newsq.co.kr",
+      "publishedAt": "2026-12-23T17:25:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "e74d52f4d0399029",
+      "title": "군위군 효령면, 지역민들의 건강한 삶 지원",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9uRFczeWFrdWxla2RPa1BxVW1lVkZ3TTUtSmtpMll2WXBrbzVRQ0RKS1htWXJ4WUI3M3I1MVVoYmRiM3RLTGlOaEp4c2pPZGtoTVg2dE1SM1ZkblY0eWZpYlY4NWVsZw?oc=5",
+      "source": "데일리대구경북뉴스",
+      "publishedAt": "2026-12-23T15:11:41+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "3f5d3ff2e9db80ea",
+      "title": "일반식품을 영양제로 둔갑, 온라인 식품 부당광고 334건 적발",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rZTRKQi1LaWpoblhDVE0ySldyQjlDejM2elpNQ1ozNjBsWmNlN3VibEdkNnlyNlpvelhsZ0Foa3U0Y3BJc09FZEgtSkRiZXlLZkpFV0dVV2xaaGxXYkhOdmpaYlNXMk1TaUZn?oc=5",
+      "source": "우먼컨슈머",
+      "publishedAt": "2026-12-23T13:46:54+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "44b4b25bca7111d3",
+      "title": "안동시, 아이들 건강관리 도와 영양제 지원·식습관 교육 종료",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1mZXl3MFQyYmVQZnF0UmIxUExHekloTWE3LUNaenJGSzRJckxHbGNnTTBtdDVaOVlmb0J3Z0ZmQ0dnX3ZYWnFHN2ZBcWRiY1V0d3BRbkJVNWM0aFV3Z2Zn?oc=5",
+      "source": "경상매일신문",
+      "publishedAt": "2026-12-23T13:27:48+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "e664dcf7e396f730",
+      "title": "젤리형 2.3배 급증, 건강식품 시장 '맛의 시대' 열렸다",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5JN2hlU3pET2ZqZGtLUFFiN1c3dnE5U0c5R3lBWF9vX3VOOUthQl9MVkpuMnhXNmJudTBFZWpvRGRWeGgxeGNrVkFydjZHcVY3VTZmaWNR?oc=5",
+      "source": "위키트리",
+      "publishedAt": "2026-12-23T11:42:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "68f33a8067db9251",
+      "title": "안동시, 드림스타트 아동 대상 영양제 지원 및 식습관 교육 마무리",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5TdFo0NDVtNHBLUllWWFluYnBJRzFremxlOW9WbEJMZlBPNVlQTEZYSm5IOUFBM24xcmdiTzRQUllxMHBVdkhlbGNXZEhENXR4eG9tTEtCb3FIZ1lrR0J2cC03Y2E1c0xNUHVIVjFQa3lQZw?oc=5",
+      "source": "웹이코노미",
+      "publishedAt": "2026-12-23T10:39:36+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "66cf19432d9a8ad4",
+      "title": "부도ㆍ파산 건강기능식품 영업자, 1년 영업 제한 푼다…‘자진 회수’ 명칭 변경 추진",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5rMFZ6QnFSbk1QTVBQejZBQTNFUi1HWjhUc19VNWNpbHBFOTdkdXRKMGlqcHhzTGt0YjZlMUFHMUVIajBVaWVaR25KR3hKOGtoVkZIbkppMHJCVUQ2SXpKMU9jZ0tFVTZ3ekE3ZUN3?oc=5",
+      "source": "식품저널 foodnews",
+      "publishedAt": "2026-12-23T09:42:48+09:00",
+      "summary": "",
+      "category": "research",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c716c603027b13df",
+      "title": "'영양제'로 둔갑한 일반식품 100건… 온라인 식품 부당광고 334건 적발",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90UWZULWxEVzd2ZVY2OVR1TzRkbXVLT2VNblV6WXpoSFpjcFRwMmpnWVZrc2ZfMWZia1FXWU5od3EtTHFMa3Bpd3NTZmRHWVNxZWNiT3V2MFR0NDU0QmlCVjJnT2VqRG1WVE5GOQ?oc=5",
+      "source": "베이비뉴스",
+      "publishedAt": "2026-12-23T08:39:49+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "d8759c7eef5d7cd7",
+      "title": "건강기능식품 OEM/ODM 비앤비엘, 몽골에 건강식품 3684개 2차 후원… 1차 이어 글로벌 나눔 지속",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9KNWU5TVFGRlowQm1pZnAyLXdCWm1zVHpMTi1HTl91UGJYYjZRa3V5dEVWYXRYc09HQk04YzJORGkxUzlqVkY5RmpydEZoQzVXZnU3bHJfYkRFcUtzS0sw?oc=5",
+      "source": "뉴스와이어",
+      "publishedAt": "2026-12-23T08:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "374adf52abd8da74",
       "title": "JW이종호재단, 건강 취약계층에 ‘맞춤형 영양제’ 2천개 지원",
@@ -114,6 +290,28 @@
       "provider": "google"
     },
     {
+      "id": "e6ac8339295cee7a",
+      "title": "‘비염 예방’ 영양제·반입차단 직구식품…온라인 위반 334건 적발",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ZZEhpZzNDU2hLT0pSTU9DcEdFci14UUNES0l1aGRCTzVrbEYxNFBrUXhMRjNLNWVBODBabWFvbHFPMnJGN3NUZ1ZFN0JpWHVkSnRjSkxnU0Vodlcxb2FGQXJfWFBYTHlOd2Ew?oc=5",
+      "source": "https://www.medicalworldnews.co.kr/",
+      "publishedAt": "2026-12-22T22:07:30+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "b3e80fdd2699313e",
+      "title": "밀로베 듀얼 브러쉬 속눈썹영양제, 블랙, 16ml, 2개",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE00TDlyYndiQXE0WlYtOUk3VDcxOE9GTkRRZmt2eGJTdk44S2VOb2ExVGx2T1lZNTZtUnY2VGJJOWg?oc=5",
+      "source": "toss.im",
+      "publishedAt": "2026-12-22T21:57:29+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
       "id": "0396e93454fdc4b3",
       "title": "제로원바이오, 광주시 취약계층에 3억 1천500만 원 상당 건강기능식품 후원",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFA1SEg2YjVDZ1RfaEh4WWlFbG1LN0oza1dRRHFMMHhrSWh6d2Q2Z0JwNmZlNFlLMTFvXzhGY01QcExKRTFuX3NJZHRQSEZyVHI4eGIxM1F2ay1wSVhYTVllajhsLWVfanprS3lHXzRLdUF4Zw?oc=5",
@@ -141,17 +339,6 @@
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCZ3lyb0N4WlY0T0hrUFBlSGhPb3dqU0ljRnl0YWxoTDk5MkduM0hBUDVVejB5SnNUdmhVLS10VjY4cldjRDgtTzJveVk2MzNtLVlTb0lVWG03LWtoQVVoQks0eENwLWY1U1o5ZQ?oc=5",
       "source": "약사공론",
       "publishedAt": "2026-12-22T19:29:26+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "bc148ba02595bb59",
-      "title": "‘비염 예방’ 영양제·반입차단 직구식품…온라인 위반 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9sS0NEY2JzQUh4UmlhREpzRk5odm54d3hOaHVtdHBqeHdpWU11M3MxZGZ0TVZUbGdTQmN1TDdFYWJfNGgtSW8yZzlhQVNIa2oxRUxzSXl2clFEUzl2Um1zUTVLMXA5WDlxQzdtMFRmWm8?oc=5",
-      "source": "medicalworldnews.co.kr",
-      "publishedAt": "2026-12-22T19:10:46+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
@@ -210,6 +397,17 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c77540421a3d0230",
+      "title": "슬라이딩 영양제보관함 철제수납함, 화이트, 1개",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE42cVNMenNfVjlWVzlxOFZESUNjMDBJMUxwYmlaY2htbS1IT2VHQ3FMWHdSdk01cWZUU0VfU1hpcEc?oc=5",
+      "source": "toss.im",
+      "publishedAt": "2026-12-22T17:43:01+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
       "provider": "google"
     },
     {
@@ -275,7 +473,7 @@
       "publishedAt": "2026-12-22T16:33:15+09:00",
       "summary": "",
       "category": "mfds",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -474,204 +672,6 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "23e1f522c631d04c",
-      "title": "제주테크노파크, 건강기능식품·화장품 제형기술 10건 무상 이전",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE12MUhZYjJ3eVlJcGN1aXZXUVpjQ0RLYkxlR3RON1luYXoyazR0NmpvY0YyM25ibFoxNS1CUms5Z1J2VXk2MTRLbTN2SGxQeHhGbXpQeEtjUDhwcmcxdjF5UV9kM1Q1eUlGVFlib0VXMEtLLUU?oc=5",
-      "source": "헤드라인제주",
-      "publishedAt": "2026-12-22T13:43:45+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6b5663bd66a8043c",
-      "title": "‘비염 예방·집중력 향상’…식품 부당광고·불법 유통 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBxUmNUclpscUZoOUxGUzBaX0dIeXN1czlpTThwN21Fakl4bzE3R2tkUGI0MWZlODN2R2JvaGdMS0VORzZ2UFgwMF94enNMSlI0REJJZDlvV0JjRDY2UmhvX2Y2eU9KbGUtZFlj?oc=5",
-      "source": "애드뉴스인천",
-      "publishedAt": "2026-12-22T13:27:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "6cc16034700c13f8",
-      "title": "식약처, 온라인 식품 부당광고·불법유통 334건 적발 > 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1vdHJPQzBtbGFQZGdJRFVUOWxwVUxDV3MtVkZIRUhPRXRXZFNRdXA2RUdqcWNVUkdvazFuR3duSnlRd29XampERy1kbmRWSFZMV3B3VDJhX2xCLUgyYnAwcVNRYlRULU9yVG5pcnNGOWNRQQ?oc=5",
-      "source": "한의신문",
-      "publishedAt": "2026-12-22T13:06:00+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "4153423475b8eb8b",
-      "title": "JW이종호재단(JW중외제약), 과천시 취약 계층에 3,500만 원 상당 생애 주기별 영양제 후원",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBhS25uVjBFU0cxbklLTjJpLTg2S1FPbDFnTjBUbTRUOWYyXzc0UmdlVFJOcFBCWHBTWTB1djBzWWstdmRWQ25zTzJXWEpfNkJ3WVgyV18ySnJYME1XNzFkY19JTQ?oc=5",
-      "source": "경기탑뉴스",
-      "publishedAt": "2026-12-22T12:30:42+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "3cc81103fb49ff96",
-      "title": "JW이종호재단, 맞춤형 영양제 후원",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1LZEhRQjItZlQxSWN6U0E1dGJZWlR0Zmd2VHVnelRWbFRaRnJreDdBbk9uWWFqcWVfMUpuLUdLeW9iV0pFaVFMOUFrNFRFdkFNQm8wRWxicHBFNVNYVjFxdHRKQWtjN0NtbWhiRUV1MA?oc=5",
-      "source": "우먼스토리뉴스",
-      "publishedAt": "2026-12-22T12:17:16+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "21e9f1f163e15d01",
-      "title": "식약처, 온라인 식품 부당광고 334건 적발…해외직구 위해식품 판매 차단",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE56ZXBFN1JqQ1QwNFRlWXhWR2diNm1pQmloZjBFR2s3ajY0SGlZUl9wX182d2hhRTFYeEVNQS1QTUg5LWdiSjJZeE1iV0FBcjMxbUF3VlBjc1JRY210REFBbkZXc2pSUQ?oc=5",
-      "source": "푸드투데이",
-      "publishedAt": "2026-12-22T11:58:33+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "5d4867274566e162",
-      "title": "식약처, 민·관 합동으로 온라인 식품 부당광고 및 불법유통 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9jMEowWE1TRm1YMm82WjV3ZVdNTDgyZ0NRRV8yZmM4VmFoNm1uRkdlVjdCWkFCdjI4TkJxaTZZRTd4dWpGRFpkd3ZCUFA4Q28tcHdzbWd6TS1TUQ?oc=5",
-      "source": "서남투데이",
-      "publishedAt": "2026-12-22T11:54:38+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "83c76305e7aa8013",
-      "title": "건강기능식품 허위광고부터 위해식품 판매까지…식약처 집중 단속",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE96ZmhzR0VGMnlwQkJiRjUtUUhSU0ZJNUhXOTVtM21SZFNHMC1fQ3c0SUlwUjZ3ZXJ2ZkNRNnZjNnFKR24weDBDcldYVVBDY1hXX1ZIUlpSYzdycGFqMk5IUGpyb3VwSkRB?oc=5",
-      "source": "여론과뉴스",
-      "publishedAt": "2026-12-22T11:48:05+09:00",
-      "summary": "",
-      "category": "mfds",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "1fb83bd781a0b18b",
-      "title": "JW이종호재단, 연령대별 건강 수요 반영…‘맞춤형 영양제’ 지원",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9JTjdON2RDNmJmdXJKb09Pb3Z1WFBUS05hV3F4UVJZT1BXLUl5RGppUHdiV2dGM2lTN04talk5QUVYTWVVY3lpckp4Y05zN181LVhJYXR5RXJ5RW9rNUhyX2xBcUpFbmNhNkVF?oc=5",
-      "source": "백세시대",
-      "publishedAt": "2026-12-22T11:41:52+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "91ef724190fdb6e9",
-      "title": "과천시, JW이종호재단에 영양제 1천 세트 후원받아",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Zb25VSFppWjBERng2T3BvTzNLVWhDM2oxWXNxWFY0ME1URFZKb2JEWDVDVmViWGRialNoUXNBMTZJNGdDSmcycW4wdm1lUi04enRlRFNjWEpDNUpIRkdLM1FELWNBOUJ5cjZ3NFp3?oc=5",
-      "source": "전국매일신문",
-      "publishedAt": "2026-12-22T11:34:12+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "14cc6f55e98ef228",
-      "title": "제로원바이오, 광주시에 3억1500만원 상당 건강기능식품 후원",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0MmxBTnVTUFVVM0lkNHJ0U0YzbGJPcGdHbzd2V0RRbG16VG1rWWdnVjBfODZkUFktaVg0RUJxZEZMVXZESkFrUXZVdTlTaXFEckVDenFJTm0wWTRtUEg3LVNWOExXb2NqQmppcUVkNGVhekk?oc=5",
-      "source": "동방일보",
-      "publishedAt": "2026-12-22T11:25:18+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2aed6892bc190eef",
-      "title": "JW이종호재단·한미약품, 지역사회 건강 지원 활동",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1EUGt1d2lqVkg4UFJKV3F6ZDAya3NBYjVJTDhIaURIdFpUS0RaMDNTR3JpbzZHemF0bXNkSjgzTW1ERXExREhDSlJHclY0NTRuX1M3QnFVRldyU2pDYmdlWWNjcHdRaXctNFdN?oc=5",
-      "source": "라이센스뉴스",
-      "publishedAt": "2026-12-22T11:24:48+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "d6db9d4315531995",
-      "title": "‘환절기 비염 예방약’ 샀더니 ‘일반식품’…불법 광고·판매 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5wVEt0cGF5X0YwTlYwczBxRXJDQkNPZEN5VnNrZTJOTE5WdEhkczVKWmFXQW9ZQVFaR0t4TlNHMTk4V0RfX1VteGY3X2pVbUZvWEFael9KRndPYlVjeXRVZkVkWEVJUQ?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-22T11:23:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "550591f9473bfb1b",
-      "title": "PFA 한국회, 1월 30일 ‘경구 영양제의 치과 임상 응용’ 학술세미나 개최",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSNGlsejB0eHUtYXZtbnppOU84SHdGS0hEWERVdWRfVFNmQU5SYjJ5N0QzcE9aLTJaei1Id0Z5bV9EeDlUSk5Xd3F4S0RKOUQzb091LUN3cTFIMDBiOTVFQnhseUhhUTRVdDA0UmVNbTY?oc=5",
-      "source": "덴탈아리랑",
-      "publishedAt": "2026-12-22T11:20:52+09:00",
-      "summary": "",
-      "category": "research",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "e49368b13af9dff6",
-      "title": "JW이종호재단, 과천시 취약 계층에 3,500만원 상당 생애 주기별 영양제 후원",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GZW9GNjBDVS1HNXNJdjNIeGp1aWlKRDZfTkMtaUVxdmxZU2l1T2lUMWxEN1J1VnhTeXU2bXEtdENfdTdnc0kxSThiLVRCSF9OWFBsaVBuVzJSUi1kSVpxcEFBbld5UXYxaWtZaFln?oc=5",
-      "source": "서프라이즈뉴스",
-      "publishedAt": "2026-12-22T11:16:51+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "36f18d0db4fe263e",
-      "title": "제약업계, 덴탈케어 치약 2종 출시·건강 취약계층에 맞춤형 영양제 지원·바이오물류 시장 공략 본격화",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9uTF9MRTF6ZkJyUUZDOHdZUE9ueXJmQUZuem5ESDhrTkxvQ0xkWVRBSm5OMWp1Mi1PREltQi05SkxscXNBMm9aM1I1d2s3cHFFTmRBRGYzRUtjb01LNTlfRXlFR1R2VGc?oc=5",
-      "source": "여성소비자신문",
-      "publishedAt": "2026-12-22T11:11:54+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7ab83a44d5a67030",
-      "title": "온라인 부당광고 334건 적발...일반식품이 '영양제' 둔갑",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWXExNjZ4Nm5mYVZRMl9BdW5USUZQaGNYSjhCTGJrZS1RWnFLZVVzQ3ZtbmRaZHFRakEtSzFWVlVuQ3JyZ0JQNDV1RWV5V01hbm95OVJIYWRBUmM0VXFwZ0R5OFR6LW0yUTV1aDNjN2tMRWlGOFdpa1ZaZU96cTVHVXM5XzhXZlo0cDdfcA?oc=5",
-      "source": "YTN 사이언스",
-      "publishedAt": "2026-12-22T11:06:33+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "3bd7a9cf389c9fad",
-      "title": "JW이종호재단, 생애주기별 맞춤형 영양제 2000개 지원",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE84eHVhMmhNYjJPUGhFOWtmc3VuS1RJLUZtdmJLLUdUUnoxeDQ2S052ZlBMWTRvT2k5am5IeVJBcDFheW5VVXJWVXo0RGowdnZrR1p2N29acG1RU2N0MVJUZ0lfLVlMRnU1OHBneQ?oc=5",
-      "source": "약사공론",
-      "publishedAt": "2026-12-22T11:01:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
       "provider": "google"
     }
   ]
