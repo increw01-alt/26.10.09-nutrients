@@ -9,8 +9,8 @@ DOC = ROOT / "docs/app-release.md"
 WORKFLOW = ROOT / ".github/workflows/release-android.yml"
 LIMITS = {"앱 이름": 30, "짧은 설명": 80, "전체 설명": 4000, "출시 노트": 500}   # 플레이 콘솔 글자 수 상한
 BANNED = ("치료", "예방", "완치", "효능", "질병", "의학적")   # 식약처 범위 밖 표현
-# 구글 플레이 건강 앱 정책이 앱 설명에 요구하는 고지(의료기기 아님 + 전문가 상담) — 이 문장만 금칙어 검사에서 뺀다
-DISCLAIMER = "※ 이 앱은 의료기기가 아니며, 어떠한 질병도 진단·치료·완화·예방하지 않습니다. 의학적 조언·진단·치료가 필요하면 의사·약사 등 전문가와 상의하세요."
+# 구글 플레이 건강 앱 정책이 앱 설명에 요구하는 고지(의료기기 아님 + 전문가 상담) — 이 두 문장만 금칙어 검사에서 뺀다
+DISCLAIMER = "이 앱은 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하지 않습니다. 건강 상담이나 진단·치료가 필요하면 의료 전문가와 상의하세요."
 
 
 def sections(text):
@@ -57,7 +57,7 @@ class ListingTests(unittest.TestCase):
         self.assertIn("`ANDROID_KEY_PASSWORD` 에는 `ANDROID_KEYSTORE_PASSWORD` 와 같은 값", doc)
         self.assertNotIn("둘을 같게 두어도 된다", doc)
 
-    def test_description_claims_only_reminders_as_app_only(self):
+    def test_description_has_reminders_without_app_only_claims(self):
         sec = sections(LISTING.read_text(encoding="utf-8"))
-        self.assertIn("■ 앱 전용: 복용 알림", sec["전체 설명"])
+        self.assertIn("■ 복용 알림", sec["전체 설명"])
         self.assertNotIn("앱에서만 되는 것: 내 영양제", sec["전체 설명"])
