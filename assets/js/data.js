@@ -59,14 +59,21 @@
     return out;
   }
 
+  /* 내부 링크는 정식 주소(확장자 없음)로 — Cloudflare Pages 가 /foo.html 을 /foo 로 308 이동시키므로 처음부터 최종 주소를 쓴다.
+     빌드의 clean_internal_links(scripts/build_site.py) 와 같은 규칙 */
+  function cleanPath(p) { return p.replace(/(^|\/)index\.html(?=$|[?#])/, "$1").replace(/\.html(?=$|[?#])/, ""); }
+  /* 목록·궁합 필터 링크는 '#ingredient=…' 처럼 해시에 담는다 — 검색엔진이 필터 조합마다 다른 주소로 세지 않게. 옛 '?ingredient=…' 주소도 그대로 읽는다 */
+  var FILTER_HASH = /^#(items|ingredient|category|tag)=/;
+  if (window.addEventListener) window.addEventListener("hashchange", function () { if (FILTER_HASH.test(location.hash)) location.reload(); });   // 같은 페이지 안에서 다른 필터 링크를 누른 경우
+
   var Data = {
     root: ROOT,
-    url: function (p) { return ROOT + p.replace(/^\/+/, ""); },
-    ingredientUrl: function (id) { return ROOT + "i/" + encodeURIComponent(id) + ".html"; },
-    compatUrl: function (ids) { return ROOT + "compatibility.html?items=" + ids.map(encodeURIComponent).join(","); },
-    productsUrl: function (id) { return ROOT + "products.html" + (id ? "?ingredient=" + encodeURIComponent(id) : ""); },
-    productUrl: function (id) { return ROOT + "product.html?id=" + encodeURIComponent(id); },
-    drugUrl: function (id) { return ROOT + "drug.html?id=" + encodeURIComponent(id); },
+    url: function (p) { return ROOT + cleanPath(p.replace(/^\/+/, "")); },
+    ingredientUrl: function (id) { return ROOT + "i/" + encodeURIComponent(id); },
+    compatUrl: function (ids) { return ROOT + "compatibility#items=" + ids.map(encodeURIComponent).join(","); },
+    productsUrl: function (id) { return ROOT + "products" + (id ? "#ingredient=" + encodeURIComponent(id) : ""); },
+    productUrl: function (id) { return ROOT + "product?id=" + encodeURIComponent(id); },
+    drugUrl: function (id) { return ROOT + "drug?id=" + encodeURIComponent(id); },
 
     ingredients: function () { return load("ingredients"); },
     interactions: function () { return load("interactions"); },
@@ -121,8 +128,8 @@
     drugGuides: function () { return load("drug-guides-index"); },  // 약별 영양제 가이드 요약 색인 (빌드 생성: id·short·good/caution 성분 id)
     dsldMap: function () { return load("dsld-map"); },               // 해외 제품 라벨 조회의 성분 이름 별칭 (수동)
     glossary: function () { return load("glossary-index"); },        // 용어 사전 요약 색인 (빌드 생성: slug·term·en·aliases·short — 검색·본문 자동 링크용)   // 요약 색인(빌드 생성). 본문이 필요하면 guides.json 을 따로 읽는다
-    guideUrl: function (slug) { return ROOT + "guide/" + encodeURIComponent(slug) + ".html"; },
-    termUrl: function (slug) { return ROOT + "term/" + encodeURIComponent(slug) + ".html"; },
+    guideUrl: function (slug) { return ROOT + "guide/" + encodeURIComponent(slug); },
+    termUrl: function (slug) { return ROOT + "term/" + encodeURIComponent(slug); },
 
     /* 식약처 기능성 원료 데이터: data/materials.json(전체), data/materials/<성분id>.json(성분별) */
     materials: function () { return load("materials"); },
@@ -386,7 +393,7 @@
       if (a < 0 || b < a) return Data.esc(name);
       return Data.esc(name.slice(0, a)) + "<mark>" + Data.esc(name.slice(a, b + 1)) + "</mark>" + Data.esc(name.slice(b + 1));
     },
-    searchUrl: function (q) { return ROOT + "search.html?q=" + encodeURIComponent(q || ""); },
+    searchUrl: function (q) { return ROOT + "search?q=" + encodeURIComponent(q || ""); },
 
     /* HTML 이스케이프 */
     esc: function (s) {
@@ -395,8 +402,12 @@
       });
     },
     qs: function (name) {
-      try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
+      try {
+        var h = FILTER_HASH.test(location.hash) ? new URLSearchParams(location.hash.slice(1)).get(name) : null;   // 방금 누른 해시 필터가 주소에 남은 쿼리보다 먼저
+        return h !== null ? h : new URLSearchParams(location.search).get(name);
+      } catch (e) { return null; }
     },
+    pageUrl: function () { var u = new URL(location.href); if (FILTER_HASH.test(u.hash)) u.hash = ""; return u; },   // 필터 해시를 뺀 현재 주소 (화면 상태를 주소에 다시 적을 때)
     fmtDate: function (iso) {
       if (!iso) return "";
       var d = new Date(iso);

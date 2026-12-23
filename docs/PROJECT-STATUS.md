@@ -247,6 +247,7 @@ data/
 | 12-22 | **표시 함량 '하루 기준' 판정 정정·함량 통계 페이지**: `parse_standard.daily_mass_mg` 가 '1개 무게'까지 적힌 문장만 인정해 10,389건 중 2건만 `daily: true` 였음(내 영양제 함량 합계가 사실상 동작 안 함). `is_daily_base` 로 교체 — 무게가 있으면 계산이 맞을 때만, 무게가 없으면 하루 한 번 제품만 인정(무게가 적힌 하루 한 번 제품 1,161건 대조에서 단일 제형 예외 없음, 하루 2회 이상은 1회분 기준 표기 18건이 있어 제외) → 7,971건. `--rebuild` 도 저장된 섭취 방법으로 다시 판정. `scripts/amount_stats.py` + `amount-stats.html`(성분 30종, 수출용·환산 단위 비타민 제외) + 성분 페이지 권장량 아래 한 줄 |
 | 12-23 | **제휴 링크 일시 중지**: 광고 심의 확인 전까지 `linkprice.enabled: false`, 쇼핑 버튼은 일반 검색 링크. 고지 문구(푸터·성분·비교·추천·가이드·궁합 체크·소개·개인정보처리방침 제7조)를 '수수료 없음'으로 맞춤. 쿠팡 딥링크도 `coupang.enabled` 가 true 일 때만 쓰고, `rel="sponsored"` 는 제휴 링크에만 붙임. 다시 켤 때는 문구를 함께 되돌린다 |
 | 12-23 | **App Store 1.0(빌드 13) 심사 제출**: 대한민국만·무료·자동 출시, 연령 등급 12+. 스크린샷 21장(`app/store/ios/` — 아이폰 중형·대형, iPad 각 7장)을 올리고 `docs/app-release-ios.md` 7절을 실제 제출값으로 맞춤. 필수 아이폰 칸이 대형에서 중형(1206×2622)으로 바뀌어 있었음 |
+| 12-23 | **검색 색인 회복 1단계 — 주소 통일**: 서치콘솔 점검 결과 10-25 이후 구글 노출이 거의 끊기고 색인 46개(사이트맵 약 400개), 색인된 주소에 `www…/products?ingredient=…` 같은 중복 주소가 섞여 있었음. 빌드 `clean_internal_links` 로 모든 내부 링크를 확장자 없는 정식 주소로(링크마다 308 이동 제거), 궁합·제품·성분·원료 필터 링크는 해시(`#ingredient=`)로 바꿈(옛 `?` 주소도 동작). 로컬 서버 `scripts/dev_server.py`, 점검에 '확장자 링크'·'끝이 잘린 HTML' 추가. www → 대표 주소 이동은 Cloudflare 설정에서 처리. 급락 원인은 확정하지 못했고 4주 동안 색인 수·노출을 관찰 |
 
 ## 7. 다음 할 일 (우선순위순)
 
@@ -270,7 +271,7 @@ A. 모바일 앱 프로젝트(설계 `docs/superpowers/specs/2026-10-20-mobile-a
 ## 8. 로컬에서 작업하기
 
 ```bash
-python3 -m http.server 8080            # http://localhost:8080 에서 확인
+python3 scripts/dev_server.py 8080            # http://localhost:8080 에서 확인
 pip install -r requirements.txt
 cp config/.env.example .env            # 키 입력 후 source
 python scripts/fetch_news.py

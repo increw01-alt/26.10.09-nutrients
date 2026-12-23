@@ -52,7 +52,7 @@
     return window.Affiliate ? window.Affiliate.buttonsHtml(it.shopQuery || it.name, { size: "sm", short: true }) : "";
   }
   function addHtml(id, have) {
-    if (have) return '<a class="btn-outline btn-sm is-added" href="my.html"><i data-lucide="check"></i>이미 먹고 있어요</a>';
+    if (have) return '<a class="btn-outline btn-sm is-added" href="my"><i data-lucide="check"></i>이미 먹고 있어요</a>';
     return '<button type="button" class="btn-primary btn-sm" data-my-add="' + esc(id) + '"><i data-lucide="plus"></i>내 영양제에 추가</button>';
   }
   function card(id, r, ans, have) {

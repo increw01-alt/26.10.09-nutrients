@@ -35,6 +35,32 @@ class PwaTagTests(unittest.TestCase):
         self.assertEqual(B.ensure_pwa_tags("<head></head>", "./"), "<head></head>")
 
 
+class CleanLinkTests(unittest.TestCase):
+    """내부 링크는 정식 주소(확장자 없음)·필터는 해시 — 308 이동과 중복 주소 색인을 막는다 (2026-12-23)."""
+
+    def clean(self, s):
+        return B.LINK_RE.sub(B.clean_link, s)
+
+    def test_rules(self):
+        for before, after in (
+                ('href="../i/zinc.html"', 'href="../i/zinc"'), ('href="index.html"', 'href="./"'), ('href="../index.html#top"', 'href="../#top"'),
+                ('href="/index.html"', 'href="/"'), ('action="finder.html"', 'action="finder"'), ('href="product.html?id=1"', 'href="product?id=1"'),
+                ('href="../products.html?ingredient=gla"', 'href="../products#ingredient=gla"'), ('href="ingredients.html?tag=눈"', 'href="ingredients#tag=눈"'),
+                ('href="../compatibility.html?items=a,b"', 'href="../compatibility#items=a,b"'), ('href="ingredients.html?q=a"', 'href="ingredients?q=a"')):
+            self.assertEqual(self.clean(before), after)
+            self.assertEqual(self.clean(after), after)   # 두 번 돌려도 같다
+
+    def test_external_and_file_paths_untouched(self):
+        for s in ('href="https://example.com/a.html"', 'href="//example.com/a.html"', 'data-path="i/zinc.html"', 'src="a.html"'):
+            self.assertEqual(self.clean(s), s)
+
+    def test_built_pages_have_no_redirecting_or_filter_query_links(self):
+        for path in B.site_html_files():
+            s = path.read_text(encoding="utf-8")
+            self.assertIsNone(B.LINK_RE.search(s), path.name)
+            self.assertNotRegex(s, r'href="[^":]*(?:compatibility|products|materials|ingredients)\?(?:items|ingredient|category|tag)=', path.name)
+
+
 class ServiceWorkerBuildTests(unittest.TestCase):
     def test_help_page_is_a_static_page(self):
         # 사용 설명(help.html)은 색인되는 정적 페이지라 sitemap(STATIC_PAGES)에 들어간다
@@ -267,8 +293,8 @@ class SafetyNoticeTests(unittest.TestCase):
         html = (B.ROOT / "drug-guide/warfarin.html").read_text(encoding="utf-8")
         summary = html[html.index('id="summary"'):html.index('id="caution"')]
         for c in self.rules["warfarin"]["caution"]:
-            self.assertIn(f'../i/{c["id"]}.html', summary, c["id"])   # 이름은 접지 않는다
-            self.assertEqual(html.count(f'href="../i/{c["id"]}.html"'), 2, c["id"])
+            self.assertIn(f'"../i/{c["id"]}"', summary, c["id"])   # 이름은 접지 않는다
+            self.assertEqual(html.count(f'href="../i/{c["id"]}"'), 2, c["id"])
         self.assertIn("<details", html[html.index('id="caution"'):])
 
     def test_adverse_event_line_on_ingredient_product_and_help(self):
@@ -410,14 +436,14 @@ class StaticListTests(unittest.TestCase):
 
     def test_list_pages_have_content_without_script(self):
         ids = {i["id"] for i in json.loads((B.ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
-        for page, item in (("ingredients.html", '<a href="i/'), ("products.html", '<a class="hover:text-brand-700" href="product.html?id='),
+        for page, item in (("ingredients.html", '<a href="i/'), ("products.html", '<a class="hover:text-brand-700" href="product?id='),
                            ("news.html", 'target="_blank" rel="noopener" class="card-hover'), ("materials.html", "<article ")):
             s = (B.ROOT / page).read_text(encoding="utf-8")
             body = s.split(B.LIST_START, 1)[1].split(B.LIST_END, 1)[0]
             self.assertGreaterEqual(body.count(item), len(ids) if page == "ingredients.html" else 20, page)
             self.assertNotIn("skeleton", body)
             if page == "ingredients.html":
-                self.assertEqual(set(re.findall(r'href="i/([\w-]+)\.html"', body)), ids)
+                self.assertEqual(set(re.findall(r'href="i/([\w-]+)"', body)), ids)
 
     def test_collected_text_is_escaped_and_links_are_https(self):
         core = {"by_id": {}, "categories": {}}
@@ -472,7 +498,7 @@ class BannedIngredientsPageTests(unittest.TestCase):
             self.assertIn(text, page)
         self.assertNotIn("data-query", page)
         for path in ("overseas.html", "materials.html", "assets/js/layout.js"):
-            self.assertIn("banned-ingredients.html", (B.ROOT / path).read_text(encoding="utf-8"), path)
+            self.assertIn("banned-ingredients", (B.ROOT / path).read_text(encoding="utf-8"), path)
 
     def test_overlap_script_is_loaded_where_used(self):
         for path in ("my.html", "compatibility.html"):

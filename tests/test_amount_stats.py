@@ -39,7 +39,7 @@ class AmountStatsTests(unittest.TestCase):
             self.assertIn(w, html)
         for w in ("최고의", "추천 제품", "1위"):
             self.assertNotIn(w, html)
-        self.assertIn("../amount-stats.html#zinc", (ROOT / "i/zinc.html").read_text(encoding="utf-8"))
+        self.assertIn("../amount-stats#zinc", (ROOT / "i/zinc.html").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

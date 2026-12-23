@@ -133,7 +133,7 @@
       return '<div class="my-item' + (S.isPaused(row) ? " is-paused" : "") + '">' + (prod ? '<span class="thumb thumb-sm my-prod-ic" aria-hidden="true"><i data-lucide="package"></i></span>' : thumb(it)) + main + control +
         '<button type="button" class="my-icon-btn" data-remove="' + esc(row.id) + '" aria-label="' + esc(name) + ' 삭제"><i data-lucide="x"></i></button></div>';
     }).join("");
-    var empty = '<div class="my-empty">아직 저장한 영양제가 없어요.<br>아래 검색창에서 성분이나 제품을 추가하거나, <a class="font-semibold text-brand-700" href="compatibility.html">궁합 체크</a>에서 고른 성분을 한 번에 저장할 수 있어요.</div>';
+    var empty = '<div class="my-empty">아직 저장한 영양제가 없어요.<br>아래 검색창에서 성분이나 제품을 추가하거나, <a class="font-semibold text-brand-700" href="compatibility">궁합 체크</a>에서 고른 성분을 한 번에 저장할 수 있어요.</div>';
     return '<section class="my-section" id="my-list"><h2><i data-lucide="pill"></i>먹고 있는 영양제 <span class="my-count">' + state.items.length + '개</span></h2>' +
       '<p class="my-sub">시간대는 성분의 권장 시간과 궁합 간격 규칙으로 자동 배정돼요. 직접 고르면 그 시간대로 고정됩니다. 영양제는 많이 먹는다고 좋지 않으니 제품 라벨의 1일 섭취량을 지켜 주세요.</p>' +
       (rows || empty) +
@@ -279,7 +279,7 @@
         (d.sourceTitle ? '<small>근거: ' + (d.sourceUrl ? '<a href="' + esc(d.sourceUrl) + '" target="_blank" rel="noopener">' + esc(d.sourceTitle) + "</a>" : esc(d.sourceTitle)) + "</small>" : "") +
         '<div class="my-actions"><button type="button" class="btn-outline btn-sm" data-lt-pause="' + esc(d.key) + '"><i data-lucide="pause"></i>' + (d.viaProduct ? "제품 잠시 쉬기" : "잠시 쉬기") + '</button>' +
         '<button type="button" class="btn-primary btn-sm" data-lt-ok="' + esc(d.key) + '"><i data-lucide="check"></i>계속 먹기 · ' + d.weeks + '주 뒤 다시 점검</button>' +
-        '<a class="btn-outline btn-sm" href="recommend.html"><i data-lucide="sparkles"></i>다른 성분 보기</a></div></div>';
+        '<a class="btn-outline btn-sm" href="recommend"><i data-lucide="sparkles"></i>다른 성분 보기</a></div></div>';
     }).join("");
     return '<section class="my-section" id="my-longterm"><h2><i data-lucide="calendar-clock"></i>장기 복용 점검 <span class="my-count">' + due.length + '건</span></h2>' +
       '<p class="my-sub">오래 먹는 성분은 가끔 점검해 보면 좋아요. 근거 있는 점검 시점이 지난 것만 알려 드리고, 쉬어 가도 괜찮아요. 판단이 어려우면 약사·의사와 이야기해 보세요.</p>' + cards + "</section>";
@@ -373,7 +373,7 @@
     var prof = S.profile(state), n = prof ? Object.keys(prof).filter(function (k) { return k !== "updatedAt"; }).length : 0;
     return '<section class="my-card my-profile-link" id="my-profile"><h3><i data-lucide="sparkles"></i>내 정보 · 맞춤 추천</h3>' +
       '<p>' + (n ? "연령대·고민 등 " + n + "개 항목이 저장돼 있어요. 내 정보에 맞는 성분을 근거와 함께 보여 드려요." : "연령대·성별·고민·생활 상황·복용 중인 약을 저장하면 맞춤 추천을 받아요. 이 기기에만 저장됩니다.") + "</p>" +
-      '<div class="my-actions"><a class="btn-primary btn-sm" href="recommend.html">' + (n ? "맞춤 추천 보기" : "내 정보 입력하기") + '</a></div></section>';
+      '<div class="my-actions"><a class="btn-primary btn-sm" href="recommend">' + (n ? "맞춤 추천 보기" : "내 정보 입력하기") + '</a></div></section>';
   }
   function dayClass(key, t) {
     var st = S.dayStats(state, key);

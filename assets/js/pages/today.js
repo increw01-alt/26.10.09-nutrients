@@ -62,13 +62,13 @@
     return '<section class="today-start"><div class="art" aria-hidden="true"><i data-lucide="pill"></i><i data-lucide="leaf"></i></div>' +
       '<h1>먹는 영양제를 저장해 보세요</h1><p>복용 시간표와 알림이 자동으로 만들어지고,<br>궁합과 맞춤 추천까지 이어집니다.</p>' +
       '<ol class="today-steps">' +
-        '<li><a href="my.html"><span class="num">1</span><div><b>내 영양제 추가</b><small>성분·제품명으로 검색해서 담기</small></div></a></li>' +
-        '<li><a href="recommend.html"><span class="num">2</span><div><b>내 정보 입력</b><small>연령대·성별·고민 — 맞춤 추천에 쓰여요</small></div></a></li>' +
-        '<li><a href="my.html#my-reminders"><span class="num">3</span><div><b>알림 켜기</b><small>시간대별 알림, \'먹었어요\'로 기록</small></div></a></li>' +
+        '<li><a href="my"><span class="num">1</span><div><b>내 영양제 추가</b><small>성분·제품명으로 검색해서 담기</small></div></a></li>' +
+        '<li><a href="recommend"><span class="num">2</span><div><b>내 정보 입력</b><small>연령대·성별·고민 — 맞춤 추천에 쓰여요</small></div></a></li>' +
+        '<li><a href="my#my-reminders"><span class="num">3</span><div><b>알림 켜기</b><small>시간대별 알림, \'먹었어요\'로 기록</small></div></a></li>' +
       "</ol>" +
-      '<a class="btn-primary today-cta" href="my.html"><i data-lucide="plus"></i>내 영양제 추가하기</a></section>' +
+      '<a class="btn-primary today-cta" href="my"><i data-lucide="plus"></i>내 영양제 추가하기</a></section>' +
       tipCard(tip) +
-      shortcuts([{ href: "ingredients.html", icon: "search", label: "검색" }, { href: "compatibility.html", icon: "heart-handshake", label: "궁합 체크" }, { href: "finder.html", icon: "clipboard-check", label: "셀프체크" }, { href: "help.html", icon: "book-open", label: "사용 설명" }]);
+      shortcuts([{ href: "ingredients", icon: "search", label: "검색" }, { href: "compatibility", icon: "heart-handshake", label: "궁합 체크" }, { href: "finder", icon: "clipboard-check", label: "셀프체크" }, { href: "help", icon: "book-open", label: "사용 설명" }]);
   }
 
   /* 저장한 영양제가 있을 때 */
@@ -86,7 +86,7 @@
         "<b>" + esc(timeLabel(nd.time)) + "</b>" + (nd.status === "missed" ? '<small>시간이 지났어요. 챙겼다면 체크해 주세요.</small>' : "") +
         '<div class="today-chips">' + nd.names.map(chip).join("") + "</div>" +
         (logOn ? '<button type="button" class="today-done" data-done="' + esc(nd.slot) + '"><i data-lucide="check"></i>먹었어요</button>'
-               : '<a class="today-done is-link" href="my.html#my-log"><i data-lucide="circle-check"></i>기록을 켜면 여기서 바로 체크해요 · 켜기</a>') +
+               : '<a class="today-done is-link" href="my#my-log"><i data-lucide="circle-check"></i>기록을 켜면 여기서 바로 체크해요 · 켜기</a>') +
         "</section>";
     }
     var doneCount = tl.filter(function (r) { return r.done; }).length;
@@ -96,13 +96,13 @@
         (r.reminderOff ? '<i data-lucide="bell-off" class="off" aria-label="알림 꺼짐"></i>' : "") + tag + "</li>";
     }).join("");
     var due = (ltRules && window.LongTerm) ? window.LongTerm.check(state, ltRules, core, now) : [];
-    var ltCard = due.length ? '<a class="today-card today-lt" href="my.html#my-longterm"><p class="k">장기 복용 점검</p><b>' + esc(due[0].name) + (due.length > 1 ? " 외 " + (due.length - 1) + "개" : "") + " — 점검해 볼 때예요</b><small>내 영양제에서 쉬어 갈지, 계속 먹을지 골라 보세요 ›</small></a>" : "";
+    var ltCard = due.length ? '<a class="today-card today-lt" href="my#my-longterm"><p class="k">장기 복용 점검</p><b>' + esc(due[0].name) + (due.length > 1 ? " 외 " + (due.length - 1) + "개" : "") + " — 점검해 볼 때예요</b><small>내 영양제에서 쉬어 갈지, 계속 먹을지 골라 보세요 ›</small></a>" : "";
     var ids = S.ingredientIds(state);
-    var compat = { href: "compatibility.html?items=" + ids.slice(0, 8).map(encodeURIComponent).join(","), icon: "heart-handshake", label: "궁합 체크", sub: ids.length > 8 ? "앞 8개" : "" };
+    var compat = { href: "compatibility#items=" + ids.slice(0, 8).map(encodeURIComponent).join(","), icon: "heart-handshake", label: "궁합 체크", sub: ids.length > 8 ? "앞 8개" : "" };
     return '<p class="today-date">' + esc(T.dateLabel(now)) + '</p><h1 class="today-hello">' + esc(T.greeting(now)) + ' 👋</h1>' + card +
       '<section class="today-card"><p class="k">오늘 시간표 · ' + doneCount + " / " + tl.length + ' 완료</p><ul class="today-timeline">' + rows + "</ul></section>" +
       ltCard + tipCard(tip) +
-      shortcuts([{ href: "my.html", icon: "pill", label: "내 영양제" }, compat, { href: "recommend.html", icon: "sparkles", label: "맞춤 추천" }, { href: "help.html", icon: "book-open", label: "사용 설명" }]);
+      shortcuts([{ href: "my", icon: "pill", label: "내 영양제" }, compat, { href: "recommend", icon: "sparkles", label: "맞춤 추천" }, { href: "help", icon: "book-open", label: "사용 설명" }]);
   }
 
   function render() {

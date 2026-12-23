@@ -41,7 +41,7 @@
           if (!hit) return m;
           if (exclude[hit.slug] || state.used[hit.slug] || state.count >= MAX) return m;
           state.used[hit.slug] = true; state.count++;
-          return '<a class="term-link" href="' + (rootPath || "") + "term/" + hit.slug + '.html" title="' + escHtml(hit.short) + '">' + m + "</a>";
+          return '<a class="term-link" href="' + (rootPath || "") + "term/" + hit.slug + '" title="' + escHtml(hit.short) + '">' + m + "</a>";
         });
       }
     };

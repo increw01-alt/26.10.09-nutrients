@@ -27,4 +27,4 @@ if ($Build) {
 
 Write-Host "로컬 서버: http://localhost:$Port  (종료: Ctrl+C)" -ForegroundColor Green
 Start-Process "http://localhost:$Port"
-& ".venv\Scripts\python.exe" -m http.server $Port --bind 127.0.0.1
+& ".venv\Scripts\python.exe" scripts\dev_server.py $Port

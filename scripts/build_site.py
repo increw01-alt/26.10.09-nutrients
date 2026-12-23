@@ -37,7 +37,7 @@ def esc(s) -> str:
 def page_url(cfg: dict, path: str) -> str:
     """사이트 상대 경로(index.html, i/vitamin-d.html …) → 검색엔진에 알릴 정식 주소.
     Cloudflare Pages 는 `/foo.html` 요청을 `/foo` 로, `/index.html` 을 `/` 로 리다이렉트하고 확장자 없는 주소로 서비스하므로
-    canonical·og:url·sitemap·구조화 데이터는 그 형태를 써야 한다 (내부 링크는 로컬 http.server 확인을 위해 .html 유지)."""
+    canonical·og:url·sitemap·구조화 데이터·내부 링크 모두 그 형태를 쓴다 (내부 링크는 clean_internal_links 가 빌드 끝에 바꾼다)."""
     p = path.strip("/")
     if p.endswith(".html"):
         p = p[:-5]
@@ -116,6 +116,36 @@ def build_sw(out_path: Path | None = None) -> str:
     return ver
 
 
+def site_html_files() -> list[Path]:
+    return sorted(ROOT.glob("*.html")) + sorted(OUT_DIR.glob("*.html")) + sorted((ROOT / "guide").glob("*.html")) + sorted((ROOT / "function").glob("*.html")) + sorted((ROOT / "compare").glob("*.html")) + sorted((ROOT / "drug-guide").glob("*.html")) + sorted((ROOT / "term").glob("*.html")) + sorted((ROOT / "en").glob("*.html"))
+
+
+LINK_RE = re.compile(r'(?P<pre>\b(?:href|action)=")(?!//)(?P<dir>(?:[\w.-]*/)*)(?P<name>[\w-]+)\.html(?P<tail>[?#][^"]*)?"')
+FILTER_PARAMS = {"compatibility": "items", "products": "ingredient", "materials": "ingredient", "ingredients": "category|tag"}
+
+
+def clean_link(m: re.Match) -> str:
+    base, name, tail = m.group("dir"), m.group("name"), m.group("tail") or ""
+    if name == "index":
+        return f'{m.group("pre")}{base or "./"}{tail}"'
+    if name in FILTER_PARAMS and "#" not in tail and re.match(rf"\?(?:{FILTER_PARAMS[name]})=", tail):
+        tail = "#" + tail[1:]   # 필터 조합마다 다른 주소로 색인되지 않게 해시로 (읽는 쪽은 data.js 의 qs)
+    return f'{m.group("pre")}{base}{name}{tail}"'
+
+
+def clean_internal_links() -> None:
+    """모든 HTML 의 내부 링크를 정식 주소로: foo.html → foo, index.html → ./, 목록 필터 ?ingredient= → #ingredient=.
+    템플릿·원본은 파일 이름(.html)으로 써도 되고 여기서 한 번에 바꾼다. 두 번 돌려도 결과가 같다.
+    (.html 로 두면 구글이 링크마다 308 이동을 거치고, 필터 주소가 중복 페이지로 색인됐다 — 2026-12-23)"""
+    changed = 0
+    for path in site_html_files():
+        src = path.read_text(encoding="utf-8")
+        out = LINK_RE.sub(clean_link, src)
+        if out != src:
+            path.write_text(out, encoding="utf-8"); changed += 1
+    log.info("내부 링크 정리: HTML %d개 갱신", changed)
+
+
 def stamp_and_build_sw(sw_out: Path | None = None) -> str:
     """HTML 의 ?v= 스탬프를 먼저 마친 뒤 서비스워커를 만든다 — 이 순서가 중요하다.
     sw 버전은 my.html·offline.html 의 내용 해시를 섞는데, 스탬프 전에 만들면 자산이 바뀐 커밋마다 로컬(스탬프 전 파일로 계산)과
@@ -127,7 +157,7 @@ def stamp_and_build_sw(sw_out: Path | None = None) -> str:
 def stamp_assets() -> None:
     """모든 HTML 의 assets/js·css 링크에 내용 해시(?v=…)를 붙여, 배포 후 브라우저가 예전 캐시 대신 새 파일을 받게 합니다.
     (Cloudflare Pages + 휴대폰 브라우저에서 새 HTML 과 옛 JS/CSS 가 섞여 동작이 깨지는 문제 방지)"""
-    files = sorted(ROOT.glob("*.html")) + sorted(OUT_DIR.glob("*.html")) + sorted((ROOT / "guide").glob("*.html")) + sorted((ROOT / "function").glob("*.html")) + sorted((ROOT / "compare").glob("*.html")) + sorted((ROOT / "drug-guide").glob("*.html")) + sorted((ROOT / "term").glob("*.html")) + sorted((ROOT / "en").glob("*.html"))
+    files = site_html_files()
     changed = 0
     for html_path in files:
         src = html_path.read_text(encoding="utf-8")
@@ -3283,6 +3313,7 @@ def main() -> int:
     validate_drug_pairings(set(core["by_id"].keys()))
     ensure_drug_index()
     check_icons()
+    clean_internal_links()   # 스탬프·서비스워커 버전 계산보다 먼저
     stamp_and_build_sw()
     products = read_json(DATA_DIR / "products.json", {"_meta": {}, "items": []})
     news = read_json(DATA_DIR / "news.json", {"_meta": {}, "items": []})

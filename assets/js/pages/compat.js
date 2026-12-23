@@ -25,7 +25,7 @@
 
   function syncUrl() {
     try {
-      var u = new URL(location.href);
+      var u = D.pageUrl();
       u.search = selected.length ? "?items=" + selected.map(encodeURIComponent).join(",") : "";
       history.replaceState(null, "", u.toString());
     } catch (e) {}
@@ -235,7 +235,7 @@
         window.Store.save(r.state);
         if (window.AppBridge && window.AppBridge.isNative()) window.AppBridge.requestSync();   // 앱이면 알림 재예약·복제본 갱신
         showToast(r.added.length ? "내 영양제에 " + r.added.length + "개 저장했어요" : "이미 내 영양제에 있어요");
-        b.outerHTML = '<a href="my.html" class="btn-primary btn-sm"><i data-lucide="pill"></i>내 영양제 보기</a>';
+        b.outerHTML = '<a href="my" class="btn-primary btn-sm"><i data-lucide="pill"></i>내 영양제 보기</a>';
         D.icons(document.getElementById("summary"));
       });
       selected = parseInitial().filter(function (id) { return !!core.byId[id]; }).slice(0, MAX);

@@ -32,7 +32,7 @@
     empty.classList.toggle("hidden", items.length > 0);
     document.querySelectorAll("[data-cat]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-cat") === state.category); b.setAttribute("aria-pressed", b.getAttribute("data-cat") === state.category ? "true" : "false"); });
     try {
-      var u = new URL(location.href); u.searchParams.delete("q"); u.searchParams.delete("category"); u.searchParams.delete("tag");
+      var u = D.pageUrl(); u.searchParams.delete("q"); u.searchParams.delete("category"); u.searchParams.delete("tag");
       if (state.q) u.searchParams.set("q", state.q); if (state.category) u.searchParams.set("category", state.category); if (state.tag) u.searchParams.set("tag", state.tag);
       history.replaceState(null, "", u.toString());
     } catch (e) {}

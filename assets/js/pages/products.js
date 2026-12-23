@@ -101,7 +101,7 @@
       pg.innerHTML = btns.map(function (b) { return b === "…" ? '<span class="px-2 text-ink-400">…</span>' : '<button type="button" data-page="' + b + '" class="h-9 min-w-9 rounded-lg px-3 text-sm font-bold ' + (b === state.page ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:ring-brand-300") + '">' + b + "</button>"; }).join("");
     }
     try {
-      var u = new URL(location.href); u.search = "";
+      var u = D.pageUrl(); u.search = "";
       if (state.ingredient) u.searchParams.set("ingredient", state.ingredient); if (state.q) u.searchParams.set("q", state.q);
       history.replaceState(null, "", u.toString());
     } catch (e) {}

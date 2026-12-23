@@ -41,7 +41,7 @@
     if (pages > 1) { var btns = []; for (var i = 1; i <= pages; i++) { if (pages > 9 && Math.abs(i - page) > 3 && i !== 1 && i !== pages) { if (btns[btns.length - 1] !== "…") btns.push("…"); continue; } btns.push(i); }
       pg.innerHTML = btns.map(function (b) { return b === "…" ? '<span class="px-2 text-ink-400">…</span>' : '<button type="button" data-page="' + b + '" class="h-9 min-w-9 rounded-lg px-3 text-sm font-bold ' + (b === page ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:ring-brand-300") + '">' + b + "</button>"; }).join(""); }
     document.querySelectorAll("[data-type]").forEach(function (b) { var on = b.getAttribute("data-type") === state.type; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
-    try { var u = new URL(location.href); u.search = ""; if (state.ingredient) u.searchParams.set("ingredient", state.ingredient); if (state.q) u.searchParams.set("q", state.q); history.replaceState(null, "", u.toString()); } catch (e) {}
+    try { var u = D.pageUrl(); u.search = ""; if (state.ingredient) u.searchParams.set("ingredient", state.ingredient); if (state.q) u.searchParams.set("q", state.q); history.replaceState(null, "", u.toString()); } catch (e) {}
     D.icons(document.getElementById("material-list"));
   }
 

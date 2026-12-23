@@ -10,4 +10,4 @@ if /i "%1"=="build" (
 )
 echo 로컬 서버: http://localhost:8080  (종료: Ctrl+C)
 start "" http://localhost:8080
-".venv\Scripts\python.exe" -m http.server 8080 --bind 127.0.0.1
+".venv\Scripts\python.exe" scripts\dev_server.py 8080

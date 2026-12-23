@@ -39,7 +39,7 @@
   <script src="assets/js/icons.js?v=929904ff" defer></script>
   <script src="assets/js/config.js?v=5e662d21" defer></script>
   <script src="assets/js/app.js?v=bb536a05" defer></script>
-  <script src="assets/js/data.js?v=56854e86" defer></script>
+  <script src="assets/js/data.js?v=284d44d6" defer></script>
   <script src="assets/js/affiliate.js?v=dc70291c" defer></script>
   <script src="assets/js/layout.js?v=99912ca2" defer></script>
   <script src="assets/js/pages/home.js?v=5d29d63e" defer></script>
@@ -80,7 +80,7 @@
           <p class="hero-description"><strong>영양제 추천은 제품이 아니라 성분부터.</strong>성분별 효능·권장량, 같이 먹으면 안 되는 조합,<br class="desktop-break">먹는 시간과 순서, 내 영양제의 성분 확인까지 한곳에서.</p>
           <label class="search-label" for="ingredient-search">성분·제품명 검색 <span class="search-label-sub">성분명이나 제품명으로 검색해 보세요 (예: 마그네슘, 락토핏 골드)</span></label>
           <div class="search-area" id="search-area">
-            <form action="ingredients.html" class="search-form" id="search-form" method="get" role="search">
+            <form action="ingredients" class="search-form" id="search-form" method="get" role="search">
               <i data-lucide="search" class="icon"></i>
               <input id="ingredient-search" name="q" type="search" role="combobox" aria-autocomplete="list" aria-controls="search-list" aria-describedby="search-help" aria-expanded="false" autocomplete="off" placeholder="성분명·제품명·의약품명으로 검색 (예: 마그네슘, 락토핏, 우루사)">
               <button type="submit" aria-label="성분·제품 검색"><i data-lucide="arrow-right" class="icon"></i></button>
@@ -88,18 +88,18 @@
             <span class="sr-only" id="search-help">성분 사전, 식약처 신고 건강기능식품과 허가 의약품, 가이드를 검색합니다. 결과를 고르면 해당 페이지로 이동합니다.</span>
             <div class="search-results" id="search-results" hidden>
               <ul class="search-list" id="search-list" role="listbox" aria-label="검색 결과"></ul>
-              <div class="search-result-footer"><span>성분 사전·신고 제품·의약품·가이드 검색</span><a href="ingredients.html">전체 성분 사전 →</a></div>
+              <div class="search-result-footer"><span>성분 사전·신고 제품·의약품·가이드 검색</span><a href="ingredients">전체 성분 사전 →</a></div>
             </div>
             <div class="sr-only" id="search-status" role="status" aria-live="polite"></div>
           </div>
           <div class="popular">
             <span class="popular-label">인기 검색</span>
-            <a class="chip" href="i/vitamin-d.html">비타민D</a>
-            <a class="chip" href="i/omega-3.html">오메가3</a>
-            <a class="chip" href="i/magnesium.html">마그네슘</a>
-            <a class="chip" href="i/probiotics.html">유산균</a>
-            <a class="chip" href="compatibility.html?items=calcium,iron">칼슘+철분</a>
-            <a class="chip" href="search.html?q=%EB%9D%BD%ED%86%A0%ED%95%8F">락토핏 <small>제품</small></a>
+            <a class="chip" href="i/vitamin-d">비타민D</a>
+            <a class="chip" href="i/omega-3">오메가3</a>
+            <a class="chip" href="i/magnesium">마그네슘</a>
+            <a class="chip" href="i/probiotics">유산균</a>
+            <a class="chip" href="compatibility#items=calcium,iron">칼슘+철분</a>
+            <a class="chip" href="search?q=%EB%9D%BD%ED%86%A0%ED%95%8F">락토핏 <small>제품</small></a>
           </div>
           <a class="button primary hero-cta" href="#quick-check">지금 궁합 체크하기 <i data-lucide="arrow-right" class="icon"></i></a>
         </div>
@@ -114,7 +114,7 @@
               <h2 id="checker-title">영양제 궁합 빠른 체크</h2>
             </div>
             <p class="checker-intro">성분명이나 제품명을 입력해 두 가지를 고르면 바로 결과를 보여드려요</p>
-            <form action="compatibility.html" id="compatibility-form" method="get" novalidate>
+            <form action="compatibility" id="compatibility-form" method="get" novalidate>
               <div class="pair-fields">
                 <div class="pair-field">
                   <label for="first-ingredient"><span class="field-number">01</span> 첫 번째 영양제</label>
@@ -141,7 +141,7 @@
               <button class="button primary check-submit" type="submit"><span>궁합 확인하기</span><i data-lucide="arrow-right" class="icon"></i></button>
               <p class="form-feedback" id="pair-feedback" role="status" aria-live="polite">성분은 물론 락토핏·우루사 같은 제품명으로도 고를 수 있어요. 자세한 결과는 궁합 페이지에서 확인합니다.</p>
             </form>
-            <p class="checker-footer">3개 이상 한꺼번에 보려면<br class="checker-break"> <a href="compatibility.html">궁합 체크 페이지에서 <i data-lucide="arrow-right" class="icon"></i></a> · <a href="compatibility-chart.html">전체 궁합표</a> · <a href="timing-chart.html">복용 시간표</a> · <a href="finder.html">나에게 맞는 영양제 찾기</a> · <a href="my.html">저장해 둔 내 영양제 보기</a></p>
+            <p class="checker-footer">3개 이상 한꺼번에 보려면<br class="checker-break"> <a href="compatibility">궁합 체크 페이지에서 <i data-lucide="arrow-right" class="icon"></i></a> · <a href="compatibility-chart">전체 궁합표</a> · <a href="timing-chart">복용 시간표</a> · <a href="finder">나에게 맞는 영양제 찾기</a> · <a href="my">저장해 둔 내 영양제 보기</a></p>
           </section>
         </div>
       </div>
@@ -149,10 +149,10 @@
 
     <!-- 주요 서비스 -->
     <nav class="container feature-strip" aria-label="주요 서비스">
-      <a class="feature" href="ingredients.html"><span class="feature-icon"><i data-lucide="leaf" class="icon"></i></span><span><strong>성분 사전</strong><small>성분별 정보 확인</small></span><i data-lucide="arrow-right" class="icon"></i></a>
-      <a class="feature" href="compatibility.html"><span class="feature-icon"><i data-lucide="link" class="icon"></i></span><span><strong>궁합 체크</strong><small>같이 먹는 조합 확인</small></span><i data-lucide="arrow-right" class="icon"></i></a>
-      <a class="feature" href="guide/when-to-take.html"><span class="feature-icon"><i data-lucide="calendar-days" class="icon"></i></span><span><strong>복용 가이드</strong><small>먹는 시간과 순서</small></span><i data-lucide="arrow-right" class="icon"></i></a>
-      <a class="feature" href="products.html"><span class="feature-icon"><i data-lucide="shopping-bag" class="icon"></i></span><span><strong>제품 찾기</strong><small>성분별 제품 탐색</small></span><i data-lucide="arrow-right" class="icon"></i></a>
+      <a class="feature" href="ingredients"><span class="feature-icon"><i data-lucide="leaf" class="icon"></i></span><span><strong>성분 사전</strong><small>성분별 정보 확인</small></span><i data-lucide="arrow-right" class="icon"></i></a>
+      <a class="feature" href="compatibility"><span class="feature-icon"><i data-lucide="link" class="icon"></i></span><span><strong>궁합 체크</strong><small>같이 먹는 조합 확인</small></span><i data-lucide="arrow-right" class="icon"></i></a>
+      <a class="feature" href="guide/when-to-take"><span class="feature-icon"><i data-lucide="calendar-days" class="icon"></i></span><span><strong>복용 가이드</strong><small>먹는 시간과 순서</small></span><i data-lucide="arrow-right" class="icon"></i></a>
+      <a class="feature" href="products"><span class="feature-icon"><i data-lucide="shopping-bag" class="icon"></i></span><span><strong>제품 찾기</strong><small>성분별 제품 탐색</small></span><i data-lucide="arrow-right" class="icon"></i></a>
     </nav>
 
     <!-- 이용 방법 -->
@@ -164,8 +164,8 @@
       </div>
       <div class="process-grid">
         <a class="step-card" href="#quick-check"><div class="step-number">1</div><span class="step-symbol"><i data-lucide="pill" class="icon"></i></span><div class="step-content"><h3>먹고 있는 영양제 선택</h3><p>종합비타민부터 유산균까지, 지금 먹고 있거나 먹으려는 성분을 모두 고르세요.</p></div><span class="round-arrow"><i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="step-card" href="compatibility.html"><div class="step-number">2</div><span class="step-symbol"><i data-lucide="layers" class="icon"></i></span><div class="step-content"><h3>궁합 결과 확인</h3><p>좋은 궁합·주의·피해야 할 조합을 이유와 함께 보여드려요.</p></div><span class="round-arrow"><i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="step-card" href="compatibility.html"><div class="step-number">3</div><span class="step-symbol"><i data-lucide="calendar-days" class="icon"></i></span><div class="step-content"><h3>하루 복용 시간표 받기</h3><p>흡수를 방해하는 조합은 자동으로 시간을 나누어 아침 공복·식후·취침 전으로 정리한 시간표를 만들어 드립니다.</p></div><span class="round-arrow"><i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="step-card" href="compatibility"><div class="step-number">2</div><span class="step-symbol"><i data-lucide="layers" class="icon"></i></span><div class="step-content"><h3>궁합 결과 확인</h3><p>좋은 궁합·주의·피해야 할 조합을 이유와 함께 보여드려요.</p></div><span class="round-arrow"><i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="step-card" href="compatibility"><div class="step-number">3</div><span class="step-symbol"><i data-lucide="calendar-days" class="icon"></i></span><div class="step-content"><h3>하루 복용 시간표 받기</h3><p>흡수를 방해하는 조합은 자동으로 시간을 나누어 아침 공복·식후·취침 전으로 정리한 시간표를 만들어 드립니다.</p></div><span class="round-arrow"><i data-lucide="arrow-right" class="icon"></i></span></a>
       </div>
     </section>
 
@@ -173,15 +173,15 @@
     <section class="container ingredient-section" id="ingredients" aria-labelledby="ingredient-title">
       <div class="section-heading">
         <div><span class="eyebrow">성분 사전</span><h2 id="ingredient-title">많이 찾는 영양제 성분</h2></div>
-        <a class="arrow-link" href="ingredients.html">전체 성분 보기 <i data-lucide="arrow-right" class="icon"></i></a>
+        <a class="arrow-link" href="ingredients">전체 성분 보기 <i data-lucide="arrow-right" class="icon"></i></a>
       </div>
       <div class="ingredient-grid">
-        <a class="ingredient-card" href="i/vitamin-d.html"><div class="ingredient-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>비타민D</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="ingredient-card" href="i/omega-3.html"><div class="ingredient-photo"><img src="assets/images/home/softgel-amber.webp" alt="" width="51" height="44" loading="lazy" decoding="async"></div><h3>오메가3</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="ingredient-card" href="i/magnesium.html"><div class="ingredient-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>마그네슘</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="ingredient-card" href="i/probiotics.html"><div class="ingredient-photo"><img src="assets/images/home/capsule-blue.webp" alt="" width="54" height="48" loading="lazy" decoding="async"></div><h3>유산균</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="ingredient-card" href="i/calcium.html"><div class="ingredient-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>칼슘</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="ingredient-card" href="i/iron.html"><div class="ingredient-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>철분</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/vitamin-d"><div class="ingredient-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>비타민D</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/omega-3"><div class="ingredient-photo"><img src="assets/images/home/softgel-amber.webp" alt="" width="51" height="44" loading="lazy" decoding="async"></div><h3>오메가3</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/magnesium"><div class="ingredient-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>마그네슘</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/probiotics"><div class="ingredient-photo"><img src="assets/images/home/capsule-blue.webp" alt="" width="54" height="48" loading="lazy" decoding="async"></div><h3>유산균</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/calcium"><div class="ingredient-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>칼슘</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="ingredient-card" href="i/iron"><div class="ingredient-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>철분</h3><span>성분 정보 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
       </div>
     </section>
 
@@ -192,12 +192,12 @@
         <div><span class="eyebrow">복용 가이드</span><h2 id="reading-title">영양제, 이것만 지켜도 달라져요</h2><p>먹는 시간과 조합, 확인해야 할 정보부터 살펴보세요.</p></div>
       </div>
       <div class="reading-grid">
-        <a class="reading-card" href="guide/when-to-take.html"><div class="reading-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>먹는 시간</h3><p>성분별 섭취 시간과 순서 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="reading-card" href="guide/how-to-combine.html"><div class="reading-photo"><img src="assets/images/home/softgel-amber.webp" alt="" width="51" height="44" loading="lazy" decoding="async"></div><h3>조합 원칙</h3><p>함께 먹는 성분의 조합 알아보기</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="reading-card" href="guide/do-not-take-together.html"><div class="reading-photo"><img src="assets/images/home/capsule-blue.webp" alt="" width="54" height="48" loading="lazy" decoding="async"></div><h3>같이 먹으면 안되는 영양제</h3><p>주의할 조합과 이유 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="reading-card" href="guide/empty-stomach.html"><div class="reading-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>공복 영양제</h3><p>공복·식후 섭취 안내 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="reading-card" href="guide/daily-limit.html"><div class="reading-photo"><img src="assets/images/home/coffee-cup.webp" alt="" width="62" height="46" loading="lazy" decoding="async"></div><h3>권장량·과다복용</h3><p>중복 성분과 함량 살펴보기</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
-        <a class="reading-card" href="guide/with-medication.html"><div class="reading-photo"><img src="assets/images/home/chat-bubble.webp" alt="" width="50" height="45" loading="lazy" decoding="async"></div><h3>약과 영양제</h3><p>약을 복용 중일 때 확인할 정보</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/when-to-take"><div class="reading-photo"><img src="assets/images/home/capsule-yellow.webp" alt="" width="55" height="48" loading="lazy" decoding="async"></div><h3>먹는 시간</h3><p>성분별 섭취 시간과 순서 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/how-to-combine"><div class="reading-photo"><img src="assets/images/home/softgel-amber.webp" alt="" width="51" height="44" loading="lazy" decoding="async"></div><h3>조합 원칙</h3><p>함께 먹는 성분의 조합 알아보기</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/do-not-take-together"><div class="reading-photo"><img src="assets/images/home/capsule-blue.webp" alt="" width="54" height="48" loading="lazy" decoding="async"></div><h3>같이 먹으면 안되는 영양제</h3><p>주의할 조합과 이유 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/empty-stomach"><div class="reading-photo"><img src="assets/images/home/tablet-beige.webp" alt="" width="54" height="46" loading="lazy" decoding="async"></div><h3>공복 영양제</h3><p>공복·식후 섭취 안내 확인</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/daily-limit"><div class="reading-photo"><img src="assets/images/home/coffee-cup.webp" alt="" width="62" height="46" loading="lazy" decoding="async"></div><h3>권장량·과다복용</h3><p>중복 성분과 함량 살펴보기</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
+        <a class="reading-card" href="guide/with-medication"><div class="reading-photo"><img src="assets/images/home/chat-bubble.webp" alt="" width="50" height="45" loading="lazy" decoding="async"></div><h3>약과 영양제</h3><p>약을 복용 중일 때 확인할 정보</p><span class="reading-link">가이드 보기 <i data-lucide="arrow-right" class="icon"></i></span></a>
       </div>
     </section>
 
@@ -212,46 +212,46 @@
         </div>
       </div>
       <div class="category-grid is-collapsed" id="category-grid" role="tabpanel" aria-labelledby="tab-concerns">
-        <a class="category-card" href="guide/fatigue.html" aria-label="피로회복 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="zap" class="icon"></i></span><h3>피로회복</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/eye-health.html" aria-label="눈 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="eye" class="icon"></i></span><h3>눈 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/gut-health.html" aria-label="장 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="microscope" class="icon"></i></span><h3>장 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/sleep.html" aria-label="수면 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="moon" class="icon"></i></span><h3>수면</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/immunity.html" aria-label="면역력 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="shield-check" class="icon"></i></span><h3>면역력</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/joint-health.html" aria-label="관절 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="activity" class="icon"></i></span><h3>관절</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/stress.html" aria-label="스트레스 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="activity" class="icon"></i></span><h3>스트레스</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/cholesterol.html" aria-label="콜레스테롤 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="heart-pulse" class="icon"></i></span><h3>콜레스테롤</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/blood-sugar.html" aria-label="혈당 관리 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="activity" class="icon"></i></span><h3>혈당 관리</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/skin-health.html" aria-label="피부 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="sparkles" class="icon"></i></span><h3>피부</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/hair-health.html" aria-label="탈모·모발 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="sparkles" class="icon"></i></span><h3>탈모·모발</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/diet.html" aria-label="다이어트 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="scale" class="icon"></i></span><h3>다이어트</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/memory.html" aria-label="기억력·인지 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="brain" class="icon"></i></span><h3>기억력·인지</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/bone-health.html" aria-label="뼈 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="bone" class="icon"></i></span><h3>뼈 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/blood-pressure.html" aria-label="혈압 관리 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="gauge" class="icon"></i></span><h3>혈압 관리</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/antioxidant.html" aria-label="항산화 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="sparkles" class="icon"></i></span><h3>항산화</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/urinary-health.html" aria-label="요로 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="droplet" class="icon"></i></span><h3>요로 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/eye-twitch.html" aria-label="눈 떨림 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="eye" class="icon"></i></span><h3>눈 떨림</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/anemia.html" aria-label="빈혈·철분 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="droplets" class="icon"></i></span><h3>빈혈·철분</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/gastritis.html" aria-label="위염·역류 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="stethoscope" class="icon"></i></span><h3>위염·역류</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/liver-health.html" aria-label="간 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="leaf" class="icon"></i></span><h3>간 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/menopause.html" aria-label="갱년기 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="heart" class="icon"></i></span><h3>갱년기</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/blood-circulation.html" aria-label="혈행 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="heart-pulse" class="icon"></i></span><h3>혈행</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/acne.html" aria-label="여드름 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="sparkles" class="icon"></i></span><h3>여드름</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/exercise.html" aria-label="운동·헬스 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="dumbbell" class="icon"></i></span><h3>운동·헬스</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/mouth-ulcer.html" aria-label="입병·구내염 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="circle-dot" class="icon"></i></span><h3>입병·구내염</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/gout.html" aria-label="통풍·요산 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="triangle-alert" class="icon"></i></span><h3>통풍·요산</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/migraine.html" aria-label="편두통 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="brain" class="icon"></i></span><h3>편두통</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/dental.html" aria-label="치과·구강 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="shield-check" class="icon"></i></span><h3>치과·구강 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/numbness.html" aria-label="손발 저림 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="zap" class="icon"></i></span><h3>손발 저림</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/dryness.html" aria-label="안구·구강 건조 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="droplets" class="icon"></i></span><h3>안구·구강 건조</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/prostate.html" aria-label="야간 빈뇨·전립선 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="circle-dot" class="icon"></i></span><h3>야간 빈뇨·전립선</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/pms.html" aria-label="생리통·PMS 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="calendar-days" class="icon"></i></span><h3>생리통·PMS</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/tinnitus-dizziness.html" aria-label="이명·어지럼 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="compass" class="icon"></i></span><h3>이명·어지럼</h3><span class="category-subtitle">가이드 살펴보기</span></a>
-        <a class="category-card" href="guide/pcos.html" aria-label="다낭성난소증후군 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="activity" class="icon"></i></span><h3>다낭성난소증후군</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/fatigue" aria-label="피로회복 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="zap" class="icon"></i></span><h3>피로회복</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/eye-health" aria-label="눈 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="eye" class="icon"></i></span><h3>눈 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/gut-health" aria-label="장 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="microscope" class="icon"></i></span><h3>장 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/sleep" aria-label="수면 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="moon" class="icon"></i></span><h3>수면</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/immunity" aria-label="면역력 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="shield-check" class="icon"></i></span><h3>면역력</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/joint-health" aria-label="관절 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="activity" class="icon"></i></span><h3>관절</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/stress" aria-label="스트레스 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="activity" class="icon"></i></span><h3>스트레스</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/cholesterol" aria-label="콜레스테롤 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="heart-pulse" class="icon"></i></span><h3>콜레스테롤</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/blood-sugar" aria-label="혈당 관리 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="activity" class="icon"></i></span><h3>혈당 관리</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/skin-health" aria-label="피부 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="sparkles" class="icon"></i></span><h3>피부</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/hair-health" aria-label="탈모·모발 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="sparkles" class="icon"></i></span><h3>탈모·모발</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/diet" aria-label="다이어트 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="scale" class="icon"></i></span><h3>다이어트</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/memory" aria-label="기억력·인지 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="brain" class="icon"></i></span><h3>기억력·인지</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/bone-health" aria-label="뼈 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="bone" class="icon"></i></span><h3>뼈 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/blood-pressure" aria-label="혈압 관리 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="gauge" class="icon"></i></span><h3>혈압 관리</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/antioxidant" aria-label="항산화 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="sparkles" class="icon"></i></span><h3>항산화</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/urinary-health" aria-label="요로 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="droplet" class="icon"></i></span><h3>요로 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/eye-twitch" aria-label="눈 떨림 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="eye" class="icon"></i></span><h3>눈 떨림</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/anemia" aria-label="빈혈·철분 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="droplets" class="icon"></i></span><h3>빈혈·철분</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/gastritis" aria-label="위염·역류 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="stethoscope" class="icon"></i></span><h3>위염·역류</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/liver-health" aria-label="간 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="leaf" class="icon"></i></span><h3>간 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/menopause" aria-label="갱년기 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="heart" class="icon"></i></span><h3>갱년기</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/blood-circulation" aria-label="혈행 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="heart-pulse" class="icon"></i></span><h3>혈행</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/acne" aria-label="여드름 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="sparkles" class="icon"></i></span><h3>여드름</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/exercise" aria-label="운동·헬스 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="dumbbell" class="icon"></i></span><h3>운동·헬스</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/mouth-ulcer" aria-label="입병·구내염 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="circle-dot" class="icon"></i></span><h3>입병·구내염</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/gout" aria-label="통풍·요산 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="triangle-alert" class="icon"></i></span><h3>통풍·요산</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/migraine" aria-label="편두통 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="brain" class="icon"></i></span><h3>편두통</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/dental" aria-label="치과·구강 건강 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="shield-check" class="icon"></i></span><h3>치과·구강 건강</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/numbness" aria-label="손발 저림 가이드 읽기"><span class="category-icon" style="--cat-bg:#f2ede2;--cat-color:#a79876"><i data-lucide="zap" class="icon"></i></span><h3>손발 저림</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/dryness" aria-label="안구·구강 건조 가이드 읽기"><span class="category-icon" style="--cat-bg:#fbf1db;--cat-color:#b48a3d"><i data-lucide="droplets" class="icon"></i></span><h3>안구·구강 건조</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/prostate" aria-label="야간 빈뇨·전립선 가이드 읽기"><span class="category-icon" style="--cat-bg:#eaf1e3;--cat-color:#789664"><i data-lucide="circle-dot" class="icon"></i></span><h3>야간 빈뇨·전립선</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/pms" aria-label="생리통·PMS 가이드 읽기"><span class="category-icon" style="--cat-bg:#f8e9e0;--cat-color:#bc9479"><i data-lucide="calendar-days" class="icon"></i></span><h3>생리통·PMS</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/tinnitus-dizziness" aria-label="이명·어지럼 가이드 읽기"><span class="category-icon" style="--cat-bg:#ececf7;--cat-color:#9393b3"><i data-lucide="compass" class="icon"></i></span><h3>이명·어지럼</h3><span class="category-subtitle">가이드 살펴보기</span></a>
+        <a class="category-card" href="guide/pcos" aria-label="다낭성난소증후군 가이드 읽기"><span class="category-icon" style="--cat-bg:#e9f1f5;--cat-color:#7c9dad"><i data-lucide="activity" class="icon"></i></span><h3>다낭성난소증후군</h3><span class="category-subtitle">가이드 살펴보기</span></a>
       </div>
       <div class="category-more" id="category-more"><button type="button" aria-expanded="false" aria-controls="category-grid"><span id="category-more-label">가이드 더 보기</span><i data-lucide="chevron-down" class="icon"></i></button></div>
       <noscript><style>.home .category-grid.is-collapsed .category-card{display:flex}.home .category-more{display:none}</style></noscript>
       <div id="guide-status" class="sr-only" role="status" aria-live="polite"></div>
-      <div class="category-end"><a class="arrow-link" href="guides.html">전체 가이드 보기 <i data-lucide="arrow-right" class="icon"></i></a></div>
+      <div class="category-end"><a class="arrow-link" href="guides">전체 가이드 보기 <i data-lucide="arrow-right" class="icon"></i></a></div>
     </section>
 
     <!-- 제품 찾기 -->
@@ -260,7 +260,7 @@
         <span class="eyebrow">제품 찾기</span>
         <h2 id="product-title">식약처에 신고된 제품을<br>성분별로, 바로 구매처까지</h2>
         <p>식품안전나라 공공데이터를 바탕으로 성분·기능성·형태별 제품을 찾고 쿠팡·11번가·G마켓 검색 결과로 바로 이동할 수 있습니다.</p>
-        <a class="button primary" href="products.html">제품 찾아보기 <i data-lucide="arrow-right" class="icon"></i></a>
+        <a class="button primary" href="products">제품 찾아보기 <i data-lucide="arrow-right" class="icon"></i></a>
       </div>
       <div class="product-path">
         <span><i data-lucide="leaf" class="icon"></i> 성분 정보 확인</span><i></i>
@@ -274,7 +274,7 @@
     <section class="container news-section" aria-labelledby="news-title">
       <div class="section-heading">
         <div><span class="eyebrow">최신 소식</span><h2 id="news-title">영양제·건강기능식품 뉴스</h2><p>식약처 안내와 최근 연구, 업계 소식을 매일 자동으로 모읍니다.</p></div>
-        <a class="arrow-link" href="news.html">뉴스 전체 보기 <i data-lucide="arrow-right" class="icon"></i></a>
+        <a class="arrow-link" href="news">뉴스 전체 보기 <i data-lucide="arrow-right" class="icon"></i></a>
       </div>
       <div class="news-grid" id="home-news"><div class="news-skeleton"></div><div class="news-skeleton"></div><div class="news-skeleton"></div></div>
     </section>
@@ -285,30 +285,30 @@
         <span class="eyebrow">FAQ</span>
         <h2 id="faq-title">자주 묻는 질문</h2>
         <p>궁금한 점이 있으신가요?<br>확인해야 할 정보부터 안내합니다.</p>
-        <a class="arrow-link" href="about.html">데이터 출처 확인 <i data-lucide="arrow-right" class="icon"></i></a>
+        <a class="arrow-link" href="about">데이터 출처 확인 <i data-lucide="arrow-right" class="icon"></i></a>
       </div>
       <div class="faq-items">
         <details>
           <summary><span class="q" aria-hidden="true">Q.</span><span>영양제 궁합은 왜 중요한가요?</span><i data-lucide="plus" class="icon"></i></summary>
-          <div class="faq-answer"><p>칼슘과 철분처럼 같은 시간에 먹으면 서로 흡수를 방해하는 조합이 있고, 비타민D와 칼슘처럼 함께 먹으면 도움이 되는 조합도 있습니다. 섭취 시간만 나눠도 같은 영양제를 더 잘 활용할 수 있습니다. 궁합 체크에서 조합별 결과와 간격·용량 주의 사항을 확인할 수 있으며, 일반 성인의 일반적인 용량을 기준으로 한 참고 정보입니다.</p><a href="compatibility.html">궁합 체크 페이지 보기</a></div>
+          <div class="faq-answer"><p>칼슘과 철분처럼 같은 시간에 먹으면 서로 흡수를 방해하는 조합이 있고, 비타민D와 칼슘처럼 함께 먹으면 도움이 되는 조합도 있습니다. 섭취 시간만 나눠도 같은 영양제를 더 잘 활용할 수 있습니다. 궁합 체크에서 조합별 결과와 간격·용량 주의 사항을 확인할 수 있으며, 일반 성인의 일반적인 용량을 기준으로 한 참고 정보입니다.</p><a href="compatibility">궁합 체크 페이지 보기</a></div>
         </details>
         <details>
           <summary><span class="q" aria-hidden="true">Q.</span><span>영양제는 공복에 먹나요, 식후에 먹나요?</span><i data-lucide="plus" class="icon"></i></summary>
-          <div class="faq-answer"><p>지용성 성분(비타민A·D·E·K, 오메가3, 루테인, 코엔자임Q10)은 지방이 포함된 식사 직후가 흡수에 유리합니다. 철분·유산균·아미노산 계열은 공복이 유리한 경우가 많고, 위장 부담이 있는 미네랄은 식후를 권장합니다. 성분 사전의 섭취 시간은 일반적인 안내이며 제품 라벨의 섭취 방법이 우선입니다.</p><a href="guide/when-to-take.html">먹는 시간 가이드 보기</a></div>
+          <div class="faq-answer"><p>지용성 성분(비타민A·D·E·K, 오메가3, 루테인, 코엔자임Q10)은 지방이 포함된 식사 직후가 흡수에 유리합니다. 철분·유산균·아미노산 계열은 공복이 유리한 경우가 많고, 위장 부담이 있는 미네랄은 식후를 권장합니다. 성분 사전의 섭취 시간은 일반적인 안내이며 제품 라벨의 섭취 방법이 우선입니다.</p><a href="guide/when-to-take">먹는 시간 가이드 보기</a></div>
         </details>
         <details>
           <summary><span class="q" aria-hidden="true">Q.</span><span>이 사이트의 제품 정보는 어디서 가져오나요?</span><i data-lucide="plus" class="icon"></i></summary>
-          <div class="faq-answer"><p>식품의약품안전처 식품안전나라의 건강기능식품 품목제조신고 공공데이터를 주기적으로 수집해 성분별로 정리합니다. 구매 링크는 쿠팡·11번가·G마켓 등 쇼핑몰 검색 결과로 연결되며, 수집·갱신 방식은 소개 페이지에서 확인할 수 있습니다.</p><a href="about.html">데이터 출처 확인하기</a></div>
+          <div class="faq-answer"><p>식품의약품안전처 식품안전나라의 건강기능식품 품목제조신고 공공데이터를 주기적으로 수집해 성분별로 정리합니다. 구매 링크는 쿠팡·11번가·G마켓 등 쇼핑몰 검색 결과로 연결되며, 수집·갱신 방식은 소개 페이지에서 확인할 수 있습니다.</p><a href="about">데이터 출처 확인하기</a></div>
         </details>
         <details>
           <summary><span class="q" aria-hidden="true">Q.</span><span>약을 먹고 있는데 영양제를 먹어도 되나요?</span><i data-lucide="plus" class="icon"></i></summary>
-          <div class="faq-answer"><p>일부 성분은 처방약의 흡수나 작용에 영향을 줄 수 있습니다. 이 사이트의 정보는 의학적 진단·치료·처방을 대신하지 않으므로, 약을 복용 중이라면 영양제를 시작하기 전에 반드시 의사·약사와 상담하세요. 약과 영양제 가이드에서 성분별로 확인할 점을 정리해 두었습니다.</p><a href="guide/with-medication.html">약과 영양제 가이드 보기</a></div>
+          <div class="faq-answer"><p>일부 성분은 처방약의 흡수나 작용에 영향을 줄 수 있습니다. 이 사이트의 정보는 의학적 진단·치료·처방을 대신하지 않으므로, 약을 복용 중이라면 영양제를 시작하기 전에 반드시 의사·약사와 상담하세요. 약과 영양제 가이드에서 성분별로 확인할 점을 정리해 두었습니다.</p><a href="guide/with-medication">약과 영양제 가이드 보기</a></div>
         </details>
       </div>
       <aside class="faq-aside">
         <img class="faq-leaf" src="assets/images/home/leaf.webp" alt="" width="44" height="50" loading="lazy" decoding="async">
         <strong>영양제 추천은<br>제품이 아니라 성분부터.</strong>
-        <a href="ingredients.html">성분 사전 살펴보기 <i data-lucide="arrow-right" class="icon"></i></a>
+        <a href="ingredients">성분 사전 살펴보기 <i data-lucide="arrow-right" class="icon"></i></a>
       </aside>
     </section>
   </main>

@@ -12,4 +12,4 @@ if [ "$BUILD" = 1 ]; then
   .venv/bin/python scripts/build_site.py
 fi
 echo "로컬 서버: http://localhost:$PORT  (종료: Ctrl+C)"
-.venv/bin/python -m http.server "$PORT" --bind 127.0.0.1
+.venv/bin/python scripts/dev_server.py "$PORT"

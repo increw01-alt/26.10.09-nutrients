@@ -4,7 +4,7 @@
   python scripts/check_site.py --quiet    # 실패·경고 요약만
 
 검사 항목
-  [실패] 내부 링크(href·src)가 가리키는 파일 존재 · sitemap.xml ↔ 생성 HTML 일치(noindex 제외) · JSON-LD 파싱 · 제목 중복
+  [실패] 내부 링크(href·src)가 가리키는 파일 존재 · 확장자(.html)가 붙은 내부 링크 없음 · 끝이 잘린 HTML 없음 · sitemap.xml ↔ 생성 HTML 일치(noindex 제외) · JSON-LD 파싱 · 제목 중복
          · 홈 탭(home.js GUIDE_GROUPS)이 모든 가이드를 포함 · data/guides-index.json 이 guides.json 과 같은 수
          · manifest.webmanifest 존재·파싱·아이콘 파일 존재 · 색인 페이지마다 rel="manifest" 링크(build_site.py 가 주입)
   [경고] <title> 45자 초과 · meta description 없음 또는 50자 미만(noindex 제외) · 가이드 핵심 성분에 한 번도 연결되지 않은 성분
@@ -56,8 +56,10 @@ def check_html() -> None:
     noindex: set[str] = set()
     long_desc: list[tuple[int, str]] = []
     for h in files:
-        s = h.read_text(encoding="utf-8")
         name = rel(h)
+        s = h.read_bytes().decode("utf-8", errors="replace")
+        if "</html>" not in s and not name.startswith("naver"):   # 빌드·테스트를 동시에 돌려 쓰다 만 파일이 배포되는 것을 막는다
+            fail(f"끝이 잘린 HTML: {name} — build_site.py 재실행")
         if NOINDEX_RE.search(s):   # 본문·스크립트에 'noindex' 라는 낱말이 있다고 색인 제외로 보지 않는다
             noindex.add(name[:-5])
         og = re.search(r'<meta property="og:image" content="([^"]*)"', s)
@@ -68,8 +70,15 @@ def check_html() -> None:
             if re.match(r"^(https?:|mailto:|tel:|data:|//)", u) or u.startswith("/"):
                 continue
             t = (h.parent / u).resolve()
+            if u.endswith("/"):
+                t = t / "index.html"
+            elif not t.suffix:   # 정식 주소(확장자 없음) — compare 처럼 같은 이름의 폴더가 있어도 페이지 파일을 본다
+                t = t.with_name(t.name + ".html")
             if not t.exists():
                 fail(f"깨진 내부 링크: {name} → {u}")
+        bad = re.findall(r'\b(?:href|action)="(?!https?:|//)([^"#?]+\.html)(?=["#?])', s)
+        if bad:
+            fail(f"확장자가 붙은 내부 링크(308 이동): {name} → {bad[0]} 외 {len(bad) - 1}건 — build_site.py 재실행")
         t = re.search(r"<title>(.*?)</title>", s, re.S)
         title = t.group(1).strip() if t else ""
         titles.setdefault(title, []).append(name)
