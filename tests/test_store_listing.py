@@ -9,6 +9,8 @@ DOC = ROOT / "docs/app-release.md"
 WORKFLOW = ROOT / ".github/workflows/release-android.yml"
 LIMITS = {"앱 이름": 30, "짧은 설명": 80, "전체 설명": 4000, "출시 노트": 500}   # 플레이 콘솔 글자 수 상한
 BANNED = ("치료", "예방", "완치", "효능", "질병", "의학적")   # 식약처 범위 밖 표현
+# 구글 플레이 건강 앱 정책이 앱 설명에 요구하는 고지(의료기기 아님 + 전문가 상담) — 이 문장만 금칙어 검사에서 뺀다
+DISCLAIMER = "※ 이 앱은 의료기기가 아니며, 어떠한 질병도 진단·치료·완화·예방하지 않습니다. 의학적 조언·진단·치료가 필요하면 의사·약사 등 전문가와 상의하세요."
 
 
 def sections(text):
@@ -23,8 +25,12 @@ class ListingTests(unittest.TestCase):
         for name, limit in LIMITS.items():
             self.assertLessEqual(len(sec[name]), limit, name)
             for w in BANNED:
-                self.assertNotIn(w, sec[name], "%s 에 금칙어 %s" % (name, w))
+                self.assertNotIn(w, sec[name].replace(DISCLAIMER, ""), "%s 에 금칙어 %s" % (name, w))
         self.assertEqual(sec["앱 이름"], "영양제.kr")
+
+    def test_description_has_health_app_disclaimer_once(self):
+        sec = sections(LISTING.read_text(encoding="utf-8"))
+        self.assertEqual(sec["전체 설명"].count(DISCLAIMER), 1)
 
     def test_urls_are_ascii_punycode(self):
         # 호스트 부분만 본다 — 'https://영양제.kr/…' 처럼 한글 도메인을 쓰면 콘솔 입력란이 거부할 수 있다(뒤에 붙은 조사·괄호는 제외)
