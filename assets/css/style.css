@@ -696,3 +696,13 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 .fact-bars b.is-main { background: #246d4b; }
 .fact-bars em { font-style: normal; font-weight: 700; text-align: right; white-space: nowrap; }
 @media (max-width: 560px) { .fact-bars li { grid-template-columns: 6.5rem 1fr 6.2rem; gap: .5rem; font-size: .8125rem; } }
+
+/* 핵심 가이드의 신고 자료 표 (build_site.py guide_facts_html) — 열이 3~4개라 모바일에서도 가로 스크롤 없이 접힌다 */
+.fact-table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.5; }
+.fact-table th, .fact-table td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid #edf1ea; }
+.fact-table tbody tr:last-child > * { border-bottom: 0; }
+.fact-table thead th { background: #f7faf3; font-size: .8rem; font-weight: 700; color: #3a463c; }
+.fact-table tbody th { font-weight: 700; color: #1f2a23; }
+.fact-table small { display: block; font-size: .75rem; font-weight: 500; color: #66756b; }
+.fact-table td:nth-child(2), .fact-table thead th:nth-child(2), .fact-table-quote th { white-space: nowrap; }
+@media (max-width: 560px) { .fact-table { font-size: .8125rem; } .fact-table th, .fact-table td { padding: .55rem .6rem; } }

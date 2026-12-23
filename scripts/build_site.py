@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 from amount_stats import MIN_PRODUCTS, amount_stats, fmt as fmt_amount  # noqa: E402
 from brand_priority import load_brand_priority  # noqa: E402
+from guide_facts import guide_facts  # noqa: E402
 from product_facts import product_facts  # noqa: E402
 from drug_ingr_ko import to_korean  # noqa: E402
 from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json  # noqa: E402
@@ -851,6 +852,44 @@ def guide_cluster_links(gd: dict, core: dict) -> list[tuple[str, str]]:
     return out
 
 
+def guide_facts_html(core: dict, slug: str) -> tuple[str, str]:
+    """핵심 가이드의 신고 자료 표 → (바로가기 이름, 섹션 HTML). 대상이 아니면 빈 문자열. 제품명·순위·우열은 쓰지 않는다."""
+    e = (core.get("guide_facts") or {}).get(slug)
+    if not e:
+        return "", ""
+    by_id = core["by_id"]
+    link = lambda i: f'<a class="font-bold text-brand-700 hover:underline" href="../i/{esc(i)}.html">{esc(by_id[i]["name"])}</a>'
+    date = str((read_json(DATA_DIR / "products.json", {}) or {}).get("_meta", {}).get("updatedAt") or "")[:10]
+    more, cls = "", "fact-table"
+    if e["kind"] == "function":
+        chip, lb = "신고 제품", esc(e["label"])
+        title = f"‘{lb}’ 기능성 제품에는 무엇이 들었을까"
+        lead = f'기능성 내용에 ‘{lb}’ 관련 문구가 적힌 신고 제품은 {e["total"]:,}건입니다. 이 기능성을 인정받은 원료가 몇 건에 들어 있는지 셌습니다.'
+        heads = ["인정 원료", "제품 수", "하루 섭취량"]
+        rows = [(link(r["id"]) if r["id"] else f'{esc(r["name"])} <small>개별인정 제{esc(r["no"])}호</small>', f'{r["n"]:,}건', esc(r["intake"]) or "제품 라벨 확인") for r in e["rows"]]
+        if e["others"]:
+            more = f'<p class="mt-3 text-sm leading-relaxed text-ink-700"><strong>식약처 인정 문구에 이 기능성이 없는 핵심 성분:</strong> {", ".join(link(i) for i in e["others"])}. 다른 기능성이나 영양 보충 목적으로 함께 소개했습니다. 일부 개별인정 원료는 다를 수 있으니 라벨을 확인하세요.</p>'
+        note = f"식품안전나라 신고 자료 {date} 기준, 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. 한 제품에 여러 원료가 들면 각각 셌습니다. 원료가 들어 있어도 인정된 양이 아니면 그 기능성을 표시할 수 없으니 라벨의 기능성 내용을 확인하세요."
+    elif e["kind"] == "multivitamin":
+        chip, title = "실제 함량", "종합비타민에는 보통 얼마나 들어 있을까"
+        lead = f'종합비타민·미네랄로 분류한 신고 제품 가운데 하루 함량이 확인된 {e["total"]:,}건을 셌습니다. 이미 먹는 단일 제품과 겹치는 성분이 있는지 비교해 보세요.'
+        heads = ["성분", "함량이 적힌 제품", "가장 많은 하루 함량", "1일 기준치"]
+        rows = [(link(r["id"]), f'{r["pct"]}%', f'<strong>{fmt_amount(r["mode"])}{r["unit"]}</strong> ({r["mode_pct"]}%)', f'{fmt_amount(r["dv"][0])}{r["dv"][1]}') for r in e["rows"]]
+        note = f"식품안전나라 신고 자료 {date} 기준, 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. 비타민A·비타민E·나이아신·엽산은 환산 단위가 섞여 있어 넣지 않았습니다."
+    else:
+        chip, title, cls = "설명서 문장", "약 설명서에는 어떻게 적혀 있을까", "fact-table fact-table-quote"
+        lead = f'식약처 의약품개요정보(e약은요)에 상호작용 문구가 있는 {e["total"]:,}품목에서 영양 성분이 적힌 문장을 찾아, 가장 많은 품목에 적힌 문장을 원문 그대로 옮겼습니다.'
+        heads = ["성분", "적힌 품목", "설명서 문장"]
+        rows = [(link(r["id"]), f'{r["n"]:,}개', f'“{esc(r["quote"])}”' + (f'<small>{esc(r["cls"])} 분류의 약</small>' if r["cls"] else "")) for r in e["rows"]]
+        note = "약마다 문장이 다르므로 내 약의 설명서를 꼭 확인하세요. 처방약은 이 자료에 거의 없어 와파린과 비타민K 같은 조합은 표에 나오지 않습니다."
+        more = '<p class="mt-3 text-sm leading-relaxed text-ink-700">처방약은 <a class="font-bold text-brand-700 underline" href="../drug-guides.html">약별 영양제 가이드</a>에서 분류별로 확인할 수 있습니다.</p>'
+    head = "".join(f'<th scope="col">{h}</th>' for h in heads)
+    body = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    return chip, (f'<section id="facts" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">{title}</h2><p class="mt-2 text-[15px] leading-relaxed text-ink-700">{lead}</p>'
+                  f'<div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="{cls}"><caption class="sr-only">{title}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{more}'
+                  f'<p class="mt-3 text-xs leading-relaxed text-ink-500">{note}</p></section>')
+
+
 def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     types = guides["_meta"]["types"]
     t = types.get(gd["type"], {})
@@ -926,7 +965,8 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     cmps_html = compare_cards_html(related_compares(core, [x["id"] for x in gd["ingredients"]], gd["slug"]), "../")   # 관련 비교 글 (core["compares"] 가 없으면 빈 문자열)
     related_html = "".join(guide_card(r, types, "../") for r in related)
     all_ids = ",".join(x["id"] for x in gd["ingredients"][:6])
-    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("combos", "추천 조합")) if (combo_html if a == "combos" else gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
+    facts_chip, facts_section = guide_facts_html(core, gd["slug"])
+    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("facts", facts_chip), ("combos", "추천 조합")) if {"combos": combo_html, "facts": facts_section}.get(a, gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
 
     cluster = guide_cluster_links(gd, core)
     cluster_html = ('<p class="mt-4 text-sm text-ink-600">같은 주제의 다른 자료: ' + " · ".join(f'<a class="font-bold text-brand-700 underline" href="{esc(h)}">{esc(lbl)}</a>' for h, lbl in cluster) + "</p>") if cluster else ""
@@ -948,6 +988,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     </div></section>
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
       {ing_section}
+      {facts_section}
       {('<section id="combos" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 먹으면 좋은 조합</h2><div class="mt-4 grid gap-4 md:grid-cols-2">' + combo_html + '</div></section>') if combo_html else ''}
       {sections_html}
       <section id="tips" class="scroll-mt-24 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="lightbulb" class="h-5 w-5 text-amber-500"></i>이렇게 드세요</h2><div class="mt-3">{tips_html}</div></div><div class="rounded-2xl border border-amber-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="triangle-alert" class="h-5 w-5 text-amber-600"></i>주의할 점</h2><div class="mt-3">{caut_html}</div></div></section>
@@ -3117,6 +3158,7 @@ def prepare_amount_stats(core: dict) -> None:
         products = core["products_detail"] = load_products_detail()
     core["amount_stats"] = amount_stats(products, core["by_id"])
     core["product_facts"] = product_facts(products, core["by_id"])
+    core["guide_facts"] = guide_facts(products, load_drugs_detail(), core["by_id"], core.get("guides") or [], (ROOT / "assets/js/drugmentions.js").read_text(encoding="utf-8"))
     log.info("하루 표시 함량 통계: 성분 %d종 · 제품 %d건", len(core["amount_stats"]["items"]), core["amount_stats"]["products"])
 
 
