@@ -9,6 +9,8 @@ DOC = ROOT / "docs/app-release-ios.md"
 WORKFLOW = ROOT / ".github/workflows/release-ios.yml"
 LIMITS = {"이름": 30, "부제": 30, "프로모션 텍스트": 170, "설명": 4000, "키워드": 100, "새로운 기능": 4000}   # App Store Connect 글자 수 상한
 BANNED = ("치료", "예방", "완치", "효능", "질병", "의학적")   # 식약처 범위 밖 표현
+# 의료기기 아님·전문가 상담 고지 — 이 두 문장만 금칙어 검사에서 뺀다(플레이 문구와 같음)
+DISCLAIMER = "이 앱은 의료기기가 아니며 질병을 진단, 치료, 완치하거나 예방하지 않습니다. 건강 상담이나 진단·치료가 필요하면 의료 전문가와 상의하세요."
 
 
 def sections(text):
@@ -23,9 +25,13 @@ class IosListingTests(unittest.TestCase):
         for name, limit in LIMITS.items():
             self.assertLessEqual(len(sec[name]), limit, name)
             for w in BANNED:
-                self.assertNotIn(w, sec[name], "%s 에 금칙어 %s" % (name, w))
+                self.assertNotIn(w, sec[name].replace(DISCLAIMER, ""), "%s 에 금칙어 %s" % (name, w))
         self.assertEqual(sec["이름"], "영양제.kr")
         self.assertNotIn(" ", sec["키워드"])   # 쉼표만, 공백 없음(공백도 글자 수에 들어감)
+
+    def test_description_has_health_app_disclaimer_once(self):
+        sec = sections(LISTING.read_text(encoding="utf-8"))
+        self.assertEqual(sec["설명"].count(DISCLAIMER), 1)
 
     def test_urls_are_ascii_punycode(self):
         for f in (LISTING, DOC):
