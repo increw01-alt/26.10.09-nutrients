@@ -50,11 +50,12 @@ class IosProjectTests(unittest.TestCase):
         self.assertIs(cfg["ios"]["limitsNavigationsToAppBoundDomains"], True)
 
     def test_privacy_manifest_declares_analytics_like_app_store_answers(self):
-        # App Store Connect '앱이 수집하는 개인정보' 답(제품 상호 작용·기기 ID, 분석 목적, 연결·추적 아님)과 같은 선언
+        # App Store Connect '앱이 수집하는 개인정보' 답(제품 상호 작용·기기 ID·대략적인 위치·검색 기록, 분석 목적, 연결·추적 아님)과 같은 선언
         with open(IOS / "App/PrivacyInfo.xcprivacy", "rb") as f:
             pm = plistlib.load(f)
         types = {t["NSPrivacyCollectedDataType"]: t for t in pm["NSPrivacyCollectedDataTypes"]}
-        self.assertEqual(set(types), {"NSPrivacyCollectedDataTypeProductInteraction", "NSPrivacyCollectedDataTypeDeviceID"})
+        self.assertEqual(set(types), {"NSPrivacyCollectedDataTypeProductInteraction", "NSPrivacyCollectedDataTypeDeviceID",
+                                      "NSPrivacyCollectedDataTypeCoarseLocation", "NSPrivacyCollectedDataTypeSearchHistory"})
         for t in types.values():
             self.assertIs(t["NSPrivacyCollectedDataTypeLinked"], False)
             self.assertIs(t["NSPrivacyCollectedDataTypeTracking"], False)
