@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 from amount_stats import MIN_PRODUCTS, amount_stats, fmt as fmt_amount  # noqa: E402
 from brand_priority import load_brand_priority  # noqa: E402
+from product_facts import product_facts  # noqa: E402
 from drug_ingr_ko import to_korean  # noqa: E402
 from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json  # noqa: E402
 
@@ -582,6 +583,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
         return (f'<section{(" id=" + chr(34) + sid + chr(34)) if sid else ""} class="scroll-mt-36 rounded-2xl border border-ink-100 bg-white p-6 shadow-card {extra}"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="{icon}" class="h-5 w-5 text-brand-600"></i>{esc(title)}</h2><div class="mt-4">{body}</div></section>')
 
     mfds = it.get("mfdsFunction") or "고시형 기능성 원료 아님"
+    facts_html = product_facts_html(core, it["id"])
     main_html = (
         sec("식약처 인정 기능성", "badge-check", f'<p class="rounded-xl bg-brand-50 p-4 text-[15px] font-semibold leading-relaxed text-brand-900">{esc(mfds)}</p><p class="mt-2 text-xs text-ink-400">식품의약품안전처 건강기능식품 기능성 원료 고시·개별인정 내용을 요약한 것입니다. 제품별 인정 내용은 라벨을 확인하세요.</p>{fn_chips}{cmp_chips}{dg_chips}', "", "sec-info")
         + mat_section
@@ -590,8 +592,9 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
               f'<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("daily"))}</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("upper"))}</dd></div></dl>'
               + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>{dnote_html}</p>' if it["dosage"].get("note") else "")
               + f'<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">{esc(it["timing"].get("label"))}</p><p class="mt-0.5 text-sm text-brand-900/80">{tnote_html}</p></div></div>'
-              + amount_line(core, it["id"])
+              + ("" if facts_html else amount_line(core, it["id"]))
               + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
+        + (sec(f"신고 제품으로 본 {it['name'].split(' (')[0]}", "table", facts_html, "", "sec-products") if facts_html else "")
         + sec("이런 분께 추천해요", "user", ul(it.get("whoFor", []), "list-dot"))
         + sec("섭취 시 주의사항", "triangle-alert", caut_html + (('<h3 class="mt-5 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else "") + '<p class="mt-4 text-xs text-ink-400">질환이 있거나 약을 복용 중이라면 섭취 전 의사·약사와 상담하세요. 먹은 뒤 이상 증상이 의심되면 섭취를 멈추고 전문가와 상담하세요. 건강기능식품 이상사례 신고는 <a class="whitespace-nowrap font-semibold underline" href="tel:1577-2488">1577-2488</a>(식약처 안내 번호)에서 받습니다.</p>', "ring-1 ring-amber-100")
         + sec(f'{it["name"]} 궁합 한눈에', "heart-handshake", compat_html, "", "sec-compat")
@@ -599,7 +602,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
            '<div id="ingredient-shop-buttons" class="mt-4"></div><div id="ingredient-products" class="mt-6"><div class="skeleton h-24"></div></div><p id="ingredient-disclosure" class="mt-4 text-[11px] text-ink-400"></p></section>')
         + (sec("자주 묻는 질문", "circle-help", faq_html, "", "sec-faq") if faq_html else ""))
 
-    tabs = [("sec-info", "성분 정보"), ("sec-intake", "섭취 가이드"), ("sec-compat", "궁합")] + ([("ingredient-materials", "인정 원료")] if mat_section else []) + [("shop", "제품 찾기")] + ([("sec-faq", "FAQ")] if faq_html else [])
+    tabs = [("sec-info", "성분 정보"), ("sec-intake", "섭취 가이드")] + ([("sec-products", "제품 통계")] if facts_html else []) + [("sec-compat", "궁합")] + ([("ingredient-materials", "인정 원료")] if mat_section else []) + [("shop", "제품 찾기")] + ([("sec-faq", "FAQ")] if faq_html else [])
     tabs_html = '<div class="flex">' + "".join(f'<a href="#{a}" data-tab="{a}"{(" class=" + chr(34) + "active" + chr(34)) if n == 0 else ""}>{b}</a>' for n, (a, b) in enumerate(tabs)) + "</div>"
 
     # 상단: 사진(640) + 금색 한 줄, 작은 칸(썸네일 · 분류 그림은 JS 가 채움 · 아이콘), 제목·요약·핵심 표·버튼·태그
@@ -695,7 +698,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
       <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
       <div id="ingredient-quick" class="detail-tabs mt-2 scroll-x -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">{tabs_html}</div>
       <div class="mt-8 grid gap-6 lg:grid-cols-12">
-        <div id="ingredient-main" class="space-y-6 lg:col-span-8">{main_html}</div>
+        <div id="ingredient-main" class="min-w-0 space-y-6 lg:col-span-8">{main_html}</div>
         <aside id="ingredient-side" class="lg:col-span-4">{side_html}</aside>
       </div>
       </div>
@@ -3113,6 +3116,7 @@ def prepare_amount_stats(core: dict) -> None:
     if products is None:
         products = core["products_detail"] = load_products_detail()
     core["amount_stats"] = amount_stats(products, core["by_id"])
+    core["product_facts"] = product_facts(products, core["by_id"])
     log.info("하루 표시 함량 통계: 성분 %d종 · 제품 %d건", len(core["amount_stats"]["items"]), core["amount_stats"]["products"])
 
 
@@ -3126,6 +3130,65 @@ def amount_line(core: dict, iid: str) -> str:
             f'<a class="font-bold text-brand-700 hover:underline" href="../{AMOUNT_STATS_PATH}#{esc(iid)}">제품 함량 통계 보기</a></p>') if e["low"] != e["high"] else \
            (f'<p class="mt-3 text-sm leading-relaxed text-ink-600">신고 제품 {e["n"]:,}건의 하루 표시 함량은 {esc(what)}<strong>{fmt_amount(e["mode"])}{e["unit"]}</strong>이 가장 많습니다({e["mode_pct"]}%). '
             f'<a class="font-bold text-brand-700 hover:underline" href="../{AMOUNT_STATS_PATH}#{esc(iid)}">제품 함량 통계 보기</a></p>')
+
+
+def product_facts_html(core: dict, iid: str) -> str:
+    """핵심 성분 페이지의 '신고 제품으로 본 ○○' 본문. 세어 나온 사실만 쓰고 제품명·순위·우열은 쓰지 않는다. 대상이 아니면 빈 문자열."""
+    e = (core.get("product_facts") or {}).get(iid)
+    if not e:
+        return ""
+    by_id, st = core["by_id"], (core.get("amount_stats") or {}).get("items") or {}
+    link = lambda i: f'<a class="font-bold text-brand-700 hover:underline" href="{esc(i)}.html">{esc(by_id[i]["name"])}</a>'
+
+    def bars(rows: list[tuple[str, int, str, bool]]) -> str:
+        top = max(n for _, n, _, _ in rows)
+        return '<ul class="fact-bars">' + "".join(f'<li><span>{esc(lb)}</span><i aria-hidden="true"><b{" class=" + chr(34) + "is-main" + chr(34) if main else ""} style="width:{max(1, round(100 * n / top))}%"></b></i><em>{esc(v)}</em></li>' for lb, n, v, main in rows) + "</ul>"
+
+    lead, body, facts, base = "", "", [], ""
+    if e.get("amount"):
+        a = e["amount"]
+        u, most = a["unit"], max(b["n"] for b in a["bins"] if b["exact"])
+        lead = f'하루 표시 함량은 {"약 " if a["about"] else ""}{fmt_amount(a["mode"])}{u}이 가장 많습니다({a["mode_pct"]}%).'
+        if a.get("high"):
+            h = a["high"]
+            lead += f' {fmt_amount(h["from"])}{u} 이상인 제품은 {h["pct"]}%입니다.'
+            if h["shape"] and h["n"] >= 30 and h["shape"][1] >= 60:
+                facts.append(f'{fmt_amount(h["from"])}{u} 이상 제품 {h["n"]:,}건 가운데 {h["shape"][1]}%가 {esc(h["shape"][0])} 제형입니다.')
+        body = bars([(b["label"], b["n"], f'{b["n"]:,}건 · {b["pct"]}%', b["exact"] and b["n"] == most) for b in a["bins"]])
+        if a.get("limit"):
+            lim, over = f'{fmt_amount(a["limit"]["value"])}{u}', a["limit"]["over"]
+            what = "성인 상한섭취량" + (" 가운데 가장 낮은 값" if "가장 낮은 값" in by_id[iid]["dosage"]["limit"]["label"] else "")
+            facts.append(f'한 제품만으로 {what}({lim})을 넘는 제품도 {over:,}건 있습니다. 다른 제품과 함께 먹는다면 합계를 확인하세요.' if over
+                         else f'한 제품만으로 {what}({lim})을 넘는 제품은 없었습니다. 여러 제품을 함께 먹는다면 합계를 확인하세요.')
+        co = [(i, p) for i, _, p in a["co"] if i in by_id and p >= 10]
+        if co:
+            facts.append("함량을 함께 적은 성분은 " + ", ".join(f"{link(i)} {p}%" for i, p in co) + (" 순으로 많습니다." if len(co) > 1 else "입니다.") + " 따로 먹는 제품이 있다면 겹치는지 확인하세요.")
+        if a["note"]:
+            facts.append(esc(a["note"]))
+        base = f'{esc(a["what"]) + " 기준, " if a["what"] else ""}하루 함량이 확인된 제품 {a["n"]:,}건을 셌습니다.'
+    elif e.get("function"):
+        fn = e["function"]
+        lead = f'이 원료가 든 신고 제품 {e["total"]:,}건 가운데 {esc(fn["claim"])}이 적힌 제품은 {fn["n"]:,}건({fn["pct"]}%)입니다.'
+        body = bars([("이 원료가 든 제품", e["total"], f'{e["total"]:,}건', False), (fn["short"], fn["n"], f'{fn["n"]:,}건 · {fn["pct"]}%', True)])
+        if fn.get("also") and fn["also"][0] in by_id:
+            facts.append(f'그 {fn["n"]:,}건 가운데 {fn["also"][1]:,}건에는 {link(fn["also"][0])}도 들어 있습니다. 어느 원료의 기능성인지 라벨에서 확인하세요.')
+        facts.append(esc(fn["check"]))
+        base = "원재료·기능성 내용에 적힌 표시를 기준으로 셌습니다."
+    else:
+        rows = [st[i] for i in e["group"] if i in st]
+        if not rows:
+            return ""
+        big = max(rows, key=lambda x: x["high"] / x["dv"])
+        lead = f'같은 B군이라도 제품마다 함량 차이가 큽니다. {esc(by_id[big["id"]]["name"])} 제품의 가운데 80%는 {fmt_amount(big["low"])}~{fmt_amount(big["high"])}{big["unit"]} 범위에 있습니다.'
+        body = ('<div class="timing-table-wrap mt-4"><table class="timing-table"><caption class="sr-only">B군 비타민별 하루 표시 함량</caption><thead><tr><th scope="col">성분</th><th scope="col">제품 수</th><th scope="col">가장 많은 함량</th><th scope="col">가운데 80% 범위</th><th scope="col">1일 기준치</th></tr></thead><tbody>'
+                + "".join(f'<tr><th scope="row">{link(x["id"])}</th><td>{x["n"]:,}건</td><td><strong>{fmt_amount(x["mode"])}{x["unit"]}</strong> ({x["mode_pct"]}%)</td><td>{fmt_amount(x["low"])}~{fmt_amount(x["high"])}{x["unit"]}</td><td>{fmt_amount(x["dv"])}{x["unit"]}</td></tr>' for x in rows) + "</tbody></table></div>")
+        base = "나이아신과 엽산은 환산 단위가 섞여 있어 표에 넣지 않았습니다."
+    if e["shapes"]:
+        facts.append(f'신고 제품 {e["total"]:,}건의 제형은 ' + ", ".join(f"{esc(s)} {p}%" for s, p in e["shapes"]) + " 순으로 많습니다"
+                     + (f'. 하루 한 번 먹는 제품이 {e["once"]}%입니다.' if e["once"] is not None else "."))
+    date = data_stamp(read_json(DATA_DIR / "products.json", {}))[:10]
+    return (f'<p class="text-base font-bold leading-relaxed text-ink-900">{lead}</p>{body}<ul class="list-dot mt-4 text-[15px] text-ink-700">' + "".join(f"<li>{x}</li>" for x in facts) + "</ul>"
+            + f'<p class="mt-4 text-xs leading-relaxed text-ink-500">식품안전나라 신고 자료{" " + esc(date) if date else ""} 기준. {base} 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. <a class="font-bold text-brand-700 hover:underline" href="../{AMOUNT_STATS_PATH}{"#" + iid if iid in st else ""}">집계 방법과 다른 성분 보기</a></p>')
 
 
 def render_amount_stats(core: dict, cfg: dict) -> str:

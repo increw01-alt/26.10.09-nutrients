@@ -687,3 +687,12 @@ html.is-app #site-header > div { padding-top: env(safe-area-inset-top, 0px); }
 
 /* 입력란 초점 표시: Tailwind outline-none 과 연한 테두리만으로는 키보드로 옮길 때 어디인지 보기 어렵다 (메인은 home.css 가 따로 정함) */
 main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, main:not(.home) select:focus-visible, main:not(.home) textarea:focus-visible { outline: 2px solid #246d4b; outline-offset: 1px; }
+
+/* 성분 페이지 '신고 제품으로 본 ○○' 막대 (build_site.py product_facts_html) */
+.fact-bars { margin-top: 1rem; display: grid; gap: .5rem; font-size: .875rem; }
+.fact-bars li { display: grid; grid-template-columns: 11rem 1fr 7rem; gap: .75rem; align-items: center; }
+.fact-bars i { display: block; }
+.fact-bars b { display: block; height: .85rem; border-radius: 3px; background: #a9c9b3; }
+.fact-bars b.is-main { background: #246d4b; }
+.fact-bars em { font-style: normal; font-weight: 700; text-align: right; white-space: nowrap; }
+@media (max-width: 560px) { .fact-bars li { grid-template-columns: 6.5rem 1fr 6.2rem; gap: .5rem; font-size: .8125rem; } }
