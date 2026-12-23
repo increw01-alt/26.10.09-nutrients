@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from datetime import datetime  # noqa: E402
 from amount_stats import MIN_PRODUCTS, amount_stats, fmt as fmt_amount  # noqa: E402
 from brand_priority import load_brand_priority  # noqa: E402
+from combo_facts import amount_pairs, form_facts, sizes, together  # noqa: E402
 from guide_facts import guide_facts  # noqa: E402
 from product_facts import product_facts  # noqa: E402
 from drug_ingr_ko import to_korean  # noqa: E402
@@ -367,6 +368,31 @@ def static_lists(core: dict, products: dict, news: dict, materials: dict) -> dic
             "products.html": (prod_html, "product-count", f"{total(products):,}개 제품"),
             "news.html": (news_html, "news-count", f"{len(news.get('items', []))}건"),
             "materials.html": (mat_html, "material-count", f"{total(materials):,}건")}
+
+
+COMBO_START, COMBO_END = "<!-- combo-facts:start -->", "<!-- combo-facts:end -->"
+
+
+def inject_combo_facts(core: dict) -> None:
+    """궁합 체크 페이지(수동 HTML)의 마커 사이에 '한 제품에 든 성분 수'와 판정 근거 건수를 넣는다."""
+    e, pairs = core["combo_facts"]["sizes"], core["pairs"]
+    basis = {b: sum(p.get("basis") == b for p in pairs) for b in ("rule", "reviewed")}
+    top = max(r["n"] for r in e["rows"])
+    many = sum(r["n"] for r in e["rows"] if r["label"] != "1종")
+    bars = "".join(f'<li><span>{esc(r["label"])}</span><i aria-hidden="true"><b style="width:{max(1, round(100 * r["n"] / top))}%"></b></i><em>{r["n"]:,}건 · {r["pct"]}%</em></li>' for r in e["rows"])
+    body = (f'<section id="sec-facts" class="mt-10 scroll-mt-36"><h2 class="text-lg font-extrabold text-ink-900">성분 하나만 든 제품은 {e["rows"][0]["pct"]}%뿐입니다</h2>'
+            f'<p class="mt-2 text-[15px] leading-relaxed text-ink-700">신고 제품 {e["total"]:,}건 가운데 {many:,}건에는 두 가지 이상의 성분이 들어 있습니다. 성분 이름보다 먹고 있는 제품 이름으로 고르면 함께 든 성분까지 확인할 수 있습니다.</p>'
+            f'<ul class="fact-bars">{bars}</ul>'
+            f'<h3 class="mt-6 text-base font-extrabold text-ink-900">판정 근거</h3><ul class="list-dot mt-2 text-[15px] text-ink-700"><li>등록된 조합은 {len(pairs):,}쌍입니다. 이 가운데 {basis["rule"]:,}쌍은 개별 자료 없이 일반 규칙으로 정했고 결과에 ‘일반 규칙 판정’이라고 표시합니다.</li>'
+            f'<li>원문 자료와 대조한 {basis["reviewed"]:,}쌍에는 결과에 출처 링크가 붙습니다.</li><li>전체 조합은 <a class="font-bold text-brand-700 underline" href="{CHART_PATH}">영양제 궁합표</a>에서, 나눠 먹어야 하는 이유는 <a class="font-bold text-brand-700 underline" href="guide/do-not-take-together.html">같이 먹으면 안되는 영양제</a>에서 볼 수 있습니다.</li></ul>'
+            f'<p class="mt-3 text-xs leading-relaxed text-ink-500">식품안전나라 신고 자료 {esc(products_date())} 기준, 2021년 4월 이후 신고된 제품 가운데 성분 사전과 연결된 성분만 셌습니다.</p></section>')
+    path = ROOT / "compatibility.html"
+    s = path.read_text(encoding="utf-8")
+    if COMBO_START not in s or COMBO_END not in s:
+        raise SystemExit("compatibility.html 에 combo-facts 마커가 없습니다")
+    new = s.split(COMBO_START, 1)[0] + COMBO_START + body + COMBO_END + s.split(COMBO_END, 1)[1]
+    if new != s:
+        path.write_text(new, encoding="utf-8")
 
 
 def inject_static_lists(core: dict) -> None:
@@ -876,6 +902,13 @@ def guide_facts_html(core: dict, slug: str) -> tuple[str, str]:
         heads = ["성분", "함량이 적힌 제품", "가장 많은 하루 함량", "1일 기준치"]
         rows = [(link(r["id"]), f'{r["pct"]}%', f'<strong>{fmt_amount(r["mode"])}{r["unit"]}</strong> ({r["mode_pct"]}%)', f'{fmt_amount(r["dv"][0])}{r["dv"][1]}') for r in e["rows"]]
         note = f"식품안전나라 신고 자료 {date} 기준, 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. 비타민A·비타민E·나이아신·엽산은 환산 단위가 섞여 있어 넣지 않았습니다."
+    elif e["kind"] == "avoid":
+        chip, title = "실제 제품", "이 조합, 한 제품에 함께 들어 있기도 할까"
+        lead = f'신고 제품 {e["total"]:,}건에서 이 글이 다루는 조합이 한 제품에 함께 든 경우를 셌습니다. 대부분 여러 성분을 한 번에 담은 종합비타민·미네랄 제품입니다.'
+        heads = ["조합", "함께 든 제품", "주의하는 이유"]
+        rows = [(" + ".join(link(i) for i in r["pair"]), f'{r["n"]:,}건' + (f'<small>종합비타민류 {r["multi"]:,}건</small>' if r["multi"] else ""), esc(r["why"])) for r in e["rows"]]
+        note = f"식품안전나라 신고 자료 {date} 기준, 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. 함께 들어 있다고 해서 권하는 조합이라는 뜻은 아닙니다. 철분제처럼 함량이 높은 단일 제품을 따로 먹을 때는 간격을 지키고, 같은 성분이 겹치면 합계를 확인하세요."
+        more = '<p class="mt-3 text-sm leading-relaxed text-ink-700">내가 먹는 제품의 조합은 <a class="font-bold text-brand-700 underline" href="../compatibility.html">궁합 체크</a>에서, 성분별 전체 목록은 <a class="font-bold text-brand-700 underline" href="../compatibility-chart.html">궁합표</a>에서 볼 수 있습니다.</p>'
     else:
         chip, title, cls = "설명서 문장", "약 설명서에는 어떻게 적혀 있을까", "fact-table fact-table-quote"
         lead = f'식약처 의약품개요정보(e약은요)에 상호작용 문구가 있는 {e["total"]:,}품목에서 영양 성분이 적힌 문장을 찾아, 가장 많은 품목에 적힌 문장을 원문 그대로 옮겼습니다.'
@@ -1256,6 +1289,20 @@ def render_compat_chart(core: dict, cfg: dict) -> str:
         blocks += f'<div id="cat-{esc(ckey)}" class="scroll-mt-24"><h3 class="mt-8 flex items-center gap-2 text-xl font-extrabold text-ink-900"><span class="badge {cat_class(cat.get("color", ""))}">{esc(cat.get("label", ckey))}</span><span class="text-sm font-semibold text-ink-400">{len(items)}종</span></h3><div class="mt-3 space-y-3">{arts}</div></div>'
     cat_chips = "".join(f'<a href="#cat-{esc(k)}" class="chip">{esc(c.get("label", k))}</a>' for k, c in cats.items() if any(it["category"] == k for it in by_id.values()))
 
+    tg = (core.get("combo_facts") or {}).get("together") or {"rows": []}
+    pair_type = {frozenset(p["pair"]): p for p in core["pairs"]}
+
+    def tg_row(r: dict) -> tuple:
+        a, b = r["pair"]
+        p = pair_type.get(frozenset((a, b)))
+        verdict = f'<span class="badge badge-{esc(p["type"])}">{esc(types[p["type"]]["short"])}</span>' if p else "궁합 체크에서 규칙으로 판정"
+        return (f'<a class="hover:text-brand-700 hover:underline" href="{tool}?items={esc(a)},{esc(b)}">{esc(short_name(by_id[a]["name"]))} + {esc(short_name(by_id[b]["name"]))}</a>', f'{r["n"]:,}건', verdict)
+
+    together_html = (f'<section id="together" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">실제 제품에 함께 든 조합 {len(tg["rows"])}가지</h2>'
+                     f'<p class="mt-2 text-[15px] leading-relaxed text-ink-700">종합비타민류를 뺀 신고 제품 {tg["total"]:,}건에서, 한 제품에 함께 든 두 성분을 많은 순서로 셌습니다. 조합을 누르면 이유를 볼 수 있습니다.</p>'
+                     + fact_table("신고 제품에 함께 든 성분 조합", ["조합", "제품 수", "궁합"], [tg_row(r) for r in tg["rows"]])
+                     + f'<p class="mt-3 text-xs leading-relaxed text-ink-500">식품안전나라 신고 자료 {esc(products_date())} 기준, 2021년 4월 이후 신고된 제품이 대상이고 판매량이 아닙니다. 비타민 B군은 하나로 묶었습니다. 많이 함께 들었다는 사실은 궁합 판정의 근거로 쓰지 않습니다.</p></section>') if tg["rows"] else ""
+
     body = f"""
 <body data-page="compat" data-path="{CHART_PATH}" class="min-h-screen antialiased">
   {SKIP_LINK}
@@ -1266,10 +1313,11 @@ def render_compat_chart(core: dict, cfg: dict) -> str:
       <h1 class="page-title mt-3">영양제 궁합표: 같이 먹어도 되는 조합, 나눠 먹어야 하는 조합</h1>
       <p class="page-lead mt-4 max-w-3xl">성분 사전 <strong>{len(by_id)}종</strong> 사이의 조합 <strong>{total}쌍</strong>을 한 장에 펼쳤습니다. 함께 먹으면 좋은 궁합 {n['synergy']}쌍, 시간을 띄우거나 용량에 주의할 궁합 {n['caution']}쌍, 특별한 상호작용이 없는 조합 {n['neutral']}쌍입니다. 먹고 있는 영양제를 모두 고르려면 궁합 체크가, 성분 하나의 궁합을 훑어보려면 이 표가 빠릅니다.</p>
       <div class="mt-6 flex flex-wrap gap-3"><a href="{tool}" class="btn-primary"><i data-lucide="heart-handshake"></i>내 영양제로 궁합 체크 <i data-lucide="arrow-right"></i></a><a href="{TIMING_PATH}" class="btn-outline"><i data-lucide="calendar-days"></i>영양제 복용 시간표</a></div>
-      <div class="mt-5 flex flex-wrap gap-2"><a href="#matrix" class="chip">한눈에 보기</a>{cat_chips}</div>
+      <div class="mt-5 flex flex-wrap gap-2"><a href="#matrix" class="chip">한눈에 보기</a>{'<a href="#together" class="chip">함께 든 조합</a>' if together_html else ""}{cat_chips}</div>
     </div></section>
     <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
       {matrix_html}
+      {together_html}
       <section id="by-ingredient" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">성분별 영양제 궁합표 — 전체 {len(by_id)}종</h2>
         <p class="mt-1 text-sm text-ink-500">성분 이름을 누르면 효능·권장량·먹는 시간을, 조합 칩을 누르면 그 조합의 이유를 궁합 체크에서 봅니다. ★는 특히 잘 맞는 조합, '2시간 간격'은 같은 시간에 먹지 않는 것이 좋은 조합입니다.</p>
         {blocks}
@@ -2401,8 +2449,43 @@ def form_compare_model(data: dict, core: dict, products: list[dict], guides: lis
             fm["top"] = top
         rel = [guide_by_slug[s] for s in it.get("related", []) if s in guide_by_slug]
         terms = [by_slug[s]["t"] for s in it.get("terms", []) if s in by_slug]
-        out.append({"fc": it, "ingredient": by_id[iid], "forms": forms, "base_total": len(base), "guides": rel, "terms": terms})
+        out.append({"fc": it, "ingredient": by_id[iid], "forms": forms, "base_total": len(base), "guides": rel, "terms": terms,
+                    "facts": form_facts(it["slug"], iid, base, [(fm["f"]["label"], fm["ids"]) for fm in forms])})
     return out
+
+
+def fact_table(caption: str, heads: list[str], rows: list[tuple], cls: str = "fact-table") -> str:
+    """신고 자료 표 하나 (style.css .fact-table). rows 의 칸은 이미 이스케이프한 HTML."""
+    head = "".join(f'<th scope="col">{h}</th>' for h in heads)
+    body = "".join(f'<tr><th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    return f'<div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="{cls}"><caption class="sr-only">{esc(caption)}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def products_date() -> str:
+    return data_stamp(read_json(DATA_DIR / "products.json", {}))[:10]
+
+
+def form_facts_html(entry: dict, guides: dict[str, dict]) -> str:
+    """형태 비교의 '신고 연도별 형태 비율' 섹션. 대상(FORM_FACT_SLUGS)이 아니면 빈 문자열. 우열·인기로 읽히는 말은 쓰지 않는다."""
+    e, ing = entry["facts"], entry["ingredient"]
+    if not e:
+        return ""
+    y, name = e["years"], esc(ing["name"].split(" (")[0])
+    r = max(e["rows"], key=lambda r: abs(r["shares"][-1] - r["shares"][0]))
+    gap = r["shares"][-1] - r["shares"][0]
+    lead = (f'‘{esc(r["label"])}’ 비율이 {y[0]}년 {r["shares"][0]}%에서 {y[-1]}년 {r["shares"][-1]}%로 {"늘었습니다" if gap > 0 else "줄었습니다"}.' if abs(gap) >= 5
+            else f"{y[0]}년과 {y[-1]}년 사이에 형태별 비율은 크게 달라지지 않았습니다.")
+    if e["skew"]:
+        k = e["skew"]
+        lead = f'{k["year"]}년에 신고된 ‘{esc(k["label"])}’ 제품 {k["n"]:,}건 가운데 {k["top"]:,}건은 한 회사가 신고했습니다. 그래서 {k["year"]}년 비율은 제품 종류가 실제로 늘어난 것보다 크게 보일 수 있습니다.'
+    table = fact_table(f"{ing['name']} 신고 제품의 형태별 비율", ["형태", "제품 수", *(f"{v}년" for v in y)], [(esc(x["label"]), f'{x["n"]:,}건', *(f"{s}%" for s in x["shares"])) for x in e["rows"]])
+    notes = "".join(f'<li><strong>{esc(x["label"])}</strong>: {esc(x["note"])}</li>' for x in e["rows"] if x["note"])
+    unknown = f' 표기로 형태를 알 수 없는 {e["unknown"]:,}건은 어느 줄에도 넣지 않았습니다.' if e["unknown"] else ""
+    g = guides.get(f'{ing["id"]}-guide')
+    role = f'얼마나, 언제 먹는지는 <a class="font-bold text-brand-700 underline" href="../i/{esc(ing["id"])}.html">{name} 성분 페이지</a>에' + (f', 라벨에서 무엇을 볼지는 <a class="font-bold text-brand-700 underline" href="../guide/{esc(g["slug"])}.html">{name} 고르는 법</a>에' if g else "") + " 정리했습니다."
+    return (f'<section id="trend" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">새로 신고되는 {name} 제품은 어떤 형태일까</h2><p class="mt-2 text-[15px] leading-relaxed text-ink-700">{lead}</p>{table}'
+            + (f'<ul class="list-dot mt-4 text-[15px] text-ink-700">{notes}</ul>' if notes else "")
+            + f'<p class="mt-3 text-sm leading-relaxed text-ink-700">{role}</p><p class="mt-3 text-xs leading-relaxed text-ink-500">식품안전나라 신고 자료 {esc(products_date())} 기준, 위 비교표와 같은 {e["total"]:,}건을 신고 연도로 나눴습니다. 한 회사가 비슷한 제품을 여러 건 신고하기도 해서 판매량이나 인기와는 다릅니다. 한 제품이 두 형태에 들면 양쪽에 셌습니다.{unknown}</p></section>')
 
 
 def render_form_compare(entry: dict, core: dict, cfg: dict, guides_types: dict, updated: str) -> str:
@@ -2454,7 +2537,8 @@ def render_form_compare(entry: dict, core: dict, cfg: dict, guides_types: dict, 
     terms_html = "".join(f'<a class="chart-chip" href="../term/{esc(t["slug"])}.html" title="{esc(t.get("short", ""))}"><i data-lucide="book-open" class="h-3.5 w-3.5"></i>{esc(t["term"])}</a>' for t in terms)
     guides_html = f'<div class="grid gap-4 md:grid-cols-2">{"".join(guide_card(g, guides_types, "../") for g in rel_guides)}</div>' if rel_guides else ""
     faq_html, _ = faq_block([(f["q"], f["a"]) for f in it["faq"]], render=lambda s: term_html(core, s, st))
-    chips = [("table", "비교표"), ("verdict", "핵심 차이"), ("picks", "이런 분은"), ("label", "라벨에서 보는 법"), ("products", "형태별 제품"), ("faq", "자주 묻는 질문")]
+    trend_html = form_facts_html(entry, {g["slug"]: g for g in core.get("guides") or []})
+    chips = [("table", "비교표"), *([("trend", "연도별 비율")] if trend_html else []), ("verdict", "핵심 차이"), ("picks", "이런 분은"), ("label", "라벨에서 보는 법"), ("products", "형태별 제품"), ("faq", "자주 묻는 질문")]
     body = f"""
 <body data-page="ingredients" data-path="{path}" class="min-h-screen antialiased">
   {SKIP_LINK}
@@ -2470,6 +2554,7 @@ def render_form_compare(entry: dict, core: dict, cfg: dict, guides_types: dict, 
     </div></section>
     <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
       <section id="table" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">형태별 한눈에 비교</h2><p class="mt-1 text-sm text-ink-500">원료·제조·표기·먹는 법 같은 사실 관계만 비교합니다. 흡수율 수치·가격·효과의 우열은 적지 않으며, 기능성과 섭취량 기준은 형태와 관계없이 <a class="font-bold text-brand-700 underline" href="../i/{esc(ing["id"])}.html">{esc(ing["name"])} 성분 사전</a>과 같습니다.</p><div class="mt-4">{table_html}</div></section>
+      {trend_html}
       <section id="verdict" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 차이</h2><p class="mt-3 text-[15px] leading-relaxed text-ink-800">{verdict_html}</p></section>
       <section id="picks" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">이런 분은 이 형태</h2><div class="mt-4 grid gap-4 md:grid-cols-2">{picks_html}</div></section>
       <section id="label" class="scroll-mt-24 rounded-3xl border border-ink-100 bg-white p-6 shadow-card sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">라벨에서 보는 법</h2><p class="mt-3 text-[15px] leading-relaxed text-ink-800">{label_html}</p></section>
@@ -3158,7 +3243,8 @@ def prepare_amount_stats(core: dict) -> None:
         products = core["products_detail"] = load_products_detail()
     core["amount_stats"] = amount_stats(products, core["by_id"])
     core["product_facts"] = product_facts(products, core["by_id"])
-    core["guide_facts"] = guide_facts(products, load_drugs_detail(), core["by_id"], core.get("guides") or [], (ROOT / "assets/js/drugmentions.js").read_text(encoding="utf-8"))
+    core["guide_facts"] = guide_facts(products, load_drugs_detail(), core["by_id"], core.get("guides") or [], (ROOT / "assets/js/drugmentions.js").read_text(encoding="utf-8"), core["pairs"])
+    core["combo_facts"] = {"together": together(products, core["by_id"]), "sizes": sizes(products, core["by_id"]), "amounts": amount_pairs(products, core["by_id"])}
     log.info("하루 표시 함량 통계: 성분 %d종 · 제품 %d건", len(core["amount_stats"]["items"]), core["amount_stats"]["products"])
 
 
@@ -3273,6 +3359,14 @@ def render_amount_stats(core: dict, cfg: dict) -> str:
         ths = "".join(f'<th scope="col">{esc(h)}</th>' for h in ["성분", "제품 수", "가장 많은 함량", "중앙값", "가운데 80% 범위", *extra])
         return f'<div class="timing-table-wrap"><table class="timing-table"><caption class="sr-only">{esc(cap)}</caption><thead><tr>{ths}</tr></thead><tbody>{"".join(row(e) for e in rows)}</tbody></table></div>'
 
+    am = (core.get("combo_facts") or {}).get("amounts") or []
+    pair_row = lambda r: (" + ".join(f'<a class="hover:text-brand-700 hover:underline" href="i/{esc(i)}.html">{esc(short_name(by_id[i]["name"]))}</a>' for i in r["pair"]), f'{r["n"]:,}건',
+                          " + ".join(f"{fmt_amount(v)}{u}" for v, u in r["mode"]) + f' ({r["mode_pct"]}%)')
+    pairs_html = (f'<section id="pairs" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함량이 함께 적힌 성분 {len(am)}쌍</h2>'
+                  '<p class="mt-2 text-[15px] leading-relaxed text-ink-700">한 제품에 두 성분의 하루 함량이 모두 적힌 경우입니다. 이 가운데 한 성분을 다른 제품으로도 먹고 있다면, 두 제품에 적힌 그 성분의 함량을 더해 보세요.</p>'
+                  + fact_table("하루 함량이 함께 적힌 성분", ["성분", "제품 수", "가장 많은 함량"], [pair_row(r) for r in am])
+                  + '<p class="mt-3 text-xs leading-relaxed text-ink-500">종합비타민도 포함했고 비타민 B군끼리의 짝은 뺐습니다. 괄호 안은 두 함량이 정확히 그 값인 제품의 비율입니다. 저장한 제품의 합계는 <a class="font-bold text-brand-700 underline" href="my.html">내 영양제</a>에서 자동으로 계산합니다.</p></section>') if am else ""
+
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
@@ -3289,13 +3383,14 @@ def render_amount_stats(core: dict, cfg: dict) -> str:
       <p class="eyebrow-kicker mt-4"><i data-lucide="table"></i> 식약처 신고 자료 집계</p>
       <h1 class="page-title mt-3">영양제 함량 통계: 다른 제품은 얼마나 들어 있을까</h1>
       <p class="page-lead mt-4 max-w-3xl">식약처에 신고된 건강기능식품 가운데 하루 섭취량 기준 함량이 확인된 <strong>{st['products']:,}건</strong>을 성분 {len(items)}종별로 집계했습니다. 갖고 있는 제품의 라벨 숫자가 흔한 양인지, 많은 편인지 견줘 보세요.</p>
-      <div class="mt-5 flex flex-wrap gap-2"><a href="#facts" class="chip">눈에 띄는 점</a><a href="#nutrients" class="chip">비타민·미네랄</a><a href="#materials" class="chip">기능성 원료</a><a href="#method" class="chip">집계 방법</a></div>
+      <div class="mt-5 flex flex-wrap gap-2"><a href="#facts" class="chip">눈에 띄는 점</a><a href="#nutrients" class="chip">비타민·미네랄</a><a href="#materials" class="chip">기능성 원료</a>{'<a href="#pairs" class="chip">함께 적힌 성분</a>' if pairs_html else ""}<a href="#method" class="chip">집계 방법</a></div>
       <p class="mt-4 text-xs text-ink-400">신고 자료 기준일 {esc(date) or "확인 중"} · 많이 들어 있다고 더 좋은 제품이라는 뜻은 아닙니다</p>
     </div></section>
     <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
       <section id="facts" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">눈에 띄는 점</h2><div class="mt-4 grid gap-4 md:grid-cols-2">{fact_html}</div></section>
       <section id="nutrients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">비타민·미네랄 {len(nutrients)}종의 하루 함량</h2><p class="mt-1 text-sm text-ink-500">종합비타민처럼 여러 성분이 든 제품도 성분마다 한 번씩 셌습니다. '기준치와 비교'는 1일 영양성분 기준치보다 적거나, 같거나, 많은 제품의 비율입니다.</p><div class="mt-4">{table(nutrients, "비타민·미네랄별 신고 제품의 하루 함량", ["1일 기준치", "기준치와 비교", "성인 상한섭취량"])}</div></section>
       <section id="materials" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">기능성 원료 {len(others)}종의 하루 함량</h2><p class="mt-1 text-sm text-ink-500">추출물은 원료 무게가 아니라 라벨에 적는 기준 성분(예: 밀크씨슬의 실리마린)의 양입니다.</p><div class="mt-4">{table(others, "기능성 원료별 신고 제품의 하루 함량", [])}</div></section>
+      {pairs_html}
       <section id="method" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">집계 방법과 한계</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
         <li>식품안전나라에 공개된 품목제조신고의 기준규격에서 '표시량(함량/기준량)'으로 적힌 줄만 읽었습니다. 2021년 4월 이후 신고 제품 중 이 사이트의 성분 사전과 연결된 제품이 대상입니다.</li>
         <li>함량을 읽은 제품 {st['total']:,}건 가운데 기준량이 하루 섭취량임을 섭취 방법으로 확인한 {st['products']:,}건만 셌습니다. 하루 여러 번 먹는 제품은 1회분 무게가 적혀 있을 때만 들어 있습니다. 이름에 수출용이라고 적힌 제품은 뺐습니다.</li>
@@ -3413,6 +3508,7 @@ def main() -> int:
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
     inject_pwa_tags()
+    inject_combo_facts(core)    # 궁합 체크의 신고 제품 집계
     inject_static_lists(core)   # 성분 사전·제품·뉴스·원료 목록의 첫 화면을 HTML 에 (검색 로봇용)
     build_product_names()
     validate_drug_pairings(set(core["by_id"].keys()))

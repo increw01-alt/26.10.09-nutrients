@@ -10,6 +10,7 @@ import re
 from collections import Counter
 
 from amount_stats import DAILY_VALUE, pct
+from combo_facts import avoid_rows
 
 MIN_ROW, MAX_ROWS = 3, 10
 # match/exclude 는 공백을 뺀 기능성 문구에 대한 정규식. extra = 성분 사전에 없는 개별인정 원료 (이름, 제품에서 찾는 표기, 인정번호, 하루 섭취량)
@@ -37,8 +38,8 @@ INTAKE = {
 }
 QUOTE_IDS = ("calcium", "iron", "magnesium", "vitamin-d", "vitamin-c", "vitamin-e")   # 칼륨은 혈중 농도·약 이름 문장이 대부분이라 뺀다
 QUOTE_MAX = 130
-MULTIVITAMIN_GUIDE, DRUG_GUIDE = "multivitamin-guide", "with-medication"
-FACT_GUIDES = (*FUNCTION_GUIDES, MULTIVITAMIN_GUIDE, DRUG_GUIDE)
+MULTIVITAMIN_GUIDE, DRUG_GUIDE, AVOID_GUIDE = "multivitamin-guide", "with-medication", "do-not-take-together"
+FACT_GUIDES = (*FUNCTION_GUIDES, MULTIVITAMIN_GUIDE, DRUG_GUIDE, AVOID_GUIDE)
 
 
 def _squeeze(s: str | None) -> str:
@@ -108,7 +109,7 @@ def drug_rows(drugs: list[dict], by_id: dict[str, dict], rules: list[tuple[str, 
     return {"total": len(own), "rows": sorted(rows, key=lambda r: (-r["n"], r["id"]))}
 
 
-def guide_facts(products: list[dict], drugs: list[dict], by_id: dict[str, dict], guides: list[dict], js: str) -> dict[str, dict]:
+def guide_facts(products: list[dict], drugs: list[dict], by_id: dict[str, dict], guides: list[dict], js: str, pairs: list[dict] = ()) -> dict[str, dict]:
     products = [p for p in products if "수출" not in str(p.get("name") or "")]
     out = {}
     for g in guides:
@@ -119,4 +120,6 @@ def guide_facts(products: list[dict], drugs: list[dict], by_id: dict[str, dict],
             out[s] = {"kind": "multivitamin", **multivitamin_rows(products, by_id)}
         elif s == DRUG_GUIDE:
             out[s] = {"kind": "drug", **drug_rows(drugs, by_id, mention_rules(js))}
+        elif s == AVOID_GUIDE:
+            out[s] = {"kind": "avoid", **avoid_rows(products, list(pairs), by_id)}
     return {s: e for s, e in out.items() if e["rows"]}
