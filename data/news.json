@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-25T07:47:44+09:00",
+    "updatedAt": "2026-12-26T07:48:01+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -15,6 +15,72 @@
   },
   "items": [
     {
+      "id": "bb3101c5b0376191",
+      "title": "건강기능식품 신제품 홍보, 출시 상황을 담은 드라마 구성",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1sTTh3TzJlWGVZS2VXY3VWaWN3eWN2S01RWmR5ZGdNdHhmaWhhWmw0RS1QcHBPTjRkaGFTQm1mSEpZSEVhUU5VWTMyQUpGS04zaDlJ?oc=5",
+      "source": "유스연합",
+      "publishedAt": "2026-12-26T07:33:16+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "3ecbe72349f09a1d",
+      "title": "제주TP, 건기식‧화장품 제형기술 10건 무상 이전",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DNkRhVVRQTGNkWDBBUkRrWG1lT1BEWEFYcVp6U25vM0xycXFablZrQ3Y2YlgtdW4tOEd4Q3NSaWpyZVFCMUdqUFBFTUVoTzRnSDBfc3I1NUl1NnlaMWtQek02SHZpVXBSZUVz?oc=5",
+      "source": "주간신문씨엠엔",
+      "publishedAt": "2026-12-25T17:56:04+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "d60c165a1af9c81f",
+      "title": "건강기능식품에 웬 보험?…특허 2건으로 6조원대 시장 공략",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZVEZCRDQtQk5HcE52LXoxTEVtRm4yXzhRNEJnQnJPajhBSllDRHZsWk1wY19YdFJlenVHSjNwMi0wdVdCeVdnNHI5cTNob0t3NjY5cTJIQXJCdFNhbTBkcHpheEl6dmNyX0ZV?oc=5",
+      "source": "산학뉴스",
+      "publishedAt": "2026-12-25T17:50:52+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "6265b5a792570826",
+      "title": "\"건기식 구매자 65% 선물용 목적\"…부모님 '최다'",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5FNUJQcHdoTTJTejE0Z25QSjQzTXhOVUtseWlHWDhNVE5HOW5xVTdHV3lTUGdnY3JPRktEUEJjZFpHYU5CZ0w5cHU1elNIV0g2V0RXU0M3ZnRuNnR5YjRQRdIBeEFVX3lxTFA1SXF3V21OQTNDRnA3THNoeWZWUHNhczQ3WGUzSm9LZThheDZSQTlhdlRIVllkc2huelNrSTVMdDJVTFp1MUQyekQ1VFM0d3Z4a2NFS3gxdTdPakdKT3hyNEZQY01xelR2MWVFWFREa1hyUzBPSVpvNg?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-25T17:01:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "641e284414382512",
+      "title": "면역·체지방·스트레스까지…제약바이오, 유산균 차별화 '경쟁'",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBWbG1KV2lRYXdVZ1RGOWc2ZjVLNEtHNW5PZXl6b1pGUjlIZTROMXVFRGY0R0k4VkloM0dUUElTdjM4c0pTT2xPcFJtZDFzNTBxQmpsQVpwV1ZjRjFEeDZscXVVSmJRSU13Wk5VRUU4d9IBc0FVX3lxTE1hLTlIczczaU5xMlZ6R3FXNkNwNFlRUG9BMDZ2Z2xidXhHQllNLWRDeEMwc09YeGtHS0ZScG5Pb01ZT29DbDlwaTFyWnBUdVV0QV9RYW9xdUpSc3NCMWc5RUV0b1BVUTlUSTNmSU1qV1EwekU?oc=5",
+      "source": "데일리한국",
+      "publishedAt": "2026-12-25T15:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "545ba74b27442b93",
+      "title": "뱃살만 신경 썼는데…나이 들면서 `이것` 줄면 치매 위험 42% ↑ [매일비타민]",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9fWTY0R1JsNWwtbUNjYWV0a0djUkhZSm42VUVyR1N5OVMyaGFkeGJHTThwZHF3Y3VVeC1HVTlXd0EzSlBlTHJxd284TnU0MjhmRzJEaWstYXFiSEVVUWY2UzVR?oc=5",
+      "source": "매일신문",
+      "publishedAt": "2026-12-25T13:16:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "비타민 연구",
+      "provider": "google"
+    },
+    {
       "id": "5adb9834fad10982",
       "title": "건강기능식품협회·초록우산, 14억원 상당 건강기능식품 후원",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE45SllBc2ZkZUNueFpILVVuM09Pa2J5MkhKQzVvdDdoNkVmNGJLQm9QSmhXWHRpZW9NZ2dpeThwMGVGRk5DRXdtakZSdXl4WW8tNFNza2VnU3N3SEJiTDcta1BRZWc?oc=5",
@@ -23,6 +89,17 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "ade2fb32b9d038b3",
+      "title": "“당장 테이블서 치워야”… 매일 먹은 ‘이 영양제’, 염증 키우고 있었다?",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1fYm1FQjZ4VXNnbTJScGdQZjRxQW5UY0NNRWJkQzJpMVdSN3lqZy1rSjFTMEthX3JVaFI1MktZLTNXdw?oc=5",
+      "source": "코메디닷컴",
+      "publishedAt": "2026-12-25T00:20:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
       "provider": "google"
     },
     {
@@ -55,7 +132,7 @@
       "publishedAt": "2026-12-24T18:26:26+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -92,17 +169,6 @@
       "provider": "google"
     },
     {
-      "id": "fafa32db674c875a",
-      "title": "BD사이언스 포스파티딜세린, ‘2026 올해의 우수브랜드 대상’ 두뇌건강·인지기능 건강기능식품 부문 1위 수상",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42NG1YbnNObWRVZmxza3JzODBkYmsyN2hYMDFsRElMelU2X0JFamc3T0Z1ZktLYldpZEtza0Jkb0gtVWppdlJqQnI1a1FvSWxMU1RneExyZE5PNjZaVWxUaGJrVlVvVnRKODItZFlCeGVsWmV2NHfSAWZBVV95cUxNOFF5MFJaZlZUVWJGRVZxN09YMmJVekZ5TTlzNTdia0lZX01Lc1owUG4xRmVGNUttaUh0Z0xuTVkyN3JJOTZFX1BPWC1rcU1IbFJNTXdVa1dsYnQ1cXNWZzA4TGtZc2c?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-24T15:26:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
       "id": "c158ecebf9cd42f1",
       "title": "BD사이언스 포스파티딜세린, ‘2026 소비자만족 브랜드 대상’ 두뇌 영양제 부문 1위 수상",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iTk1URDhPdVAzMUVGZUpQTTZwbjRlYjRDeHFFN2tFcUJKcWRfSnFRTkI2U0wwM3c1cHUzRTZIeXV4RTExRW8tT3Niam9QYUhQMkZQRWdnWUxFcm5zd3FNcVBwU3NfZmlJYVdFcjR6VTBTWktjU2fSAWZBVV95cUxPMGE3M3hsMk5IZWZNdnhuWjFlN0M4SkVvR28tSXo2Tzh3b0dGR2VEbHpsejhWdGNaNVRWanU4a2ZES00xSktKdUF5ZmE4THlIR25fMzdraDhDMGcwVUZWNUtxd1ZMV1E?oc=5",
@@ -111,6 +177,17 @@
       "summary": "",
       "category": "news",
       "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "fafa32db674c875a",
+      "title": "BD사이언스 포스파티딜세린, ‘2026 올해의 우수브랜드 대상’ 두뇌건강·인지기능 건강기능식품 부문 1위 수상",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42NG1YbnNObWRVZmxza3JzODBkYmsyN2hYMDFsRElMelU2X0JFamc3T0Z1ZktLYldpZEtza0Jkb0gtVWppdlJqQnI1a1FvSWxMU1RneExyZE5PNjZaVWxUaGJrVlVvVnRKODItZFlCeGVsWmV2NHfSAWZBVV95cUxNOFF5MFJaZlZUVWJGRVZxN09YMmJVekZ5TTlzNTdia0lZX01Lc1owUG4xRmVGNUttaUh0Z0xuTVkyN3JJOTZFX1BPWC1rcU1IbFJNTXdVa1dsYnQ1cXNWZzA4TGtZc2c?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-24T15:26:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
       "provider": "google"
     },
     {
@@ -319,7 +396,7 @@
       "publishedAt": "2026-12-23T22:42:23+09:00",
       "summary": "",
       "category": "news",
-      "query": "식약처 건강기능식품",
+      "query": "영양제",
       "provider": "google"
     },
     {
@@ -328,6 +405,17 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fTUdUYTI2dUItTjdUU3Q5LUd5bHJCWkFtUy1RaHJXd0ppLTdLNEJmUFNTbWpBdzMyWFJ5MlFBb2tXX0Y5R3g2Sjh0cmFtaGFtYk5SblNVQVpSX3lTYk9SZm5YWmphenlKZVE?oc=5",
       "source": "www.newsq.co.kr",
       "publishedAt": "2026-12-23T17:25:18+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c92966997fef5907",
+      "title": "젤리부터 입안서 톡톡 터지는 분말…건강기능식품의 변신",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE93NmNCS0pFcFE1aGw4bXBUa1BuWU0xREZTWUNtUGhNbVBIS3BSV3JsRzUtRmNQX2hmMVhsVEVzZ1FmYTNjMUd1UXhoZExoakVlc2xUMHRZeEx3ckNseklOWFZwbzZmUQ?oc=5",
+      "source": "싱글리스트",
+      "publishedAt": "2026-12-23T17:00:00+09:00",
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
@@ -400,6 +488,17 @@
       "provider": "google"
     },
     {
+      "id": "c00036d23a944cae",
+      "title": "JW이종호재단, 생애주기별 맞춤형 영양제 지원",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBBd0dhanNCTXR4SGMxSUJYeGVkem9QNzF4VUV5UDFFRDJUb2lKZHpEdkVKelA2TVduUFZBRHVWUGVPdWxCU0FZSUlGd29KYnVqUk9LVXFfdkVpeFJMZ0xvSjhwWHhUSk90Q1E?oc=5",
+      "source": "의학신문",
+      "publishedAt": "2026-12-23T09:10:14+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
       "id": "c716c603027b13df",
       "title": "'영양제'로 둔갑한 일반식품 100건… 온라인 식품 부당광고 334건 적발",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90UWZULWxEVzd2ZVY2OVR1TzRkbXVLT2VNblV6WXpoSFpjcFRwMmpnWVZrc2ZfMWZia1FXWU5od3EtTHFMa3Bpd3NTZmRHWVNxZWNiT3V2MFR0NDU0QmlCVjJnT2VqRG1WVE5GOQ?oc=5",
@@ -438,6 +537,17 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5iRWdGdjJZVFJWQnJ0cFA5cGh2VUQ0SmZJS2ItTmZMTG1qQndzdkQxd1dfbl9JRGU2UzhVRGtfUE9KQmYyOFZPZ1l3RjJXNWVvZVRKTHBLNi1ReVAzRS02ZW1NcnUzdnVHMUE?oc=5",
       "source": "비즈월드",
       "publishedAt": "2026-12-23T07:47:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "3bb56ee301759eea",
+      "title": "영양제도 '나이 맞춤'… JW이종호재단, 취약계층 지원",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA1MzdORDg1VFd0Q1FJRmh2ZU9nSl83NHM4cnBwWkZXV2szTlVqbE9DTmd2T2dJWXJ6ZGJYSXVScGVJM19QOWVuX052UXBKOVFS?oc=5",
+      "source": "데일리팜",
+      "publishedAt": "2026-12-23T06:05:13+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
@@ -559,116 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBwaTRkSElnTzFMRElkemJwQnNNSE9WRmN5NVRaanhteWVwOFNzRTNoX1lDU1lQdjJzUWc4b1NWdTEwMFhDUnBxMU91VTFRb3dCbkxZeTRNb1FBNHJzSmxJRjdBLVdlVDNyOWZodEFyRFlyLXpJZTRWXzhR?oc=5",
       "source": "로이슈",
       "publishedAt": "2026-12-22T20:10:42+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "cba1391b3260db16",
-      "title": "일반식품을 '영양제'로…온라인 식품 부당광고·불법유통 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBCZ3lyb0N4WlY0T0hrUFBlSGhPb3dqU0ljRnl0YWxoTDk5MkduM0hBUDVVejB5SnNUdmhVLS10VjY4cldjRDgtTzJveVk2MzNtLVlTb0lVWG03LWtoQVVoQks0eENwLWY1U1o5ZQ?oc=5",
-      "source": "약사공론",
-      "publishedAt": "2026-12-22T19:29:26+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "e9afa8b09e310879",
-      "title": "‘먹는 화장품’으로 글로벌 공략",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNSWU5MzRrOFhiaGJUVWlfd3M3OGpEYWNUUjJtTVFENEY0a29VYTA2Z3Bibnp3bDVkUjlkY1EyYTVGMUdneElJLTVjQnB3VVA4STIxcXhKTHhZQm1BZTNnaHBsblFKUFZJeDVheXBLU0NaQ2p0RF9oVkJxTnJIZk4zNUFLMA?oc=5",
-      "source": "조선일보",
-      "publishedAt": "2026-12-22T19:04:12+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "식약처 건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c7104ec4beaef224",
-      "title": "수십만 원짜리 '역노화 영양제', 알고 보니 1만원대 화장품 성분과 같은 성분 [똑똑한 웰니스]",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAzRmFGdWZmalZyYXRmaVM1WEV2Y0ttTW5XYkp0SE9KX1ozaWI2REdWUTdfVk9KR0RUM1hyN3JSWGFpZ21Kel9TNXdLdkszUG5sTklGVkszc1pOdw?oc=5",
-      "source": "파이낸셜뉴스",
-      "publishedAt": "2026-12-22T19:00:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "94f521ca89dd98ae",
-      "title": "대원제약, 건강기능식품 원료 개발 추진",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ3VHSXd6UERQbGFWZHN3LTJDbUlGbV9USkIzZy1mWVRsTWJkVzVQUVo3RzMxMHVUUkZWX0ZxWENUZFJnVU83NzVhNU43d3ZEVU9JbkVsNmQyc3ZCUGZrdlg2a1lLOHNRZ1FXb2hPZ1FlSFJmSGpDRTlTd2lncFRYUHhaMWdSVXPSAZsBQVVfeXFMUEh3M054eXVELWU3VUcwdGNKTllyaXZIMFhNMmhob1NZaVBTc2dNS2s4SzRUazJBanZRSnVqTTgtZElSQ3o2T19KY1kyXzEwNmFPczVrdjBGZnN1c3RES2tCS3VNQTBSRXJDR1Z0M19PdXk1UHlZdXhjNTdBZ1pSSHBvMlpEdXBUN3p4VUYzUkVLNUtSQzBwNjM3SFE?oc=5",
-      "source": "Chosunbiz",
-      "publishedAt": "2026-12-22T18:52:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "ca53a3b44f7a0c6b",
-      "title": "'똑같은 후원 상자는 없다'…JW이종호재단, 4개 세대 맞춤형 영양제 2000개 건넨다",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE53Yzd6ajYxNFczQjdBOUFRVzFNRzVjVlNuUnBxS24tNUEtMkM0eU5aUXJYU2hCcU0xZGE0T1BPamhyb29SNnVEamlDRmF6QVAxSHRaUDFyakQzR28tTHNnMHRWaXpiNl9fMm5z?oc=5",
-      "source": "퍼블릭뉴스통신",
-      "publishedAt": "2026-12-22T18:30:16+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "cf9095d035d0b479",
-      "title": "제주테크노파크, 화장품·건강기능식품 제형기술 이전",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1mNjJWV2FxajVfR3FOU21KdzJmRnU3cnZ4QWlOTGJ4TkJkU3owR2RLVG9LTTh5cW5aV3dJTHpoYkZUdjMwSDZqbkMtTS00eVVBQnBaSnk5UWQ3bG9SX240eVo1OA?oc=5",
-      "source": "코스모닝",
-      "publishedAt": "2026-12-22T17:53:49+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "c77540421a3d0230",
-      "title": "슬라이딩 영양제보관함 철제수납함, 화이트, 1개",
-      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE42cVNMenNfVjlWVzlxOFZESUNjMDBJMUxwYmlaY2htbS1IT2VHQ3FMWHdSdk01cWZUU0VfU1hpcEc?oc=5",
-      "source": "toss.im",
-      "publishedAt": "2026-12-22T17:43:01+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "4e5a81c2bd65145c",
-      "title": "\"미생물이 재료까지 만든다\" 경상국립대, 영양제·사료 성분 발효법 개발",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBnUXhrS3FBaUt6VkNKUHcwNlR0TG5MUXVLRVB5MXN0dFloNldvYlhqcm1UeWV0NVA5bW1ydWJ0dnFjS2o3cnhFR0x6TjM3dDJYLTJQOWI4VWlNMC15c05wV0IyY1VidnExcl9OdnB3?oc=5",
-      "source": "국제뉴스",
-      "publishedAt": "2026-12-22T17:29:15+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "2b17dbc21b258317",
-      "title": "JW이종호재단, 생애주기별 맞춤형 영양제 지원 봉사",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44bjAtTHQ3YkNoNEJzYXNfQkJXdFZlUzR0cFRpRnc4WE1Bakk4LWJjRHVpVTNrbnMtTjE3RkhHb3ZUWEk0WjRUbDhWWDBZci1tUGFmd0c1dGxCemZiV0VwUNIBeEFVX3lxTE5UQkk5eVZsWWRFaG1yZ0dIY3c1TndnWjV4YzFzT282ZHZaa1lVNWZpMzRNVGFBV085NWhPR0hoazNGa29zNWRVeGFVTlczejFBdnhsZzhxS3hzYzkxcmpJOE52dHlnRnJ4SWU5NnZ5YU9GQkxuSWhhQQ?oc=5",
-      "source": "뉴시스",
-      "publishedAt": "2026-12-22T17:15:28+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "2b4b1bffaa4b2ee1",
-      "title": "코트니 카다시안, 리얼리티 스타의 영양제 브랜드 Lemme가 10억 달러에 팔린 이유",
-      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxORExPcnlRTmlPMnE3WFVYa2ZEQVhiNWVIR012MnF5NFRMdE1lRHdReGtaZzhCZGFBT0NsZzBXeHNxWWxMTk9pS05wWHFZQTNuUmhFTThTV3F4akFpS1VNTE1rTHkxREpESWp5LWVJa0NLVi01bzhBMHAzeEpadjBzWjE5d25wa3JmckpwdW9BQVY4eEdOOWVTZXNVQjVjMG5Pb2RMT0ZHbGJBbkxCaFVkTjFMZ1J6S3pKVGdNM1YwVDNrYmY2ZmEwdEtLNW1HN25IMGRNdVZLUkxqVFJ1b0lPNlFsdEd2dVFBSWM3RHhncDZCU0taXzhxTFlzQ0w4eGltMElSQUVtTzFybHVia0dIMUVxOXV6SHhQRkE?oc=5",
-      "source": "Martin Cid Magazine",
-      "publishedAt": "2026-12-22T17:02:51+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
