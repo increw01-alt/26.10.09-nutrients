@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2026-12-27T06:43:18+09:00",
+    "updatedAt": "2026-12-28T07:09:45+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -14,6 +14,72 @@
     "total": 60
   },
   "items": [
+    {
+      "id": "0ed6bb53e71e1bce",
+      "title": "[빅데이터로본다] 건강기능식품 2026년 12월 브랜드평판... 1위 유한양행, 2위 고려은단, 3위 일동제약",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE01ZXo0V2FkeTcyT20wZGFxZ1lvRThTMndGc1Q4bFNUM3BaUTNVOWJmTDZMV1ZPWWNpNzZFdWxJVm03XzM1LTVodmpYTldvcVp5d2ZUTURGNDBmNDZHaUJncE5kS0tDem9mZmsw?oc=5",
+      "source": "일간투데이",
+      "publishedAt": "2026-12-28T06:35:09+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "5d28a59fed0f6ade",
+      "title": "한화첨단소재, 보훈유공자에 영양제",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92YmxCcExCNWZ3MExuMlpIQ1Z1d2R4OGdTMGRPdGdaamZ6WG10LXJPYVFnQVQ3RlpNMUxBWlJacmpPWWZHWmN2RU03WnJQa0xPcWtIZl8xZzdFX0tySGZYUDV2R1RfcUZHTGEtWUVqT2NtWEU?oc=5",
+      "source": "세종시민일보",
+      "publishedAt": "2026-12-28T02:03:23+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "0745d19ecefc27bb",
+      "title": "입으로 먹어 효과 없는 알부민…불티나게 팔렸던 이유는",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1NOFZTQ3FjMnhPMTFSQUNXbzNrNVdtU2d1SHc5azJWVzQtRUhLbGl1THdGOUM5bk1nQm9qRlIycmNwdkxWU2YwTVdJWlV3S0g1WXVESHJfXzRIcjhmVmFza9IBeEFVX3lxTFBUa05heXR5RldPVFVmdVZxWWM2VzRHdDRuQ2FDSmJ1RGZLOVhNcC13dE9DeldYcHR6R1hpYkpSZFplVnQ5THdCem9VdVUzWVRlMmd4aHIxNnh3eTJDdGpGbmYxWXN3OHF1RUROR3lTWFJIeXk4Zi02NQ?oc=5",
+      "source": "뉴시스",
+      "publishedAt": "2026-12-28T00:00:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "7ee9382d3ea933ef",
+      "title": "온라인 식품 광고·판매글 627건 점검…식약처, 위반 334건 적발",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1HcGFpSkhGUzI5ZWtUZllZc09ldDBCQ2FLd3JWQVVCX1hES0VhWmoxWVFyT2pqVko2ZkIxeXpMY0pMdmtEcVZHRFpqY3RMRzRCeUM0bkVIVW42RUkxUnFYVTdHcE44RkZlOXc?oc=5",
+      "source": "이즈보험",
+      "publishedAt": "2026-12-27T20:11:48+09:00",
+      "summary": "",
+      "category": "mfds",
+      "query": "식약처 건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "4b2c1ef87c9bc494",
+      "title": "부산 영도구 약사회, 영도구에 이웃돕기 성금과 영양제 기탁",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZFVtLXkySnR2WTAyNk00MWNlWnBUb09FWFBkWWU0STZYbXlaSEpPU3l6cVhFSnVvLWd5cER1dFJwSFN6SnlYT2pScElzZ29pTzJtOG43VzhmdzNKWkFFcXMzZkNXWHp4QVhGZTNoZEtqRDZfSF83WjljZE5Ha0stNUtpOFBacnF5VXJSSUFn?oc=5",
+      "source": "국제신문",
+      "publishedAt": "2026-12-27T18:08:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
+      "id": "928add4ebe969da9",
+      "title": "조윈 · 뉴트리원, 건강기능식품에 보험 더한 '헬스인슈™' 라이선스 계약 체결",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sUG5WX19qMUhIYVM1LWh1bC1HZmVFRXNlcUNZSXI0WGE1WVV1b3ZaZ182VEF5bTFtaHJPb2F2ekxQMk9OV0ZzWkNpZUs1LW9kbS1QQXFNZUZsYUM1djhPQnVWNDYxdTZLMjhB0gFvQVVfeXFMTi01eDByRjVBc1ZNNlJmYzBhOXNrbUhyNXNSclQyUk9KUUFMbWt3Q2hFOGJEcXF3T05JTnRCdzN2Nmt2NjFJTTcwU3hPMkZWeVgzVW0yWXluN291S1BReTU2bVJiclNXUTJBWndJT1dJ?oc=5",
+      "source": "서울일보",
+      "publishedAt": "2026-12-27T10:33:02+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "14f77b94d08e8c8d",
       "title": "건강기능식품 수요 확대에 글로벌 베타-시토스테롤 식물 추출물 시장 2035년까지 성장 전망 - 뉴스 및 통계",
@@ -169,6 +235,17 @@
       "provider": "google"
     },
     {
+      "id": "9e618df438aab7d0",
+      "title": "장애인 선택권 보장 ‘개인예산제’ 영양제·가전제품 구매? “부적절”",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zSkJNSEVyWXpXLUFjeWIxQzhLVzczVzZNdzdEWmpvSWVzUWdHbkVOZFk5ck12Z3dCVVFBQmFfbUhtUU1UUHVwSUhCUGxMN3otOHVqeTlCbDA3em94RG5WR1VBNEgyb1hNV185Y3Fn0gFyQVVfeXFMT0NWc25DQXhpQTdyYnpMWEJLZHdfY3JmNGNOczAtbzZVN25rRkZPR3dYUlV0WUl1YWxBSkZPX0x1S1FOMDBpTWRiNFB2cFVwM082SjdRT2ZyYmhFNENCZlBiNHJCblVsVENiOVRRXzR5MDFB?oc=5",
+      "source": "에이블뉴스",
+      "publishedAt": "2026-12-24T17:44:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
+      "provider": "google"
+    },
+    {
       "id": "5fe17ab7121d0950",
       "title": "영양제·진통제 무분별 복용 요주의 [Health]",
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE13UTAyb3lTV2dIbmpSLWVtQW9aOXNIQnlwRVN4TXQ2WEl6a3FCdkt4RWx1Y1JmbGdMdGdVZkFzeVpQUUJHR19oSFVzclJBa1hySm5vYg?oc=5",
@@ -202,17 +279,6 @@
       "provider": "google"
     },
     {
-      "id": "c158ecebf9cd42f1",
-      "title": "BD사이언스 포스파티딜세린, ‘2026 소비자만족 브랜드 대상’ 두뇌 영양제 부문 1위 수상",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iTk1URDhPdVAzMUVGZUpQTTZwbjRlYjRDeHFFN2tFcUJKcWRfSnFRTkI2U0wwM3c1cHUzRTZIeXV4RTExRW8tT3Niam9QYUhQMkZQRWdnWUxFcm5zd3FNcVBwU3NfZmlJYVdFcjR6VTBTWktjU2fSAWZBVV95cUxPMGE3M3hsMk5IZWZNdnhuWjFlN0M4SkVvR28tSXo2Tzh3b0dGR2VEbHpsejhWdGNaNVRWanU4a2ZES00xSktKdUF5ZmE4THlIR25fMzdraDhDMGcwVUZWNUtxd1ZMV1E?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-24T15:26:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
       "id": "fafa32db674c875a",
       "title": "BD사이언스 포스파티딜세린, ‘2026 올해의 우수브랜드 대상’ 두뇌건강·인지기능 건강기능식품 부문 1위 수상",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42NG1YbnNObWRVZmxza3JzODBkYmsyN2hYMDFsRElMelU2X0JFamc3T0Z1ZktLYldpZEtza0Jkb0gtVWppdlJqQnI1a1FvSWxMU1RneExyZE5PNjZaVWxUaGJrVlVvVnRKODItZFlCeGVsWmV2NHfSAWZBVV95cUxNOFF5MFJaZlZUVWJGRVZxN09YMmJVekZ5TTlzNTdia0lZX01Lc1owUG4xRmVGNUttaUh0Z0xuTVkyN3JJOTZFX1BPWC1rcU1IbFJNTXdVa1dsYnQ1cXNWZzA4TGtZc2c?oc=5",
@@ -221,6 +287,17 @@
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "c158ecebf9cd42f1",
+      "title": "BD사이언스 포스파티딜세린, ‘2026 소비자만족 브랜드 대상’ 두뇌 영양제 부문 1위 수상",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iTk1URDhPdVAzMUVGZUpQTTZwbjRlYjRDeHFFN2tFcUJKcWRfSnFRTkI2U0wwM3c1cHUzRTZIeXV4RTExRW8tT3Niam9QYUhQMkZQRWdnWUxFcm5zd3FNcVBwU3NfZmlJYVdFcjR6VTBTWktjU2fSAWZBVV95cUxPMGE3M3hsMk5IZWZNdnhuWjFlN0M4SkVvR28tSXo2Tzh3b0dGR2VEbHpsejhWdGNaNVRWanU4a2ZES00xSktKdUF5ZmE4THlIR25fMzdraDhDMGcwVUZWNUtxd1ZMV1E?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-24T15:26:00+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "영양제",
       "provider": "google"
     },
     {
@@ -592,83 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA1MzdORDg1VFd0Q1FJRmh2ZU9nSl83NHM4cnBwWkZXV2szTlVqbE9DTmd2T2dJWXJ6ZGJYSXVScGVJM19QOWVuX052UXBKOVFS?oc=5",
       "source": "데일리팜",
       "publishedAt": "2026-12-23T06:05:13+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "a26f1512c3f24be3",
-      "title": "대원제약, 관절 이어 수면ㆍ체지방ㆍ질 건강으로 유산균 사업 확대",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rTEpHclMzSkhQSGlVVTJiOHVyenJYV1FnTlU0T2JIVGltMmc0ZVhsMVNvN0FYVnFLQV9EUGx4T3NGTGxpZmYtZUxMUzZ0N1dadlR6THJMUDRYRkdTUFJNZDJDNXBYSEk?oc=5",
-      "source": "의약뉴스",
-      "publishedAt": "2026-12-23T05:58:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "f48a38871fe9f6ec",
-      "title": "[영상] 2027년 돈값 하는 영양제는?",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hWG0tN2ZtNWJLaTN2QU9ob0NmWVVfZkdXamlsa0hWOG9IQW4wWDdUSGwzdjVqVFlmNEVXbkp3cWNQdllfSndMX2FmMEpYUURabzZ5R0Znb0JzWUJaVFRidllIZWhfaEhjLW1KMQ?oc=5",
-      "source": "약사공론",
-      "publishedAt": "2026-12-23T05:50:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "b29ed136d5fdf8d5",
-      "title": "JW이종호재단, 당진·과천 취약계층에 맞춤형 영양제 지원",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBVR3lSTk9pTk9hVV9MaU1QVUIwSkxOajgyQUphRGl2V2xhbkswSnVpdGV4YUJxTm5PdVlwVlpWNWZ5THpyRl9vQjNxdDgxTFc3S1NDTmEtWQ?oc=5",
-      "source": "MEDI:GATE NEWS",
-      "publishedAt": "2026-12-23T04:16:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "59ce49d37386adee",
-      "title": "JW이종호재단, 당진·과천 취약계층에 영양제 2000개 지원",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1MNnlXRFpHV3ZiQ3pHb3hjVU1nQzNKMkF5YTAycXJPYVlXLUlNeklfcE5WN2xFYlFpX3NORGd2YTA1bkozWE9oMEFMcTktT2ZmZGFJNWFQV0h0a2ZTakFGNXhmSk4?oc=5",
-      "source": "메디포뉴스",
-      "publishedAt": "2026-12-23T01:12:34+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "영양제",
-      "provider": "google"
-    },
-    {
-      "id": "7cf91b841f0c2c0f",
-      "title": "콜레스테롤·혈당·혈압 관리 한번에",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQZkdoeU1qd2JYcFROSUwtRVhRcEQ2TllUbWlkb0tYVTBWZkctNnVYNkxmVWZiN3hnSnk0Q2RBcGFzMHpsOXdIOXFKR2ZHOThjekhRdlByUGEybDdxT203MkhMeUtCUjdYcFFkQkJZSWh6Y3o0OTE5SU8zQ3R6YkNVbUZmRkRvTkpLT0E?oc=5",
-      "source": "조선일보",
-      "publishedAt": "2026-12-23T00:42:00+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "2d07eeae66d47d1d",
-      "title": "건강기능식품 사는 집 늘고 씀씀이는 줄었다 [한국인의 건강 트렌드①]",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5qUGRINmh2TEVrXzdYbnNVSjBhdjFRSVhZRGpBeEhsZW5UalRzSDFOZnJjOVhkYnlKRnJtYnhSbU5KZG9iNFFGUXZ4ZC1nSC16VGxjUXEySHFjaW1HcnBCVmtnYmRHSGREbzBLLXJrbDA?oc=5",
-      "source": "케이트렌디뉴스",
-      "publishedAt": "2026-12-23T00:00:27+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "e6ac8339295cee7a",
-      "title": "‘비염 예방’ 영양제·반입차단 직구식품…온라인 위반 334건 적발",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ZZEhpZzNDU2hLT0pSTU9DcEdFci14UUNES0l1aGRCTzVrbEYxNFBrUXhMRjNLNWVBODBabWFvbHFPMnJGN3NUZ1ZFN0JpWHVkSnRjSkxnU0Vodlcxb2FGQXJfWFBYTHlOd2Ew?oc=5",
-      "source": "https://www.medicalworldnews.co.kr/",
-      "publishedAt": "2026-12-22T22:09:13+09:00",
       "summary": "",
       "category": "news",
       "query": "영양제",
