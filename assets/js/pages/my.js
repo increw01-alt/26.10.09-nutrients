@@ -310,7 +310,7 @@
     return '<section class="my-card" id="my-recall" role="status"><h3><i data-lucide="triangle-alert"></i>회수·판매중지 목록에 있는 제품</h3>' + hits.map(function (h) {
       return '<p><b>' + esc(h.item.name) + '</b> — ' + esc([h.r.postedAt ? h.r.postedAt + " 공개" : "", h.r.reason ? "사유: " + h.r.reason : "", h.r.made ? "제조일자 " + h.r.made : "", h.r.expiry ? "소비기한 " + h.r.expiry : ""].filter(Boolean).join(" · ")) + "</p>";
     }).join("") + '<p><small>식약처가 공개한 회수·판매중지 정보에 같은 신고번호의 제품이 있어요. 회수는 위 제조일자·소비기한에 해당하는 제품에만 적용되니 가지고 있는 제품의 표시를 확인해 보세요. ' +
-      '<a href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라에서 자세히 보기</a></small></p></section>';
+      '<a href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라에서 자세히 보기</a> · <a href="' + D.url("recalls.html") + '">회수 목록 전체 보기</a></small></p></section>';
   }
   function sectionIntake() {
     if (!window.Intake) return "";

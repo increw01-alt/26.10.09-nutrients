@@ -164,6 +164,7 @@
       { href: "timing-chart.html", label: "영양제 복용 시간표" },
       { href: "amount-stats.html", label: "영양제 함량 통계" },
       { href: "upper-limits.html", label: "상한섭취량 비교표" },
+      { href: "recalls.html", label: "회수·판매중지 목록" },
       { href: "overseas.html", label: "해외 제품 라벨 조회" },
       { href: "banned-ingredients.html", label: "사용할 수 없는 원료" },
       { href: "help.html", label: "앱 사용 설명" },

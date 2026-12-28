@@ -57,7 +57,7 @@
     return '<div id="product-recall" class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4"><p class="text-sm font-bold text-amber-900">식약처 회수·판매중지 공개 목록에 같은 신고번호의 제품이 있습니다</p><ul class="list-warn mt-1 text-sm text-amber-900">' +
       list.map(function (r) {
         return '<li>' + esc([r.postedAt ? r.postedAt + " 공개" : "", r.reason ? "사유: " + r.reason : "", r.grade, r.made ? "제조일자 " + r.made : "", r.expiry ? "소비기한 " + r.expiry : ""].filter(Boolean).join(" · ")) + '</li>';
-      }).join("") + '</ul><p class="mt-2 text-xs text-amber-900">회수는 위 제조일자·소비기한에 해당하는 제품에만 적용됩니다. 가지고 있는 제품의 표시를 확인하고, 자세한 내용은 <a class="font-bold underline" href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라 회수·판매중지</a>에서 확인하세요.</p></div>';
+      }).join("") + '</ul><p class="mt-2 text-xs text-amber-900">회수는 위 제조일자·소비기한에 해당하는 제품에만 적용됩니다. 가지고 있는 제품의 표시를 확인하고, 자세한 내용은 <a class="font-bold underline" href="https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&amp;menu_grp=MENU_NEW02" target="_blank" rel="noopener nofollow">식품안전나라 회수·판매중지</a>에서 확인하세요. <a class="font-bold underline" href="' + D.url("recalls.html") + '">회수 목록 전체 보기</a></p></div>';
   }
 
   function render(core, p) {

@@ -10,6 +10,7 @@ try:
 except ImportError:
     sys.modules["requests"] = types.ModuleType("requests")
 import fetch_recalls as R  # noqa: E402
+import build_site as B  # noqa: E402
 
 
 def row(seq, name, kind="가공식품", cat="과.채가공품", no="", created="2026-12-04 16:04:42.616924", **kw):
@@ -49,6 +50,38 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(len(rows), 1500)
         self.assertEqual(calls, [("I0490", 1, 1), ("I0490", 1, 1000), ("I0490", 1001, 1500)])
         self.assertEqual(R.fetch_all("k", lambda *a: {"total_count": "0"}), [])
+
+
+class RecallsPageTests(unittest.TestCase):
+    def page(self, items):
+        return B.render_recalls({"_meta": {"updatedAt": "2026-12-28T16:30:02+09:00"}, "items": items}, B.site_config())
+
+    def test_fields_and_search_text(self):
+        self.assertEqual(B.recall_field("(소비기한) 2029.5.28"), "2029.5.28")
+        self.assertEqual(B.recall_field("(제조일자)2026-03-12"), "2026-03-12")
+        self.assertEqual((B.recall_field("데이터없음"), B.recall_field("-"), B.recall_field(None)), ("", "", ""))
+        self.assertEqual(B.recall_norm("EPA&DHA 오메가-3 (주)"), "epadha오메가3주")
+
+    def test_page_lists_all_and_links_only_known_products(self):
+        rec = {"seq": "1", "name": "가<b>", "company": "나", "reportNo": "", "reason": "함량 부족", "grade": "", "category": "건강기능식품", "made": "데이터없음", "expiry": "", "unit": "", "postedAt": "2026-12-16"}
+        html = self.page([rec, {**rec, "name": "다", "grade": "3등급", "reportNo": "123", "productId": "123"}])
+        self.assertEqual(html.count("data-recall "), 2)
+        self.assertIn("가&lt;b&gt;", html)
+        self.assertEqual(html.count("product.html?id="), 1)
+        self.assertEqual(html.count("회수 3등급"), 1)
+        self.assertNotIn("데이터없음", html)
+        self.assertIn("공개 자료에 없음", html)
+
+    def test_page_wording(self):
+        html = self.page([])
+        self.assertIn("옮겨 온 목록이 없습니다", html)
+        self.assertIn("회수된 적이 없다는 뜻은 아니니", html)
+        self.assertNotIn("data-query", html)   # 쇼핑 버튼 없음
+        self.assertIn("recalls.html", B.STATIC_PAGES)
+
+    def test_search_rule_matches_script(self):
+        js = (Path(__file__).resolve().parents[1] / "assets/js/pages/recalls.js").read_text(encoding="utf-8")
+        self.assertIn(r"[\s·\-()（）.,/&]+", js)
 
 
 if __name__ == "__main__":

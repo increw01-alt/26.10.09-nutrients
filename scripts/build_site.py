@@ -30,7 +30,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -3490,9 +3490,90 @@ def upper_limit_link(core: dict, iid: str) -> str:
             f'<a class="whitespace-nowrap font-bold text-brand-700 hover:underline" href="../{UPPER_LIMITS_PATH}">나라별 상한 비교표</a></p>')
 
 
+RECALLS_PATH = "recalls.html"
+RECALL_URL = "https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02"
+
+
+def recall_norm(s: str) -> str:
+    """검색용 문자열 — pages/recalls.js 의 norm 과 같은 규칙."""
+    return re.sub(r"[\s·\-()（）.,/&]+", "", unicodedata.normalize("NFC", str(s or "")).lower())
+
+
+def recall_field(s: str) -> str:
+    """제조일자·소비기한 표시용 — 빈 표기('데이터없음', '-')는 버리고 앞의 항목 이름만 뗀다. 날짜는 원문 그대로 둔다."""
+    s = re.sub(r"^\(?(?:소비기한|제조일자)\)?\s*", "", str(s or "").strip())
+    return "" if s in ("", "-", "데이터없음") else s
+
+
+def render_recalls(data: dict, cfg: dict) -> str:
+    """회수·판매중지 건강기능식품 목록 — 식약처 공개 자료(data/recalls.json)를 원문 그대로. 순위·평가·쇼핑 링크를 넣지 않고, 목록에 없으면 안전하다고 쓰지 않는다."""
+    meta, items = data.get("_meta") or {}, data.get("items") or []
+    date = (meta.get("updatedAt") or "")[:10]
+    title = f"건강기능식품 회수·판매중지 목록 조회 | {cfg['name']}"
+    desc = "식약처가 공개한 회수·판매중지 목록에서 건강기능식품만 모았습니다. 제품명이나 업체명으로 찾아 회수 사유와 소비기한을 확인하고, 가지고 있는 제품이 해당되는지 살펴보세요."
+
+    def card(r: dict) -> str:
+        name = esc(r["name"])
+        if r.get("productId"):
+            name = f'<a class="hover:text-brand-700 hover:underline" href="product.html?id={esc(r["productId"])}">{name}</a>'
+        cat = r.get("category") or ""
+        rows = [("회수 사유", r.get("reason")), ("소비기한", recall_field(r.get("expiry")) or "공개 자료에 없음"), ("제조일자", recall_field(r.get("made"))),
+                ("포장 단위", recall_field(r.get("unit"))), ("품목 분류", "" if cat == "건강기능식품" else cat), ("신고번호", r.get("reportNo"))]
+        dl = "".join(f"<dt>{k}</dt><dd>{esc(v)}</dd>" for k, v in rows if v)
+        grade = f'<span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-900">회수 {esc(r["grade"])}</span>' if r.get("grade") else ""
+        search = esc(recall_norm(" ".join([r["name"], r.get("company") or "", cat, r.get("reportNo") or ""])))
+        return (f'<li data-recall data-search="{search}" class="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">'
+                f'<p class="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-500"><time datetime="{esc(r["postedAt"])}">{esc(r["postedAt"].replace("-", "."))} 공개</time>{grade}</p>'
+                f'<h3 class="mt-2 text-lg font-extrabold text-ink-900">{name}</h3><p class="mt-0.5 text-sm text-ink-500">{esc(r.get("company") or "")}</p><dl class="kv-table mt-3">{dl}</dl></li>')
+
+    cards = "".join(card(r) for r in items) if items else '<li class="rounded-2xl border border-dashed border-ink-200 bg-white p-6 text-sm text-ink-600">지금은 옮겨 온 목록이 없습니다. 아래 식품안전나라에서 직접 확인하세요.</li>'
+    official = f'<a class="font-bold text-brand-700 underline" href="{esc(RECALL_URL)}" target="_blank" rel="noopener">식품안전나라 회수·판매중지</a>'
+    stamp = f'<p class="mt-4 text-xs text-ink-400">매일 새벽 확인 · 목록이 마지막으로 바뀐 날 {esc(date)}</p>' if date else ""
+    page = {"@type": "WebPage", "name": "건강기능식품 회수·판매중지 목록", "description": desc, "url": page_url(cfg, RECALLS_PATH), "inLanguage": "ko", "citation": RECALL_URL}
+    if date:
+        page["dateModified"] = date
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "회수·판매중지 목록", "item": page_url(cfg, RECALLS_PATH)}]}, page]}
+    head = head_html(cfg, title=title, desc=desc, path=RECALLS_PATH, root="./", keywords="건강기능식품 회수, 영양제 회수, 영양제 판매중지, 건강기능식품 회수 조회, 영양제 리콜", og_type="website",
+                     extra_scripts='<script src="assets/js/pages/recalls.js" defer></script>', ld=ld)
+    return head + f"""
+<body data-page="products" data-path="{RECALLS_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <a class="hover:text-brand-700" href="products.html">제품 찾기</a> › <span class="text-ink-800">회수·판매중지 목록</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="triangle-alert"></i> 식약처 공개 자료</p>
+      <h1 class="page-title mt-3">회수·판매중지 건강기능식품 찾기</h1>
+      <p class="page-lead mt-4">내가 먹는 제품이 회수 대상인지 제품명이나 업체명으로 확인하세요. 회수는 <strong>적힌 소비기한·제조일자의 제품에만</strong> 적용됩니다.</p>
+      <div class="mt-6 max-w-xl"><label for="recall-filter" class="sr-only">제품명·업체명 검색</label><input id="recall-filter" type="search" placeholder="제품명·업체명 (예: 오메가3)" autocomplete="off" class="w-full rounded-2xl border border-ink-200 bg-white px-4 py-3 text-[15px] shadow-card focus:border-brand-600 focus:outline-none"></div>
+      {stamp}
+    </div></section>
+    <div class="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
+      <section id="list" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">회수·판매중지 목록 <span class="text-base font-bold text-ink-500" aria-live="polite"><span id="recall-count">{len(items)}</span>건</span></h2>
+        <ul class="mt-4 grid gap-4 md:grid-cols-2">{cards}</ul>
+        <p id="recall-empty" class="mt-4 hidden rounded-2xl border border-dashed border-ink-200 bg-white p-6 text-sm leading-relaxed text-ink-600">이 목록에서 찾지 못했습니다. 회수된 적이 없다는 뜻은 아니니 {official}에서도 확인하세요.</p></section>
+      <section id="todo" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">내 제품이 목록에 있다면</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>포장에 적힌 소비기한·제조일자가 목록과 같은지 먼저 확인하세요. 이름이 같아도 업체가 다르면 다른 제품입니다.</li>
+        <li>같다면 섭취를 멈추고 구입한 곳에 반품을 문의하세요.</li>
+        <li>먹은 뒤 불편한 증상이 있으면 섭취를 멈추고 병원 진료를 받으세요. 건강기능식품 이상사례 신고는 <a class="font-bold text-brand-700 underline" href="tel:15772488">1577-2488</a>입니다.</li>
+        <li><a class="font-bold text-brand-700 underline" href="my.html">내 영양제</a>에 제품을 저장해 두면, 신고번호가 같은 제품이 목록에 오를 때 알려 드립니다. 신고번호 없이 공개된 제품은 알려 드리지 못합니다.</li></ul></section>
+      <section id="grade" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">회수 등급의 뜻</h2><dl class="kv-table mt-4"><dt>1등급</dt><dd>건강에 미치는 위해 영향이 매우 크거나 중대한 위반</dd><dt>2등급</dt><dd>위해 영향이 크거나 일시적인 경우</dd><dt>3등급</dt><dd>위해 영향이 비교적 적은 경우</dd></dl>
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">식약처 「위해식품등 회수지침」의 분류입니다. 등급이 없는 건은 공개 자료에 적혀 있지 않은 것입니다.</p></section>
+      <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><p class="mt-3 text-sm leading-relaxed text-ink-700">{official}(식품의약품안전처) 공개 자료 중 건강기능식품으로 확인되는 것만 원문 그대로 옮겼습니다. 공개가 끝난 건은 이 목록에서도 빠질 수 있습니다. 등급 기준: <a class="underline hover:text-brand-700" href="https://foodsafetykorea.go.kr/popup/suspensionRule_2.do" target="_blank" rel="noopener">위해식품등 회수지침</a></p></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+
+
 def build_charts(core: dict, cfg: dict) -> None:
     """영양제 궁합표·복용 시간표 정적 페이지 생성 (루트, sitemap 은 STATIC_PAGES 로)."""
     (ROOT / UPPER_LIMITS_PATH).write_text(render_upper_limits(core, cfg), encoding="utf-8")
+    (ROOT / RECALLS_PATH).write_text(render_recalls(read_json(DATA_DIR / "recalls.json", {}) or {}, cfg), encoding="utf-8")
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
     (ROOT / AMOUNT_STATS_PATH).write_text(render_amount_stats(core, cfg), encoding="utf-8")
@@ -3506,7 +3587,7 @@ def build_sitemap(ingredients: list[dict], cfg: dict, data_date: str, guides: di
     today = now_iso()[:10]
     dynamic = ("index.html", "news.html", "products.html")
     # 주소는 Cloudflare Pages 가 실제로 서비스하는 확장자 없는 형태(홈은 /) — .html 주소는 리다이렉트되어 색인에 불리하다
-    urls = [(page_url(cfg, p), "daily" if p in dynamic else "monthly", "1.0" if p == "index.html" else "0.8", today if p in dynamic else data_date) for p in STATIC_PAGES]
+    urls = [(page_url(cfg, p), "daily" if p in dynamic else "monthly", "1.0" if p == "index.html" else "0.8", today if p in dynamic else dates.get(p) or data_date) for p in STATIC_PAGES]
     urls += [(page_url(cfg, f"i/{it['id']}.html"), "monthly", "0.7", dates.get("i") or data_date) for it in ingredients]
     gdate = (guides or {}).get("_meta", {}).get("updatedAt") or data_date
     urls += [(page_url(cfg, f"guide/{g['slug']}.html"), "monthly", "0.8", gdate) for g in (guides or {}).get("items", [])]
@@ -3590,6 +3671,7 @@ def main() -> int:
         return data_stamp(ingredients, *[read_json(DATA_DIR / f"{n}.json", {}) for n in names], default=data_date)
     sitemap_dates = {"i": src("interactions", "drug-pairings"), "function": src("functions"), "compare": src("compares", "form-compares", "interactions"),
                      "drug-guide": src("drug-guides", "drug-pairings"), "term": data_stamp(read_json(DATA_DIR / "glossary.json", {}), default=data_date)}
+    sitemap_dates[RECALLS_PATH] = str(((read_json(DATA_DIR / "recalls.json", {}) or {}).get("_meta") or {}).get("updatedAt") or "")[:10]   # 회수 목록이 바뀐 날
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
     inject_pwa_tags()
