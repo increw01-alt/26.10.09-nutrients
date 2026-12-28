@@ -23,6 +23,7 @@ SOURCES = (   # (키, 표시 이름, data/ 아래 파일)
     ("products", "신고 제품", "products.json"),
     ("materials", "기능성 원료", "materials.json"),
     ("recalls", "회수·판매중지", "recalls.json"),
+    ("blocked", "해외직구 반입차단", "blocked.json"),
     ("drugs", "의약품", "drugs/names.json"),
     ("news", "뉴스", "news.json"),
 )

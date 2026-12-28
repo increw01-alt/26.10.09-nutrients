@@ -127,6 +127,7 @@
     compares: function () { return load("compares-index"); },     // 성분 비교 요약 색인 (빌드 생성: slug·title·ids)
     drugGuides: function () { return load("drug-guides-index"); },  // 약별 영양제 가이드 요약 색인 (빌드 생성: id·short·good/caution 성분 id)
     dsldMap: function () { return load("dsld-map"); },               // 해외 제품 라벨 조회의 성분 이름 별칭 (수동)
+    blocked: function () { return load("blocked"); },                // 해외직구 반입차단 원료·성분 (scripts/fetch_blocked.py)
     glossary: function () { return load("glossary-index"); },        // 용어 사전 요약 색인 (빌드 생성: slug·term·en·aliases·short — 검색·본문 자동 링크용)   // 요약 색인(빌드 생성). 본문이 필요하면 guides.json 을 따로 읽는다
     guideUrl: function (slug) { return ROOT + "guide/" + encodeURIComponent(slug); },
     termUrl: function (slug) { return ROOT + "term/" + encodeURIComponent(slug); },

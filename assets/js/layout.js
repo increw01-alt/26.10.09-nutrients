@@ -163,6 +163,7 @@
       { href: "compatibility-chart.html", label: "영양제 궁합표" },
       { href: "timing-chart.html", label: "영양제 복용 시간표" },
       { href: "amount-stats.html", label: "영양제 함량 통계" },
+      { href: "upper-limits.html", label: "상한섭취량 비교표" },
       { href: "overseas.html", label: "해외 제품 라벨 조회" },
       { href: "banned-ingredients.html", label: "사용할 수 없는 원료" },
       { href: "help.html", label: "앱 사용 설명" },
@@ -196,7 +197,7 @@
             '<div class="md:col-span-4"><h2 class="text-sm font-bold text-ink-900">데이터 출처</h2><ul class="mt-3 space-y-2 text-sm text-ink-600">' +
               '<li><a class="hover:text-brand-700" href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식품안전나라(식품의약품안전처) 건강기능식품 정보</a></li>' +
               '<li><a class="hover:text-brand-700" href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a></li>' +
-              '<li>한국인 영양소 섭취기준(2020) · 건강기능식품 기능성 원료 고시</li>' +
+              '<li>한국인 영양소 섭취기준(2025) · 건강기능식품 기능성 원료 고시</li>' +
             '</ul>' +
             '<p class="mt-4 text-xs text-ink-500">문의: <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a>' +
             ' · <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '?subject=' + encodeURIComponent("[오류 신고] " + document.title) + '&amp;body=' + encodeURIComponent("페이지: " + location.origin + location.pathname + "\n잘못된 내용:\n근거(있다면):\n") + '">이 페이지의 오류 신고</a></p></div>' +

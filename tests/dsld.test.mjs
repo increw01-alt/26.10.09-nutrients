@@ -92,3 +92,25 @@ test("API 주소는 검색어를 인코딩하고, 실제 별칭 파일은 성분
   assert.equal(m.mineral, undefined);
   for (const id of Object.values(m)) assert.ok(ids.has(id));
 });
+
+test("반입차단 목록과는 같은 이름이거나 그 이름으로 시작할 때만 맞춘다", () => {
+  const items = [
+    { ko: "시트룰린", en: "L-citrulline", etc: "Citrulline Malate", names: ["L-citrulline", "Citrulline Malate"] },
+    { ko: "버크톤(껍질)", en: "Buckthorn", etc: "", names: ["Buckthorn"] }, { ko: "석류씨", en: "Pomegranate Seed", etc: "", names: ["Pomegranate Seed"] },
+    { ko: "엔아세틸시스테인", en: "N-acetyl-cysteine", etc: "NAC", names: ["N-acetyl-cysteine", "NAC"] },
+    { ko: "페닐에틸아민", en: "Phenylethylamine", etc: "PEA", names: ["Phenylethylamine", "PEA"] }, { ko: "카바카바(뿌리, 잎, 줄기)", en: "Kava kava", etc: "", names: ["Kava kava"] },
+  ];
+  const hit = (name, group) => L.blockedHits([{ label: name, keys: [name, group].filter(Boolean) }], items).map((h) => h.item.ko);
+  assert.deepEqual(hit("Citrulline"), ["시트룰린"]);
+  assert.deepEqual(hit("L-Citrulline DL-Malate"), ["시트룰린"]);
+  assert.deepEqual(hit("Sea Buckthorn oil"), []);
+  assert.deepEqual(hit("Pomegranate extract"), []);
+  assert.deepEqual(hit("Pea Protein"), []);
+  assert.deepEqual(hit("Pea"), []);
+  assert.deepEqual(hit("NAC"), ["엔아세틸시스테인"]);
+  assert.deepEqual(hit("Kava Root Extract"), ["카바카바(뿌리, 잎, 줄기)"]);
+  const lb = L.parseLabel({ ingredientRows: [{ name: "Blend", nestedRows: [{ name: "Citrulline Malate" }] }], otheringredients: { ingredients: [{ name: "Gelatin" }] } }, {}, "ko", items);
+  assert.deepEqual(lb.blocked.map((b) => b.label), ["Citrulline Malate"]);
+  assert.deepEqual(L.searchBlocked(items, "카바").map((b) => b.en), ["Kava kava"]);
+  assert.equal(L.searchBlocked(items, "n").length, 0);
+});

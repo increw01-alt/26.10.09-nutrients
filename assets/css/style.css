@@ -705,4 +705,10 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 .fact-table tbody th { font-weight: 700; color: #1f2a23; }
 .fact-table small { display: block; font-size: .75rem; font-weight: 500; color: #66756b; }
 .fact-table td:nth-child(2), .fact-table thead th:nth-child(2), .fact-table-quote th { white-space: nowrap; }
+.fact-table.fact-table-limits td { white-space: normal; word-break: keep-all; overflow-wrap: normal; }   /* 숫자와 단위가 갈라지지 않게 */
+.fact-table-limits { table-layout: fixed; }
+.fact-table-limits thead th { width: 28%; }
+.fact-table-limits thead th:nth-child(odd) { width: 22%; }
+.fact-table-limits .has-note > * { border-bottom: 0; padding-bottom: .2rem; }
+.fact-table.fact-table-limits .fact-note td { padding-top: 0; font-size: .75rem; color: #66756b; }
 @media (max-width: 560px) { .fact-table { font-size: .8125rem; } .fact-table th, .fact-table td { padding: .55rem .6rem; } }

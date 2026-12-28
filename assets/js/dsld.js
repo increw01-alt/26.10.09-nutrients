@@ -7,7 +7,8 @@
  *   barcode(q) → 숫자만 남긴 바코드(UPC·EAN, 8~14자리) | ""   sameBarcode(a, b) → 앞자리 0 차이를 무시하고 같은 번호인지
  *   lang 인자("en")를 주면 제형·단위를 한글로 바꾸지 않고 라벨 표기 그대로 둔다(영문 화면 en/overseas.html).
  *   parseHit(hit) → { id, name, brand, form, offMarket, date }
- *   parseLabel(label, map) → { id, name, brand, form, offMarket, upc, serving, rows: [{ name, amount, dv, id, sub }], other: [이름], ids: [연결된 성분 id], url }
+ *   blockedHits([{ label, keys }], items) → [{ label, item }]   searchBlocked(items, 검색어) → [item]   (items = data/blocked.json, scripts/fetch_blocked.py)
+ *   parseLabel(label, map, lang, blockedItems) → { id, name, brand, form, offMarket, upc, serving, rows: [{ name, amount, dv, id, sub }], other: [이름], blocked: [{ label, item }], ids: [연결된 성분 id], url }
  */
 (function () {
   "use strict";
@@ -69,6 +70,36 @@
     return !!x && x === y;
   }
 
+  /* 식약처 반입차단 목록(data/blocked.json)과 이름 대조 — 라벨 이름이 목록의 이름과 같거나 그 이름으로 시작할 때만(낱말 단위) 잡는다.
+   * 'Sea Buckthorn' 이 'Buckthorn' 에 걸리지 않게 중간 일치는 보지 않고, NAC·PEA 처럼 3글자 이하 약칭은 대소문자까지 똑같을 때만 본다. */
+  function words(s) {
+    var w = String(s || "").toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9]+/).filter(Boolean).map(function (t) { return t.length > 4 ? t.replace(/s$/, "") : t; });
+    w = w.filter(function (t, i) { return t !== w[i - 1]; });                    // Kava kava → kava
+    return w.length > 1 && w[0] === "l" ? w.slice(1) : w;                         // L-Citrulline = Citrulline
+  }
+  function sameName(label, name) {
+    if (String(name).replace(/[^A-Za-z0-9]/g, "").length <= 3) return String(label || "").trim() === name;
+    var a = words(label), b = words(name);
+    return b.length > 0 && b.every(function (t, i) { return a[i] === t; });
+  }
+  function blockedHits(names, items) {
+    var out = [], seen = {};
+    (names || []).forEach(function (n) {
+      (items || []).forEach(function (b) {
+        var key = b.ko + "|" + n.label;
+        if (seen[key] || !(b.names || []).some(function (x) { return n.keys.some(function (k) { return sameName(k, x); }); })) return;
+        seen[key] = 1; out.push({ label: n.label, item: b });
+      });
+    });
+    return out;
+  }
+  /* 목록 직접 찾기: 한글·영문·기타명칭에 검색어가 들어 있는 것 */
+  function searchBlocked(items, q) {
+    var k = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, ""); }, key = k(q);
+    if (key.length < 2) return [];
+    return (items || []).filter(function (b) { return [b.ko, b.en, b.etc].some(function (s) { return k(s).indexOf(key) >= 0; }); });
+  }
+
   function parseHit(hit, lang) {
     var s = (hit && hit._source) || {};
     return { id: String((hit && hit._id) || ""), name: s.fullName || "", brand: s.brandName || "", form: formText(s.physicalState, lang), offMarket: !!s.offMarket, date: s.entryDate || "" };
@@ -77,20 +108,22 @@
     var q = (r.quantity || [])[0];
     return { name: r.name || "", amount: amountText(q, lang), dv: dvText(q), id: matchId(map, r), sub: (r.nestedRows || []).map(function (n) { return parseRow(n, map, lang); }) };
   }
-  function parseLabel(d, map, lang) {
+  function parseLabel(d, map, lang, blocked) {
     d = d || {};
     var rows = (d.ingredientRows || []).map(function (r) { return parseRow(r, map, lang); }), ids = [];
     (function walk(list) { list.forEach(function (r) { if (r.id && ids.indexOf(r.id) < 0) ids.push(r.id); walk(r.sub); }); })(rows);
+    var names = [], other = ((d.otheringredients && d.otheringredients.ingredients) || []).map(function (o) { return o.name || ""; }).filter(Boolean);
+    (function walk(list) { (list || []).forEach(function (r) { names.push({ label: r.name || "", keys: [r.name, r.ingredientGroup].filter(Boolean) }); walk(r.nestedRows); }); })(d.ingredientRows);
+    other.forEach(function (n) { names.push({ label: n, keys: [n] }); });
     return {
       id: String(d.id || ""), name: d.fullName || "", brand: d.brandName || "", form: formText(d.physicalState, lang), offMarket: !!d.offMarket, upc: d.upcSku || "",
       serving: servingText(d.servingSizes, lang), rows: rows,
-      other: ((d.otheringredients && d.otheringredients.ingredients) || []).map(function (o) { return o.name || ""; }).filter(Boolean),
-      ids: ids, url: SITE + encodeURIComponent(String(d.id || ""))
+      other: other, blocked: blockedHits(names, blocked), ids: ids, url: SITE + encodeURIComponent(String(d.id || ""))
     };
   }
 
   var Dsld = {
-    norm: norm, enNames: enNames, buildMap: buildMap, matchId: matchId, amountText: amountText, servingText: servingText, parseHit: parseHit, parseLabel: parseLabel, barcode: barcode, sameBarcode: sameBarcode,
+    norm: norm, enNames: enNames, buildMap: buildMap, matchId: matchId, amountText: amountText, servingText: servingText, parseHit: parseHit, parseLabel: parseLabel, barcode: barcode, sameBarcode: sameBarcode, blockedHits: blockedHits, searchBlocked: searchBlocked,
     searchUrl: function (q, size) { return API + "/search-filter?q=" + encodeURIComponent(String(q || "").trim()) + "&size=" + (size || 20); },
     labelApiUrl: function (id) { return API + "/label/" + encodeURIComponent(String(id)); },
     labelUrl: function (id) { return SITE + encodeURIComponent(String(id)); }

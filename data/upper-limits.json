@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "updatedAt": "2026-12-28",
+    "description": "성인 상한섭취량(UL)의 한국·미국·유럽 비교 (수동). upper-limits.html 을 build_site.py 의 render_upper_limits 가 만든다. id 는 성분 사전 id. kr 은 성분 사전 dosage.upper 의 숫자와 같아야 하고(빌드가 검사), us·eu 는 아래 sources 원문의 성인 값. 환산하지 않고 원문 단위로 적으며, 정하지 않은 것은 '정하지 않음'으로 적는다. safe 는 EFSA 가 상한 대신 제시한 안전 섭취 수준.",
+    "sources": {
+      "kr": { "label": "2025 한국인 영양소 섭취기준 (보건복지부·한국영양학회)", "url": "https://www.kns.or.kr/fileroom/fileroom_view.asp?idx=167&BoardID=Kdr" },
+      "us": { "label": "미국 국립과학공학의학한림원(NASEM) 영양소 섭취기준 요약표 — 비타민", "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/table/appJ_tab8/" },
+      "us2": { "label": "미국 국립과학공학의학한림원(NASEM) 영양소 섭취기준 요약표 — 무기질", "url": "https://www.ncbi.nlm.nih.gov/books/NBK545442/table/appJ_tab9/" },
+      "eu": { "label": "유럽식품안전청(EFSA) 상한섭취량 요약 11판 (2025년 8월)", "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf" }
+    }
+  },
+  "items": [
+    { "id": "vitamin-a", "kr": "3,000㎍ RAE", "us": "3,000㎍", "eu": "3,000㎍ RE", "note": "레티놀처럼 이미 비타민A 형태인 것만 셉니다. 베타카로틴은 들어가지 않습니다." },
+    { "id": "vitamin-c", "kr": "2,000mg", "us": "2,000mg", "eu": "정하지 않음" },
+    { "id": "vitamin-d", "kr": "100㎍ (4,000 IU)", "us": "100㎍", "eu": "100㎍" },
+    { "id": "vitamin-e", "kr": "540mg α-TE", "us": "1,000mg", "eu": "300mg", "note": "미국 값은 보충제·강화식품으로 먹는 양 기준입니다. 유럽은 재검토 중입니다." },
+    { "id": "vitamin-b6", "kr": "50mg", "us": "100mg", "eu": "12mg" },
+    { "id": "niacin", "kr": "니코틴산 35mg NE · 니코틴산아미드 850mg NE", "us": "35mg", "eu": "니코틴산 10mg · 니코틴산아미드 900mg", "note": "미국 값은 보충제·강화식품으로 먹는 양 기준입니다." },
+    { "id": "folate", "kr": "1,000㎍", "us": "1,000㎍", "eu": "1,000㎍", "note": "세 곳 모두 보충제·강화식품으로 먹는 양 기준입니다." },
+    { "id": "calcium", "kr": "남 2,500mg · 여 2,000mg (30세 이상)", "us": "2,500mg (51세부터 2,000mg)", "eu": "2,500mg", "note": "한국의 19~29세는 남 3,000mg, 여 2,500mg 입니다." },
+    { "id": "magnesium", "kr": "350mg", "us": "350mg", "eu": "250mg", "note": "세 곳 모두 음식에 원래 든 마그네슘은 빼고 셉니다." },
+    { "id": "zinc", "kr": "35mg", "us": "40mg", "eu": "25mg" },
+    { "id": "iron", "kr": "45mg", "us": "45mg", "eu": "정하지 않음", "safe": "40mg" },
+    { "id": "selenium", "kr": "400㎍", "us": "400㎍", "eu": "255㎍" },
+    { "id": "copper", "kr": "10mg", "us": "10mg", "eu": "5mg" },
+    { "id": "manganese", "kr": "11mg", "us": "11mg", "eu": "정하지 않음", "safe": "8mg" },
+    { "id": "molybdenum", "kr": "남 600㎍ · 여 500㎍", "us": "2,000㎍", "eu": "600㎍", "note": "한국은 나이에 따라 남 550~650㎍, 여 450~500㎍ 입니다." },
+    { "id": "iodine", "kr": "2,400㎍", "us": "1,100㎍", "eu": "600㎍" }
+  ],
+  "none": ["vitamin-k", "vitamin-b1", "vitamin-b2", "vitamin-b12", "pantothenic-acid", "chromium", "potassium"]
+}

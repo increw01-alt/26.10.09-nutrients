@@ -30,7 +30,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -619,6 +619,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
               f'<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("daily"))}</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("upper"))}</dd></div></dl>'
               + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>{dnote_html}</p>' if it["dosage"].get("note") else "")
               + f'<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">{esc(it["timing"].get("label"))}</p><p class="mt-0.5 text-sm text-brand-900/80">{tnote_html}</p></div></div>'
+              + upper_limit_link(core, it["id"])
               + ("" if facts_html else amount_line(core, it["id"]))
               + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
         + (sec(f"신고 제품으로 본 {it['name'].split(' (')[0]}", "table", facts_html, "", "sec-products") if facts_html else "")
@@ -3407,8 +3408,91 @@ def render_amount_stats(core: dict, cfg: dict) -> str:
     return head + body
 
 
+UPPER_LIMITS_PATH = "upper-limits.html"
+
+
+def prepare_upper_limits(core: dict) -> None:
+    """나라별 상한섭취량 표(data/upper-limits.json). 한국 값의 숫자가 성분 사전 dosage.upper 에 없으면 빌드를 멈춘다 — 섭취기준이 바뀌면 두 곳을 함께 고친다."""
+    data = read_json(DATA_DIR / "upper-limits.json") or {"_meta": {"sources": {}}, "items": [], "none": []}
+    for r in data["items"]:
+        it = core["by_id"].get(r["id"])
+        if not it:
+            raise SystemExit(f"upper-limits.json: 없는 성분 id {r['id']}")
+        missing = [n for n in re.findall(r"\d[\d,.]*", re.sub(r"\(\d+세 이상\)", "", r["kr"])) if n not in it["dosage"]["upper"]]
+        if missing:
+            raise SystemExit(f"upper-limits.json: {r['id']} 의 한국 값 {missing} 이 성분 사전 dosage.upper 와 다릅니다")
+    for iid in data["none"]:
+        if "설정" not in core["by_id"][iid]["dosage"]["upper"]:
+            raise SystemExit(f"upper-limits.json: {iid} 는 성분 사전에 상한이 있습니다")
+    core["upper_limits"] = data
+
+
+def render_upper_limits(core: dict, cfg: dict) -> str:
+    """영양제 상한섭취량 비교표 — 한국·미국·유럽의 성인 값을 원문 단위 그대로 나란히. 한국 기준이 우선이라는 안내를 유지하고 어느 값이 맞다고 쓰지 않는다."""
+    data, by_id = core["upper_limits"], core["by_id"]
+    src, items, date = data["_meta"]["sources"], data["items"], data["_meta"]["updatedAt"]
+    title = f"영양제 상한섭취량 표: 한국·미국·유럽 비교 | {cfg['name']}"
+    desc = f"비타민·미네랄 {len(items)}종의 성인 상한섭취량을 한국(2025 섭취기준)·미국(NASEM)·유럽(EFSA) 원문에서 옮겨 한 표로 비교했습니다. 비타민B6·아연·요오드처럼 나라마다 값이 다른 성분을 확인하세요."
+    nm = lambda i: esc(by_id[i]["name"])
+
+    def row(r: dict) -> str:   # 메모는 좁은 화면에서 성분 칸이 눌리지 않게 아래 줄 전체 폭에 둔다
+        eu = esc(r["eu"]) + (f'<small>안전 섭취 수준 {esc(r["safe"])}</small>' if r.get("safe") else "")
+        note = f'<tr class="fact-note"><td colspan="4">{esc(r["note"])}</td></tr>' if r.get("note") else ""
+        return (f'<tr{" class=" + chr(34) + "has-note" + chr(34) if note else ""}><th scope="row"><a class="hover:text-brand-700 hover:underline" href="i/{esc(r["id"])}.html">{esc(by_id[r["id"]]["name"].split(" (")[0])}</a></th>'
+                f'<td><strong>{esc(r["kr"])}</strong></td><td>{esc(r["us"])}</td><td>{eu}</td></tr>{note}')
+
+    table = ('<div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="fact-table fact-table-limits"><caption class="sr-only">성인 상한섭취량 비교</caption>'
+             f'<thead><tr>{"".join(f"<th scope={chr(34)}col{chr(34)}>{h}</th>" for h in ("성분", "한국", "미국", "유럽"))}</tr></thead><tbody>{"".join(row(r) for r in items)}</tbody></table></div>')
+    none = ", ".join(f'<a class="font-semibold text-brand-700 underline" href="i/{esc(i)}.html">{nm(i)}</a>' for i in data["none"])
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "상한섭취량 비교표", "item": page_url(cfg, UPPER_LIMITS_PATH)}]},
+        {"@type": "WebPage", "name": "영양제 상한섭취량 비교표", "description": desc, "url": page_url(cfg, UPPER_LIMITS_PATH), "inLanguage": "ko", "dateModified": date, "citation": [s["url"] for s in src.values()]}]}
+    head = head_html(cfg, title=title, desc=desc, path=UPPER_LIMITS_PATH, root="./", keywords="영양제 상한섭취량, 비타민 상한섭취량, 비타민B6 상한, 아연 상한섭취량, 비타민D 상한섭취량", og_type="website", ld=ld)
+    return head + f"""
+<body data-page="guides" data-path="{UPPER_LIMITS_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <span class="text-ink-800">상한섭취량 비교표</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="table"></i> 성인 기준</p>
+      <h1 class="page-title mt-3">영양제 상한섭취량: 한국·미국·유럽 비교</h1>
+      <p class="page-lead mt-4">상한섭취량은 매일 계속 먹어도 해로운 영향이 나타나지 않을 것으로 보는 <strong>하루 최대량</strong>입니다. 목표로 삼을 양이 아닙니다. 국내에서는 한국 기준을 먼저 보고, 해외 제품을 살 때 다른 나라 값을 참고하세요.</p>
+      <p class="mt-4 text-xs text-ink-400">원문 확인일 {esc(date)}</p>
+    </div></section>
+    <div class="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
+      <section id="table" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">비타민·미네랄 {len(items)}종의 하루 상한</h2>{table}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">단위는 각 기관의 원문 그대로이며 서로 환산하지 않았습니다. 유럽의 '안전 섭취 수준'은 상한을 정할 근거가 부족할 때 제시한 값으로, 이보다 많이 먹으면 곧 위험하다는 뜻은 아닙니다.</p></section>
+      <section id="none" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">세 곳 모두 상한을 정하지 않은 성분</h2><p class="mt-3 text-[15px] leading-relaxed text-ink-700">{none}. 상한이 없다는 것은 근거가 부족해 숫자를 정하지 못했다는 뜻이며, 많이 먹어도 안전하다는 뜻이 아닙니다.</p></section>
+      <section id="read" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">표를 볼 때 알아 둘 점</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>같은 성분도 기관마다 근거로 삼은 연구와 여유를 두는 정도가 달라 값이 다릅니다. 비타민B6는 한국 50mg, 미국 100mg, 유럽 12mg입니다.</li>
+        <li>성인 값입니다. 어린이·청소년은 더 낮고, 임신·수유 중에는 다를 수 있습니다.</li>
+        <li>질환 때문에 의사가 정해 준 용량은 이 표와 비교해 스스로 바꾸지 말고 의사·약사와 상의하세요.</li>
+        <li>제품을 여러 개 먹는다면 같은 성분의 함량을 더해서 봐야 합니다. <a class="font-bold text-brand-700 underline" href="my.html">내 영양제</a>가 저장한 제품의 표시 함량을 자동으로 더합니다.</li></ul>
+        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 과다복용</a> · <a class="font-bold text-brand-700 underline" href="amount-stats.html">영양제 함량 통계</a> · <a class="font-bold text-brand-700 underline" href="overseas.html">해외 제품 라벨 조회</a></p></section>
+      <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><ul class="list-dot mt-3 text-sm text-ink-700">{"".join(f'<li><a class="underline hover:text-brand-700" href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a></li>' for s in src.values())}</ul></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+
+
+def upper_limit_link(core: dict, iid: str) -> str:
+    """성분 페이지 섭취량 칸 아래 한 줄 — 미국·유럽 상한(표에 있는 성분만)."""
+    r = next((x for x in (core.get("upper_limits") or {}).get("items", []) if x["id"] == iid), None)
+    if not r:
+        return ""
+    eu = f'안전 섭취 수준 {r["safe"]}(상한은 정하지 않음)' if r.get("safe") else r["eu"]
+    return (f'<p class="mt-3 text-xs leading-relaxed text-ink-600">참고로 성인 상한이 미국은 {esc(r["us"])}, 유럽은 {esc(eu)}입니다. 국내에서는 한국 기준을 따르세요. '
+            f'<a class="whitespace-nowrap font-bold text-brand-700 hover:underline" href="../{UPPER_LIMITS_PATH}">나라별 상한 비교표</a></p>')
+
+
 def build_charts(core: dict, cfg: dict) -> None:
     """영양제 궁합표·복용 시간표 정적 페이지 생성 (루트, sitemap 은 STATIC_PAGES 로)."""
+    (ROOT / UPPER_LIMITS_PATH).write_text(render_upper_limits(core, cfg), encoding="utf-8")
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
     (ROOT / AMOUNT_STATS_PATH).write_text(render_amount_stats(core, cfg), encoding="utf-8")
@@ -3451,6 +3535,7 @@ def main() -> int:
     guides_data = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     core["guides"] = guides_data.get("items", [])
     core["guide_types"] = (guides_data.get("_meta") or {}).get("types", {})
+    prepare_upper_limits(core)   # 나라별 상한섭취량 표 (성분 페이지의 참고 한 줄이 먼저 쓴다)
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
     prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
     prepare_compares(core, core["guides"])    # 성분 비교 모델 (성분 페이지의 비교 글 칩, 기능성 모델 뒤)

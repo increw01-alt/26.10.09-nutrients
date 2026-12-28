@@ -35,6 +35,8 @@ GROUPS = {
               "paths": ["data/drugs"], "drop": 0.2, "links": _links(2)},
     "recalls": {"label": "회수·판매중지", "file": "data/recalls.json", "key": "items",
                 "paths": ["data/recalls.json"], "drop": 0.5, "may_be_empty": True},
+    "blocked": {"label": "해외직구 반입차단 원료·성분", "file": "data/blocked.json", "key": "items",
+                "paths": ["data/blocked.json"], "drop": 0.2},
     "news": {"label": "뉴스", "file": "data/news.json", "key": "items",
              "paths": ["data/news.json"], "drop": 0.5},
 }
