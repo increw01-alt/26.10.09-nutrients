@@ -1058,6 +1058,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
       {facts_section}
       {('<section id="combos" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 먹으면 좋은 조합</h2><div class="mt-4 grid gap-4 md:grid-cols-2">' + combo_html + '</div></section>') if combo_html else ''}
       {sections_html}
+      {ref_links_section("guides", gd["slug"])}
       <section id="tips" class="scroll-mt-24 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="lightbulb" class="h-5 w-5 text-amber-500"></i>이렇게 드세요</h2><div class="mt-3">{tips_html}</div></div><div class="rounded-2xl border border-amber-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="triangle-alert" class="h-5 w-5 text-amber-600"></i>주의할 점</h2><div class="mt-3">{caut_html}</div></div></section>
       <section class="rounded-2xl border border-ink-100 bg-cream-200 p-5"><h2 class="text-base font-extrabold text-ink-900">바로 보는 표</h2><p class="mt-1 text-sm text-ink-700">선택 없이 전체를 훑어보려면 <a class="font-bold text-brand-700 underline" href="../compatibility-chart.html">영양제 궁합표</a>와 <a class="font-bold text-brand-700 underline" href="../timing-chart.html">영양제 복용 시간표</a>를 참고하세요.</p></section>
       <section id="faq" class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="text-lg font-extrabold text-ink-900">자주 묻는 질문</h2><div class="mt-2">{faq_html}</div></section>
@@ -1084,6 +1085,20 @@ def load_ref_pages() -> list:
         if not (p.get("label") and p.get("desc") and p.get("icon") and p.get("words")) or any(len(re.sub(r"[\s·-]", "", w)) < 2 for w in p["words"]):
             raise ValueError(f"data/ref-pages.json {p['path']}: label·desc·icon·words(두 글자 이상)가 필요합니다")
     return items
+
+
+def ref_links_section(kind: str, slug: str) -> str:
+    """가이드(kind="guides")·용어(kind="terms") 페이지의 '관련 통계·자료' — ref-pages.json 이 그 slug 를 적어 둔 페이지만."""
+    rows = "".join(f'<li><a class="font-bold text-brand-700 underline" href="../{esc(p["path"])}">{esc(p["label"])}</a> — {esc(p["desc"])}</li>' for p in load_ref_pages() if slug in (p.get(kind) or []))
+    return f'<section id="refs" class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="table" class="h-5 w-5 text-brand-600"></i>관련 통계·자료</h2><ul class="list-dot mt-3 text-sm text-ink-700">{rows}</ul></section>' if rows else ""
+
+
+def validate_ref_links(guide_slugs: set[str], term_slugs: set[str]) -> None:
+    for p in load_ref_pages():
+        for kind, known in (("guides", guide_slugs), ("terms", term_slugs)):
+            bad = [s for s in p.get(kind) or [] if s not in known]
+            if bad:
+                raise ValueError(f"data/ref-pages.json {p['path']}: 모르는 {kind} slug {bad}")
 
 
 def ref_pages_section() -> str:
@@ -3171,6 +3186,7 @@ def render_term(entry: dict, model: dict, core: dict, cfg: dict, guides_types: d
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
       <section id="meaning" class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="text-lg font-extrabold text-ink-900">뜻</h2><div class="mt-3 space-y-3">{body_html}</div></section>
       {label_html}
+      {ref_links_section("terms", t["slug"])}
       {rel_html}
       {ing_html}
       {guides_html}
@@ -4000,6 +4016,7 @@ def main() -> int:
         validate_longterm(longterm, set(core["by_id"].keys()))   # 장기 복용 점검 표 — id·kind·weeks·note·source 검사
     else:
         log.warning("data/longterm.json 이 없어 장기 복용 점검 표 검증을 건너뜁니다")
+    validate_ref_links({g["slug"] for g in guides.get("items", [])}, {t["slug"] for t in (read_json(DATA_DIR / "glossary.json", {}) or {}).get("items", [])})
     function_ids = write_functions(core, cfg, guides)
     compare_slugs = write_compares(core, cfg, guides)
     drug_guide_ids = write_drug_guides(core, cfg, guides)

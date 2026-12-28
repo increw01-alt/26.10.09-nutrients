@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "통계·자료 페이지 목록(수동). 가이드 허브의 '통계·자료' 묶음과 검색(통합 검색·전역 검색)이 함께 쓴다. words 는 검색어 안에 들어 있으면 그 페이지를 보여 줄 말 — 성분 이름은 넣지 않는다(성분 검색마다 나오게 됨)."
+    "note": "통계·자료 페이지 목록(수동). 가이드 허브의 '통계·자료' 묶음과 검색(통합 검색·전역 검색)이 함께 쓴다. words 는 검색어 안에 들어 있으면 그 페이지를 보여 줄 말 — 성분 이름은 넣지 않는다(성분 검색마다 나오게 됨). guides·terms 는 그 페이지를 '관련 통계·자료'로 보여 줄 가이드·용어 slug(빌드가 검증)."
   },
   "items": [
     {
@@ -13,6 +13,13 @@
         "판매중지",
         "리콜",
         "부적합"
+      ],
+      "guides": [
+        "recall-check"
+      ],
+      "terms": [
+        "adverse-event",
+        "product-notification"
       ]
     },
     {
@@ -26,6 +33,13 @@
         "신고",
         "두드러기",
         "1577-2488"
+      ],
+      "guides": [
+        "recall-check",
+        "daily-limit"
+      ],
+      "terms": [
+        "adverse-event"
       ]
     },
     {
@@ -39,6 +53,16 @@
         "과잉",
         "최대 섭취",
         "많이 먹으면"
+      ],
+      "guides": [
+        "daily-limit",
+        "zinc-guide",
+        "multivitamin-guide",
+        "total-intake"
+      ],
+      "terms": [
+        "ul",
+        "toxicity"
       ]
     },
     {
@@ -50,6 +74,20 @@
         "함량",
         "평균 함량",
         "용량 비교"
+      ],
+      "guides": [
+        "daily-limit",
+        "multivitamin-guide",
+        "vitamin-c-guide",
+        "vitamin-d-guide",
+        "zinc-guide",
+        "calcium-guide",
+        "magnesium-guide",
+        "total-intake"
+      ],
+      "terms": [
+        "daily-intake",
+        "daily-value"
       ]
     },
     {
@@ -63,6 +101,16 @@
         "급원",
         "많은 과일",
         "많은 채소"
+      ],
+      "guides": [
+        "vegan",
+        "anemia",
+        "calcium-guide",
+        "vitamin-c-guide"
+      ],
+      "terms": [
+        "daily-value",
+        "kdris"
       ]
     },
     {
@@ -74,6 +122,14 @@
         "부족",
         "결핍",
         "국민건강영양조사"
+      ],
+      "guides": [
+        "20s",
+        "vegan"
+      ],
+      "terms": [
+        "kdris",
+        "rni"
       ]
     },
     {
@@ -116,6 +172,10 @@
         "미국",
         "반입차단",
         "통관"
+      ],
+      "terms": [
+        "serving-size",
+        "third-party"
       ]
     },
     {
@@ -128,6 +188,9 @@
         "사용할 수 없는",
         "직구",
         "반입차단"
+      ],
+      "terms": [
+        "ingredient-list"
       ]
     }
   ]

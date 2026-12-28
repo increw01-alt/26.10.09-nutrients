@@ -28,5 +28,18 @@ class FooterNavTests(unittest.TestCase):
             self.assertEqual(text.count("footer-nav:start"), 1, page)
 
 
+class RefLinksTests(unittest.TestCase):
+    """data/ref-pages.json 의 guides·terms 로 가이드·용어 페이지에 '관련 통계·자료' 를 넣는다"""
+
+    def test_section_only_where_listed(self):
+        self.assertIn('href="../recalls.html"', B.ref_links_section("guides", "recall-check"))
+        self.assertIn('href="../adverse-events.html"', B.ref_links_section("terms", "adverse-event"))
+        self.assertEqual(B.ref_links_section("guides", "sleep"), "")
+
+    def test_unknown_slug_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            B.validate_ref_links(set(), set())
+
+
 if __name__ == "__main__":
     unittest.main()
