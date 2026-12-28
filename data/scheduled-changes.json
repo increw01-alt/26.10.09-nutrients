@@ -208,7 +208,7 @@
         {
           "file": "updates.html",
           "before": "<!-- scheduled:2027-01-01 -->",
-          "after": "<article class=\"rounded-2xl border border-ink-100 bg-white p-6 shadow-card\">\n          <p class=\"text-xs font-bold text-brand-700\"><time datetime=\"2027-01-01\">2027.01.01</time></p>\n          <h2 class=\"mt-1 text-lg font-extrabold text-ink-900\">2027년 시행 식약처 기준으로 일일섭취량 전환</h2>\n          <p class=\"mt-2 text-sm leading-relaxed text-ink-700\">오늘부터 시행되는 고시 제2026-43호·제2026-32호에 맞춰 대두이소플라본(비배당체 37~45mg), 아스타잔틴(6~12mg), 콘드로이친(뮤코다당·단백 2,000mg)의 일일섭취량과 가르시니아 섭취 시 주의사항, 키토올리고당의 기능성을 바꿨습니다. 2026년까지 만들거나 수입한 제품은 소비기한까지 판매되므로 라벨에 이전 기준이 적혀 있을 수 있습니다.</p>\n          <p class=\"mt-3 flex flex-wrap gap-3 text-sm\"><a class=\"font-bold text-brand-700 hover:underline\" href=\"ingredients.html\">성분 사전 보기</a></p>\n        </article>"
+          "after": "<article class=\"rounded-2xl border border-ink-100 bg-white p-6 shadow-card\">\n          <p class=\"text-xs font-bold text-brand-700\"><time datetime=\"2027-01-01\">2027.01.01</time></p>\n          <h2 class=\"mt-1 text-lg font-extrabold text-ink-900\">2027년 시행 식약처 기준으로 일일섭취량 전환</h2>\n          <p class=\"mt-2 text-sm leading-relaxed text-ink-700\">오늘부터 시행되는 고시 제2026-43호·제2026-32호에 맞춰 대두이소플라본(비배당체 37~45mg), 아스타잔틴(6~12mg), 콘드로이친(뮤코다당·단백 2,000mg)의 일일섭취량과 가르시니아 섭취 시 주의사항, 키토올리고당의 기능성을 바꿨습니다. 2026년까지 만들거나 수입한 제품은 소비기한까지 판매되므로 라벨에 이전 기준이 적혀 있을 수 있습니다.</p>\n          <p class=\"mt-3 flex flex-wrap gap-3 text-sm\"><a class=\"font-bold text-brand-700 hover:underline\" href=\"ingredients\">성분 사전 보기</a></p>\n        </article>"
         }
       ]
     }

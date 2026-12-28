@@ -33,6 +33,13 @@ class ScheduledChangesTests(unittest.TestCase):
             for c in r["changes"]:
                 self.assertNotEqual(A.state((ROOT / c["file"]).read_text(encoding="utf-8"), c), "missing", c["before"][:60])
 
+    def test_html_links_survive_the_build(self):
+        """빌드(clean_internal_links)가 .html 을 떼므로, 링크를 .html 로 적으면 이튿날부터 '문구를 찾지 못함'으로 매일 실패한다"""
+        for r in self.rules:
+            for c in r["changes"]:
+                if c["file"].endswith(".html"):
+                    self.assertNotRegex(c["after"], r'href="[^":]*\.html', c["file"])
+
     def test_nothing_changes_before_effective_date(self):
         before = self.read()
         self.assertEqual(A.run(self.root, "2026-12-31")["applied"], 0)
