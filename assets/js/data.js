@@ -120,6 +120,7 @@
       });
     },
     guides: function () { return load("guides-index"); },
+    refPages: function () { return load("ref-pages").then(function (d) { return (d && d.items) || []; }).catch(function () { return []; }); },   // 통계·자료 페이지 목록 (수동)
     finder: function () { return load("finder"); },          // 셀프체크 질문·규칙 (data/finder.json, 수동)
     tips: function () { return load("tips"); },              // 오늘의 한 줄 일반 팁 (data/tips.json, 수동)
     longterm: function () { return load("longterm"); },      // 장기 복용 점검 근거 표 (data/longterm.json, 수동)
@@ -328,6 +329,16 @@
     jamo: jamo,
     chosung: chosung,
     isChosung: function (q) { return /^[ㄱ-ㅎ]+$/.test(String(q || "").replace(/\s+/g, "")); },
+    refMatches: function (pages, q) {   // 통계·자료 페이지: 검색어 안에 그 페이지의 말이 있거나('비타민C 많은 음식'), 이름·말의 일부를 입력한 경우
+      function n(v) { return String(v || "").toLowerCase().replace(/[\s·\-]+/g, ""); }
+      var nq = n(q); if (nq.length < 2) return [];
+      var strong = [], weak = [];
+      (pages || []).forEach(function (p) {
+        if (p.words.some(function (w) { return nq.indexOf(n(w)) >= 0; })) strong.push(p);
+        else if (n(p.label).indexOf(nq) >= 0 || p.words.some(function (w) { return n(w).indexOf(nq) >= 0; })) weak.push(p);
+      });
+      return strong.concat(weak);
+    },
     guideMatches: function (guides, q) {   // 제목·키워드가 맞는 가이드 먼저, 그다음 설명문에만 있는 가이드 (제목은 45자 이내라 약 이름 등이 설명에만 있을 수 있다)
       var top = [], rest = [];
       (guides || []).forEach(function (g) {

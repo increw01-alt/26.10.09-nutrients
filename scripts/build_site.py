@@ -1044,6 +1044,24 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     return head + body
 
 
+def load_ref_pages() -> list:
+    """통계·자료 페이지 목록(data/ref-pages.json) — 허브 묶음과 검색(D.refPages)이 함께 쓴다. 없는 페이지·빈 문구·중복은 빌드에서 막는다."""
+    items = (read_json(DATA_DIR / "ref-pages.json", {}) or {}).get("items") or []
+    if len({p["path"] for p in items}) != len(items):
+        raise ValueError("data/ref-pages.json: path 가 겹칩니다")
+    for p in items:
+        if p["path"] not in STATIC_PAGES:
+            raise ValueError(f"data/ref-pages.json: 사이트에 없는 페이지 {p['path']}")
+        if not (p.get("label") and p.get("desc") and p.get("icon") and p.get("words")) or any(len(re.sub(r"[\s·-]", "", w)) < 2 for w in p["words"]):
+            raise ValueError(f"data/ref-pages.json {p['path']}: label·desc·icon·words(두 글자 이상)가 필요합니다")
+    return items
+
+
+def ref_pages_section() -> str:
+    cards = "".join(f'<a class="card-hover flex gap-3 rounded-2xl border border-[#e3ebdc] bg-white p-4 shadow-card" href="{esc(p["path"])}"><i data-lucide="{esc(p["icon"])}" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><span><span class="block text-sm font-bold text-ink-900">{esc(p["label"])}</span><span class="mt-1 block text-xs leading-relaxed text-ink-600">{esc(p["desc"])}</span></span></a>' for p in load_ref_pages())
+    return f'<section id="refs" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">통계·자료</h2><p class="mt-1 text-ink-500">공공기관 자료와 신고 정보를 표로 정리한 페이지입니다.</p><div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{cards}</div></section>' if cards else ""
+
+
 def render_guides_hub(guides: dict, cfg: dict) -> str:
     types = guides["_meta"]["types"]
     ld = {"@context": "https://schema.org", "@graph": [
@@ -1072,13 +1090,14 @@ def render_guides_hub(guides: dict, cfg: dict) -> str:
       <h1 class="page-title mt-3">고민과 상황에서 출발하는 영양제 가이드</h1>
       <p class="page-lead mt-4 max-w-2xl">특정 제품이 아니라 <strong>성분과 조합</strong>을 추천합니다. 각 가이드는 식약처 인정 기능성 표현을 기준으로 핵심 성분, 함께 먹으면 좋은 조합, 섭취 시간, 주의할 점을 정리하고 성분 사전·궁합 체크·제품 찾기로 연결됩니다.</p>
       <p class="mt-5"><a href="finder.html" class="btn-primary"><i data-lucide="sparkles"></i>나에게 맞는 영양제 찾기 — 1분 셀프체크 <i data-lucide="arrow-right"></i></a></p>
-      <div class="mt-5 flex flex-wrap gap-2">{''.join(f'<a href="#{k}" class="chip">{esc(t["short"])}</a>' for k, t in types.items())}</div>
+      <div class="mt-5 flex flex-wrap gap-2">{''.join(f'<a href="#{k}" class="chip">{esc(t["short"])}</a>' for k, t in types.items())}<a href="#refs" class="chip">통계·자료</a></div>
       <form class="relative mt-6 w-full lg:w-96" role="search" onsubmit="return false;"><label for="guide-search" class="sr-only">가이드 검색</label><i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400"></i><input id="guide-search" type="search" placeholder="가이드 검색 (예: 혈압약, 철분, 수면)" autocomplete="off" class="w-full rounded-full border border-ink-200 bg-white py-3 pl-11 pr-4 text-sm shadow-card outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100"></form>
       <p id="guide-count" class="mt-3 text-sm text-ink-600" aria-live="polite">가이드 {len(guides["items"])}편</p>
     </div></section>
     <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6">
       <p id="guide-empty" class="hidden rounded-2xl border border-dashed border-ink-200 bg-white p-6 text-sm text-ink-600">일치하는 가이드가 없습니다. 다른 말로 검색하거나 <a class="font-bold text-brand-700 underline" href="search.html">통합 검색</a>에서 성분·제품·의약품까지 찾아보세요.</p>
       {secs}
+      {ref_pages_section()}
       <section class="rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-lg font-extrabold text-ink-900">가이드를 읽는 법</h2><ul class="list-dot mt-3 text-sm text-ink-700"><li>'추천 성분'은 식약처가 인정한 기능성과 결핍 가능성을 기준으로 고른 것이며 특정 제품·브랜드를 보증하지 않습니다.</li><li>건강기능식품은 질병의 예방·치료 목적이 아닙니다. 증상이 지속되면 진료가 먼저입니다.</li><li>약을 복용 중이라면 <a class="font-bold text-brand-700 underline" href="guide/with-medication.html">약과 영양제 가이드</a>를 먼저 읽고 약사·의사와 상의하세요.</li><li>표로 한눈에 보려면 <a class="font-bold text-brand-700 underline" href="compatibility-chart.html">영양제 궁합표</a>와 <a class="font-bold text-brand-700 underline" href="timing-chart.html">영양제 복용 시간표</a>를, 식약처 인정 기능성 문구로 찾으려면 <a class="font-bold text-brand-700 underline" href="functions.html">기능성별 영양제</a>를, 헷갈리는 두 성분은 <a class="font-bold text-brand-700 underline" href="compare.html">성분 비교</a>를, 약을 먹는 중이면 <a class="font-bold text-brand-700 underline" href="drug-guides.html">약별 영양제 가이드</a>를 참고하세요. 라벨·가이드의 낯선 말은 <a class="font-bold text-brand-700 underline" href="glossary.html">영양제 용어 사전</a>에서 찾을 수 있습니다.</li></ul></section>
     </div>
   </main>

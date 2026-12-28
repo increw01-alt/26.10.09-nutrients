@@ -260,7 +260,7 @@
     input.focus();
     D.ingredients().then(function (d) {
       var byId = {}; d.items.forEach(function (it) { byId[it.id] = it; });
-      var names = null, drugs = null, terms = null, prodMatch = null, drugMatch = null, namesLoading = false;
+      var names = null, drugs = null, terms = null, refs = null, prodMatch = null, drugMatch = null, namesLoading = false;
       function norm(v) { return String(v || "").toLowerCase().replace(/[\s·\-]+/g, ""); }
       function row(href, iconHtml, title, sub) {
         return '<a class="search-result" href="' + href + '">' + iconHtml + '<span class="min-w-0"><span class="block truncate text-sm font-bold text-ink-900">' + title + '</span><span class="block truncate text-xs text-ink-500">' + sub + '</span></span></a>';
@@ -273,11 +273,15 @@
         var ph = prodMatch ? prodMatch(q, 4) : { idx: [], total: 0 }, prods = ph.idx.map(function (i) { return names.p[i]; });   // 자모 비교: 일부만 입력해도 관련 제품
         var dh = drugMatch ? drugMatch(q, 4) : { idx: [], total: 0 }, meds = dh.idx.map(function (i) { return drugs.p[i]; });
         var th = terms ? terms.filter(function (t) { return D.has([t.term, t.en || "", (t.aliases || []).join(" ")].join(" "), q); }).slice(0, 3) : [];   // 용어 사전
-        if (!hits.length && !prods.length && !meds.length && !th.length) { results.innerHTML = '<p class="px-5 py-6 text-sm text-ink-400">"' + esc(q) + '"에 해당하는 성분·제품·의약품이 없습니다. 제품명 일부나 성분명으로 다시 입력해 보세요. <a class="font-semibold text-brand-700" href="' + esc(D.searchUrl(q.trim())) + '">비슷한 이름 찾아보기 →</a></p>'; return; }
+        var rh = refs ? D.refMatches(refs, q).slice(0, 3) : [];   // 통계·자료 페이지
+        if (!hits.length && !prods.length && !meds.length && !th.length && !rh.length) { results.innerHTML = '<p class="px-5 py-6 text-sm text-ink-400">"' + esc(q) + '"에 해당하는 성분·제품·의약품이 없습니다. 제품명 일부나 성분명으로 다시 입력해 보세요. <a class="font-semibold text-brand-700" href="' + esc(D.searchUrl(q.trim())) + '">비슷한 이름 찾아보기 →</a></p>'; return; }
         var html = hits.map(function (it) {
           var cat = d._meta.categories[it.category] || {};
           return row(D.ingredientUrl(it.id), '<span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg ring-1 ' + D.catClass(cat.color) + '"><i data-lucide="' + esc(it.icon || cat.icon || "pill") + '" class="h-4 w-4"></i></span>',
             D.markMatch(it.name, q) + ' <span class="font-medium text-ink-400">' + esc(it.en) + '</span>', esc((it.tags || []).slice(0, 3).join(" · ")));
+        }).join("");
+        if (rh.length) html += '<p class="px-5 pb-1 pt-3 text-[11px] font-bold text-ink-400">통계·자료</p>' + rh.map(function (r) {
+          return row(D.url(r.path), '<span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cream-200 text-brand-700"><i data-lucide="table" class="h-4 w-4"></i></span>', D.markMatch(r.label, q), esc(r.desc));
         }).join("");
         if (prods.length) html += '<p class="px-5 pb-1 pt-3 text-[11px] font-bold text-ink-400">식약처 신고 제품</p>' + prods.map(function (pp) {
           var ingNames = pp[2].map(function (i) { var it = byId[names.i[i]]; return it ? it.name : null; }).filter(Boolean);
@@ -301,7 +305,8 @@
           Promise.all([
             D.productNames().then(function (n) { names = n && n.p ? n : { i: [], p: [] }; }).catch(function () { names = { i: [], p: [] }; }).then(function () { prodMatch = D.productMatcher(names); if (names.more) names.more.then(function () { prodMatch = D.productMatcher(names); render(); }); }),
             D.drugNames().then(function (n) { drugs = n && n.p ? n : { i: [], p: [] }; }).catch(function () { drugs = { i: [], p: [] }; }).then(function () { drugMatch = D.drugMatcher(drugs); }),
-            D.glossary().then(function (g) { terms = (g && g.items) || []; }).catch(function () { terms = []; })
+            D.glossary().then(function (g) { terms = (g && g.items) || []; }).catch(function () { terms = []; }),
+            D.refPages().then(function (r) { refs = r; })
           ]).then(render);
         }
         render();

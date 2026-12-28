@@ -24,7 +24,7 @@
   }
   function show() { $("search-loading").classList.add("hidden"); $("search-results").classList.remove("hidden"); D.icons(); }
 
-  function render(q, core, guides, products, drugs, meta, terms) {
+  function render(q, core, guides, products, drugs, meta, terms, refs) {
     var input = $("search-q"); if (input) input.value = q;
     var site = (window.SITE || {}).name || "영양제.kr";
     document.title = (q ? "‘" + q + "’ 검색 결과" : "통합 검색") + " | " + site;
@@ -46,7 +46,8 @@
     var dm = D.drugMatcher(drugs), dh = dm(q, 20);
     var gs = D.guideMatches(guides, q).slice(0, 8);
     var ts = (terms || []).filter(function (t) { return D.has([t.term, t.en || "", (t.aliases || []).join(" ")].join(" "), q); }).slice(0, 6);   // 용어 사전 (이름·영문·별칭)
-    var counts = [ings.length ? "성분 " + ings.length : "", ph.total ? "건강기능식품 " + ph.total.toLocaleString() : "", dh.total ? "의약품 " + dh.total.toLocaleString() : "", gs.length ? "가이드 " + gs.length : "", ts.length ? "용어 " + ts.length : ""].filter(Boolean);
+    var rs = D.refMatches(refs, q).slice(0, 4);   // 통계·자료 페이지
+    var counts = [ings.length ? "성분 " + ings.length : "", ph.total ? "건강기능식품 " + ph.total.toLocaleString() : "", dh.total ? "의약품 " + dh.total.toLocaleString() : "", gs.length ? "가이드 " + gs.length : "", ts.length ? "용어 " + ts.length : "", rs.length ? "통계·자료 " + rs.length : ""].filter(Boolean);
     summary.textContent = counts.length ? counts.join(" · ") + "건을 찾았어요. 제품명은 일부만 맞아도 나오며, 이름 앞부분이 맞는 제품과 잘 알려진 브랜드를 먼저 보여줍니다." : "일치하는 결과가 없어요. 아래 비슷한 이름과 검색 요령을 확인해 보세요.";
 
     var html = "";
@@ -57,6 +58,8 @@
           '<div class="min-w-0 flex-1"><a class="text-[15px] font-bold text-ink-900 hover:text-brand-700" href="' + D.ingredientUrl(it.id) + '">' + D.markMatch(it.name, q) + '</a><span class="ml-2 rounded-full px-2 py-0.5 text-[11px] font-bold ring-1 ' + D.catClass(cat.color) + '">' + esc(cat.label || "") + '</span><p class="mt-0.5 line-clamp-1 text-xs text-ink-500">' + esc(it.summary || "") + '</p></div>' +
           '<a class="shrink-0 text-xs font-bold text-brand-700 hover:underline" href="' + D.productsUrl(it.id) + '">함유 제품</a></li>';
       }).join("") + '</ul>');
+    if (rs.length) html += section("sec-refs", "통계·자료", "table", rs.length + "건",
+      '<ul class="mt-3 divide-y divide-ink-100">' + rs.map(function (r) { return '<li class="py-3"><a class="text-[15px] font-bold text-ink-900 hover:text-brand-700" href="' + D.url(r.path) + '">' + D.markMatch(r.label, q) + '</a><p class="mt-0.5 line-clamp-2 text-xs text-ink-500">' + esc(r.desc) + '</p></li>'; }).join("") + '</ul>');
     if (ph.total) html += section("sec-products", "건강기능식품", "package", ph.total.toLocaleString() + "건",
       '<p class="mt-1 text-xs text-ink-400">식약처 품목신고 제품 · 이름 앞부분이 맞는 제품·잘 알려진 브랜드 순</p><ul class="mt-3 divide-y divide-ink-100">' + ph.idx.map(function (i) {
         var pp = products.p[i]; var ids = pp[2].map(function (k) { return products.i[k]; }).filter(function (k) { return !!core.byId[k]; });
@@ -97,8 +100,9 @@
       D.productNames().then(function (n) { return n && n.more ? n.more : (n && n.p ? n : { i: [], p: [] }); }).catch(function () { return { i: [], p: [] }; }),   // 과거 색인까지 합쳐진 뒤
       D.drugNames().then(function (n) { return n && n.p ? n : { i: [], p: [] }; }).catch(function () { return { i: [], p: [] }; }),
       D.meta().catch(function () { return {}; }),
-      D.glossary().then(function (g) { return (g && g.items) || []; }).catch(function () { return []; })
-    ]).then(function (r) { render(q, r[0], r[1], r[2], r[3], r[4], r[5]); }).catch(function (e) {
+      D.glossary().then(function (g) { return (g && g.items) || []; }).catch(function () { return []; }),
+      D.refPages()
+    ]).then(function (r) { render(q, r[0], r[1], r[2], r[3], r[4], r[5], r[6]); }).catch(function (e) {
       if (window.console) console.warn(e);
       $("search-loading").innerHTML = '<p class="text-sm text-rose-600">데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
     });
