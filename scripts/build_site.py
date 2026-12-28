@@ -31,7 +31,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "nutrient-foods.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "nutrient-foods.html", "nutrient-gaps.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -619,9 +619,10 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
         + sec("이런 효과를 기대할 수 있어요", "sparkles", ul(it.get("benefits", []), "list-check"))
         + sec("권장 섭취량과 복용법", "flask-conical",
               f'<dl class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">하루 권장</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("daily"))}</dd></div><div class="rounded-xl bg-ink-50 p-4"><dt class="text-xs font-bold text-ink-400">상한·최대 기준</dt><dd class="mt-1 font-bold text-ink-900">{esc(it["dosage"].get("upper"))}</dd></div></dl>'
-              + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i>{dnote_html}</p>' if it["dosage"].get("note") else "")
+              + (f'<p class="mt-3 flex items-start gap-2 text-sm text-ink-600"><i data-lucide="lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-amber-500"></i><span>{dnote_html}</span></p>' if it["dosage"].get("note") else "")
               + f'<div class="mt-4 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4"><i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-brand-600"></i><div><p class="font-bold text-brand-900">{esc(it["timing"].get("label"))}</p><p class="mt-0.5 text-sm text-brand-900/80">{tnote_html}</p></div></div>'
               + upper_limit_link(core, it["id"])
+              + nutrient_gap_line(core, it["id"])
               + ("" if facts_html else amount_line(core, it["id"]))
               + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
         + (sec(f"신고 제품으로 본 {it['name'].split(' (')[0]}", "table", facts_html, "", "sec-products") if facts_html else "")
@@ -3570,10 +3571,105 @@ def render_nutrient_foods(core: dict, cfg: dict) -> str:
         <li>같은 음식도 품종·조리법·분석 시기에 따라 함량이 크게 달라집니다. 자료에 측정값이 없는 음식은 순위에서 뺐습니다.</li>
         <li>크롬은 이 자료에 측정값이 없어 싣지 않았습니다.</li>
         <li>질환 때문에 식사를 조절하고 있다면 이 표로 음식을 바꾸기 전에 의사·영양사와 상의하세요.</li></ul>
-        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="ingredients.html">성분 사전</a> · <a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 과다복용</a> · <a class="font-bold text-brand-700 underline" href="upper-limits.html">상한섭취량 비교표</a></p></section>
+        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="nutrient-gaps.html">한국인에게 부족한 영양소</a> · <a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 과다복용</a> · <a class="font-bold text-brand-700 underline" href="upper-limits.html">상한섭취량 비교표</a></p></section>
       <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><ul class="list-dot mt-3 text-sm text-ink-700">
         <li><a class="underline hover:text-brand-700" href="{esc(meta["url"])}" target="_blank" rel="noopener">{esc(meta["source"])}</a> ({esc(meta["license"])})</li>
         <li>1일 영양성분 기준치: <a class="underline hover:text-brand-700" href="https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률시행규칙" target="_blank" rel="noopener">식품 등의 표시·광고에 관한 법률 시행규칙</a> [별표 5]</li></ul></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+
+
+NUTRIENT_GAPS_PATH = "nutrient-gaps.html"
+
+
+def validate_nutrient_gaps(data: dict, by_id: dict) -> None:
+    for r in data["items"]:
+        if r.get("id") and r["id"] not in by_id:
+            raise SystemExit(f"nutrient-gaps.json: 없는 성분 id {r['id']}")
+        if not min(r["men"], r["women"]) <= r["all"] <= max(r["men"], r["women"]):
+            raise SystemExit(f"nutrient-gaps.json: {r['name']} 의 전체 값이 남녀 값 사이에 있지 않습니다")
+
+
+def gap_rows(data: dict) -> list[dict]:
+    """평균필요량을 기준으로 센 영양소만, 비율이 높은 순. 에너지·지방은 기준이 달라 섞지 않는다."""
+    return sorted((r for r in data["items"] if r.get("basis") != "other"), key=lambda r: -r["all"])
+
+
+def nutrient_gap_line(core: dict, iid: str) -> str:
+    """성분 페이지 섭취량 칸 아래 한 줄 — 통계표에 있는 영양소만."""
+    data = core.get("gaps") or {}
+    r = next((x for x in data.get("items", []) if x.get("id") == iid), None)
+    if not r:
+        return ""
+    return (f'<p class="mt-3 text-xs leading-relaxed text-ink-600">{data["_meta"]["year"]}년 국민건강영양조사에서 이 영양소를 평균필요량보다 적게 먹은 성인은 <strong>{r["all"]}%</strong>였습니다(남자 {r["men"]}%, 여자 {r["women"]}%). 하루치 식사로 조사한 값이며 결핍 진단이 아닙니다. '
+            f'<a class="whitespace-nowrap font-bold text-brand-700 hover:underline" href="../{NUTRIENT_GAPS_PATH}">다른 영양소와 비교</a></p>')
+
+
+def render_nutrient_gaps(core: dict, cfg: dict) -> str:
+    """한국인이 적게 먹는 영양소 통계 — KOSIS 수치를 그대로. 결핍 진단·영양제 권유로 읽히는 문구를 쓰지 않는다."""
+    data, foods = core["gaps"], core["foods"]["foods"]
+    meta, rows, by_name = data["_meta"], gap_rows(data), {r["name"]: r for r in data["items"]}
+    year, src = meta["year"], meta["sources"]
+    top = rows[:3]
+    title = f"한국인에게 부족한 영양소 순위: {year}년 통계 | {cfg['name']}"
+    desc = f"{year}년 국민건강영양조사에서 성인이 평균필요량보다 적게 먹은 비율은 " + ", ".join(f"{r['name']} {r['all']}%" for r in top) + " 순으로 높았습니다. 남녀별·연령별 통계와 그 영양소가 많은 음식을 정리했습니다."
+
+    def row(r: dict) -> str:
+        name, sub = esc(r["name"]), ""
+        if r.get("id"):
+            name = f'<a class="text-brand-700 hover:underline" href="i/{r["id"]}.html">{name}</a>'
+            picks = "·".join(x["name"].split("(")[0].strip() for x in food_facts.ranked(foods, r["id"], "main", 3))
+            sub = f'<small>많은 음식: <a class="underline" href="i/{r["id"]}.html#sec-foods">{esc(picks)}</a></small>'
+        return f'<tr><th scope="row">{name}{sub}</th><td><strong>{r["all"]}%</strong></td><td class="whitespace-nowrap">{r["men"]}%</td><td class="whitespace-nowrap">{r["women"]}%</td></tr>'
+
+    gaps = sorted((r for r in rows if r["women"] > r["men"]), key=lambda r: r["men"] - r["women"])[:4]
+    gap_text = ", ".join(f"{r['name']}(남 {r['men']}%·여 {r['women']}%)" for r in gaps)
+    ses = [r[k] for r in rows for k in ("allSe", "menSe", "womenSe")]
+    energy, fat = by_name["에너지"], by_name["지방"]
+    ages = "".join(f'<tr><th scope="row">{esc(a["age"])}</th><td><strong>{esc(a["all"])}%</strong></td><td>{esc(a["men"].replace("*", ""))}%{"*" if "*" in a["men"] else ""}</td><td>{esc(a["women"].replace("*", ""))}%{"*" if "*" in a["women"] else ""}</td></tr>' for a in data["ages"])
+    table = lambda cap, first, body: (f'<div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="fact-table"><caption class="sr-only">{cap}</caption><thead><tr><th scope="col">{first}</th><th scope="col">전체</th><th scope="col">남자</th><th scope="col">여자</th></tr></thead><tbody>{body}</tbody></table></div>')
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "한국인에게 부족한 영양소", "item": page_url(cfg, NUTRIENT_GAPS_PATH)}]},
+        {"@type": "WebPage", "name": "한국인에게 부족한 영양소", "description": desc, "url": page_url(cfg, NUTRIENT_GAPS_PATH), "inLanguage": "ko", "dateModified": meta["updatedAt"], "citation": [f"{s['label']} {s['url']}" for s in src]}]}
+    head = head_html(cfg, title=title, desc=desc, path=NUTRIENT_GAPS_PATH, root="./", keywords="한국인 부족 영양소, 한국인에게 부족한 영양소, 영양소 섭취 통계, 비타민A 부족, 칼슘 부족, 국민건강영양조사 영양소", og_type="website", ld=ld)
+    return head + f"""
+<body data-page="ingredients" data-path="{NUTRIENT_GAPS_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <span class="text-ink-800">한국인에게 부족한 영양소</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="table"></i> {year}년 국민건강영양조사</p>
+      <h1 class="page-title mt-3">한국인에게 부족한 영양소</h1>
+      <p class="page-lead mt-4">성인 10명 중 7명 이상이 <strong>{esc("·".join(r["name"] for r in top))}</strong>을 평균필요량보다 적게 먹었습니다. 질병관리청 조사 결과를 영양소·성별·연령별로 옮겼습니다.</p>
+      <p class="mt-4 text-xs text-ink-500">자료: 질병관리청 국민건강영양조사, KOSIS · 원문 확인일 {esc(meta["updatedAt"])}</p>
+    </div></section>
+    <div class="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
+      <section id="nutrients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">평균필요량보다 적게 먹은 성인의 비율</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-700">평균필요량은 건강한 사람들이 하루에 필요로 하는 양의 중앙값입니다. 19세 이상을 조사했고, 비율이 높은 순서로 놓았습니다.</p>
+        {table("영양소별 평균필요량 미만 섭취자 비율", "영양소", "".join(row(r) for r in rows))}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">2005년 추계인구로 나이 구성을 맞춘 값(연령표준화)입니다. 표본조사라 오차가 있으며 이 표의 표준오차는 {min(ses)}~{max(ses)}%포인트입니다. 1%포인트 안팎의 차이로 순서를 따지지 마세요. 많은 음식은 <a class="underline" href="nutrient-foods.html">국가표준식품성분 자료</a>로 이 사이트가 따로 붙였습니다. {esc(food_facts.NOTES["vitamin-a"])}</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-700">에너지와 지방은 기준이 달라 표에서 뺐습니다. 필요한 열량의 75%보다 적게 먹은 성인은 {energy["all"]}%, 지방에서 얻는 열량이 적정 비율보다 낮은 성인은 {fat["all"]}%였습니다.</p></section>
+      <section id="gender" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">남녀 차이가 큰 영양소</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-700">여자의 비율이 남자보다 특히 높은 영양소는 {esc(gap_text)}입니다. 필요량 기준 자체가 성별과 나이에 따라 다르므로, 먹은 양의 차이만을 뜻하지는 않습니다.</p></section>
+      <section id="age" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">여러 영양소를 한꺼번에 적게 먹은 사람의 비율</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-700">열량을 필요한 양의 75%보다 적게 먹으면서 칼슘·철·비타민A·리보플라빈도 모두 평균필요량에 못 미친 사람입니다. 조사에서는 '영양섭취부족자'라고 부릅니다.</p>
+        {table("연령별 영양섭취부족자 비율", "나이", ages)}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">* 표본 수에 견줘 오차가 큰 값(변동계수 25~50%)이라 참고만 하세요. 이 표는 연령표준화를 하지 않은 값입니다.</p></section>
+      <section id="read" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">통계를 볼 때 알아 둘 점</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>적게 먹은 사람의 비율이지, 몸에 그 영양소가 모자란 사람의 비율이 아닙니다. 결핍인지는 검사와 진료로 확인합니다.</li>
+        <li>조사 전 하루 동안 먹은 음식을 떠올려 답한 결과입니다. 그날만 적게 먹은 사람도 들어 있습니다.</li>
+        <li>음식으로 먹은 양을 더한 값이라 영양제로 먹은 양은 들어 있지 않습니다.</li>
+        <li>비율이 높은 영양소라고 모두 영양제로 먹어야 하는 것은 아닙니다. 평소 식사를 먼저 살펴보세요.</li>
+        <li>비타민D·비타민B12·셀레늄처럼 표에 없는 영양소는 이 통계표가 다루지 않은 것이며, 부족하지 않다는 뜻이 아닙니다.</li>
+        <li>{year}년 조사는 2020 한국인 영양소 섭취기준으로 계산했습니다. 이 사이트의 권장량은 2025 기준이라 서로 다를 수 있습니다.</li></ul>
+        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="nutrient-foods.html">영양소별 많은 음식</a> · <a class="font-bold text-brand-700 underline" href="guide/kdri-2025.html">2025 영양소 섭취기준</a> · <a class="font-bold text-brand-700 underline" href="upper-limits.html">상한섭취량 비교표</a></p></section>
+      <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><ul class="list-dot mt-3 text-sm text-ink-700">{"".join(f'<li><a class="underline hover:text-brand-700" href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a></li>' for s in src)}</ul></section>
     </div>
   </main>
   <div id="site-footer"></div>
@@ -3666,6 +3762,7 @@ def build_charts(core: dict, cfg: dict) -> None:
     """영양제 궁합표·복용 시간표 정적 페이지 생성 (루트, sitemap 은 STATIC_PAGES 로)."""
     (ROOT / UPPER_LIMITS_PATH).write_text(render_upper_limits(core, cfg), encoding="utf-8")
     (ROOT / NUTRIENT_FOODS_PATH).write_text(render_nutrient_foods(core, cfg), encoding="utf-8")
+    (ROOT / NUTRIENT_GAPS_PATH).write_text(render_nutrient_gaps(core, cfg), encoding="utf-8")
     (ROOT / RECALLS_PATH).write_text(render_recalls(read_json(DATA_DIR / "recalls.json", {}) or {}, cfg), encoding="utf-8")
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
@@ -3711,6 +3808,8 @@ def main() -> int:
     core["guide_types"] = (guides_data.get("_meta") or {}).get("types", {})
     core["foods"] = read_json(DATA_DIR / "food-nutrients.json")   # 영양소별 많은 음식 (성분 페이지·모아보기)
     food_facts.validate(core["foods"], core["by_id"])
+    core["gaps"] = read_json(DATA_DIR / "nutrient-gaps.json")   # 한국인 영양소 섭취 통계 (성분 페이지 한 줄·통계 페이지)
+    validate_nutrient_gaps(core["gaps"], core["by_id"])
     prepare_upper_limits(core)   # 나라별 상한섭취량 표 (성분 페이지의 참고 한 줄이 먼저 쓴다)
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
     prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
@@ -3767,6 +3866,7 @@ def main() -> int:
     sitemap_dates = {"i": src("interactions", "drug-pairings"), "function": src("functions"), "compare": src("compares", "form-compares", "interactions"),
                      "drug-guide": src("drug-guides", "drug-pairings"), "term": data_stamp(read_json(DATA_DIR / "glossary.json", {}), default=data_date)}
     sitemap_dates[NUTRIENT_FOODS_PATH] = core["foods"]["_meta"]["updatedAt"]
+    sitemap_dates[NUTRIENT_GAPS_PATH] = core["gaps"]["_meta"]["updatedAt"]
     sitemap_dates[RECALLS_PATH] = str(((read_json(DATA_DIR / "recalls.json", {}) or {}).get("_meta") or {}).get("updatedAt") or "")[:10]   # 회수 목록이 바뀐 날
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
