@@ -1,0 +1,32 @@
+"""푸터 링크가 HTML 에 들어 있는지 (스크립트를 실행하지 않는 검색 로봇용)"""
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_site as B  # noqa: E402
+
+
+class FooterNavTests(unittest.TestCase):
+    def test_links_exist_and_cover_hubs(self):
+        links = [h for h, _ in B.footer_nav_links()]
+        self.assertEqual(len(links), len(set(links)))
+        for h in links:
+            self.assertTrue((ROOT / h).exists(), h)
+        for h in ("ingredients.html", "guides.html", "news.html", "help.html", "about.html", "recalls.html", "privacy.html"):
+            self.assertIn(h, links)
+        self.assertNotIn("my.html", links)   # 색인하지 않는 페이지
+
+    def test_pages_carry_the_links_with_right_root(self):
+        for page, root in (("index.html", "./"), ("news.html", "./"), ("i/zinc.html", "../"), ("guide/sleep.html", "../")):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            block = re.search(r"<!-- footer-nav:start -->(.*?)<!-- footer-nav:end -->", text, re.S)[1]
+            self.assertIn(f'href="{root}help"', block, page)
+            self.assertEqual(block.count("<a "), len(B.footer_nav_links()), page)
+            self.assertEqual(text.count("footer-nav:start"), 1, page)
+
+
+if __name__ == "__main__":
+    unittest.main()

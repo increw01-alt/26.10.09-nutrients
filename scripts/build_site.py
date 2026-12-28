@@ -463,6 +463,35 @@ def inject_pwa_tags() -> None:
     log.info("PWA 태그 주입: HTML %d개 갱신", changed)
 
 
+FOOTER_NAV_RE = re.compile(r'<div id="site-footer">(?:<!-- footer-nav:start -->.*?<!-- footer-nav:end -->)?</div>', re.S)
+
+
+def footer_nav_links() -> list[tuple[str, str]]:
+    """푸터 '바로가기' 링크 — layout.js 의 footerLinks 와 상단 메뉴(NAV)를 읽어 쓴다(목록을 두 곳에 적지 않게). 색인하지 않는 내 영양제는 뺀다."""
+    js = (ROOT / "assets/js/layout.js").read_text(encoding="utf-8")
+    nav = re.findall(r'\{ key: "\w+", label: "([^"]+)", href: "([^"]+)" \}', js.split("var NAV = [", 1)[1].split("];", 1)[0])
+    rest = re.findall(r'\{ href: "([^"]+)", label: "([^"]+)" \}', js.split("var rest = [", 1)[1].split("];", 1)[0])
+    links = [(h, lb) for lb, h in nav] + rest + [("terms.html", "이용약관"), ("privacy.html", "개인정보처리방침")]
+    if len(nav) < 5 or len(rest) < 10:
+        raise ValueError("layout.js 에서 푸터 링크를 읽지 못했습니다 (NAV·footerLinks 의 표기가 바뀌었는지 확인)")
+    return [(h, lb) for h, lb in links if h != "my.html"]
+
+
+def inject_footer_nav() -> None:
+    """푸터 링크를 HTML 에 직접 넣는다. 머리말·꼬리말은 layout.js 가 그려서, 스크립트를 실행하지 않는 검색 로봇에는 뉴스·사용 설명 같은
+    페이지로 가는 길이 거의 없었다(2026-12-28). 스크립트가 돌면 layout.js 가 이 자리를 원래 푸터로 바꾼다."""
+    links = footer_nav_links()
+    for p in site_html_files():
+        src = p.read_text(encoding="utf-8")
+        m = re.search(r'data-root="([^"]*)"', src)
+        root = m.group(1) if m else "./"
+        items = "".join(f'<li><a href="{root}{h}">{esc(lb)}</a></li>' for h, lb in links)
+        block = f'<div id="site-footer"><!-- footer-nav:start --><nav class="footer-static" aria-label="바로가기"><ul>{items}</ul></nav><!-- footer-nav:end --></div>'
+        out = FOOTER_NAV_RE.sub(lambda _: block, src)
+        if out != src:
+            p.write_text(out, encoding="utf-8")
+
+
 PAIR_BASIS = {"rule", "reviewed"}   # rule: 개별 자료 없이 일반 규칙으로 판정해 넣은 쌍, reviewed: 출처를 대조한 쌍. 없으면 기존 수동 작성분
 
 
@@ -3992,6 +4021,7 @@ def main() -> int:
     validate_drug_pairings(set(core["by_id"].keys()))
     ensure_drug_index()
     check_icons()
+    inject_footer_nav()      # 푸터 링크를 HTML 에 (검색 로봇용)
     clean_internal_links()   # 스탬프·서비스워커 버전 계산보다 먼저
     stamp_and_build_sw()
     products = read_json(DATA_DIR / "products.json", {"_meta": {}, "items": []})

@@ -712,3 +712,7 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 .fact-table-limits .has-note > * { border-bottom: 0; padding-bottom: .2rem; }
 .fact-table.fact-table-limits .fact-note td { padding-top: 0; font-size: .75rem; color: #66756b; }
 @media (max-width: 560px) { .fact-table { font-size: .8125rem; } .fact-table th, .fact-table td { padding: .55rem .6rem; } }
+
+/* 스크립트가 돌기 전(또는 꺼진 경우)의 푸터 링크 — layout.js 가 원래 푸터로 바꾼다 */
+.footer-static { margin-top: 5rem; border-top: 1px solid #e8eee1; background: #f8faf5; padding: 2rem 1rem; font-size: .875rem; }
+.footer-static ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; max-width: 80rem; margin: 0 auto; }
