@@ -25,12 +25,13 @@ from brand_priority import load_brand_priority  # noqa: E402
 from combo_facts import amount_pairs, form_facts, sizes, together  # noqa: E402
 from guide_facts import guide_facts  # noqa: E402
 from product_facts import product_facts  # noqa: E402
+import food_facts  # noqa: E402
 from drug_ingr_ko import to_korean  # noqa: E402
 from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json  # noqa: E402
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "nutrient-foods.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -611,6 +612,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
 
     mfds = it.get("mfdsFunction") or "고시형 기능성 원료 아님"
     facts_html = product_facts_html(core, it["id"])
+    foods_html = food_section(core, it)
     main_html = (
         sec("식약처 인정 기능성", "badge-check", f'<p class="rounded-xl bg-brand-50 p-4 text-[15px] font-semibold leading-relaxed text-brand-900">{esc(mfds)}</p><p class="mt-2 text-xs text-ink-400">식품의약품안전처 건강기능식품 기능성 원료 고시·개별인정 내용을 요약한 것입니다. 제품별 인정 내용은 라벨을 확인하세요.</p>{fn_chips}{cmp_chips}{dg_chips}', "", "sec-info")
         + mat_section
@@ -623,6 +625,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
               + ("" if facts_html else amount_line(core, it["id"]))
               + f'<p class="mt-3 text-xs"><a class="font-bold text-brand-700 hover:underline" href="../timing-chart.html#{esc(it["id"])}">영양제 복용 시간표에서 다른 성분과 비교 <i data-lucide="arrow-right" class="inline h-3.5 w-3.5"></i></a></p>', "", "sec-intake")
         + (sec(f"신고 제품으로 본 {it['name'].split(' (')[0]}", "table", facts_html, "", "sec-products") if facts_html else "")
+        + (sec(f"{food_name(it)} 많은 음식", "utensils", foods_html, "", "sec-foods") if foods_html else "")
         + sec("이런 분께 추천해요", "user", ul(it.get("whoFor", []), "list-dot"))
         + sec("섭취 시 주의사항", "triangle-alert", caut_html + (('<h3 class="mt-5 text-sm font-bold text-rose-700">약과 함께 먹을 때</h3>' + dcaut_html) if it.get("drugCautions") else "") + '<p class="mt-4 text-xs text-ink-400">질환이 있거나 약을 복용 중이라면 섭취 전 의사·약사와 상담하세요. 먹은 뒤 이상 증상이 의심되면 섭취를 멈추고 전문가와 상담하세요. 건강기능식품 이상사례 신고는 <a class="whitespace-nowrap font-semibold underline" href="tel:1577-2488">1577-2488</a>(식약처 안내 번호)에서 받습니다.</p>', "ring-1 ring-amber-100")
         + sec(f'{it["name"]} 궁합 한눈에', "heart-handshake", compat_html, "", "sec-compat")
@@ -630,7 +633,7 @@ def render_page(it: dict, core: dict, cfg: dict) -> str:
            '<div id="ingredient-shop-buttons" class="mt-4"></div><div id="ingredient-products" class="mt-6"><div class="skeleton h-24"></div></div><p id="ingredient-disclosure" class="mt-4 text-[11px] text-ink-400"></p></section>')
         + (sec("자주 묻는 질문", "circle-help", faq_html, "", "sec-faq") if faq_html else ""))
 
-    tabs = [("sec-info", "성분 정보"), ("sec-intake", "섭취 가이드")] + ([("sec-products", "제품 통계")] if facts_html else []) + [("sec-compat", "궁합")] + ([("ingredient-materials", "인정 원료")] if mat_section else []) + [("shop", "제품 찾기")] + ([("sec-faq", "FAQ")] if faq_html else [])
+    tabs = [("sec-info", "성분 정보"), ("sec-intake", "섭취 가이드")] + ([("sec-products", "제품 통계")] if facts_html else []) + ([("sec-foods", "많은 음식")] if foods_html else []) + [("sec-compat", "궁합")] + ([("ingredient-materials", "인정 원료")] if mat_section else []) + [("shop", "제품 찾기")] + ([("sec-faq", "FAQ")] if faq_html else [])
     tabs_html = '<div class="flex">' + "".join(f'<a href="#{a}" data-tab="{a}"{(" class=" + chr(34) + "active" + chr(34)) if n == 0 else ""}>{b}</a>' for n, (a, b) in enumerate(tabs)) + "</div>"
 
     # 상단: 사진(640) + 금색 한 줄, 작은 칸(썸네일 · 분류 그림은 JS 가 채움 · 아이콘), 제목·요약·핵심 표·버튼·태그
@@ -3490,6 +3493,95 @@ def upper_limit_link(core: dict, iid: str) -> str:
             f'<a class="whitespace-nowrap font-bold text-brand-700 hover:underline" href="../{UPPER_LIMITS_PATH}">나라별 상한 비교표</a></p>')
 
 
+NUTRIENT_FOODS_PATH = "nutrient-foods.html"
+
+
+def food_name(it: dict) -> str:
+    return "오메가3(EPA·DHA)" if it["id"] == "omega-3" else it["name"].split(" (")[0]
+
+
+def food_table(rows: list[dict], unit: str, base: int, caption: str) -> str:
+    body = "".join(f'<tr><th scope="row">{esc(r["name"])}</th><td>{r["amount"]}{esc(unit)}</td><td>{r["pct"]:,}%</td></tr>' for r in rows)
+    return (f'<div class="mt-3 overflow-hidden rounded-xl border border-ink-100"><table class="fact-table"><caption class="sr-only">{esc(caption)}</caption>'
+            f'<thead><tr><th scope="col">음식</th><th scope="col">{base}g당 함량</th><th scope="col">하루 기준치 대비</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+
+def food_section(core: dict, it: dict) -> str:
+    """성분 페이지의 '많은 음식' 칸 — 식품 자료에 있는 영양소만. 값이 없는 영양소(크롬 등)는 칸을 만들지 않는다."""
+    data, iid = core.get("foods") or {}, it["id"]
+    if iid not in food_facts.FOOD_DV or not data:
+        return ""
+    foods, name, (dv, unit) = data["foods"], food_name(it), food_facts.FOOD_DV[iid]
+    main, small = food_facts.ranked(foods, iid, "main"), food_facts.ranked(foods, iid, "small")
+    note = food_facts.NOTES.get(iid)
+    return (f'<p class="text-[15px] leading-relaxed text-ink-700">흔히 먹는 식품 {food_facts.measured(foods, iid)}가지를 견주면 <strong>{esc(", ".join(r["name"] for r in main[:3]))}</strong> 순으로 많습니다. 하루 기준치는 {food_facts.fmt(dv)}{esc(unit)}입니다.</p>'
+            + food_table(main, unit, 100, f"{name} 많은 음식")
+            + (f'<h3 class="mt-5 text-sm font-bold text-ink-900">조금씩 먹는 식품</h3><p class="mt-1 text-xs text-ink-500">말린 식품·견과·기름·양념은 한 번에 먹는 양이 적어 10g으로 계산했습니다.</p>' + food_table(small, unit, 10, f"{name} 많은 말린 식품·견과·양념") if small else "")
+            + (f'<p class="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">{esc(note)}</p>' if note else "")
+            + f'<p class="mt-3 text-xs leading-relaxed text-ink-500">먹을 수 있는 부분 기준이며, 품종·조리법·분석 시기에 따라 실제 함량은 다릅니다. 출처: <a class="underline" href="{esc(data["_meta"]["url"])}" target="_blank" rel="noopener">{esc(data["_meta"]["source"])}</a> · <a class="font-bold text-brand-700 hover:underline" href="../{NUTRIENT_FOODS_PATH}">다른 영양소가 많은 음식</a></p>')
+
+
+def render_nutrient_foods(core: dict, cfg: dict) -> str:
+    """영양소별 많은 음식 모아보기 — 한 줄에 영양소 하나. 자세한 표는 성분 페이지가 맡는다."""
+    data, by_id = core["foods"], core["by_id"]
+    foods, meta, ids = data["foods"], data["_meta"], food_facts.ORDER
+    n_main = sum(f["kind"] == "main" for f in foods)
+    title = f"비타민·미네랄 많은 음식 표: 영양소별 정리 | {cfg['name']}"
+    top3 = lambda i: "·".join(r["name"].split("(")[0].strip() for r in food_facts.ranked(foods, i, "main", 3))
+    desc = f"비타민C는 {top3('vitamin-c')}, 칼슘은 {top3('calcium')}에 많습니다. 영양소 {len(ids)}종이 많은 음식을 농촌진흥청 국가표준식품성분 자료로 100g당 함량과 함께 정리했습니다."
+
+    def row(i: str) -> str:
+        dv, unit = food_facts.FOOD_DV[i]
+        items = "".join(f'<li><span class="font-semibold text-ink-900">{esc(r["name"])}</span> <span class="whitespace-nowrap text-ink-500">{r["amount"]}{esc(unit.split(" ")[0])}</span></li>' for r in food_facts.ranked(foods, i, "main", 5))
+        return (f'<li id="{i}" class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h3 class="flex flex-wrap items-baseline justify-between gap-2 text-lg font-extrabold text-ink-900">{esc(food_name(by_id[i]))}<span class="text-xs font-semibold text-ink-500">하루 기준치 {food_facts.fmt(dv)}{esc(unit)}</span></h3>'
+                f'<ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-relaxed">{items}</ol>'
+                f'<p class="mt-3 text-sm"><a class="font-bold text-brand-700 hover:underline" href="i/{i}.html#sec-foods">{esc(food_name(by_id[i]))} 많은 음식 더 보기</a></p></li>')
+
+    rich = food_facts.rich_foods(foods)
+    rich_rows = "".join(f'<tr><th scope="row">{esc(r["name"])}</th><td>{len(r["ids"])}가지</td><td>{esc(", ".join(food_name(by_id[i]).replace("(EPA·DHA)", "") for i in r["ids"]))}</td></tr>' for r in rich)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "영양소별 많은 음식", "item": page_url(cfg, NUTRIENT_FOODS_PATH)}]},
+        {"@type": "WebPage", "name": "영양소별 많은 음식", "description": desc, "url": page_url(cfg, NUTRIENT_FOODS_PATH), "inLanguage": "ko", "dateModified": meta["updatedAt"], "citation": [f"{meta['source']}. {meta['url']}"]}]}
+    head = head_html(cfg, title=title, desc=desc, path=NUTRIENT_FOODS_PATH, root="./", keywords="비타민 많은 음식, 비타민C 많은 음식, 철분 많은 음식, 마그네슘 많은 음식, 칼슘 많은 음식, 아연 많은 음식", og_type="website", ld=ld)
+    return head + f"""
+<body data-page="ingredients" data-path="{NUTRIENT_FOODS_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <span class="text-ink-800">영양소별 많은 음식</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="utensils"></i> 100g당 함량</p>
+      <h1 class="page-title mt-3">비타민·미네랄 많은 음식</h1>
+      <p class="page-lead mt-4">영양제를 고르기 전에 평소 식사에서 무엇을 얼마나 먹고 있는지 견줘 보세요. 밥·채소·과일·고기·생선처럼 흔히 먹는 식품 {n_main}가지에서 영양소마다 많은 순서로 골랐습니다.</p>
+      <p class="mt-4 text-xs text-ink-500">자료: <a class="underline" href="{esc(meta["url"])}" target="_blank" rel="noopener">{esc(meta["source"])}</a> · 정리한 날 {esc(meta["updatedAt"])}</p>
+    </div></section>
+    <div class="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6">
+      <section id="nutrients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">영양소 {len(ids)}종별 많은 음식 5가지</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{"".join(row(i) for i in ids)}</ul></section>
+      <section id="rich" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">여러 영양소가 함께 많은 음식</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-700">100g으로 하루 기준치의 30% 이상을 채우는 영양소가 5가지 이상인 음식입니다. 이 자료의 영양소 {len(ids)}종만 셌습니다.</p>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="fact-table"><caption class="sr-only">여러 영양소가 많은 음식</caption><thead><tr><th scope="col">음식</th><th scope="col">가짓수</th><th scope="col">영양소</th></tr></thead><tbody>{rich_rows}</tbody></table></div>
+        <p class="mt-3 text-sm leading-relaxed text-ink-600">{esc(food_facts.NOTES["vitamin-a"])}</p></section>
+      <section id="read" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">표를 볼 때 알아 둘 점</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>원래 자료의 식품 {meta["total"]:,}가지를 모두 견준 순위가 아닙니다. 흔히 먹는 식품만 골라 그 안에서 견줬습니다.</li>
+        <li>먹을 수 있는 부분 100g 기준입니다. 깻잎처럼 한 번에 100g을 먹기 어려운 음식은 실제로 먹는 양에 맞춰 줄여 보세요.</li>
+        <li>김·멸치·견과·기름처럼 조금씩 먹는 식품은 이 표에 섞지 않고, 성분 페이지에 10g당 함량으로 따로 적었습니다.</li>
+        <li>같은 음식도 품종·조리법·분석 시기에 따라 함량이 크게 달라집니다. 자료에 측정값이 없는 음식은 순위에서 뺐습니다.</li>
+        <li>크롬은 이 자료에 측정값이 없어 싣지 않았습니다.</li>
+        <li>질환 때문에 식사를 조절하고 있다면 이 표로 음식을 바꾸기 전에 의사·영양사와 상의하세요.</li></ul>
+        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="ingredients.html">성분 사전</a> · <a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 과다복용</a> · <a class="font-bold text-brand-700 underline" href="upper-limits.html">상한섭취량 비교표</a></p></section>
+      <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><ul class="list-dot mt-3 text-sm text-ink-700">
+        <li><a class="underline hover:text-brand-700" href="{esc(meta["url"])}" target="_blank" rel="noopener">{esc(meta["source"])}</a> ({esc(meta["license"])})</li>
+        <li>1일 영양성분 기준치: <a class="underline hover:text-brand-700" href="https://www.law.go.kr/법령/식품등의표시ㆍ광고에관한법률시행규칙" target="_blank" rel="noopener">식품 등의 표시·광고에 관한 법률 시행규칙</a> [별표 5]</li></ul></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+
+
 RECALLS_PATH = "recalls.html"
 RECALL_URL = "https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02"
 
@@ -3573,6 +3665,7 @@ def render_recalls(data: dict, cfg: dict) -> str:
 def build_charts(core: dict, cfg: dict) -> None:
     """영양제 궁합표·복용 시간표 정적 페이지 생성 (루트, sitemap 은 STATIC_PAGES 로)."""
     (ROOT / UPPER_LIMITS_PATH).write_text(render_upper_limits(core, cfg), encoding="utf-8")
+    (ROOT / NUTRIENT_FOODS_PATH).write_text(render_nutrient_foods(core, cfg), encoding="utf-8")
     (ROOT / RECALLS_PATH).write_text(render_recalls(read_json(DATA_DIR / "recalls.json", {}) or {}, cfg), encoding="utf-8")
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
@@ -3616,6 +3709,8 @@ def main() -> int:
     guides_data = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     core["guides"] = guides_data.get("items", [])
     core["guide_types"] = (guides_data.get("_meta") or {}).get("types", {})
+    core["foods"] = read_json(DATA_DIR / "food-nutrients.json")   # 영양소별 많은 음식 (성분 페이지·모아보기)
+    food_facts.validate(core["foods"], core["by_id"])
     prepare_upper_limits(core)   # 나라별 상한섭취량 표 (성분 페이지의 참고 한 줄이 먼저 쓴다)
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
     prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
@@ -3671,6 +3766,7 @@ def main() -> int:
         return data_stamp(ingredients, *[read_json(DATA_DIR / f"{n}.json", {}) for n in names], default=data_date)
     sitemap_dates = {"i": src("interactions", "drug-pairings"), "function": src("functions"), "compare": src("compares", "form-compares", "interactions"),
                      "drug-guide": src("drug-guides", "drug-pairings"), "term": data_stamp(read_json(DATA_DIR / "glossary.json", {}), default=data_date)}
+    sitemap_dates[NUTRIENT_FOODS_PATH] = core["foods"]["_meta"]["updatedAt"]
     sitemap_dates[RECALLS_PATH] = str(((read_json(DATA_DIR / "recalls.json", {}) or {}).get("_meta") or {}).get("updatedAt") or "")[:10]   # 회수 목록이 바뀐 날
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
