@@ -90,7 +90,7 @@
      "related": ["non-heme-iron", "ferritin", "hemoglobin", "bioavailability"], "ingredients": ["iron", "vitamin-c"], "guides": ["anemia"]},
     {"slug": "non-heme-iron", "term": "비헴철", "en": "Non-heme iron", "aliases": ["비헴철"], "category": "component",
      "short": "식물성·합성 철분(황산철·푸마르산철·비스글리시네이트 등). 함량이 높고 저렴하지만 흡수가 식사의 영향을 받는다.",
-     "body": "대부분의 철분제는 비헴철입니다. 황산철·푸마르산철은 함량이 높고 결핍 치료에 표준으로 쓰이지만 속쓰림·변비가 흔하고, 비스글리시네이트(킬레이트 철)는 위장 부담이 적은 편입니다. 비타민C 와 함께 먹으면 흡수가 올라가고, 차·커피의 탄닌과 칼슘·제산제는 흡수를 크게 떨어뜨립니다.\n\n공복에 먹는 것이 흡수에 가장 좋지만 속이 불편하면 소량의 음식과 함께 먹고, 격일 복용이 매일 복용과 비슷한 효과를 낸다는 연구도 있습니다. 검은 변은 정상 반응입니다.",
+     "body": "대부분의 철분제는 비헴철입니다. 황산철·푸마르산철은 함량이 높고 결핍 치료에 표준으로 쓰이지만 속쓰림·변비가 흔하고, 비스글리시네이트(킬레이트 철)는 위장 부담이 적은 편입니다. 비타민C 는 식사에 든 비헴철의 흡수를 돕고, 차·커피의 탄닌과 칼슘·제산제는 흡수를 떨어뜨립니다.\n\n공복에 먹는 것이 흡수에 가장 좋지만 속이 불편하면 소량의 음식과 함께 먹고, 격일 복용이 매일 복용과 비슷한 효과를 낸다는 연구도 있습니다. 검은 변은 정상 반응입니다.",
      "label": "'황산제일철' · '푸마르산철' · '철 비스글리시네이트' 등 원재료명, '철로서 ○mg'.",
      "related": ["heme-iron", "chelate", "empty-stomach", "absorption-competition"], "ingredients": ["iron", "vitamin-c", "calcium"], "guides": ["anemia", "pregnancy"]},
     {"slug": "chelate", "term": "킬레이트", "en": "Chelate", "aliases": ["킬레이트", "킬레이션", "비스글리시네이트", "글리시네이트"], "category": "component",
