@@ -167,6 +167,7 @@
       { href: "nutrient-foods.html", label: "영양소별 많은 음식" },
       { href: "nutrient-gaps.html", label: "한국인에게 부족한 영양소" },
       { href: "recalls.html", label: "회수·판매중지 목록" },
+      { href: "adverse-events.html", label: "이상사례 신고 통계" },
       { href: "overseas.html", label: "해외 제품 라벨 조회" },
       { href: "banned-ingredients.html", label: "사용할 수 없는 원료" },
       { href: "help.html", label: "앱 사용 설명" },

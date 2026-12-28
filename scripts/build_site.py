@@ -31,7 +31,7 @@ from common import DATA_DIR, KST, ROOT, env, log, now_iso, read_json, write_json
 
 OUT_DIR = ROOT / "i"
 GUIDE_DIR = ROOT / "guide"
-STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "nutrient-foods.html", "nutrient-gaps.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
+STATIC_PAGES = ["index.html", "ingredients.html", "compatibility.html", "compatibility-chart.html", "timing-chart.html", "amount-stats.html", "upper-limits.html", "nutrient-foods.html", "nutrient-gaps.html", "adverse-events.html", "recalls.html", "finder.html", "functions.html", "compare.html", "drug-guides.html", "glossary.html", "guides.html", "products.html", "news.html", "materials.html", "overseas.html", "banned-ingredients.html", "en/about.html", "en/overseas.html", "help.html", "about.html", "updates.html", "terms.html", "privacy.html"]   # compatibility-chart·timing-chart 는 build_charts() 가 생성
 
 
 def esc(s) -> str:
@@ -3678,6 +3678,98 @@ def render_nutrient_gaps(core: dict, cfg: dict) -> str:
 """
 
 
+ADVERSE_PATH = "adverse-events.html"
+ADVERSE_LIVE_URL = "https://www.foodsafetykorea.go.kr/portal/sideeffect/stats.do"
+ADVERSE_REPORT_URL = "https://www.foodsafetykorea.go.kr/portal/sideeffect/online.do"
+
+
+def validate_adverse(data: dict, by_id: dict) -> None:
+    """옮겨 적은 값의 합이 원문 합계와 맞는지 확인한다."""
+    for y in data["years"]:
+        if y["men"] + y["women"] + y["sexUnknown"] != y["total"] or sum(y["ages"].values()) + y["ageUnknown"] != y["total"]:
+            raise SystemExit(f"adverse-events.json: {y['year']}년 성별·연령별 합이 신고 건수와 다릅니다")
+    if data["years"][-1]["year"] != data["_meta"]["year"] or sum(data["care"].values()) != data["years"][-1]["total"]:
+        raise SystemExit("adverse-events.json: 의료기관 이용 합이 신고 건수와 다릅니다")
+    for r in data["types"]:
+        if r.get("id") and r["id"] not in by_id:
+            raise SystemExit(f"adverse-events.json: 없는 성분 id {r['id']}")
+
+
+def render_adverse(core: dict, cfg: dict) -> str:
+    """이상사례 신고 통계 — 인과관계가 확인되지 않은 의심 신고다. 원료의 위험 순위로 읽히는 문구를 쓰지 않는다."""
+    data = core["adverse"]
+    meta, years, care = data["_meta"], data["years"], data["care"]
+    year, last, prev = meta["year"], years[-1], years[-2]
+    pct = lambda v, total: f"{100 * v / total:.1f}%"
+    sym = sorted(((k, v) for k, v in data["symptoms"].items() if not k.endswith("기타")), key=lambda x: -x[1]) + [(k, v) for k, v in data["symptoms"].items() if k.endswith("기타")]
+    sym_total = sum(data["symptoms"].values())
+    title = f"영양제 부작용 신고 통계: 연도·증상·유형별 | {cfg['name']}"
+    desc = f"{year}년 식약처에 접수된 건강기능식품 이상사례는 {last['total']:,}건입니다. 증상은 소화불량 등이 {pct(sym[0][1], sym_total)}로 가장 많았습니다. 연도별·증상별·제품 유형별 통계와 신고 방법을 정리했습니다."
+    table = lambda cap, heads, body: (f'<div class="mt-4 overflow-hidden rounded-2xl border border-ink-100 bg-white"><table class="fact-table"><caption class="sr-only">{cap}</caption><thead><tr>' + "".join(f'<th scope="col" class="whitespace-nowrap">{h}</th>' for h in heads) + f'</tr></thead><tbody>{body}</tbody></table></div>')
+    td = lambda v: f'<td class="whitespace-nowrap">{v}</td>'
+    year_rows = "".join(f'<tr><th scope="row">{y["year"]}년</th><td><strong>{y["total"]:,}건</strong></td>{td(format(y["women"], ","))}{td(format(y["men"], ","))}{td(format(y["sexUnknown"], ","))}</tr>' for y in reversed(years))
+    sym_rows = "".join(f'<tr><th scope="row">{esc(k)}</th><td><strong>{v:,}건</strong></td>{td(pct(v, sym_total))}</tr>' for k, v in sym)
+    age_rows = "".join(f'<tr><th scope="row">{esc(k)}</th><td><strong>{v:,}건</strong></td>{td(pct(v, last["total"]))}</tr>' for k, v in [*last["ages"].items(), ("모름", last["ageUnknown"])])
+    care_rows = "".join(f'<tr><th scope="row">{esc(k)}</th><td><strong>{v:,}건</strong></td>{td(pct(v, last["total"]))}</tr>' for k, v in care.items())
+
+    def type_row(r: dict) -> str:
+        name = esc(r["name"].replace("_", " · "))
+        if r.get("id"):
+            name = f'<a class="text-brand-700 hover:underline" href="i/{r["id"]}.html">{name}</a>'
+        note = f'<small>{esc(r["note"])}</small>' if r.get("note") else ""
+        return f'<tr><th scope="row" class="break-words">{name}{note}</th><td><strong>{r["2024"]:,}</strong></td>{td(format(r["2023"], ","))}{td(format(r["2022"], ","))}</tr>'
+
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "홈", "item": f"{cfg['url']}/"},
+            {"@type": "ListItem", "position": 2, "name": "이상사례 신고 통계", "item": page_url(cfg, ADVERSE_PATH)}]},
+        {"@type": "WebPage", "name": "영양제 부작용·이상사례 신고 통계", "description": desc, "url": page_url(cfg, ADVERSE_PATH), "inLanguage": "ko", "dateModified": meta["updatedAt"], "citation": [f"{meta['source']}. {meta['url']}"]}]}
+    head = head_html(cfg, title=title, desc=desc, path=ADVERSE_PATH, root="./", keywords="영양제 부작용, 건강기능식품 부작용, 건강기능식품 이상사례, 이상사례 신고, 영양제 부작용 신고", og_type="website", ld=ld)
+    return head + f"""
+<body data-page="guides" data-path="{ADVERSE_PATH}" class="min-h-screen antialiased">
+  {SKIP_LINK}
+  <main id="main">
+    <section class="page-hero"><div class="mx-auto max-w-4xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      <nav class="text-xs text-ink-500" aria-label="경로"><a class="hover:text-brand-700" href="index.html">홈</a> › <span class="text-ink-800">이상사례 신고 통계</span></nav>
+      <p class="eyebrow-kicker mt-4"><i data-lucide="table"></i> 식약처 공개 자료</p>
+      <h1 class="page-title mt-3">영양제 부작용·이상사례 신고 통계</h1>
+      <p class="page-lead mt-4">{year}년에 접수된 건강기능식품 이상사례는 <strong>{last["total"]:,}건</strong>으로, {prev["year"]}년 {prev["total"]:,}건보다 {last["total"] - prev["total"]:,}건 늘었습니다. 늘어난 까닭은 이 자료에 나오지 않습니다.</p>
+      <p class="mt-4 text-xs text-ink-500">자료: 식품의약품안전처, {year}년 12월까지 접수분 · 원문 확인일 {esc(meta["updatedAt"])}</p>
+    </div></section>
+    <div class="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
+      <section id="caution" class="scroll-mt-24 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-900"><h2 class="text-lg font-extrabold">신고가 많다고 더 위험한 것은 아닙니다</h2>
+        <p class="mt-2 text-[15px] leading-relaxed">이상사례는 건강기능식품 때문에 생겼다고 <strong>의심되는</strong> 증상을 신고한 것입니다. 제품이 원인인지 확인된 사례가 아닙니다. 많이 팔리고 많이 먹는 유형일수록 신고도 늘기 쉬운데, 이 자료에는 몇 명이 먹었는지가 없어 유형끼리 안전성을 견줄 수 없습니다.</p></section>
+      <section id="years" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">연도별 신고 건수</h2>
+        {table("연도별 이상사례 신고 건수", ["연도", "전체", "여자", "남자", "모름"], year_rows)}</section>
+      <section id="symptoms" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">어떤 증상을 신고했나</h2>
+        {table(f"{year}년 증상별 건수", ["증상", "건수", "비율"], sym_rows)}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">한 사람이 여러 증상을 신고하면 각각 세므로 증상 수({sym_total:,}건)가 신고 건수({last["total"]:,}건)보다 많습니다. 증상 묶음은 식약처 자료의 구분 그대로입니다.</p></section>
+      <section id="age" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">나이대별 신고</h2>
+        {table(f"{year}년 연령별 신고 건수", ["나이", "건수", "비율"], age_rows)}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">절반 가까이({pct(last["ageUnknown"], last["total"])})가 나이를 모르는 신고라, 나이대별 차이를 그대로 받아들이기는 어렵습니다.</p></section>
+      <section id="care" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">병원·약국에서 치료받은 경우</h2>
+        {table(f"{year}년 의료기관 이용 여부", ["구분", "건수", "비율"], care_rows)}</section>
+      <section id="types" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">제품 유형별 신고 건수</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-ink-700">{year}년에 50건 이상 신고된 유형 {len(data["types"])}가지입니다. <strong>위험한 순서가 아니라 신고가 많은 순서</strong>입니다. 유형 이름은 식약처 자료 그대로 적었습니다.</p>
+        {table("제품 유형별 이상사례 건수", ["유형", "2024년", "2023년", "2022년"], "".join(type_row(r) for r in data["types"]))}
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">한 사람이 제품을 둘 이상 먹었으면 유형마다 세므로 합계({meta["typeTotals"]["2024"]:,}건)가 신고 건수와 다릅니다. 여러 제품을 함께 먹은 경우 어느 제품 때문인지 알 수 없습니다.</p></section>
+      <section id="report" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">먹고 나서 이상한 증상이 있다면</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
+        <li>섭취를 멈추고 의사·약사와 상담하세요. 숨쉬기 어렵거나 얼굴·목이 붓는 등 증상이 심하면 바로 119에 연락하거나 응급실로 가세요.</li>
+        <li>먹던 제품과 포장을 버리지 말고, 먹은 날짜·양과 함께 먹은 약·영양제를 적어 두세요.</li>
+        <li><a class="font-bold text-brand-700 underline" href="tel:15772488">1577-2488</a>(평일 9~18시, 유료)이나 <a class="font-bold text-brand-700 underline" href="{ADVERSE_REPORT_URL}" target="_blank" rel="noopener">식품안전나라 온라인 신고</a>로 알릴 수 있습니다. 원인이 확실하지 않아도 신고할 수 있습니다.</li>
+        <li>가지고 있는 제품이 회수 대상인지는 <a class="font-bold text-brand-700 underline" href="recalls.html">회수·판매중지 목록</a>에서 확인하세요.</li></ul>
+        <p class="mt-4 text-sm text-ink-700"><a class="font-bold text-brand-700 underline" href="guide/with-medication.html">약과 영양제를 함께 먹을 때</a> · <a class="font-bold text-brand-700 underline" href="guide/daily-limit.html">하루 권장량과 과다복용</a> · <a class="font-bold text-brand-700 underline" href="compatibility.html">영양제 궁합 체크</a></p></section>
+      <section id="sources" class="scroll-mt-24"><h2 class="text-lg font-extrabold text-ink-900">출처</h2><ul class="list-dot mt-3 text-sm text-ink-700">
+        <li><a class="underline hover:text-brand-700" href="{esc(meta["url"])}" target="_blank" rel="noopener">{esc(meta["source"])}</a> ({esc(meta["license"])}). 비율은 이 사이트가 계산했습니다.</li>
+        <li>{year}년 이후의 현황은 <a class="underline hover:text-brand-700" href="{ADVERSE_LIVE_URL}" target="_blank" rel="noopener">식품안전나라 이상사례 신고현황</a>에서 볼 수 있습니다.</li></ul></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
+"""
+
+
 RECALLS_PATH = "recalls.html"
 RECALL_URL = "https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02"
 
@@ -3745,7 +3837,7 @@ def render_recalls(data: dict, cfg: dict) -> str:
       <section id="todo" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">내 제품이 목록에 있다면</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
         <li>포장에 적힌 소비기한·제조일자가 목록과 같은지 먼저 확인하세요. 이름이 같아도 업체가 다르면 다른 제품입니다.</li>
         <li>같다면 섭취를 멈추고 구입한 곳에 반품을 문의하세요.</li>
-        <li>먹은 뒤 불편한 증상이 있으면 섭취를 멈추고 병원 진료를 받으세요. 건강기능식품 이상사례 신고는 <a class="font-bold text-brand-700 underline" href="tel:15772488">1577-2488</a>입니다.</li>
+        <li>먹은 뒤 불편한 증상이 있으면 섭취를 멈추고 병원 진료를 받으세요. 건강기능식품 이상사례 신고는 <a class="font-bold text-brand-700 underline" href="tel:15772488">1577-2488</a>입니다. 어떤 신고가 들어오는지는 <a class="font-bold text-brand-700 underline" href="adverse-events.html">이상사례 신고 통계</a>에 정리했습니다.</li>
         <li><a class="font-bold text-brand-700 underline" href="my.html">내 영양제</a>에 제품을 저장해 두면, 신고번호가 같은 제품이 목록에 오를 때 알려 드립니다. 신고번호 없이 공개된 제품은 알려 드리지 못합니다.</li></ul></section>
       <section id="grade" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">회수 등급의 뜻</h2><dl class="kv-table mt-4"><dt>1등급</dt><dd>건강에 미치는 위해 영향이 매우 크거나 중대한 위반</dd><dt>2등급</dt><dd>위해 영향이 크거나 일시적인 경우</dd><dt>3등급</dt><dd>위해 영향이 비교적 적은 경우</dd></dl>
         <p class="mt-3 text-xs leading-relaxed text-ink-500">식약처 「위해식품등 회수지침」의 분류입니다. 등급이 없는 건은 공개 자료에 적혀 있지 않은 것입니다.</p></section>
@@ -3763,6 +3855,7 @@ def build_charts(core: dict, cfg: dict) -> None:
     (ROOT / UPPER_LIMITS_PATH).write_text(render_upper_limits(core, cfg), encoding="utf-8")
     (ROOT / NUTRIENT_FOODS_PATH).write_text(render_nutrient_foods(core, cfg), encoding="utf-8")
     (ROOT / NUTRIENT_GAPS_PATH).write_text(render_nutrient_gaps(core, cfg), encoding="utf-8")
+    (ROOT / ADVERSE_PATH).write_text(render_adverse(core, cfg), encoding="utf-8")
     (ROOT / RECALLS_PATH).write_text(render_recalls(read_json(DATA_DIR / "recalls.json", {}) or {}, cfg), encoding="utf-8")
     (ROOT / CHART_PATH).write_text(render_compat_chart(core, cfg), encoding="utf-8")
     (ROOT / TIMING_PATH).write_text(render_timing_chart(core, cfg), encoding="utf-8")
@@ -3810,6 +3903,8 @@ def main() -> int:
     food_facts.validate(core["foods"], core["by_id"])
     core["gaps"] = read_json(DATA_DIR / "nutrient-gaps.json")   # 한국인 영양소 섭취 통계 (성분 페이지 한 줄·통계 페이지)
     validate_nutrient_gaps(core["gaps"], core["by_id"])
+    core["adverse"] = read_json(DATA_DIR / "adverse-events.json")   # 이상사례 신고 통계
+    validate_adverse(core["adverse"], core["by_id"])
     prepare_upper_limits(core)   # 나라별 상한섭취량 표 (성분 페이지의 참고 한 줄이 먼저 쓴다)
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
     prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
@@ -3867,6 +3962,7 @@ def main() -> int:
                      "drug-guide": src("drug-guides", "drug-pairings"), "term": data_stamp(read_json(DATA_DIR / "glossary.json", {}), default=data_date)}
     sitemap_dates[NUTRIENT_FOODS_PATH] = core["foods"]["_meta"]["updatedAt"]
     sitemap_dates[NUTRIENT_GAPS_PATH] = core["gaps"]["_meta"]["updatedAt"]
+    sitemap_dates[ADVERSE_PATH] = core["adverse"]["_meta"]["updatedAt"]
     sitemap_dates[RECALLS_PATH] = str(((read_json(DATA_DIR / "recalls.json", {}) or {}).get("_meta") or {}).get("updatedAt") or "")[:10]   # 회수 목록이 바뀐 날
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
