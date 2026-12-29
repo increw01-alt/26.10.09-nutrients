@@ -285,6 +285,12 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("크랜베리추출물로서 " + rows["추출물"].replace("하루 ", ""), daily)
         self.assertIn("파크랜 크랜베리 분말로서 " + rows["파크랜 분말"].replace("하루 ", ""), daily)
 
+    def test_gastritis_cards_send_bleeding_to_emergency(self):
+        """위염 카드가 출혈 신호에 119 를 안내하고, 본문에도 같은 안내가 있는지 본다."""
+        self.assertIn("119", self.cards["gastritis"][5]["strong"])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "gastritis")
+        self.assertTrue(any("변이 까맣고" in s["body"] and "119" in s["body"] for s in guide["sections"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
