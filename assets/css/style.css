@@ -716,6 +716,7 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 /* 스크립트가 돌기 전(또는 꺼진 경우)의 푸터 링크 — layout.js 가 원래 푸터로 바꾼다 */
 .footer-static { margin-top: 5rem; border-top: 1px solid #e8eee1; background: #f8faf5; padding: 2rem 1rem; font-size: .875rem; }
 .footer-static ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; max-width: 80rem; margin: 0 auto; }
+.footer-static p { max-width: 80rem; margin: 1rem auto 0; font-size: .75rem; line-height: 1.6; }
 
 /* 가이드의 넘겨 보는 카드 (build_site.py guide_cards_html, 버튼은 pages/guide.js) */
 .gc-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }

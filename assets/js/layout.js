@@ -211,6 +211,9 @@
             (window.AppBridge && window.AppBridge.hideShopping() ? "" : '<p><strong class="text-ink-700">쇼핑 링크 안내:</strong> ' + esc(A.disclosure || "") + '</p>') +   // 앱에서 쇼핑을 숨기면 고지도 생략
 
           '</div>' +
+          '<p class="mt-6 text-xs leading-relaxed text-ink-500" id="footer-business">' + (S.business || []).map(function (b) {
+            return '<span class="inline-block">' + esc(b.label) + ': ' + esc(b.value) + '</span>';
+          }).join(" · ") + '</p>' +
           '<div class="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-ink-400 sm:flex-row sm:items-end">' +
             '<div class="space-y-1"><p>© ' + new Date().getFullYear() + ' ' + esc(S.name) + '. All rights reserved. · <a class="underline hover:text-brand-700" href="' + D.url("terms.html") + '">이용약관 · 데이터 이용 정책</a> · <a class="underline hover:text-brand-700" href="' + D.url("privacy.html") + '">개인정보처리방침</a></p>' +
             '<p>콘텐츠와 데이터베이스는 저작권법으로 보호됩니다. 무단 복제·크롤링·재배포를 금합니다.</p></div>' +

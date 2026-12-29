@@ -26,6 +26,15 @@ class FooterNavTests(unittest.TestCase):
             self.assertIn(f'href="{root}help"', block, page)
             self.assertEqual(block.count("<a "), len(B.footer_nav_links()), page)
             self.assertEqual(text.count("footer-nav:start"), 1, page)
+            self.assertIn(B.footer_business(), block, page)
+
+    def test_business_info_matches_documents_without_private_items(self):
+        """사업자등록증·영업신고증의 공개 항목만 — 생년월일은 넣지 않는다"""
+        line = B.footer_business()
+        for v in ("해피웨이브", "278-04-03457", "제2026-0311330호", "시청로 60, 803호"):
+            self.assertIn(v, line)
+        self.assertNotRegex(line, r"생년월일|19\d\d년")
+        self.assertIn("S.business", (ROOT / "assets/js/layout.js").read_text(encoding="utf-8"))
 
 
 class RefLinksTests(unittest.TestCase):

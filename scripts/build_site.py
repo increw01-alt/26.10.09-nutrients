@@ -477,16 +477,25 @@ def footer_nav_links() -> list[tuple[str, str]]:
     return [(h, lb) for h, lb in links if h != "my.html"]
 
 
+def footer_business() -> str:
+    """푸터 사업자 정보 한 줄 — config.js 의 SITE.business 를 읽어 쓴다."""
+    js = (ROOT / "assets/js/config.js").read_text(encoding="utf-8")
+    rows = re.findall(r'\{ label: "([^"]+)", value: "([^"]+)" \}', js.split("business: [", 1)[1].split("\n  ]", 1)[0])
+    if len(rows) < 5:
+        raise ValueError("config.js 에서 사업자 정보를 읽지 못했습니다 (business 의 표기가 바뀌었는지 확인)")
+    return " · ".join(f"{esc(k)}: {esc(v)}" for k, v in rows)
+
+
 def inject_footer_nav() -> None:
     """푸터 링크를 HTML 에 직접 넣는다. 머리말·꼬리말은 layout.js 가 그려서, 스크립트를 실행하지 않는 검색 로봇에는 뉴스·사용 설명 같은
     페이지로 가는 길이 거의 없었다(2026-12-28). 스크립트가 돌면 layout.js 가 이 자리를 원래 푸터로 바꾼다."""
-    links = footer_nav_links()
+    links, business = footer_nav_links(), footer_business()
     for p in site_html_files():
         src = p.read_text(encoding="utf-8")
         m = re.search(r'data-root="([^"]*)"', src)
         root = m.group(1) if m else "./"
         items = "".join(f'<li><a href="{root}{h}">{esc(lb)}</a></li>' for h, lb in links)
-        block = f'<div id="site-footer"><!-- footer-nav:start --><nav class="footer-static" aria-label="바로가기"><ul>{items}</ul></nav><!-- footer-nav:end --></div>'
+        block = f'<div id="site-footer"><!-- footer-nav:start --><nav class="footer-static" aria-label="바로가기"><ul>{items}</ul><p>{business}</p></nav><!-- footer-nav:end --></div>'
         out = FOOTER_NAV_RE.sub(lambda _: block, src)
         if out != src:
             p.write_text(out, encoding="utf-8")
