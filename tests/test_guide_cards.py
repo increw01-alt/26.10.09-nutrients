@@ -316,6 +316,14 @@ class GuideCardTests(unittest.TestCase):
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "gout")
         self.assertTrue(any("오한" in s["body"] and "바로 병원" in s["body"] for s in guide["sections"]))
 
+    def test_migraine_cards_show_mixed_evidence_and_emergency(self):
+        """편두통 카드가 마그네슘 결과를 엇갈린다고 적고, 비타민B2 연구량이 기준을 넘는다는 점과 119 안내를 싣는지 본다."""
+        card = self.cards["migraine"][2]
+        self.assertEqual(card["labels"][0]["value"], "결과 엇갈림")
+        self.assertIn("400mg", card["text"])
+        self.assertIn("40mg", card["text"])
+        self.assertIn("119", self.cards["migraine"][5]["strong"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
