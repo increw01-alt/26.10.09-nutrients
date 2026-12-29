@@ -291,6 +291,14 @@ class GuideCardTests(unittest.TestCase):
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "gastritis")
         self.assertTrue(any("변이 까맣고" in s["body"] and "119" in s["body"] for s in guide["sections"]))
 
+    def test_acne_cards_keep_zinc_claim_and_limit(self):
+        """여드름 카드가 아연의 인정 기능과 상한을 적고, 본문에 항생제 간격이 있는지 본다."""
+        card = self.cards["acne"][3]
+        self.assertIn("35mg", card["title"])
+        self.assertIn("면역기능", card["rows"][0][1])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "acne")
+        self.assertTrue(any("테트라사이클린" in c and "2시간" in c for c in guide["cautions"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
