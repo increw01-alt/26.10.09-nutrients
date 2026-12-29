@@ -102,6 +102,19 @@ class GuideCardTests(unittest.TestCase):
             self.assertIn(part, self.core["by_id"][ing]["dosage"]["daily"])
         self.assertNotIn("수면", self.core["by_id"]["magnesium"]["mfdsFunction"] + self.core["by_id"]["theanine"]["mfdsFunction"])
 
+    def test_dryness_numbers_match_site_data(self):
+        """안구건조 카드의 오메가3 함량·섭취량, 비타민A 상한이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        for x in self.cards["dryness"][4]["labels"]:
+            value = next(v["omega-3"] for name, v in foods.items() if name.split("(")[0] == x["text"])
+            self.assertEqual(x["value"], f"{value:,.0f}mg", x["text"])
+        rows = dict(self.cards["dryness"][3]["rows"])
+        self.assertIn("600~2,240mg", rows["오메가3"])
+        self.assertIn("600~2,240mg", self.core["by_id"]["omega-3"]["dosage"]["daily"])
+        self.assertIn("3,000㎍", rows["비타민A"])
+        self.assertIn("3,000㎍", self.core["by_id"]["vitamin-a"]["dosage"]["upper"])
+        self.assertNotIn("유일하게", self.guide("dryness")["intro"])   # 개별인정 원료가 더 있다
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
