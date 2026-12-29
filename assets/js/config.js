@@ -73,6 +73,6 @@ window.AFFILIATE = {
     { key: "naver", label: "네이버쇼핑", short: "네이버", color: "#02833b", network: null,
       searchUrl: function (q) { return "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(q); } }
   ],
-  // 쇼핑 링크 안내 문구 — 제휴 링크를 다시 켜면 쿠팡 파트너스 필수 문구가 든 제휴 고지로 되돌린다
-  disclosure: "쇼핑몰 버튼은 일반 검색 링크입니다. 이 버튼으로 구매하셔도 사이트가 받는 수수료는 없습니다."
+  // 쇼핑 링크 안내 문구 — 제휴 링크는 shop.html(링크프라이스 관리자에서 변환한 주소)에만 있다. 쇼핑몰 버튼까지 제휴로 바꾸면 쿠팡 파트너스 필수 문구가 든 제휴 고지로 되돌린다
+  disclosure: "'쇼핑' 메뉴의 링크로 구매하시면 사이트가 수수료를 받습니다. 그 밖의 쇼핑몰 버튼은 일반 검색 링크이며 수수료가 없습니다."
 };

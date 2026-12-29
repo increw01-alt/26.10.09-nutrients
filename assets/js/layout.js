@@ -58,9 +58,11 @@
     { key: "my", label: "내 영양제", href: "my.html" },
     { key: "guides", label: "영양제 추천", href: "guides.html" },
     { key: "products", label: "제품 찾기", href: "products.html" },
+    { key: "shop", label: "쇼핑", href: "shop.html", ad: true },   // 제휴 상품. 앱에서는 숨김
     { key: "news", label: "뉴스", href: "news.html" },
     { key: "about", label: "소개", href: "about.html" }
   ];
+  function navItems() { return NAV.filter(function (n) { return !(n.ad && window.AppBridge && window.AppBridge.hideShopping()); }); }
 
   function brandWord() {
     var n = S.name || "";
@@ -78,7 +80,7 @@
           '<a href="' + D.url("index.html") + '" class="wordmark" aria-label="' + esc(S.name) + ' 홈"><img class="brand-mark" src="' + D.url("assets/images/favicon.svg") + '?v=2" alt="" width="32" height="32" decoding="async"><span>' + brandWord() + '</span></a>' +
           '<span class="brand-description hidden xl:block">' + esc(S.tagline) + '</span>' +
           '<nav class="main-nav ml-auto hidden items-center gap-0.5 lg:flex" aria-label="주요 메뉴">' +
-            NAV.filter(function (n) { return n.desktop !== false; }).map(function (n) {
+            navItems().filter(function (n) { return n.desktop !== false; }).map(function (n) {
               var active = n.key === page;
               return '<a href="' + D.url(n.href) + '" class="' + (active ? "active" : "") + '"' + (active ? ' aria-current="page"' : "") + '>' + esc(n.label) + '</a>';
             }).join("") +
@@ -90,7 +92,7 @@
           '</div>' +
         '</div>' +
         '<div id="mobile-menu" class="mobile-menu lg:hidden border-t border-ink-100 bg-white" hidden><nav class="mx-auto max-w-7xl px-4 py-2" aria-label="모바일 메뉴">' +
-          NAV.map(function (n) {
+          navItems().map(function (n) {
             var active = n.key === page;
             return '<a href="' + D.url(n.href) + '" class="flex items-center justify-between rounded-lg px-3 py-3 text-[15px] font-semibold ' + (active ? "bg-brand-50 text-brand-700" : "text-ink-700") + '">' + esc(n.label) + '<i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a>';
           }).join("") +
@@ -153,7 +155,7 @@
   /* 푸터 '바로가기': 자주 쓰는 FOOTER_SHOW 개만 먼저 보이고 나머지는 '더 보기'로 펼친다(웹·앱 모두 — 하단이 너무 길지 않게) */
   var FOOTER_SHOW = 6;
   function footerLinks() {
-    var top = NAV.slice(1).map(function (n) { return { href: n.href, label: n.label === "뉴스" ? "뉴스·자료" : n.label === "영양제 추천" ? "영양제 추천 가이드" : n.label }; });
+    var top = navItems().slice(1).map(function (n) { return { href: n.href, label: n.label === "뉴스" ? "뉴스·자료" : n.label === "영양제 추천" ? "영양제 추천 가이드" : n.label }; });
     var rest = [
       { href: "finder.html", label: "나에게 맞는 영양제 찾기" },
       { href: "functions.html", label: "기능성별 영양제" },

@@ -749,3 +749,20 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 .gc-dark .gc-kicker span:last-child { color: #d3e2cc; }
 .gc-dark .gc-foot { background: #fcf7eb; color: #17352d; }
 .gc-dark .gc-src { color: #4d5b50; }
+
+/* 쇼핑(shop.html) — 제휴 상품 표시사항 */
+.shop-ad{margin:1rem 0 0;font-size:.9375rem;line-height:1.6;font-weight:700;color:#1e5c3f;word-break:keep-all}
+.shop-item{display:grid;gap:1.75rem;border:1px solid #e8eee1;border-radius:1.25rem;background:#fff;padding:1.25rem}
+.shop-photo{border-radius:1rem;overflow:hidden;background:#fff;border:1px solid #eef2ea;aspect-ratio:1}
+.shop-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.shop-name{font-size:1.5rem;line-height:1.35;font-weight:800;color:#19241f;word-break:keep-all}
+.shop-pack{margin-top:.5rem;color:#4d5b4f}
+.shop-go{display:block;margin-top:1.25rem;padding:.95rem 1.25rem;border-radius:.875rem;background:#246d4b;color:#fff;font-weight:700;text-align:center}
+.shop-go:hover{background:#1e5c3f}.shop-go:focus-visible{outline:3px solid #9cc7ae;outline-offset:2px}
+.shop-label{border-top:1px solid #dfe7d9}
+.shop-label>div{padding:.95rem 0;border-bottom:1px solid #e8eee1}
+.shop-label dt{font-weight:700;color:#1e5c3f;margin-bottom:.3rem}
+.shop-label dd{margin:0;line-height:1.7;color:#2c3a32;word-break:keep-all}
+.shop-label li{position:relative;padding-left:.9rem}.shop-label li::before{content:"";position:absolute;left:0;top:.75em;width:4px;height:4px;border-radius:50%;background:#7d8f82}
+.shop-foot{margin-top:1.25rem;font-size:.875rem;line-height:1.7;color:#5b6a60;word-break:keep-all}
+@media(min-width:768px){.shop-item{grid-template-columns:20rem 1fr;gap:2.5rem;padding:2rem}.shop-label>div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem}.shop-label dt{margin:0}}
