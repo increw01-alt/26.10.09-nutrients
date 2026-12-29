@@ -401,6 +401,26 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("수유 340㎍", self.core["by_id"]["iodine"]["dosage"]["daily"])
         self.assertIn("권장섭취량은 340㎍", guides["breastfeeding"])
 
+    def test_age_group_cards_match_data(self):
+        """20대·30대 남자·40대 여성 카드의 수치가 식품성분 자료·성분 사전·가이드 본문과 같은지 본다."""
+        foods = {f["name"]: f for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: str(g) for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        rows = [("20s", 0, "달걀(삶은 것)", "iron", 1), ("20s", 1, "우유", "calcium", 0), ("20s", 2, "바나나", "potassium", 0), ("20s", 3, "두부", "magnesium", 0),
+                ("40s-women", 0, "깻잎(생것)", "vitamin-k", 0), ("40s-women", 1, "케일(생것)", "vitamin-k", 0), ("40s-women", 2, "시금치(데친 것)", "vitamin-k", 0),
+                ("40s-women", 3, "브로콜리(데친 것)", "vitamin-k", 0), ("40s-women", 4, "양배추(생것)", "vitamin-k", 0)]
+        for slug, n, name, key, digits in rows:
+            value = self.cards[slug][4]["labels"][n]["value"].rstrip("mg㎍")
+            self.assertEqual(value, f"{foods[name]['v'][key]:.{digits}f}", name)
+        self.assertEqual(self.cards["20s"][4]["labels"][4]["value"], f"{foods['아몬드(볶은 것)']['v']['magnesium'] / 10:.0f}mg")
+        for x in self.cards["30s-men"][4]["labels"]:
+            self.assertIn(x["value"], guides["30s-men"], x["text"])
+        by_id = self.core["by_id"]
+        self.assertEqual(by_id["zinc"]["dosage"]["limit"]["mg"], 35)
+        self.assertIn("35mg", self.cards["30s-men"][3]["rows"][1][1])
+        self.assertIn("남성 8mg", by_id["iron"]["dosage"]["daily"])
+        self.assertIn("8mg", self.cards["30s-men"][3]["rows"][0][1])
+        self.assertNotIn("가슴 통증·붓기가 있을 때", guides["40s-women"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
