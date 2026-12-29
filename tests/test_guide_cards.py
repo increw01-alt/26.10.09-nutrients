@@ -35,10 +35,10 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("최종 수정 " + gd["updatedAt"], html)
 
     def test_guides_without_cards_are_unchanged(self):
-        html = B.render_guide(self.guide("menopause"), self.guides, self.core, self.cfg)
+        html = B.render_guide(self.guide("vegan"), self.guides, self.core, self.cfg)
         self.assertNotIn('id="cards"', html)
         self.assertIn("핵심 성분</h2>", html)
-        g = next(x for x in self.guides["items"] if x["slug"] == "menopause")
+        g = next(x for x in self.guides["items"] if x["slug"] == "vegan")
         self.assertIn("최종 수정 " + (g.get("updatedAt") or self.guides["_meta"]["updatedAt"]), html)
 
     def test_magnesium_numbers_match_site_data(self):
@@ -205,6 +205,16 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("음주 피하기", text["garcinia"])
         self.assertIn("다른 건강기능식품과 함께 먹지 않기", text["garcinia"])
         self.assertIn("식사 후 섭취", text["green-tea-extract"])
+
+    def test_menopause_numbers_match_site_data(self):
+        """갱년기 카드의 칼슘 함량과 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"].split("(")[0]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"] if f["kind"] == "main"}
+        for x in self.cards["menopause"][4]["labels"]:
+            food = x["text"].strip()
+            self.assertEqual(x["value"], f"{foods[food]['calcium']:.0f}mg", food)
+        rows = dict(self.cards["menopause"][3]["rows"])
+        self.assertIn("갱년기 여성 건강 " + rows["홍삼"].split(" ")[-1], self.core["by_id"]["red-ginseng"]["dosage"]["daily"])
+        self.assertIn(rows["회화나무열매"].split(" ")[-1], self.core["by_id"]["sophora"]["dosage"]["daily"])
 
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
