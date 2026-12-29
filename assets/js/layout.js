@@ -368,33 +368,60 @@
     if (/CriOS|FxiOS|EdgiOS|OPiOS|NAVER|KAKAOTALK|Instagram|FBAN|FBAV|Line\/|Whale|DaumApps|SamsungBrowser|Electron/i.test(ua)) return false;
     return /Safari\//.test(ua);
   }
-  /* Chrome 계열은 beforeinstallprompt 를 받았을 때 '설치' 버튼으로, iOS Safari 는 공유 → '홈 화면에 추가' 안내로. 세션당 1회, 닫으면 30일 동안 다시 띄우지 않음 */
+  /* 어떤 앱 안내를 띄울지 (순수 함수, tests/appbanner.test.mjs): "play"(안드로이드 → 구글플레이) · "appstore"(App Store 주소가 있으면 모든 iOS 브라우저) ·
+     "ios"(심사 중 — Safari 에서만 홈 화면 추가 안내와 함께) · ""(그 밖 — 데스크톱 Chrome 은 beforeinstallprompt 때 홈 화면 설치) */
+  function appBannerMode(ua, platform, touchPoints, apps) {
+    apps = apps || {};
+    if (/Android/i.test(ua)) return apps.android ? "play" : "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (platform === "MacIntel" && touchPoints > 1);
+    if (ios && apps.ios) return "appstore";
+    return isIosSafari(ua, platform, touchPoints) ? "ios" : "";
+  }
+  /* 메인의 스토어 표시 — config.js 에 App Store 주소가 들어오면 '심사 중' 칸을 내려받기 링크로 바꾼다 */
+  function initStoreLinks() {
+    var ios = window.SITE && window.SITE.apps && window.SITE.apps.ios, el = document.querySelector('[data-store-soon="appstore"]');
+    if (ios && el) {
+      var link = document.createElement("a");
+      link.className = "store-link"; link.href = ios; link.target = "_blank"; link.rel = "noopener";
+      link.innerHTML = '<i data-lucide="download" class="icon"></i><span><small>App Store</small><strong>다운로드하기</strong></span>';
+      el.replaceWith(link);
+    }
+  }
+  /* 안드로이드는 구글플레이, iOS 는 App Store(심사 중이면 안내), 데스크톱 Chrome 계열은 beforeinstallprompt 를 받았을 때 홈 화면 '설치' 버튼. 세션당 1회, 닫으면 30일 동안 다시 띄우지 않음 */
   function initInstallBanner() {
     if (window.AppBridge && window.AppBridge.isNative()) return;   // 앱 안에서는 설치 배너가 뜨지 않는다
     var standalone = false, dismissedAt = null, shown = false;
     try { standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) { /* 무시 */ }
-    try { dismissedAt = parseInt(localStorage.getItem("pwaBannerDismissedAt"), 10) || null; } catch (e) { /* 저장소 차단 시 무시 */ }
+    var apps = (window.SITE && window.SITE.apps) || {}, appMode = appBannerMode(navigator.userAgent, navigator.platform, navigator.maxTouchPoints, apps);
+    var closedKey = appMode ? "appBannerDismissedAt" : "pwaBannerDismissedAt";   // 예전 홈 화면 설치 안내를 닫은 사람에게도 앱 안내는 한 번 보인다
+    if (appMode === "play") window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); });   // 크롬의 홈 화면 설치 안내와 겹치지 않게
+    try { dismissedAt = parseInt(localStorage.getItem(closedKey), 10) || null; } catch (e) { /* 저장소 차단 시 무시 */ }
     try { shown = sessionStorage.getItem("pwaBannerShown") === "1"; } catch (e) { /* 무시 */ }
     if (!shouldShowInstallBanner(standalone, dismissedAt, Date.now(), page, shown)) return;
-    var isIOS = isIosSafari(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
     var deferred = null, el = null;
     function dismiss() {
-      try { localStorage.setItem("pwaBannerDismissedAt", String(Date.now())); } catch (e) { /* 무시 */ }
+      try { localStorage.setItem(closedKey, String(Date.now())); } catch (e) { /* 무시 */ }
       document.body.classList.remove("has-pwa-banner");
       if (el) { el.remove(); el = null; }
     }
+    var BANNER_TEXT = {
+      play: "<strong>영양제.kr 앱이 나왔어요</strong><span>Google Play에서 무료로 설치하세요</span>",
+      appstore: "<strong>영양제.kr 앱이 나왔어요</strong><span>App Store에서 무료로 설치하세요</span>",
+      ios: "<strong>iPhone 앱은 App Store 심사 중이에요</strong><span>곧 다운로드할 수 있어요. 지금은 Safari 공유 버튼 → '홈 화면에 추가'로 쓸 수 있어요</span>",
+      prompt: "<strong>영양제.kr 을 홈 화면에 설치하면 앱처럼 바로 열려요</strong>"
+    };
     function show(mode) {
       if (el) return;
+      var store = mode === "play" ? apps.android : mode === "appstore" ? apps.ios : "";
       try { sessionStorage.setItem("pwaBannerShown", "1"); } catch (e) { /* 무시 */ }
       document.body.classList.add("has-pwa-banner");   // 겹치는 '맨 위로' 버튼은 배너가 떠 있는 동안 숨김(style.css)
       el = document.createElement("div");
-      el.className = "pwa-banner no-print"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "홈 화면에 설치 안내");   // 포커스를 옮기지 않는 배너라 dialog 가 아닌 region
+      el.className = "pwa-banner no-print"; el.setAttribute("role", "region"); el.setAttribute("aria-label", mode === "prompt" ? "홈 화면에 설치 안내" : "앱 설치 안내");   // 포커스를 옮기지 않는 배너라 dialog 가 아닌 region
       el.innerHTML = '<img src="' + D.url("assets/images/app/icon-192.png") + '" alt="" width="40" height="40">' +
-        '<div class="pwa-banner-text"><strong>영양제.kr 을 홈 화면에 설치하면 앱처럼 바로 열려요</strong>' +
-        (mode === "ios" ? "<span>Safari 공유 버튼 → '홈 화면에 추가'</span>" : "") + "</div>" +
-        '<div class="pwa-banner-actions">' + (mode === "prompt" ? '<button type="button" class="pwa-install">설치</button>' : "") + '<button type="button" class="pwa-dismiss">닫기</button></div>';
+        '<div class="pwa-banner-text">' + BANNER_TEXT[mode] + "</div>" +
+        '<div class="pwa-banner-actions">' + (store ? '<a class="pwa-install" href="' + esc(store) + '" target="_blank" rel="noopener">앱 설치</a>' : mode === "prompt" ? '<button type="button" class="pwa-install">설치</button>' : "") + '<button type="button" class="pwa-dismiss">닫기</button></div>';
       el.querySelector(".pwa-dismiss").addEventListener("click", dismiss);
-      var ib = el.querySelector(".pwa-install");
+      var ib = el.querySelector("button.pwa-install");
       if (ib) ib.addEventListener("click", function () {
         if (!deferred) return;
         deferred.prompt();
@@ -402,9 +429,9 @@
       });
       document.body.appendChild(el);
     }
+    if (appMode) { show(appMode); return; }
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; show("prompt"); });
     window.addEventListener("appinstalled", function () { if (window.gtag) window.gtag("event", "pwa_install"); dismiss(); });
-    if (isIOS) show("ios");
   }
 
   /* "내 영양제에 추가" 버튼([data-my-add="성분id"] 또는 쉼표로 이은 여러 id) — store.js 가 실린 페이지(성분 상세·가이드)에서만 동작. 모두 이미 있으면 처음부터 '있어요' 표시 */
@@ -472,7 +499,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     page = document.body.getAttribute("data-page") || "";
-    renderHeader(); renderFooter(); renderTabbar(); fixMeta(); fillContact(); topButton(); initInstallBanner(); initMyAddButtons(); D.icons();
+    renderHeader(); renderFooter(); renderTabbar(); fixMeta(); fillContact(); topButton(); initStoreLinks(); initInstallBanner(); initMyAddButtons(); D.icons();
   });
-  window.Layout = { openSearch: openSearch, closeSearch: closeSearch, trapFocus: trapFocus, shouldShowInstallBanner: shouldShowInstallBanner, isIosSafari: isIosSafari, shouldRegisterSw: shouldRegisterSw };
+  window.Layout = { openSearch: openSearch, closeSearch: closeSearch, trapFocus: trapFocus, shouldShowInstallBanner: shouldShowInstallBanner, isIosSafari: isIosSafari, appBannerMode: appBannerMode, shouldRegisterSw: shouldRegisterSw };
 })();

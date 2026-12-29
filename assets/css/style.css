@@ -110,6 +110,7 @@ body.has-menu .go-results, body.has-menu .pwa-banner { visibility: hidden; }
 .pwa-banner-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 .pwa-banner button { font: inherit; font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 7px 14px; cursor: pointer; border: 1.5px solid #246d4b; background: #fff; color: #246d4b; }
 .pwa-banner button.pwa-install { background: #246d4b; color: #fff; }
+.pwa-banner a.pwa-install { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 7px 14px; border: 1.5px solid #246d4b; background: #246d4b; color: #fff; text-align: center; white-space: nowrap; }
 @media (min-width: 1024px) { .pwa-banner { left: auto; right: 24px; bottom: 24px; width: 380px; } }
 body.has-pwa-banner #top-btn { display: none !important; }   /* 배너와 같은 자리의 '맨 위로' 버튼은 배너가 떠 있는 동안 숨김 */
 html.app-noshop .app-hide, html.app-noshop #sec-shop, html.app-noshop #shop { display: none !important; }   /* 앱(쇼핑 숨김 상태, app.js)에서는 쇼핑 섹션·안내문·제휴 고지를 통째로 숨김 */

@@ -32,16 +32,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=8741142e">
-  <link rel="stylesheet" href="assets/css/home.css?v=19c83e94">
+  <link rel="stylesheet" href="assets/css/style.css?v=28a495a2">
+  <link rel="stylesheet" href="assets/css/home.css?v=405795bc">
   <link rel="stylesheet" href="assets/css/tailwind.css?v=bca3c271">
   <link rel="preload" as="image" href="assets/images/home/hero-bottles.webp">
-  <script src="assets/js/icons.js?v=929904ff" defer></script>
-  <script src="assets/js/config.js?v=e58dfe71" defer></script>
+  <script src="assets/js/icons.js?v=6e74863b" defer></script>
+  <script src="assets/js/config.js?v=058d28c5" defer></script>
   <script src="assets/js/app.js?v=bb536a05" defer></script>
   <script src="assets/js/data.js?v=9377607d" defer></script>
   <script src="assets/js/affiliate.js?v=430649a7" defer></script>
-  <script src="assets/js/layout.js?v=c28fad34" defer></script>
+  <script src="assets/js/layout.js?v=bf2ed230" defer></script>
   <script src="assets/js/pages/home.js?v=5d29d63e" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
@@ -154,6 +154,19 @@
       <a class="feature" href="guide/when-to-take"><span class="feature-icon"><i data-lucide="calendar-days" class="icon"></i></span><span><strong>복용 가이드</strong><small>먹는 시간과 순서</small></span><i data-lucide="arrow-right" class="icon"></i></a>
       <a class="feature" href="products"><span class="feature-icon"><i data-lucide="shopping-bag" class="icon"></i></span><span><strong>제품 찾기</strong><small>성분별 제품 탐색</small></span><i data-lucide="arrow-right" class="icon"></i></a>
     </nav>
+
+    <!-- 앱 안내 — 앱 안에서는 숨김(html.is-app). 구글플레이 주소는 config.js apps.android 와 같아야 한다(tests/appbanner.test.mjs) -->
+    <section class="container app-strip" aria-labelledby="app-title">
+      <img class="app-strip-icon" src="assets/images/app/icon-192.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+      <div class="app-strip-copy">
+        <h2 id="app-title">영양제.kr 앱이 나왔어요</h2>
+        <p>복용 시간 알림과 내 영양제 시간표를 앱에서 무료로 챙기세요.</p>
+      </div>
+      <div class="store-links">
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=kr.yeongyangje.app" target="_blank" rel="noopener"><i data-lucide="download" class="icon"></i><span><small>Google Play</small><strong>지금 설치하기</strong></span></a>
+        <div class="store-link is-soon" data-store-soon="appstore"><i data-lucide="clock" class="icon"></i><span><small>App Store 심사 중</small><strong>곧 다운로드 가능</strong></span></div>
+      </div>
+    </section>
 
     <!-- 이용 방법 -->
     <section class="container process-section" aria-labelledby="process-title">

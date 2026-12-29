@@ -653,3 +653,25 @@
   .home .pair-plus { height: 22px; }
   .home .pick-sub { margin-bottom: 4px; }
 }
+
+/* 앱 안내 띠 — 구글플레이 설치 링크와 App Store 심사 중 표시 (앱 안에서는 숨김) */
+.home .app-strip { display:flex;align-items:center;gap:18px;margin-top:24px;padding:20px 24px;border:1px solid #dfe9d9;border-radius:20px;background:#f3f8ee }
+html.is-app .home .app-strip { display:none }
+.home .app-strip-icon { width:56px;height:56px;border-radius:14px;flex-shrink:0 }
+.home .app-strip-copy { flex:1;min-width:0;word-break:keep-all }
+.home .app-strip-copy h2 { font-size:18px;font-weight:800;line-height:1.4;color:#15291d }
+.home .app-strip-copy p { margin-top:3px;font-size:14px;line-height:1.6;color:#5d6d60 }
+.home .store-links { display:flex;gap:10px;flex-shrink:0 }
+.home .store-link { display:flex;align-items:center;gap:11px;min-width:172px;min-height:56px;padding:8px 18px;border-radius:14px;background:#15291d;border:1px solid #15291d;color:#fff;transition:background .18s }
+.home a.store-link:hover { background:#246d4b }
+.home .store-link .icon { width:22px;height:22px;flex-shrink:0 }
+.home .store-link small { display:block;font-size:12px;line-height:1.4;opacity:.85 }
+.home .store-link strong { display:block;font-size:15px;font-weight:750;line-height:1.35;white-space:nowrap }
+.home .store-link.is-soon { background:#fff;border:1px dashed #9db3a0;color:#445c49 }
+@media (max-width: 960px) {
+  .home .app-strip { flex-wrap:wrap;gap:14px;padding:18px }
+  .home .app-strip-copy { flex-basis:calc(100% - 80px) }
+  .home .store-links { width:100% }
+  .home .store-link { flex:1;min-width:0;padding:8px 12px;gap:9px }
+}
+@media (max-width: 380px) { .home .store-links { flex-direction:column } }
