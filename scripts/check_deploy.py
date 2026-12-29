@@ -4,7 +4,8 @@ JS·CSS·사진 주소의 ?v= 는 파일 내용 해시(build_site.asset_digest)�
 배포 전환 중에 옛 파일이 새 주소로 캐시된 것이다(1년 캐시라 저절로 풀리지 않는다).
 
 점검이 스스로 옛 파일을 캐시에 넣지 않도록 순서를 지킨다:
-  1) 주소에 임의 값(?probe=)을 붙여 캐시를 거치지 않고 새 파일이 나올 때까지 기다린다
+  1) 대표 페이지와, 주소에 임의 값(?probe=)을 붙여 캐시를 거치지 않은 파일이 연달아 두 번 모두 새것일 때까지 기다린다
+     (Cloudflare 가 배포 성공으로 표시한 직후에도 몇 초 동안 옛것과 새것이 섞여 나온다)
   2) 그다음에만 방문자가 쓰는 ?v= 주소를 연다
 
 캐시는 지역마다 따로라 GitHub 서버(대개 미국)에서 통과해도 한국 쪽 캐시는 다를 수 있다. 한국에서 볼 때는 PC 에서 직접 실행한다.
@@ -85,25 +86,6 @@ def compare(items, url_of, get, pool) -> tuple[list, list]:
     return stale, errors
 
 
-def check(items, get=fetch, site=SITE, wait=300, interval=15, workers=16,
-          sleep=time.sleep, clock=time.monotonic) -> dict:
-    """{not_deployed, stale, errors}. 새 파일이 확인된 항목만 ?v= 주소를 연다."""
-    with ThreadPoolExecutor(workers) as pool:
-        end = clock() + wait
-        pending, errors = list(items), []
-        while True:
-            old, errors = compare(pending, lambda i: f"{site}/{i[0]}?probe={secrets.token_hex(6)}", get, pool)
-            pending = old + [i for i, _ in errors]
-            if not pending or clock() >= end:
-                break
-            print(f"새 파일을 기다리는 중 — {len(pending)}개 남음", flush=True)
-            sleep(interval)
-        skip = set(pending)
-        ready = [i for i in items if i not in skip]
-        stale, errs = compare(ready, lambda i: f"{site}/{i[0]}?v={i[1]}", get, pool)
-    return {"not_deployed": old, "stale": stale, "errors": errors + errs}
-
-
 def check_pages(get=fetch, site=SITE, root: Path = ROOT, pages=PAGES) -> tuple[list, list]:
     """대표 페이지가 가리키는 파일 주소가 저장소와 다른 페이지, 받지 못한 페이지."""
     old, errors = [], []
@@ -118,7 +100,29 @@ def check_pages(get=fetch, site=SITE, root: Path = ROOT, pages=PAGES) -> tuple[l
     return old, errors
 
 
-def report(result: dict, old_pages: list, total: int) -> int:
+def check(items, get=fetch, site=SITE, wait=300, interval=15, workers=16,
+          sleep=time.sleep, clock=time.monotonic, pages_fn=None, confirm=2) -> dict:
+    """{old_pages, not_deployed, stale, errors}. 모두 새것임을 confirm 번 연달아 본 뒤에만 ?v= 주소를 연다.
+    기다려도 안 되면 새 파일이 확인된 항목만 연다."""
+    pages_fn = pages_fn or (lambda: check_pages(get, site))
+    with ThreadPoolExecutor(workers) as pool:
+        end, good = clock() + wait, 0
+        while True:
+            old_pages, page_errors = pages_fn()
+            old, errors = compare(items, lambda i: f"{site}/{i[0]}?probe={secrets.token_hex(6)}", get, pool)
+            left = len(old_pages) + len(page_errors) + len(old) + len(errors)
+            good = 0 if left else good + 1
+            if good >= confirm or clock() >= end:
+                break
+            print(f"새 파일을 기다리는 중 — {left}개 남음" if left else "모두 새 파일 — 한 번 더 확인", flush=True)
+            sleep(interval)
+        skip = set(old) | {i for i, _ in errors}
+        ready = [i for i in items if i not in skip]
+        stale, errs = compare(ready, lambda i: f"{site}/{i[0]}?v={i[1]}", get, pool)
+    return {"old_pages": old_pages, "not_deployed": old, "stale": stale, "errors": page_errors + errors + errs}
+
+
+def report(result: dict, total: int) -> int:
     def lines(title, rows):
         print(f"\n[{title}] {len(rows)}건")
         for r in rows[:30]:
@@ -131,11 +135,11 @@ def report(result: dict, old_pages: list, total: int) -> int:
               "\n    또는 Cloudflare 대시보드 Caching → Purge 에서 그 주소를 지웁니다.")
     if result["not_deployed"]:
         lines("새 파일이 아직 배포되지 않음", [p for p, _ in result["not_deployed"]])
-    if old_pages:
-        lines("페이지가 저장소와 다른 파일을 가리킴", old_pages)
+    if result["old_pages"]:
+        lines("페이지가 저장소와 다른 파일을 가리킴", result["old_pages"])
     if result["errors"]:
         lines("받지 못해 확인하지 못함", [f"{i[0]} — {e}" for i, e in result["errors"]])
-    if result["stale"] or result["not_deployed"] or old_pages:
+    if result["stale"] or result["not_deployed"] or result["old_pages"]:
         return 1
     if result["errors"]:
         return 2
@@ -153,9 +157,7 @@ def main() -> int:
         return 2
     print(f"파일 {len(items)}개 대조 시작", flush=True)
     result = check(items, wait=args.wait)
-    old_pages, errs = check_pages()
-    result["errors"] += errs
-    return report(result, old_pages, len(items))
+    return report(result, len(items))
 
 
 if __name__ == "__main__":
