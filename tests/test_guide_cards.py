@@ -309,6 +309,13 @@ class GuideCardTests(unittest.TestCase):
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "exercise")
         self.assertFalse(any("크레아틴·BCAA는" in t for t in guide["tips"]))
 
+    def test_gout_cards_do_not_promise_urate_lowering(self):
+        """통풍 카드가 비타민C 의 한계를 약과 견줘 적고, 본문에 관절 감염 신호가 있는지 본다."""
+        card = self.cards["gout"][2]
+        self.assertEqual([lb["value"] for lb in card["labels"]], ["2.8% 감소", "23.6% 감소"])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "gout")
+        self.assertTrue(any("오한" in s["body"] and "바로 병원" in s["body"] for s in guide["sections"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
