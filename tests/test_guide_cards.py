@@ -142,6 +142,16 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn(rows["루테인"].split(", ")[1], self.core["by_id"]["lutein"]["dosage"]["daily"])
         self.assertIn("눈의 피로 개선", self.core["by_id"]["bilberry"]["mfdsFunction"])
 
+    def test_joint_numbers_match_site_data(self):
+        """관절 카드의 비타민D·칼슘 함량과 글루코사민 섭취량이 사이트 데이터와 같은지 본다."""
+        ids = {"비타민D": ("vitamin-d", "㎍"), "칼슘": ("calcium", "mg")}
+        for x in self.cards["joint-health"][4]["labels"]:
+            food, nutrient = x["text"].split("\n")
+            key, unit = ids[nutrient]
+            self.assertEqual(x["value"], f"{self.food_value(food, key):.0f}{unit}", food)
+        rows = dict(self.cards["joint-health"][3]["rows"])
+        self.assertIn(rows["하루 섭취량"], self.core["by_id"]["glucosamine"]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
