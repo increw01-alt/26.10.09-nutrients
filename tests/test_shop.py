@@ -21,6 +21,8 @@ class ShopTests(unittest.TestCase):
         self.assertTrue(links)
         for a in links:
             self.assertIn('rel="sponsored nofollow noopener"', a)
+            self.assertIn('data-shop="', a)   # 클릭 집계(affiliate.js)
+            self.assertIn("assets/js/affiliate.js", HTML)
             self.assertRegex(a, r'href="https://[^"]*linkprice\.com/')   # 관리자에서 변환한 제휴 링크 — 일반 주소면 고지 문구가 사실과 달라진다
 
     def test_label_text_only(self):
