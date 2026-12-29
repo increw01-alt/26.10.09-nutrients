@@ -172,6 +172,11 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("면역력 증진", claims["red-ginseng"])
         self.assertNotIn("면역", claims["vitamin-c"] + claims["vitamin-d"])
 
+    def test_gut_numbers_match_site_data(self):
+        """장 건강 카드의 유산균 섭취량이 사이트 데이터와 같은지 본다."""
+        low, high = (x["value"] for x in self.cards["gut-health"][2]["labels"])
+        self.assertTrue(self.core["by_id"]["probiotics"]["dosage"]["daily"].startswith(f"{low.split()[0]}~{high}"))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
