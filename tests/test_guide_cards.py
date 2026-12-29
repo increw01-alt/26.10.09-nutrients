@@ -52,6 +52,23 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("350mg", cards)
         self.assertEqual(self.core["by_id"]["magnesium"]["dosage"]["limit"]["mg"], 350)
 
+    def test_mouth_ulcer_numbers_match_site_data(self):
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        ids = {"철": ("iron", "mg"), "B12": ("vitamin-b12", "㎍"), "엽산": ("folate", "㎍")}
+        labels = [x for c in self.cards["mouth-ulcer"] for x in c.get("labels", []) if "\n" in x["text"]]
+        self.assertEqual(len(labels), 5)
+        for x in labels:
+            food, nutrient = x["text"].split("\n")
+            key, unit = ids[nutrient]
+            value = next(v[key] for name, v in foods.items() if name.startswith(food + "("))
+            self.assertEqual(x["value"], f"{value:.1f}{unit}" if value < 10 else f"{value:.0f}{unit}", food)
+        rows = dict(next(c["rows"] for c in self.cards["mouth-ulcer"] if c.get("rows")))
+        self.assertIn("2.4㎍", rows["비타민B12"])
+        self.assertIn("2.4㎍", self.core["by_id"]["vitamin-b12"]["dosage"]["daily"])
+        for part in ("남", "8mg", "여", "12mg"):
+            self.assertIn(part, rows["철"])
+            self.assertIn(part, self.core["by_id"]["iron"]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):

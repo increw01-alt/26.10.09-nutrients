@@ -990,7 +990,7 @@ def guide_cards_html(cards: list, label: str) -> str:
             title = title.replace(esc(c["accent"]), f'<em>{esc(c["accent"])}</em>', 1)
         lead = f'<p>{esc(c["lead"])}</p>' if c.get("lead") else ""
         lst = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in c["list"]) + "</ul>" if c.get("list") else ""
-        labels = "".join(f'<span class="gc-label" style="left:{x["x"]}%;top:{x["y"]}%">{esc(x["text"])}{" <b>" + esc(x["value"]) + "</b>" if x.get("value") else ""}</span>' for x in c.get("labels", []))
+        labels = "".join(f'<span class="gc-label" style="left:{x["x"]}%;top:{x["y"]}%">{esc(x["text"]).replace(chr(10), "<br>")}{" <b>" + esc(x["value"]) + "</b>" if x.get("value") else ""}</span>' for x in c.get("labels", []))
         foot = (f'<p class="gc-strong">{esc(c["strong"])}</p>' if c.get("strong") else "") + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
         if c.get("rows"):
             foot += "<dl>" + "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in c["rows"]) + "</dl>"
