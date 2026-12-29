@@ -199,6 +199,13 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("여성 " + rows["성인 여성"].split(" ")[-1], dose["daily"])
         self.assertEqual(rows["상한섭취량"].split(" ")[-1], dose["upper"])
 
+    def test_diet_cautions_match_site_data(self):
+        """다이어트 카드의 주의 문구가 성분 사전의 식약처 주의사항에 근거하는지 본다."""
+        text = {k: " ".join(self.core["by_id"][k]["cautions"]) for k in ("garcinia", "green-tea-extract")}
+        self.assertIn("음주 피하기", text["garcinia"])
+        self.assertIn("다른 건강기능식품과 함께 먹지 않기", text["garcinia"])
+        self.assertIn("식사 후 섭취", text["green-tea-extract"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
