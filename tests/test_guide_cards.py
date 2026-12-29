@@ -152,6 +152,15 @@ class GuideCardTests(unittest.TestCase):
         rows = dict(self.cards["joint-health"][3]["rows"])
         self.assertIn(rows["하루 섭취량"], self.core["by_id"]["glucosamine"]["dosage"]["daily"])
 
+    def test_liver_numbers_match_site_data(self):
+        """간 건강 카드의 비타민B1 함량과 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        for x in self.cards["liver-health"][4]["labels"]:
+            food = x["text"].strip()
+            self.assertAlmostEqual(float(x["value"][:-2]), self.food_value(food, "vitamin-b1"), delta=0.0051, msg=food)
+        rows = dict(self.cards["liver-health"][3]["rows"])
+        for name, key in (("밀크씨슬", "milk-thistle"), ("헛개나무", "hovenia")):
+            self.assertIn(rows[name].split(" ")[-1], self.core["by_id"][key]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
