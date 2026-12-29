@@ -396,6 +396,75 @@ def inject_combo_facts(core: dict) -> None:
         path.write_text(new, encoding="utf-8")
 
 
+SHOP_RANK_START, SHOP_RANK_END = "<!-- shop-ranking:start -->", "<!-- shop-ranking:end -->"
+SHOP_ITEM_START, SHOP_ITEM_END = "<!-- shop-partner:start -->", "<!-- shop-partner:end -->"
+
+
+def shop_links(x: dict, name: str) -> str:
+    """쇼핑몰 버튼 자리의 속성 — 제휴 링크는 링크프라이스 관리자가 변환해 준 숏링크(app.ac)만 받는다"""
+    out = f' data-query="{esc(x["query"])}"' + (f' data-product="{esc(x["product"])}"' if x.get("product") else "")
+    for key, url in x["links"].items():
+        if key not in ("11st", "gmarket") or not re.fullmatch(r"https://app\.ac/\w+", url):
+            raise SystemExit(f"shop-ranking.json {name}: 링크프라이스가 변환한 주소가 아닙니다 ({key})")
+        out += f' data-link-{key}="{esc(url)}"'
+    return out
+
+
+def shop_shot(item: dict) -> str:
+    """상품 사진 — 11번가 상품의 대표 사진을 그 상품으로 가는 제휴 링크와 함께 쓴다"""
+    if not (item["photo"].startswith("https://cdn.011st.com/") and str(item["st11Id"]) in item["photo"]):
+        raise SystemExit(f"shop-ranking.json {item['name']}: 사진이 연결된 11번가 상품의 것이 아닙니다")
+    return (f'<a class="shop-shot" data-shop="11st" href="{esc(item["links"]["11st"])}" target="_blank" rel="sponsored nofollow noopener">'
+            f'<img src="{esc(item["photo"])}" alt="{esc(item["product"])}" width="300" height="300" loading="lazy" referrerpolicy="no-referrer"></a>')
+
+
+def shop_ranking_html(data: dict) -> str:
+    """항목별로 많이 찾는 상품(data/shop-ranking.json). 쇼핑몰 버튼은 pages/shop.js 가 data-query 자리에 채운다."""
+    meta, cards = data["_meta"], []
+    for g in data["groups"]:
+        flags = [i.get("ranked", True) for i in g["items"]]
+        if not 1 <= len(flags) <= 3 or flags != sorted(flags, reverse=True):
+            raise SystemExit(f"shop-ranking.json {g['id']}: 상품은 1~3개, 순위 없는 상품은 뒤에 둡니다")
+        rows = "".join(
+            f'<li>{shop_shot(i)}<div><b class="shop-rank-no{"" if ranked else " is-more"}">{f"{n}위" if ranked else "함께 보기"}</b><p class="shop-rank-name">{esc(i["name"])}</p>'
+            f'<p class="shop-rank-maker">{esc(" · ".join(x for x in (i["maker"] if i["maker"] != i["name"] else "", "해외 브랜드" if i.get("overseas") else "") if x))}</p>'
+            f'<p class="shop-rank-product">사진: {esc(i["product"])}</p></div><div class="shop-malls"{shop_links(i, i["name"])}></div></li>'
+            for n, (i, ranked) in enumerate(zip(g["items"], flags), 1))
+        cards.append(f'<section id="rank-{esc(g["id"])}" class="shop-rank-card"><div class="shop-rank-head"><img src="assets/images/ingredients/{esc(g["ingredient"])}-s.webp" width="160" height="160" alt="" loading="lazy">'
+                     f'<div><h3>{esc(g["label"])}</h3><p>{esc(g["function"])}</p></div></div><ol class="shop-rank-list">{rows}</ol></section>')
+    chips = "".join(f'<a href="#rank-{esc(g["id"])}">{esc(g["label"])}</a>' for g in data["groups"])
+    y, m, d = (int(x) for x in meta["checkedAt"].split("-"))
+    fee = ("사진과 11번가·G마켓 버튼은 링크프라이스 제휴 링크이며, 구매하시면 사이트가 수수료를 받습니다. 쿠팡 버튼은 일반 검색 링크라 수수료가 없습니다. 수수료는 순위에 영향을 주지 않습니다. "
+           "사진과 11번가 버튼은 사진에 적힌 상품으로, 쿠팡·G마켓 버튼은 이름 검색 결과로 이어집니다. ")
+    return (f'<nav class="shop-rank-nav" aria-label="항목 바로가기">{chips}</nav><div class="shop-rank-grid">{"".join(cards)}</div>'
+            f'<div class="shop-foot"><p>순위 기준: <a class="underline" href="{esc(meta["sourceUrl"])}" target="_blank" rel="noopener">Google 트렌드</a> 대한민국 {esc(meta["period"])} 검색 관심도({y}년 {m}월 {d}일 확인). 항목마다 후보 상품을 골라 비교한 순서이며, 판매량이나 품질 순위가 아닙니다. 아래 순위로 갈수록 차이가 작아 순서가 바뀔 수 있습니다. ‘함께 보기’는 검색 자료가 적어 순위 없이 안내하는 상품입니다. 항목 이름 옆 설명은 성분에 대해 식약처가 인정한 기능성이며, 상품마다 다를 수 있으니 제품 표시를 확인하세요.</p>'
+            f'<p>{fee}해외 브랜드는 구매대행 상품이 섞일 수 있으니 한글 표시사항과 수입사를 확인하세요.</p></div>')
+
+
+def shop_partner_html(data: dict) -> str:
+    """제휴 상품 3×3 — 상품명·유형·내용량만 싣는다(가격·추천 문구 없음)"""
+    out = ""
+    for i in data["partner"]:
+        if not re.fullmatch(r"https://app\.ac/\w+", i["link"]) or not i["photo"].startswith(f"https://cdn.wellife.co.kr/upload/item/{i['itemId']}/"):
+            raise SystemExit(f"shop-ranking.json {i['name']}: 제휴 링크나 사진 주소가 맞지 않습니다")
+        out += (f'<li class="shop-item"><div class="shop-photo"><img src="{esc(i["photo"])}" width="1000" height="1000" alt="{esc(i["name"])}" loading="lazy" referrerpolicy="no-referrer"></div>'
+                f'<div><h3 class="shop-name">{esc(i["name"])}</h3><p class="shop-pack">건강기능식품 · {esc(i["pack"])}</p>'
+                f'<a class="shop-go" data-shop="{esc(i["key"])}" href="{esc(i["link"])}" target="_blank" rel="sponsored nofollow noopener" aria-label="{esc(i["name"])} 웰라이프 공식몰에서 보기(새 창)">공식몰에서 보기</a></div></li>')
+    return f'<ul class="shop-items">{out}</ul>'
+
+
+def inject_shop_ranking() -> None:
+    path = ROOT / "shop.html"
+    s = path.read_text(encoding="utf-8")
+    if any(m not in s for m in (SHOP_RANK_START, SHOP_RANK_END, SHOP_ITEM_START, SHOP_ITEM_END)):
+        raise SystemExit("shop.html 에 shop-ranking·shop-partner 마커가 없습니다")
+    data, new = read_json(DATA_DIR / "shop-ranking.json", {}), s
+    for start, end, body in ((SHOP_RANK_START, SHOP_RANK_END, shop_ranking_html(data)), (SHOP_ITEM_START, SHOP_ITEM_END, shop_partner_html(data))):
+        new = new.split(start, 1)[0] + start + body + end + new.split(end, 1)[1]
+    if new != s:
+        path.write_text(new, encoding="utf-8")
+
+
 def inject_static_lists(core: dict) -> None:
     data = [read_json(DATA_DIR / f"{n}.json", {}) or {} for n in ("products", "news", "materials")]
     for page, (body, count_id, count) in static_lists(core, *data).items():
@@ -4096,6 +4165,7 @@ def main() -> int:
     build_sitemap(ingredients["items"], cfg, data_date, guides, function_ids, compare_slugs, drug_guide_ids, term_slugs, sitemap_dates)
     inject_verification(cfg)
     inject_pwa_tags()
+    inject_shop_ranking()       # 쇼핑 페이지의 항목별 많이 찾는 상품
     inject_combo_facts(core)    # 궁합 체크의 신고 제품 집계
     inject_static_lists(core)   # 성분 사전·제품·뉴스·원료 목록의 첫 화면을 HTML 에 (검색 로봇용)
     build_product_names()

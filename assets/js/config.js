@@ -39,7 +39,7 @@ window.AFFILIATE = {
     affiliateId: "A100708741",                   // 링크프라이스 어필리에이트 ID (링크에 그대로 노출되는 값)
     // 머천트 코드 (링크프라이스 머천트 목록 2026-10-16 기준). 여기 있는 shop key 만 제휴 링크로 바뀌고, 없는 쇼핑몰은 일반 검색 링크로 간다.
     // 승인완료: gmarket(G마켓)·auction(옥션)·dswellife(대상웰라이프 웰라이프몰, 최대 7%)·iherb(아이허브)·lotteon·cjbrand·pulmuone·emart
-    // 승인대기: 11st(11번가) — 승인되면 아래에 "11st": "11st" 추가. coupang 도 링크프라이스 경유 승인대기(현재 쿠팡 버튼은 쿠팡 파트너스 직접 연동)
+    // 11st(11번가)도 승인완료(12-29 확인) — 검색 버튼까지 제휴로 바꿀 때 아래에 "11st": "11st" 추가. coupang 도 링크프라이스 경유 승인대기(현재 쿠팡 버튼은 쿠팡 파트너스 직접 연동)
     merchants: {
       "gmarket": "gmarket",
       "auction": "auction",
@@ -74,5 +74,5 @@ window.AFFILIATE = {
       searchUrl: function (q) { return "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(q); } }
   ],
   // 쇼핑 링크 안내 문구 — 제휴 링크는 shop.html(링크프라이스 관리자에서 변환한 주소)에만 있다. 쇼핑몰 버튼까지 제휴로 바꾸면 쿠팡 파트너스 필수 문구가 든 제휴 고지로 되돌린다
-  disclosure: "'쇼핑' 메뉴의 링크로 구매하시면 사이트가 수수료를 받습니다. 그 밖의 쇼핑몰 버튼은 일반 검색 링크이며 수수료가 없습니다."
+  disclosure: "'쇼핑' 메뉴의 링크(쿠팡 제외)로 구매하시면 사이트가 수수료를 받습니다. 그 밖의 쇼핑몰 버튼은 일반 검색 링크이며 수수료가 없습니다."
 };

@@ -1,0 +1,451 @@
+{
+  "_meta": {
+    "source": "Google Trends",
+    "sourceUrl": "https://trends.google.com/trends/explore?geo=KR&hl=ko",
+    "checkedAt": "2026-12-29",
+    "period": "최근 12개월",
+    "note": "수동 — 항목마다 후보 상품 이름을 5개씩 넣어 구글 트렌드(대한민국·웹 검색) 평균 관심도가 높은 순. 수치는 싣지 않는다. 의약품(볼그레·훼로바·마그비·유한비타민씨정·종근당비타민씨골드정)은 뺀다. 네이버 검색수·순위는 외부 공개가 안 되므로 쓰지 않는다. ranked: false 는 상품별 검색 자료가 적어 순위 번호 없이 '함께 보기'로 안내하는 건강기능식품이다. function 은 성분 사전 mfdsFunction 범위에서 줄인 한 줄.",
+    "linkNote": "links 는 링크프라이스 관리자 '딥링크 변환'의 숏링크(app.ac) 결과만 넣는다(직접 조립 금지). 11st 는 사진 속 상품(st11Id), gmarket 은 query 검색 결과로 간다. 쿠팡은 순위 상품의 파트너스 링크 생성을 막아 두어 일반 검색 링크로 두고, 로고도 쓰지 않는다. photo 는 st11Id 상품의 대표 사진 주소 — 사람 얼굴이 든 사진은 쓰지 않는다. 투퍼데이는 알파리포산(식약처가 식품·건강기능식품 원료로 쓸 수 없다고 안내)이 들어 있어 뺐다.",
+    "partnerNote": "partner 는 대상웰라이프 공식몰 상품 9개 — 상품 페이지에 '식품의 유형: 건강기능식품'으로 적힌 것만, 이름·내용량은 그 페이지 표기 그대로. 사진은 행사·적립금 문구가 없는 것을 쓴다."
+  },
+  "groups": [
+    {
+      "id": "probiotics",
+      "label": "유산균",
+      "items": [
+        {
+          "name": "락토핏",
+          "maker": "종근당건강",
+          "query": "락토핏 유산균",
+          "product": "락토핏 골드 140포",
+          "st11Id": 9535750545,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9535750545/B.webp",
+          "links": {
+            "11st": "https://app.ac/IbGyKgl13",
+            "gmarket": "https://app.ac/8bGyKEl03"
+          }
+        },
+        {
+          "name": "드시모네",
+          "maker": "바이오일레븐",
+          "query": "드시모네 유산균",
+          "product": "드시모네 캡슐 플러스 60캡슐",
+          "st11Id": 6989644339,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/6989644339/B.webp",
+          "links": {
+            "11st": "https://app.ac/iEw1lXS93",
+            "gmarket": "https://app.ac/6bGyKjl93"
+          }
+        },
+        {
+          "name": "자로우",
+          "maker": "자로우 포뮬러스",
+          "query": "자로우 유산균",
+          "overseas": true,
+          "product": "자로우 도피러스 EPS 100억 CFU 120캡슐",
+          "st11Id": 7329817696,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/7329817696/B.webp",
+          "links": {
+            "11st": "https://app.ac/9AVO8r513",
+            "gmarket": "https://app.ac/OtnJetM53"
+          }
+        }
+      ],
+      "ingredient": "probiotics",
+      "function": "유산균 증식·유해균 억제, 배변활동 원활, 장 건강에 도움을 줄 수 있음"
+    },
+    {
+      "id": "multivitamin",
+      "label": "종합비타민",
+      "items": [
+        {
+          "name": "오쏘몰",
+          "maker": "오쏘몰",
+          "query": "오쏘몰 이뮨",
+          "overseas": true,
+          "product": "오쏘몰 이뮨 멀티비타민 미네랄 30개입",
+          "st11Id": 8265060834,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/8265060834/B.jpg",
+          "links": {
+            "11st": "https://app.ac/lqD0LC223",
+            "gmarket": "https://app.ac/GjpHWba73"
+          }
+        },
+        {
+          "name": "센트룸",
+          "maker": "센트룸",
+          "query": "센트룸 멀티비타민",
+          "product": "센트룸 맨 더블업 50정",
+          "st11Id": 8060974482,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/8060974482/B.webp",
+          "links": {
+            "11st": "https://app.ac/hjpHWra83",
+            "gmarket": "https://app.ac/gbGyKtl53"
+          }
+        },
+        {
+          "name": "고려은단 멀티비타민",
+          "maker": "고려은단",
+          "query": "고려은단 멀티비타민",
+          "product": "고려은단 멀티비타민 올인원 60정 3개",
+          "st11Id": 9551028529,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9551028529/B.webp",
+          "links": {
+            "11st": "https://app.ac/itnJe7M83",
+            "gmarket": "https://app.ac/13Czl3J73"
+          }
+        }
+      ],
+      "ingredient": "multivitamin",
+      "function": "여러 비타민과 미네랄을 한 번에 보충"
+    },
+    {
+      "id": "omega-3",
+      "label": "오메가3",
+      "items": [
+        {
+          "name": "스포츠리서치 오메가3",
+          "maker": "스포츠리서치",
+          "query": "스포츠리서치 오메가3",
+          "overseas": true,
+          "product": "스포츠리서치 오메가3 피쉬 오일 180정 2병",
+          "st11Id": 9244695935,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/dl/v2/6/9/5/9/3/5/zCDsk/9244695935_245669059.jpg",
+          "links": {
+            "11st": "https://app.ac/pqD0Lp283",
+            "gmarket": "https://app.ac/TqD0LK203"
+          }
+        },
+        {
+          "name": "프로메가 오메가3",
+          "maker": "종근당건강",
+          "query": "프로메가 오메가3",
+          "product": "프로메가 오메가3 트리플 6박스",
+          "st11Id": 9044722173,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9044722173/B.webp",
+          "links": {
+            "11st": "https://app.ac/6qD0LG243",
+            "gmarket": "https://app.ac/YjpHWqa13"
+          }
+        },
+        {
+          "name": "고려은단 오메가3",
+          "maker": "고려은단",
+          "query": "고려은단 오메가3",
+          "product": "고려은단 식물성 알티지 오메가3 밸런스 30캡슐",
+          "st11Id": 7756209617,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/7756209617/B.webp",
+          "links": {
+            "11st": "https://app.ac/yqD0LV203",
+            "gmarket": "https://app.ac/EjpHWla63"
+          }
+        }
+      ],
+      "ingredient": "omega-3",
+      "function": "혈중 중성지질 개선, 혈행 개선에 도움을 줄 수 있음"
+    },
+    {
+      "id": "magnesium",
+      "label": "마그네슘",
+      "items": [
+        {
+          "name": "나우푸드 마그네슘",
+          "maker": "나우푸드",
+          "query": "나우푸드 마그네슘",
+          "overseas": true,
+          "product": "나우푸드 마그네슘 350mg 90정 2박스",
+          "st11Id": 5470268174,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/pd/v2/2/6/8/1/7/4/WgjvI/5470268174_B.webp",
+          "links": {
+            "11st": "https://app.ac/yjpHWwa53",
+            "gmarket": "https://app.ac/i3CzqqJ63"
+          }
+        },
+        {
+          "name": "종근당 마그네슘",
+          "maker": "종근당",
+          "query": "종근당 마그네슘",
+          "product": "종근당 마그네슘 플러스 90정",
+          "st11Id": 4613887493,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/4613887493/B.webp",
+          "links": {
+            "11st": "https://app.ac/UAVO8V553",
+            "gmarket": "https://app.ac/6AVO8e543"
+          }
+        },
+        {
+          "name": "닥터스베스트 마그네슘",
+          "maker": "닥터스베스트",
+          "query": "닥터스베스트 마그네슘",
+          "overseas": true,
+          "product": "닥터스베스트 고흡수 마그네슘 100mg 240정",
+          "st11Id": 2994784241,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/2994784241/B.jpg",
+          "links": {
+            "11st": "https://app.ac/ibGyKVl63",
+            "gmarket": "https://app.ac/RtnJefM13"
+          }
+        }
+      ],
+      "ingredient": "magnesium",
+      "function": "에너지 이용, 신경과 근육 기능 유지에 필요"
+    },
+    {
+      "id": "vitamin-d",
+      "label": "비타민D",
+      "items": [
+        {
+          "name": "고려은단 비타민D",
+          "maker": "고려은단",
+          "query": "고려은단 비타민D",
+          "product": "고려은단 메가도스D 2000IU 90정",
+          "st11Id": 1981389623,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/dl/v2/3/8/9/6/2/3/lWDcW/1981389623_236090186.webp",
+          "links": {
+            "11st": "https://app.ac/mtnJe2M33",
+            "gmarket": "https://app.ac/b3CzqKJ23"
+          }
+        },
+        {
+          "name": "종근당 비타민D",
+          "maker": "종근당",
+          "query": "종근당 비타민D",
+          "product": "종근당 비타민D 1000IU 90정",
+          "st11Id": 9569128923,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9569128923/B.webp",
+          "links": {
+            "11st": "https://app.ac/XEw1lVS03",
+            "gmarket": "https://app.ac/fbGyKfl83"
+          }
+        },
+        {
+          "name": "나우푸드 비타민D",
+          "maker": "나우푸드",
+          "query": "나우푸드 비타민D",
+          "overseas": true,
+          "product": "나우푸드 비타민D-3 3,000IU 90캡슐 2박스",
+          "st11Id": 3104194777,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/pd/v2/1/9/4/7/7/7/zEuhO/3104194777_B.webp",
+          "links": {
+            "11st": "https://app.ac/2tnJehM43",
+            "gmarket": "https://app.ac/H3CzlEJ33"
+          }
+        }
+      ],
+      "ingredient": "vitamin-d",
+      "function": "칼슘과 인의 흡수, 뼈의 형성과 유지에 필요"
+    },
+    {
+      "id": "vitamin-c",
+      "label": "비타민C",
+      "items": [
+        {
+          "name": "고려은단 비타민C",
+          "maker": "고려은단",
+          "query": "고려은단 비타민C",
+          "product": "고려은단 비타민C 1000 120정",
+          "st11Id": 928003374,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/dl/v2/0/0/3/3/7/4/fJMGp/928003374_236090240.webp",
+          "links": {
+            "11st": "https://app.ac/9jpHWDa93",
+            "gmarket": "https://app.ac/9qD0LX283"
+          }
+        },
+        {
+          "name": "종근당 비타민C",
+          "maker": "종근당",
+          "query": "종근당 비타민C 1000",
+          "product": "종근당 바이탈프로그램 비타민C 1000mg 200정 2개",
+          "st11Id": 9335223189,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9335223189/B.webp",
+          "links": {
+            "11st": "https://app.ac/PEw1l0S23",
+            "gmarket": "https://app.ac/KbGy8tl03"
+          }
+        },
+        {
+          "name": "일양약품 비타민C",
+          "maker": "일양약품",
+          "query": "일양약품 비타민C",
+          "ranked": false,
+          "product": "일양약품 데일리 비타민C1000 골드플러스 200포",
+          "st11Id": 4557074958,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/4557074958/B.jpg",
+          "links": {
+            "11st": "https://app.ac/zbGyKhl33",
+            "gmarket": "https://app.ac/ptnJLWM93"
+          }
+        }
+      ],
+      "ingredient": "vitamin-c",
+      "function": "철의 흡수, 유해산소로부터 세포를 보호하는 데 필요"
+    },
+    {
+      "id": "iron",
+      "label": "철분",
+      "items": [
+        {
+          "name": "뉴트리코어 철분",
+          "maker": "뉴트리코어",
+          "query": "뉴트리코어 철분",
+          "ranked": false,
+          "product": "뉴트리코어 철분 프리미엄 60정",
+          "st11Id": 4031349940,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/dl/v2/3/4/9/9/4/0/PJWFP/4031349940_226457187.jpg",
+          "links": {
+            "11st": "https://app.ac/EjpHWha63",
+            "gmarket": "https://app.ac/KjpHKqa03"
+          }
+        },
+        {
+          "name": "헤모론철분",
+          "maker": "종근당건강",
+          "query": "종근당건강 헤모론철분",
+          "ranked": false,
+          "product": "종근당건강 헤모론철분 60캡슐",
+          "st11Id": 9381874831,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9381874831/B.webp",
+          "links": {
+            "11st": "https://app.ac/AqD0Ld263",
+            "gmarket": "https://app.ac/qbGy8Wl13"
+          }
+        },
+        {
+          "name": "일양약품 프라임 철분",
+          "maker": "일양약품",
+          "query": "일양약품 철분",
+          "ranked": false,
+          "product": "일양약품 프라임 철분엽산비타민D 90정",
+          "st11Id": 8098063089,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/8098063089/B.webp",
+          "links": {
+            "11st": "https://app.ac/mqD0L4213",
+            "gmarket": "https://app.ac/o3CzlqJ03"
+          }
+        }
+      ],
+      "ingredient": "iron",
+      "function": "체내 산소운반과 혈액생성에 필요"
+    },
+    {
+      "id": "lutein",
+      "label": "루테인",
+      "items": [
+        {
+          "name": "아이클리어 루테인",
+          "maker": "종근당건강",
+          "query": "아이클리어 루테인",
+          "product": "종근당건강 아이클리어 루테인지아잔틴 아스타잔틴 미니 30캡슐",
+          "st11Id": 9732247348,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9732247348/B.webp",
+          "links": {
+            "11st": "https://app.ac/rEw1lUS93",
+            "gmarket": "https://app.ac/wEw1WWS13"
+          }
+        },
+        {
+          "name": "안국건강 루테인",
+          "maker": "안국건강",
+          "query": "안국건강 루테인",
+          "ranked": false,
+          "product": "안국건강 아이원 루테인지아잔틴 미니 60캡슐 5개",
+          "st11Id": 9448312107,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/9448312107/B.webp",
+          "links": {
+            "11st": "https://app.ac/K3CzqUJ83",
+            "gmarket": "https://app.ac/RtnJLfM33"
+          }
+        },
+        {
+          "name": "고려은단 루테인",
+          "maker": "고려은단",
+          "query": "고려은단 루테인",
+          "ranked": false,
+          "product": "고려은단 루테인 지아잔틴 아스타잔틴 30캡슐",
+          "st11Id": 8523745802,
+          "photo": "https://cdn.011st.com/11dims/resize/300x300/quality/75/11src/product/8523745802/B.jpg",
+          "links": {
+            "11st": "https://app.ac/RAVO8Z593",
+            "gmarket": "https://app.ac/ztnJLcM03"
+          }
+        }
+      ],
+      "ingredient": "lutein",
+      "function": "노화로 감소될 수 있는 황반색소밀도를 유지해 눈 건강에 도움을 줄 수 있음"
+    }
+  ],
+  "partner": [
+    {
+      "key": "wellife-lacfido",
+      "itemId": "G2001005196",
+      "name": "락피도 프로바이오틱스 프리바이오틱스",
+      "pack": "4 g × 30포(120 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001005196/202611061759370570_L.jpg",
+      "link": "https://app.ac/6jpHKEa03"
+    },
+    {
+      "key": "wellife-daily19",
+      "itemId": "G2001000145",
+      "name": "하루유산균19",
+      "pack": "2 g × 10포 × 3개(60 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001000145/202605211341330202_L.jpg",
+      "link": "https://app.ac/wbGyKZl23"
+    },
+    {
+      "key": "wellife-multi-chewable",
+      "itemId": "G2001001341",
+      "name": "멀티비타민 츄어블",
+      "pack": "1,200 mg × 60정(72 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001001341/202605271022160646_L.jpg",
+      "link": "https://app.ac/cEw1l4S33"
+    },
+    {
+      "key": "wellife-magnesium",
+      "itemId": "G2001001753",
+      "name": "마그네슘 맥스",
+      "pack": "1.2 g × 90정",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001001753/202606091030540755_L.jpg",
+      "link": "https://app.ac/9Ew1lZS43"
+    },
+    {
+      "key": "wellife-lutein",
+      "itemId": "G2001000522",
+      "name": "루테인 지아잔틴",
+      "pack": "500 mg × 30캡슐(15 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001000522/202605271026580254_L.jpg",
+      "link": "https://app.ac/hEw1lBS73"
+    },
+    {
+      "key": "wellife-milk-thistle",
+      "itemId": "G2001000502",
+      "name": "밀크씨슬 B파워 3박스",
+      "pack": "1박스 700 mg × 30캡슐(21 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001000502/202605211350110439_L.jpg",
+      "link": "https://app.ac/UtnJe3M03"
+    },
+    {
+      "key": "wellife-coq10",
+      "itemId": "G2001002015",
+      "name": "코엔자임Q10 플러스",
+      "pack": "500 mg × 30캡슐(15 g)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001002015/202605211320540696_L.jpg",
+      "link": "https://app.ac/73CzqsJ43"
+    },
+    {
+      "key": "wellife-ps-ginkgo",
+      "itemId": "G2001002464",
+      "name": "포스파티딜세린 징코 플러스",
+      "pack": "800 mg × 60캡슐",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2001002464/202605271328480888_L.jpg",
+      "link": "https://app.ac/H3CzqFJ73"
+    },
+    {
+      "key": "wellife-red-ginseng",
+      "itemId": "G2000000192",
+      "name": "진생에브리데이 홍삼스틱",
+      "pack": "10 ml × 30포(300 ml)",
+      "photo": "https://cdn.wellife.co.kr/upload/item/G2000000192/202609221359450933_L.jpg",
+      "link": "https://app.ac/vjpHK3a43"
+    }
+  ]
+}
