@@ -371,6 +371,21 @@ class GuideCardTests(unittest.TestCase):
         self.assertLess(html.index('class="gc-nav"'), html.index('class="gc-list"'))
         self.assertIn('</ul></div>', html)
 
+    def test_pcos_pregnancy_sarcopenia_cards_match_site_data(self):
+        """다낭성난소증후군·임산부·근감소증 카드의 함량과 인정 문구가 사이트 데이터와 같은지 본다."""
+        foods = {f["name"].split("(")[0]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"] if f["kind"] == "main"}
+        for x in self.cards["pregnancy"][4]["labels"]:
+            self.assertEqual(x["value"], f"{foods[x['text'].strip()]['folate']:,.0f}㎍", x["text"])
+        by_id = self.core["by_id"]
+        self.assertIn("21mg", by_id["iron"]["dosage"]["daily"])
+        self.assertIn("21mg", dict(self.cards["pregnancy"][3]["rows"])["철분"])
+        self.assertIn("근력 개선에 도움을 줄 수 있음(강황추출물", by_id["curcumin"]["mfdsFunction"])
+        self.assertIn("3g", by_id["creatine"]["dosage"]["daily"])
+        self.assertNotIn("inositol", by_id)
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "pregnancy")
+        self.assertNotIn("산모 면역", str(guide))
+        self.assertTrue(guide["sections"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
