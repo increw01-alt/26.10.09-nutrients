@@ -423,6 +423,28 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("8mg", self.cards["30s-men"][3]["rows"][0][1])
         self.assertNotIn("가슴 통증·붓기가 있을 때", guides["40s-women"])
 
+    def test_50s_students_office_cards_match_data(self):
+        """50대 이상·수험생·직장인 카드의 수치가 식품성분 자료·성분 사전·가이드 본문과 같은지 본다."""
+        from decimal import ROUND_HALF_UP, Decimal
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: g for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        names = ["달걀(삶은 것)", "고등어(구운 것)", "아몬드(볶은 것)", "우유", "표고버섯(데친 것)"]
+        for n, name in enumerate(names):
+            v = Decimal(str(foods[name]["vitamin-b2"])) / (10 if name.startswith("아몬드") else 1)
+            self.assertEqual(self.cards["students"][4]["labels"][n]["value"], f"{v.quantize(Decimal('0.01'), ROUND_HALF_UP)}mg", name)
+        for slug, n, pick in (("office-workers", 4, "labels"), ("students", 3, "rows")):
+            body = str(guides[slug]["sections"]).replace("성인이 하루", "성인 하루")
+            for x in self.cards[slug][n][pick]:
+                value = x["value"] if pick == "labels" else x[1].replace("하루 ", "").replace("까지", "")
+                self.assertIn(value.replace("mg", ""), body, value)
+        rows, by_id = dict(self.cards["office-workers"][3]["rows"]), self.core["by_id"]
+        self.assertEqual(by_id["vitamin-b6"]["dosage"]["limit"]["mg"], 50)
+        self.assertIn("50mg", rows["비타민B6"])
+        self.assertIn("200~600mg", by_id["rhodiola"]["dosage"]["daily"])
+        self.assertIn("기억력 개선", by_id["ginkgo"]["mfdsFunction"])
+        self.assertNotIn("면역", str([x for x in guides["50s-plus"]["ingredients"] if x["id"] == "vitamin-d"]))
+        self.assertNotIn("밀크씨슬", str(guides["office-workers"]["tips"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
