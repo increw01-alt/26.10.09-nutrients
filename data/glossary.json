@@ -306,7 +306,7 @@
      "related": ["ul", "deficiency", "fat-soluble", "hypercalcemia"], "ingredients": ["vitamin-a", "vitamin-d", "vitamin-b6", "iron", "selenium"], "guides": ["daily-limit", "numbness"]},
     {"slug": "deficiency", "term": "결핍증", "en": "Deficiency", "aliases": ["결핍증", "결핍"], "category": "interaction",
      "short": "영양소가 모자라 생기는 상태. 철·비타민D·B12 결핍이 흔하고, 검사로 확인한 뒤 보충하는 것이 원칙이다.",
-     "body": "철 결핍(빈혈·피로), 비타민D 결핍(뼈·근육), 비타민B12 결핍(저림·빈혈·기억력), 엽산 결핍(빈혈·임신 중 신경관 결손 위험), 마그네슘 결핍(경련·눈 떨림)이 흔한 결핍입니다. 식사 부족뿐 아니라 흡수 저하(위산억제제·위 절제), 약(메트포르민·이뇨제), 채식, 임신·수유, 고령으로도 생깁니다.\n\n증상만으로 결핍을 단정하기 어려워 페리틴·25(OH)D·B12 같은 검사로 확인하고 용량·기간을 정하는 것이 안전합니다. 증상이 없는데 '예방 목적'으로 고용량을 오래 먹으면 과잉증이 될 수 있습니다.",
+     "body": "철 결핍(빈혈·피로), 비타민D 결핍(뼈·근육), 비타민B12 결핍(저림·빈혈·기억력), 엽산 결핍(빈혈·임신 중 신경관 결손 위험), 마그네슘 결핍(근육 경련·떨림)이 흔한 결핍입니다. 식사 부족뿐 아니라 흡수 저하(위산억제제·위 절제), 약(메트포르민·이뇨제), 채식, 임신·수유, 고령으로도 생깁니다.\n\n증상만으로 결핍을 단정하기 어려워 페리틴·25(OH)D·B12 같은 검사로 확인하고 용량·기간을 정하는 것이 안전합니다. 증상이 없는데 '예방 목적'으로 고용량을 오래 먹으면 과잉증이 될 수 있습니다.",
      "related": ["toxicity", "ferritin", "vitamin-d-test", "hemoglobin"], "ingredients": ["iron", "vitamin-d", "vitamin-b12", "folate", "magnesium"], "guides": ["anemia", "numbness", "vegan"]},
     {"slug": "flushing", "term": "플러싱(나이아신 홍조)", "en": "Niacin flush", "aliases": ["플러싱", "나이아신 홍조", "니아신 플러시"], "category": "interaction",
      "short": "니코틴산 형태의 나이아신을 먹은 뒤 얼굴·목이 붉어지고 화끈거리는 반응. 해롭지 않지만 불편하며 니코틴아미드에는 없다.",
