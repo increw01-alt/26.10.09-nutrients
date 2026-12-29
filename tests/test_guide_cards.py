@@ -216,6 +216,16 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("갱년기 여성 건강 " + rows["홍삼"].split(" ")[-1], self.core["by_id"]["red-ginseng"]["dosage"]["daily"])
         self.assertIn(rows["회화나무열매"].split(" ")[-1], self.core["by_id"]["sophora"]["dosage"]["daily"])
 
+    def test_blood_circulation_numbers_match_site_data(self):
+        """혈행 카드의 오메가3 함량과 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        for x in self.cards["blood-circulation"][4]["labels"]:
+            food = x["text"].strip()
+            self.assertEqual(x["value"], f"{foods[food + '(구운 것)']['omega-3'] / 1000:.1f}g", food)
+        rows = dict(self.cards["blood-circulation"][3]["rows"])
+        self.assertIn(rows["오메가3"].split(" ")[-1], self.core["by_id"]["omega-3"]["dosage"]["daily"])
+        self.assertIn(rows["은행잎"], self.core["by_id"]["ginkgo"]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
