@@ -130,6 +130,18 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn(labels["모발용 제품"], daily)
         self.assertNotIn("모발", self.core["by_id"]["biotin"]["mfdsFunction"])
 
+    def food_value(self, name, nutrient):
+        foods = B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]
+        return next(f["v"][nutrient] for f in foods if f["name"].split("(")[0] == name and nutrient in f["v"])
+
+    def test_eye_numbers_match_site_data(self):
+        """눈 건강 카드의 비타민A 함량과 루테인 섭취량이 사이트 데이터와 같은지 본다."""
+        for x in self.cards["eye-health"][4]["labels"]:
+            self.assertEqual(x["value"], f"{self.food_value(x['text'], 'vitamin-a'):.0f}㎍", x["text"])
+        rows = dict(self.cards["eye-health"][3]["rows"])
+        self.assertIn(rows["루테인"].split(", ")[1], self.core["by_id"]["lutein"]["dosage"]["daily"])
+        self.assertIn("눈의 피로 개선", self.core["by_id"]["bilberry"]["mfdsFunction"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
