@@ -412,7 +412,7 @@ body.has-sheet { overflow: hidden; }
 @media (max-width: 767px) { .pc-band { padding: 12px; } .pc-grid { grid-template-columns: 1fr; } .pc-card { min-height: 176px; } .pc-photo { top: 0; bottom: auto; height: 100%; width: 44%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%); mask-image: linear-gradient(90deg, transparent 0%, #000 40%); } .pc-head { max-width: 58%; } .pc-claim, .pc-mfds, .pc-desc, .pc-meta { max-width: 58%; } .pc-claim { margin-left: 0; } }   /* 모바일: 사진을 오른쪽 세로 띠로 두고 글은 왼쪽 58% 안에 */
 @media (min-width: 768px) and (max-width: 1023px) { .pc-name { font-size: 1.02rem; } }   /* 태블릿·좁은 데스크톱: 2열 카드가 좁아 긴 이름이 두 줄이 되지 않게 */
 @media print { .pc-band, .pc-card { background: #fff; color: #000; border-color: #ddd; box-shadow: none; } .pc-photo { display: none; } .pc-name, .pc-desc { color: #000; } .pc-claim, .pc-scope { color: #7a5a00; } .pc-scope { border-color: #bbb; } .pc-mfds, .pc-meta { color: #444; } .pc-num { background: #e8c75a; box-shadow: none; } }   /* 인쇄: 회색 보조 글(식약처 문구·메모)도 흰 바탕에서 읽히는 대비로 */
-/* 푸터(layout.js renderFooter): 세 줄만 보이고 나머지는 details 로 펼침 */
+/* 푸터(layout.js renderFooter): 세 줄만 먼저 보이고 나머지는 '더보기'(details)로 펼침 */
 .site-foot { margin-top: 3rem; border-top: 1px solid #e8eee1; background: #f8faf5; padding: 1rem; font-size: .75rem; line-height: 1.6; color: #5d6b5f; text-align: center; }
 .site-foot > p { margin: 0; }
 .site-foot a { text-underline-offset: 2px; }
