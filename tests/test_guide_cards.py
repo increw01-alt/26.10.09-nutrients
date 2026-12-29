@@ -299,6 +299,16 @@ class GuideCardTests(unittest.TestCase):
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "acne")
         self.assertTrue(any("테트라사이클린" in c and "2시간" in c for c in guide["cautions"]))
 
+    def test_exercise_cards_match_creatine_entry(self):
+        """운동 카드의 크레아틴 양이 성분 사전과 같고, 실신·가슴 통증에 119 를 안내하는지 본다."""
+        cards = self.cards["exercise"]
+        creatine = next(i for i in B.read_json(B.DATA_DIR / "ingredients.json")["items"] if i["id"] == "creatine")
+        self.assertIn("3g", creatine["dosage"]["daily"])
+        self.assertIn("3g", cards[3]["title"])
+        self.assertIn("119", cards[5]["strong"])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "exercise")
+        self.assertFalse(any("크레아틴·BCAA는" in t for t in guide["tips"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
