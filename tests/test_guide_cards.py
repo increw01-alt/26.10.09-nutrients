@@ -236,6 +236,17 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("109", self.cards["stress"][5]["strong"])
         self.assertIn("109", json.dumps(self.guide("stress")["sections"], ensure_ascii=False))
 
+    def test_memory_numbers_match_site_data(self):
+        """기억력 카드의 비타민B12 함량과 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"].split("(")[0]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"] if f["kind"] == "main"}
+        for x in self.cards["memory"][4]["labels"]:
+            food = x["text"].strip()
+            v = foods[food]["vitamin-b12"]
+            self.assertEqual(x["value"], f"{v:.1f}㎍" if v < 10 else f"{v:.0f}㎍", food)
+        rows = dict(self.cards["memory"][3]["rows"])
+        self.assertIn("기억력 " + rows["기억력 개선"].split(" ")[-1], self.core["by_id"]["omega-3"]["dosage"]["daily"])
+        self.assertEqual(rows["인지력 개선"].split(" ")[-1], self.core["by_id"]["phosphatidylserine"]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
