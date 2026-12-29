@@ -51,6 +51,7 @@ class ScheduledChangesTests(unittest.TestCase):
         after = self.read()
         for f in self.files:
             text = after[f].decode("utf-8")
+            self.assertNotRegex(text, r"\(2027년 1월부터", f)   # 가이드 표(scripts/guide_facts.py)의 예고 문구도 함께 바뀌어야 함
             if f.endswith(".json"):
                 json.loads(text)
                 self.assertNotRegex(text, r"2027년 1월 1일부터|2027년 1월 1일 시행", f)   # 규칙에서 빠진 예고 문구가 없어야 함
