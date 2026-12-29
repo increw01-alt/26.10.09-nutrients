@@ -183,6 +183,12 @@ class GuideCardTests(unittest.TestCase):
         for name, key in (("홍국", "red-yeast-rice"), ("식물스테롤", "phytosterol")):
             self.assertIn(rows[name].split(" ")[-1], self.core["by_id"][key]["dosage"]["daily"])
 
+    def test_blood_sugar_numbers_match_site_data(self):
+        """혈당 카드의 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        rows = dict(self.cards["blood-sugar"][3]["rows"])
+        self.assertEqual(rows["바나바잎"], self.core["by_id"]["banaba"]["dosage"]["daily"])
+        self.assertIn(rows["여주"].split(" ")[-1], self.core["by_id"]["bitter-melon"]["dosage"]["daily"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
