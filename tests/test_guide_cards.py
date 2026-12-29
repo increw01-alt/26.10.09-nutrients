@@ -247,6 +247,17 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("기억력 " + rows["기억력 개선"].split(" ")[-1], self.core["by_id"]["omega-3"]["dosage"]["daily"])
         self.assertEqual(rows["인지력 개선"].split(" ")[-1], self.core["by_id"]["phosphatidylserine"]["dosage"]["daily"])
 
+    def test_bone_health_numbers_match_site_data(self):
+        """뼈 건강 카드의 비타민D 함량과 칼슘·비타민D 섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        names = {"연어": "연어(구운 것)", "말린 표고": "말린 표고버섯(삶은 것)", "꽁치": "꽁치(구운 것)", "고등어": "고등어(구운 것)", "달걀": "달걀(삶은 것)"}
+        for x in self.cards["bone-health"][4]["labels"]:
+            v = foods[names[x["text"].strip()]]["vitamin-d"]
+            self.assertEqual(x["value"], f"{v:.1f}㎍" if v < 10 else f"{v:.0f}㎍", x["text"])
+        rows = dict(self.cards["bone-health"][3]["rows"])
+        self.assertIn(rows["칼슘"].split(" ")[-1], self.core["by_id"]["calcium"]["dosage"]["daily"])
+        self.assertIn(rows["비타민D"], self.core["by_id"]["vitamin-d"]["dosage"]["daily"].replace(" IU", "IU"))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
