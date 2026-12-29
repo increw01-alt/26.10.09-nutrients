@@ -189,6 +189,16 @@ class GuideCardTests(unittest.TestCase):
         self.assertEqual(rows["바나바잎"], self.core["by_id"]["banaba"]["dosage"]["daily"])
         self.assertIn(rows["여주"].split(" ")[-1], self.core["by_id"]["bitter-melon"]["dosage"]["daily"])
 
+    def test_anemia_numbers_match_site_data(self):
+        """빈혈 카드의 철 함량·권장량·상한이 사이트 데이터와 같은지 본다."""
+        for x in self.cards["anemia"][4]["labels"]:
+            food = x["text"].strip()
+            self.assertAlmostEqual(float(x["value"][:-2]), self.food_value(food, "iron"), delta=0.051, msg=food)
+        rows, dose = dict(self.cards["anemia"][3]["rows"]), self.core["by_id"]["iron"]["dosage"]
+        self.assertIn("남성 " + rows["성인 남성"].split(" ")[-1], dose["daily"])
+        self.assertIn("여성 " + rows["성인 여성"].split(" ")[-1], dose["daily"])
+        self.assertEqual(rows["상한섭취량"].split(" ")[-1], dose["upper"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
