@@ -226,6 +226,16 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn(rows["오메가3"].split(" ")[-1], self.core["by_id"]["omega-3"]["dosage"]["daily"])
         self.assertIn(rows["은행잎"], self.core["by_id"]["ginkgo"]["dosage"]["daily"])
 
+    def test_stress_numbers_match_site_data(self):
+        """스트레스 카드의 기능성·섭취량이 사이트 데이터와 같고, 상담전화 안내가 남아 있는지 본다."""
+        rows = dict(self.cards["stress"][3]["rows"])
+        for name, iid in (("테아닌", "theanine"), ("홍경천", "rhodiola")):
+            claim, dose = rows[name].rsplit(" ", 1)
+            self.assertIn(claim, self.core["by_id"][iid]["mfdsFunction"])
+            self.assertIn(dose, self.core["by_id"][iid]["dosage"]["daily"])
+        self.assertIn("109", self.cards["stress"][5]["strong"])
+        self.assertIn("109", json.dumps(self.guide("stress")["sections"], ensure_ascii=False))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
