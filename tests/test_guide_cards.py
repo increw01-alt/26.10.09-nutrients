@@ -386,6 +386,21 @@ class GuideCardTests(unittest.TestCase):
         self.assertNotIn("산모 면역", str(guide))
         self.assertTrue(guide["sections"])
 
+    def test_breastfeeding_kids_teens_cards_match_guides(self):
+        """수유부·어린이·청소년 카드의 수치가 가이드 본문·성분 사전과 어긋나지 않는지 본다."""
+        guides = {g["slug"]: str(g) for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        self.assertIn("2.5mg", guides["teens"])
+        self.assertIn(f"{50 * 2.5:.0f}mg", self.cards["teens"][4]["text"])
+        self.assertIn("8~10시간", self.cards["teens"][1]["title"])
+        self.assertIn("8~10시간", guides["teens"])
+        self.assertNotIn("수면 7시간", guides["teens"])
+        self.assertIn("4cm", self.cards["kids"][5]["list"][0])
+        self.assertIn("1년에 4cm 미만", guides["kids"])
+        for x in self.cards["breastfeeding"][4]["labels"]:
+            self.assertIn(x["value"].replace("주 ", "").replace("까지", " 이하"), guides["breastfeeding"], x["text"])
+        self.assertIn("수유 340㎍", self.core["by_id"]["iodine"]["dosage"]["daily"])
+        self.assertIn("권장섭취량은 340㎍", guides["breastfeeding"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
