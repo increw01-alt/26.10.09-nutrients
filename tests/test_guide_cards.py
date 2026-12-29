@@ -332,6 +332,14 @@ class GuideCardTests(unittest.TestCase):
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "dental")
         self.assertTrue(any("스스로 끊지 말고" in s["body"] for s in guide["sections"]))
 
+    def test_prostate_cards_do_not_oversell_saw_palmetto(self):
+        """전립선 카드가 쏘팔메토의 작은 점수 차이와 요폐 응급 안내를 싣고, PSA 를 낮춘다는 문구가 본문에 없는지 본다."""
+        cards = self.cards["prostate"]
+        self.assertEqual([lb["value"] for lb in cards[2]["labels"]], ["0.9점", "0.07점"])
+        self.assertIn("응급실", cards[5]["strong"])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "prostate")
+        self.assertFalse(any("PSA 를 조금 낮출" in s["body"] for s in guide["sections"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
