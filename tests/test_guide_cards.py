@@ -43,10 +43,11 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("최종 수정 " + gd["updatedAt"], html)
 
     def test_guides_without_cards_are_unchanged(self):
-        html = B.render_guide(self.guide("vegan"), self.guides, self.core, self.cfg)
+        slug = next(x["slug"] for x in self.guides["items"] if x["slug"] not in self.cards and x["ingredients"])
+        html = B.render_guide(self.guide(slug), self.guides, self.core, self.cfg)
         self.assertNotIn('id="cards"', html)
         self.assertIn("핵심 성분</h2>", html)
-        g = next(x for x in self.guides["items"] if x["slug"] == "vegan")
+        g = next(x for x in self.guides["items"] if x["slug"] == slug)
         self.assertIn("최종 수정 " + (g.get("updatedAt") or self.guides["_meta"]["updatedAt"]), html)
 
     def test_magnesium_numbers_match_site_data(self):
@@ -453,6 +454,29 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("기억력 개선", by_id["ginkgo"]["mfdsFunction"])
         self.assertNotIn("면역", str([x for x in guides["50s-plus"]["ingredients"] if x["id"] == "vitamin-d"]))
         self.assertNotIn("밀크씨슬", str(guides["office-workers"]["tips"]))
+
+    def test_parents_vegan_smokers_cards_match_data(self):
+        """부모님 선물·채식·흡연자 카드의 수치가 식품성분 자료·성분 사전·가이드 본문과 같은지 본다."""
+        from decimal import ROUND_HALF_UP, Decimal
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: g for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        body = {k: str(guides[k]["sections"]) for k in ("parents-gift", "vegan", "smokers")}
+        names = ["냉이(데친 것)", "유부", "병아리콩(삶은 것)", "참취나물(데친 것)", "렌틸콩(삶은 것)"]
+        for n, name in enumerate(names):
+            v = Decimal(str(foods[name]["iron"])).quantize(Decimal("0.1"), ROUND_HALF_UP)
+            self.assertEqual(self.cards["vegan"][4]["labels"][n]["value"], f"{v}mg", name)
+            self.assertIn(f"{v}mg", body["vegan"], name)
+        by_id, rows = self.core["by_id"], dict(self.cards["vegan"][3]["rows"])
+        for value in (rows["권장섭취량"].replace("하루 ", ""), rows["보충제"].split(" ")[0]):
+            self.assertIn(value, by_id["vitamin-b12"]["dosage"]["daily"])
+        for slug in ("vegan", "smokers"):
+            for x in self.cards[slug][2]["labels"]:
+                self.assertIn(x["value"].split(" ")[0], body[slug])
+        self.assertIn("1544-9030", self.cards["smokers"][4]["text"])
+        self.assertIn("1544-9030", body["smokers"])
+        self.assertIn("흡연자는 전문가와 상담", str(by_id["lutein"]["cautions"]))
+        self.assertNotIn("루테인 자체는 문제가 없", str(guides["smokers"]["faq"]))
+        self.assertNotIn("안전한 선물", str(guides["parents-gift"]["ingredients"]))
 
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
