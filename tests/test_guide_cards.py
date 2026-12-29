@@ -478,6 +478,29 @@ class GuideCardTests(unittest.TestCase):
         self.assertNotIn("루테인 자체는 문제가 없", str(guides["smokers"]["faq"]))
         self.assertNotIn("안전한 선물", str(guides["parents-gift"]["ingredients"]))
 
+    def test_timing_combine_avoid_cards_match_data(self):
+        """먹는 시간·조합·같이 먹으면 안 되는 영양제 카드의 수치가 식품성분 자료·성분 사전·본문과 같은지 본다."""
+        from decimal import ROUND_HALF_UP, Decimal
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: g for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        slugs = ("when-to-take", "how-to-combine", "do-not-take-together")
+        body = {k: str(guides[k]["sections"]) for k in slugs}
+        for n, name in enumerate(["그린키위", "오렌지", "풋고추(생것)", "단감", "양배추(생것)"]):
+            v = Decimal(str(foods[name]["vitamin-c"])).quantize(Decimal("1"), ROUND_HALF_UP)
+            self.assertEqual(self.cards["how-to-combine"][4]["labels"][n]["value"], f"{v}mg", name)
+            self.assertIn(f"{v}mg", body["how-to-combine"], name)
+        by_id = self.core["by_id"]
+        for (_, text), sid in zip(self.cards["how-to-combine"][3]["rows"], ("zinc", "selenium", "vitamin-b6")):
+            self.assertEqual(text, f"하루 {by_id[sid]['dosage']['limit']['mg']}mg까지")
+        for x in self.cards["how-to-combine"][2]["labels"]:
+            self.assertIn(x["value"], body["how-to-combine"])
+        self.assertIn("32%", body["when-to-take"])
+        self.assertNotIn("위산이 적고", body["when-to-take"])
+        for x in self.cards["when-to-take"][4]["labels"] + self.cards["do-not-take-together"][4]["labels"]:
+            self.assertIn(x["text"].strip(), body["when-to-take"] + body["do-not-take-together"])
+        self.assertIn("5.6%포인트", self.cards["do-not-take-together"][2]["text"])
+        self.assertIn("5.6%포인트", body["do-not-take-together"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
