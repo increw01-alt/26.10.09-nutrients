@@ -278,6 +278,13 @@ class GuideCardTests(unittest.TestCase):
         for label, value in self.cards["antioxidant"][3]["rows"]:
             self.assertTrue(self.core["by_id"][ids[label]]["dosage"]["upper"].startswith(value.replace("까지", "")), label)
 
+    def test_urinary_numbers_match_site_data(self):
+        """요로 건강 카드의 크랜베리 섭취량이 성분 사전과 같은지 본다."""
+        daily = self.core["by_id"]["cranberry"]["dosage"]["daily"]
+        rows = dict(self.cards["urinary-health"][3]["rows"])
+        self.assertIn("크랜베리추출물로서 " + rows["추출물"].replace("하루 ", ""), daily)
+        self.assertIn("파크랜 크랜베리 분말로서 " + rows["파크랜 분말"].replace("하루 ", ""), daily)
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
