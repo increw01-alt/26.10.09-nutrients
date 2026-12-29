@@ -38,7 +38,8 @@ class GuideCardTests(unittest.TestCase):
         html = B.render_guide(self.guide("sleep"), self.guides, self.core, self.cfg)
         self.assertNotIn('id="cards"', html)
         self.assertIn("핵심 성분</h2>", html)
-        self.assertIn("최종 수정 " + self.guides["_meta"]["updatedAt"], html)
+        g = next(x for x in self.guides["items"] if x["slug"] == "sleep")
+        self.assertIn("최종 수정 " + (g.get("updatedAt") or self.guides["_meta"]["updatedAt"]), html)
 
     def test_magnesium_numbers_match_site_data(self):
         cards = json.dumps(self.cards["eye-twitch"], ensure_ascii=False)
