@@ -70,6 +70,30 @@ class GuideCardTests(unittest.TestCase):
             self.assertIn(part, rows["철"])
             self.assertIn(part, self.core["by_id"]["iron"]["dosage"]["daily"])
 
+    def test_food_and_upper_limit_numbers_match_site_data(self):
+        """손발 저림·피로·피부 카드의 음식 함량, B6 상한, 원료 섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        ids = {"B1": ("vitamin-b1", "mg", 2), "철": ("iron", "mg", 1)}
+        whole = {"numbness": ("vitamin-b12", "㎍"), "skin-health": ("vitamin-c", "mg")}
+        for slug in ("numbness", "fatigue", "skin-health"):
+            labels = self.cards[slug][4]["labels"]
+            self.assertEqual(len(labels), 5)
+            for x in labels:
+                food, _, nutrient = x["text"].partition("\n")
+                key, unit, digits = ids[nutrient] if nutrient else (*whole[slug], None)
+                value = next(v[key] for name, v in foods.items() if name.split("(")[0] == food and key in v)
+                digits = (1 if value < 10 else 0) if digits is None else digits
+                self.assertEqual(x["value"], f"{value:.{digits}f}{unit}", f"{slug} {food}")
+        b6 = next(x for x in B.read_json(B.DATA_DIR / "upper-limits.json")["items"] if x["id"] == "vitamin-b6")
+        self.assertEqual([x["value"] for x in self.cards["numbness"][2]["labels"]], [b6["kr"], b6["eu"]])
+        daily = lambda i: self.core["by_id"][i]["dosage"]["daily"]
+        rows = {a: b for slug in ("numbness", "fatigue", "skin-health") for a, b in self.cards[slug][3]["rows"]}
+        self.assertIn("2.4㎍", daily("vitamin-b12"))
+        self.assertIn("2.4㎍", rows["하루 권장량"])
+        for label, part, ing in (("홍삼·인삼", "3~80mg", "red-ginseng"), ("홍삼·인삼", "3~80mg", "ginseng"), ("홍경천추출물", "200~600mg", "rhodiola"), ("히알루론산", "120~240mg", "hyaluronic-acid"), ("비타민C", "100mg", "vitamin-c")):
+            self.assertIn(part, rows[label])
+            self.assertIn(part, daily(ing))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
