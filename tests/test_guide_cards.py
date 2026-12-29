@@ -35,10 +35,10 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("최종 수정 " + gd["updatedAt"], html)
 
     def test_guides_without_cards_are_unchanged(self):
-        html = B.render_guide(self.guide("sleep"), self.guides, self.core, self.cfg)
+        html = B.render_guide(self.guide("immunity"), self.guides, self.core, self.cfg)
         self.assertNotIn('id="cards"', html)
         self.assertIn("핵심 성분</h2>", html)
-        g = next(x for x in self.guides["items"] if x["slug"] == "sleep")
+        g = next(x for x in self.guides["items"] if x["slug"] == "immunity")
         self.assertIn("최종 수정 " + (g.get("updatedAt") or self.guides["_meta"]["updatedAt"]), html)
 
     def test_magnesium_numbers_match_site_data(self):
@@ -93,6 +93,14 @@ class GuideCardTests(unittest.TestCase):
         for label, part, ing in (("홍삼·인삼", "3~80mg", "red-ginseng"), ("홍삼·인삼", "3~80mg", "ginseng"), ("홍경천추출물", "200~600mg", "rhodiola"), ("히알루론산", "120~240mg", "hyaluronic-acid"), ("비타민C", "100mg", "vitamin-c")):
             self.assertIn(part, rows[label])
             self.assertIn(part, daily(ing))
+
+    def test_sleep_ingredient_amounts_match_site_data(self):
+        """수면 카드의 원료별 하루 섭취량이 성분 사전과 같은지 본다."""
+        rows = dict(self.cards["sleep"][3]["rows"])
+        for label, part, ing in (("락티움", "5.4~8.2mg", "lactium"), ("감태추출물", "500mg", "ecklonia"), ("아쉬아간다", "120mg", "ashwagandha")):
+            self.assertIn(part, rows[label])
+            self.assertIn(part, self.core["by_id"][ing]["dosage"]["daily"])
+        self.assertNotIn("수면", self.core["by_id"]["magnesium"]["mfdsFunction"] + self.core["by_id"]["theanine"]["mfdsFunction"])
 
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
