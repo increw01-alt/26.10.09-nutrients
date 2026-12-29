@@ -152,8 +152,6 @@
     window.addEventListener("resize", measureBars);
   }
 
-  /* 푸터 '바로가기': 자주 쓰는 FOOTER_SHOW 개만 먼저 보이고 나머지는 '더 보기'로 펼친다(웹·앱 모두 — 하단이 너무 길지 않게) */
-  var FOOTER_SHOW = 6;
   function footerLinks() {
     var top = navItems().slice(1).map(function (n) { return { href: n.href, label: n.label === "뉴스" ? "뉴스·자료" : n.label === "영양제 추천" ? "영양제 추천 가이드" : n.label }; });
     var rest = [
@@ -176,64 +174,41 @@
       { href: "materials.html", label: "기능성 원료 인정현황" },
       { href: "updates.html", label: "업데이트 기록" }
     ];
-    // 먼저 보이는 6개: 성분 사전·영양제 궁합·내 영양제·영양제 추천 가이드·제품 찾기·나에게 맞는 영양제 찾기 (뉴스·소개는 뒤로)
+    // 앞쪽 6개: 성분 사전·영양제 궁합·내 영양제·영양제 추천 가이드·제품 찾기·나에게 맞는 영양제 찾기 (뉴스·소개는 뒤로)
     var main = top.slice(0, 5).concat([rest[0]]), tail = top.slice(5).concat(rest.slice(1));
     return main.concat(tail);
   }
 
+  /* 푸터: 세 줄(저작권·약관 / 면책 한 줄 / 펼치기)만 보이고 '더보기' 안도 제목 세 줄(전체 메뉴 / 데이터 출처·이용 안내 / 사업자 정보·문의)로 접어 두고 누른 것만 보인다(웹·앱 모두) */
   function renderFooter() {
     var el = document.getElementById("site-footer");
     if (!el) return;
-    var A = window.AFFILIATE || {};
-    var links = footerLinks(), hiddenCount = Math.max(0, links.length - FOOTER_SHOW);
-    function moreLabel(collapsed) { return collapsed ? "나머지 " + hiddenCount + "개 더 보기" : "접기"; }
+    var A = window.AFFILIATE || {}, mail = "mailto:" + esc(S.contactEmail);
+    var report = mail + "?subject=" + encodeURIComponent("[오류 신고] " + document.title) + "&amp;body=" + encodeURIComponent("페이지: " + location.origin + location.pathname + "\n잘못된 내용:\n근거(있다면):\n");
+    function a(href, label, ext) { return '<a class="hover:text-brand-700" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + '>' + label + '</a>'; }
+    function sec(title, body) { return '<details class="foot-sec" name="foot-sec"><summary>' + title + '<i data-lucide="chevron-down"></i></summary><div class="foot-sec-body">' + body + '</div></details>'; }
     el.innerHTML =
-      '<footer class="mt-20 border-t border-[#e8eee1] bg-[#f8faf5]">' +
-        '<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6">' +
-          '<div class="grid gap-10 md:grid-cols-12">' +
-            '<div class="md:col-span-5">' +
-              '<a href="' + D.url("index.html") + '" class="wordmark wordmark-sm" aria-label="' + esc(S.name) + ' 홈"><img class="brand-mark" src="' + D.url("assets/images/favicon.svg") + '?v=2" alt="" width="26" height="26" loading="lazy" decoding="async"><span>' + brandWord() + '</span></a>' +
-              '<p class="mt-4 text-sm leading-relaxed text-ink-500">' + esc(S.description) + '</p>' +
-              '<p class="mt-4 text-xs leading-relaxed text-ink-400" id="footer-updated"></p>' +
-            '</div>' +
-            '<div class="md:col-span-3"><h2 class="text-sm font-bold text-ink-900">바로가기</h2><ul id="footer-links" class="footer-links is-collapsed mt-3 space-y-2 text-sm text-ink-600">' +
-              links.map(function (l) { return '<li><a class="hover:text-brand-700" href="' + D.url(l.href) + '">' + esc(l.label) + '</a></li>'; }).join("") +
-            '</ul>' +
-            '<button type="button" class="footer-more" data-footer-more aria-expanded="false" aria-controls="footer-links"><i data-lucide="chevron-down"></i><span>' + moreLabel(true) + '</span></button></div>' +
-            '<div class="md:col-span-4"><h2 class="text-sm font-bold text-ink-900">데이터 출처</h2><ul class="mt-3 space-y-2 text-sm text-ink-600">' +
-              '<li><a class="hover:text-brand-700" href="https://www.foodsafetykorea.go.kr" target="_blank" rel="noopener">식품안전나라(식품의약품안전처) 건강기능식품 정보</a></li>' +
-              '<li><a class="hover:text-brand-700" href="https://www.data.go.kr" target="_blank" rel="noopener">공공데이터포털</a></li>' +
-              '<li>한국인 영양소 섭취기준(2025) · 건강기능식품 기능성 원료 고시</li>' +
-            '</ul>' +
-            '<p class="mt-4 text-xs text-ink-500">문의: <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '">' + esc(S.contactEmail) + '</a>' +
-            ' · <a class="underline hover:text-brand-700" href="mailto:' + esc(S.contactEmail) + '?subject=' + encodeURIComponent("[오류 신고] " + document.title) + '&amp;body=' + encodeURIComponent("페이지: " + location.origin + location.pathname + "\n잘못된 내용:\n근거(있다면):\n") + '">이 페이지의 오류 신고</a></p></div>' +
+      '<footer class="site-foot">' +
+        '<p>© ' + new Date().getFullYear() + ' ' + esc(S.name) + ' · ' + a(D.url("terms.html"), "이용약관") + ' · ' + a(D.url("privacy.html"), "<strong>개인정보처리방침</strong>") + ' · ' + a(mail, "문의") + '</p>' +
+        '<p>일반 건강 정보이며 의학적 진단·처방을 대신하지 않습니다.</p>' +
+        '<details class="foot-more"><summary>더보기<i data-lucide="chevron-down"></i></summary>' +
+          '<div class="foot-body">' +
+            sec("전체 메뉴", '<ul class="foot-links">' +
+              footerLinks().map(function (l) { return '<li>' + a(D.url(l.href), esc(l.label)) + '</li>'; }).join("") +
+            '</ul>') +
+            sec("데이터 출처·이용 안내", '<p>' + a("https://www.foodsafetykorea.go.kr", "식품안전나라(식품의약품안전처) 건강기능식품 정보", true) + ' · ' + a("https://www.data.go.kr", "공공데이터포털", true) + ' · 한국인 영양소 섭취기준(2025) · 건강기능식품 기능성 원료 고시</p>' +
+            '<p id="footer-updated"></p>' +
+            '<p>질환이 있거나 약을 복용 중이라면 영양제 섭취 전 의사·약사와 상담하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.</p>' +
+            (window.AppBridge && window.AppBridge.hideShopping() ? "" : '<p>' + esc(A.disclosure || "") + ' 제품·가격 정보는 각 쇼핑몰 기준이며 변동될 수 있습니다.</p>') +   // 앱에서 쇼핑을 숨기면 고지도 생략
+            '<p>콘텐츠와 데이터베이스는 저작권법으로 보호됩니다. 무단 복제·크롤링·재배포를 금합니다.</p>') +
+            sec("사업자 정보·문의", '<p id="footer-business">' + (S.business || []).map(function (b) {
+              return '<span class="inline-block">' + esc(b.label) + ': ' + esc(b.value) + '</span>';
+            }).join(" · ") + '</p>' +
+            '<p>문의: ' + a(mail, esc(S.contactEmail)) + ' · ' + a(report, "이 페이지의 오류 신고") + '</p>') +
           '</div>' +
-          '<div class="mt-10 space-y-3 rounded-2xl bg-white p-5 text-xs leading-relaxed text-ink-500">' +
-            '<p><strong class="text-ink-700">의학적 면책:</strong> 이 사이트의 정보는 일반적인 건강 정보 제공을 목적으로 하며 의학적 진단·처방을 대신하지 않습니다. 질환이 있거나 약을 복용 중이라면 영양제 섭취 전 의사·약사와 상담하세요. 건강기능식품은 질병의 예방·치료를 위한 의약품이 아닙니다.</p>' +
-            (window.AppBridge && window.AppBridge.hideShopping() ? "" : '<p><strong class="text-ink-700">쇼핑 링크 안내:</strong> ' + esc(A.disclosure || "") + '</p>') +   // 앱에서 쇼핑을 숨기면 고지도 생략
-
-          '</div>' +
-          '<p class="mt-6 text-xs leading-relaxed text-ink-500" id="footer-business">' + (S.business || []).map(function (b) {
-            return '<span class="inline-block">' + esc(b.label) + ': ' + esc(b.value) + '</span>';
-          }).join(" · ") + '</p>' +
-          '<div class="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-ink-400 sm:flex-row sm:items-end">' +
-            '<div class="space-y-1"><p>© ' + new Date().getFullYear() + ' ' + esc(S.name) + '. All rights reserved. · <a class="underline hover:text-brand-700" href="' + D.url("terms.html") + '">이용약관 · 데이터 이용 정책</a> · <a class="underline hover:text-brand-700" href="' + D.url("privacy.html") + '">개인정보처리방침</a></p>' +
-            '<p>콘텐츠와 데이터베이스는 저작권법으로 보호됩니다. 무단 복제·크롤링·재배포를 금합니다.</p></div>' +
-            '<p>제품·가격 정보는 각 쇼핑몰 기준이며 변동될 수 있습니다.</p>' +
-          '</div>' +
-        '</div>' +
+        '</details>' +
       '</footer>';
-    var more = el.querySelector("[data-footer-more]"), list = document.getElementById("footer-links");
-    if (more && list) {
-      if (!hiddenCount) more.hidden = true;
-      more.addEventListener("click", function () {
-        var collapsed = list.classList.toggle("is-collapsed");
-        more.setAttribute("aria-expanded", collapsed ? "false" : "true");
-        more.querySelector("span").textContent = moreLabel(collapsed);
-        if (collapsed) list.scrollIntoView({ block: "nearest" });   // 접을 때 목록 머리가 화면 밖으로 밀리지 않게
-      });
-      D.icons(el);
-    }
+    D.icons(el);
     D.meta().then(function (m) {
       var t = document.getElementById("footer-updated");
       if (t && m && m.builtAt) t.textContent = "데이터 최종 갱신: " + D.fmtDate(m.builtAt) + (m.products && m.products.source === "sample" ? " · 제품/뉴스 샘플 데이터 표시 중" : "");
