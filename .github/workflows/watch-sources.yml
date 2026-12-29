@@ -44,9 +44,15 @@ jobs:
         timeout-minutes: 10
         run: python scripts/watch_sources.py --days "${{ inputs.days || '8' }}" --out review/watch-report.md
 
+      - name: Check shop products
+        if: always()
+        timeout-minutes: 3
+        run: python scripts/check_shop.py --out review/shop-report.md
+
       - name: Publish report
         if: always()
         run: |
+          if [ -f review/shop-report.md ]; then cat review/shop-report.md >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
           if [ -f review/watch-report.md ]; then cat review/watch-report.md >> "$GITHUB_STEP_SUMMARY"; else echo "보고서를 만들지 못했습니다" >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Upload report
