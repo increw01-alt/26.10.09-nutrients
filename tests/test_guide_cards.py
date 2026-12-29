@@ -115,6 +115,21 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("3,000㎍", self.core["by_id"]["vitamin-a"]["dosage"]["upper"])
         self.assertNotIn("유일하게", self.guide("dryness")["intro"])   # 개별인정 원료가 더 있다
 
+    def test_hair_numbers_match_site_data(self):
+        """탈모 카드의 음식 함량과 비오틴 충분섭취량이 사이트 데이터와 같은지 본다."""
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        ids = {"아연": ("zinc", "mg"), "철": ("iron", "mg"), "비오틴": ("biotin", "㎍")}
+        for x in self.cards["hair-health"][4]["labels"]:
+            food, nutrient = x["text"].split("\n")
+            key, unit = ids[nutrient]
+            value = next(v[key] for name, v in foods.items() if name.split("(")[0] == food and key in v)
+            self.assertEqual(x["value"], f"{value:.1f}{unit}" if value < 10 else f"{value:.0f}{unit}", food)
+        labels = {x["text"].strip(): x["value"] for x in self.cards["hair-health"][2]["labels"]}
+        daily = self.core["by_id"]["biotin"]["dosage"]["daily"]
+        self.assertIn(labels["충분섭취량"], daily)
+        self.assertIn(labels["모발용 제품"], daily)
+        self.assertNotIn("모발", self.core["by_id"]["biotin"]["mfdsFunction"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
