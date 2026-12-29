@@ -1,0 +1,58 @@
+name: Check deploy
+
+# 배포가 끝난 뒤 실제 사이트의 JS·CSS·사진이 저장소와 같은지 대조한다(scripts/check_deploy.py). 읽기 전용이라 커밋하지 않는다.
+# 자동 커밋(데이터 갱신·자산 재생성)은 push 이벤트를 일으키지 않으므로 매일 한 번 더 돌린다.
+# 캐시는 지역마다 따로라 여기서 통과해도 한국 쪽은 다를 수 있다 — 푸시한 PC 에서도 python scripts/check_deploy.py 를 실행한다.
+on:
+  push:
+    branches: [claude/supplement-info-compatibility-site-1o2qrj]
+  schedule:
+    - cron: "17 21 * * *"   # 매일 06:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: check-deploy
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: claude/supplement-info-compatibility-site-1o2qrj
+    steps:
+      - name: Cloudflare Pages 배포 기다리기
+        id: deploy
+        run: |
+          # 기다리는 사이 자동 커밋이 올라오면 그 커밋의 배포를 기다린다 (최대 30분)
+          for i in $(seq 1 90); do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BRANCH" --jq .sha || true)
+            state=""
+            if [ -n "$sha" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Cloudflare%20Pages" \
+                --jq '.check_runs[0] | if . == null then "none" elif .status == "completed" then .conclusion else .status end' || true)
+            fi
+            echo "$i: ${sha:0:8} ${state:-조회 실패}"
+            case "$state" in
+              success) echo "sha=$sha" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              failure|timed_out|cancelled|action_required) echo "::error::Cloudflare Pages 배포가 끝나지 못했습니다 ($state)"; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::30분 안에 Cloudflare Pages 배포가 끝나지 않았습니다"
+          exit 1
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.deploy.outputs.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 실제 사이트와 대조
+        run: |
+          set -o pipefail
+          python scripts/check_deploy.py | tee -a "$GITHUB_STEP_SUMMARY"
