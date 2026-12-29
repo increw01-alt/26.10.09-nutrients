@@ -20,12 +20,12 @@
     { "id": "vitamin-b-complex", "kind": "upper", "weeks": 12, "note": "B군 복합제의 B6 함량이 높은 제품이 있어요. 하루 50mg 이상을 오래 먹으면 신경 증상이 보고되니 라벨을 한 번 확인해 보세요.", "source": "efsa-b6" },
     { "id": "zinc", "kind": "upper", "weeks": 12, "note": "상한(하루 35mg)을 넘겨 오래 먹으면 구리 흡수가 줄 수 있어요. 여러 제품에 겹쳐 들어 있지 않은지 라벨을 확인해 보세요.", "source": "nih-zinc" },
     { "id": "iron", "kind": "upper", "weeks": 12, "note": "철분은 부족이 확인된 경우에 맞춰 먹는 성분이에요. 오래 먹고 있다면 검사 결과를 바탕으로 계속할지 전문가와 이야기해 보세요.", "source": "nih-iron" },
-    { "id": "vitamin-a", "kind": "upper", "weeks": 12, "note": "지용성이라 몸에 쌓이기 쉬워요. 종합비타민·눈 영양제에 겹쳐 들어 있지 않은지, 합친 양이 상한(3,000㎍ RAE) 안인지 확인해 보세요.", "source": "kdri" },
+    { "id": "vitamin-a", "kind": "upper", "weeks": 12, "note": "지용성이라 몸에 쌓이기 쉬워요. 종합비타민·눈 영양제에 겹쳐 들어 있지 않은지, 합친 양이 상한(3mg RAE) 안인지 확인해 보세요.", "source": "kdri" },
     { "id": "vitamin-d", "kind": "upper", "weeks": 12, "note": "고용량을 오래 먹으면 칼슘 수치가 올라갈 수 있어요. 합친 양이 상한(하루 4,000 IU) 안인지, 가능하면 혈중 수치를 검사해 용량을 맞춰 보세요.", "source": "kdri" },
     { "id": "niacin", "kind": "upper", "weeks": 12, "note": "니코틴산 고용량을 오래 먹으면 간 수치·혈당에 영향이 보고돼요. 라벨 함량이 상한 안인지 확인해 보세요.", "source": "site-caution" },
     { "id": "calcium", "kind": "upper", "weeks": 12, "note": "칼슘은 식사로 먼저 채우고 보충제는 부족한 만큼만 권해요. 고용량 보충제를 오래 혼자 먹고 있다면 양을 한 번 점검해 보세요.", "source": "site-caution" },
     { "id": "manganese", "kind": "upper", "weeks": 12, "note": "상한(11mg)을 넘겨 오래 먹으면 신경계 이상이 보고돼요. 여러 미네랄 제품에 겹치지 않는지 확인해 보세요.", "source": "site-caution" },
     { "id": "molybdenum", "kind": "upper", "weeks": 12, "note": "고용량을 오래 먹으면 구리 배출이 늘 수 있어요. 라벨 함량이 상한 안인지 확인해 보세요.", "source": "site-caution" },
-    { "id": "selenium", "kind": "upper", "weeks": 12, "note": "여러 종합영양제에 겹쳐 들어 있기 쉬워요. 합친 양이 상한(400㎍) 안인지 확인해 보세요.", "source": "kdri" }
+    { "id": "selenium", "kind": "upper", "weeks": 12, "note": "여러 종합영양제에 겹쳐 들어 있기 쉬워요. 합친 양이 상한(0.4mg) 안인지 확인해 보세요.", "source": "kdri" }
   ]
 }

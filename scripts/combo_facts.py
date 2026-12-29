@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from itertools import combinations
 
-from amount_stats import fmt, pct
+from amount_stats import fmt, in_mg, pct
 
 FORM_FACT_SLUGS = ("vitamin-c-forms", "magnesium-forms", "collagen-forms", "probiotics-forms")
 SKEW = .4   # 한 회사 비중이 이 이상이면 화면에 밝힌다
@@ -102,7 +102,7 @@ def amount_pairs(products: list[dict], by_id: dict[str, dict], top: int = 10) ->
     """하루 함량이 함께 적힌 두 성분과 가장 흔한 함량 짝. B군끼리의 짝은 뺀다."""
     c: dict[tuple, Counter] = {}
     for p in domestic(products):
-        am = {a["id"]: (a["amount"], a["unit"]) for a in p.get("amounts") or [] if a.get("daily") and a.get("id") in by_id}
+        am = {a["id"]: in_mg(a["amount"], a["unit"]) for a in p.get("amounts") or [] if a.get("daily") and a.get("id") in by_id}
         for a, b in combinations(sorted(am), 2):
             if not (a in B_GROUP and b in B_GROUP):
                 c.setdefault((a, b), Counter())[(am[a], am[b])] += 1

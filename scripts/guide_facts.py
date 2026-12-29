@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from amount_stats import DAILY_VALUE, pct
+from amount_stats import DAILY_VALUE, in_mg, pct
 from combo_facts import avoid_rows
 
 MIN_ROW, MAX_ROWS = 3, 10
@@ -73,12 +73,12 @@ def multivitamin_rows(products: list[dict], by_id: dict[str, dict], top: int = 1
     vals: dict[str, list] = {}
     for p in own:
         for i, a in {a["id"]: a for a in p["amounts"] if a.get("daily") and a.get("id") in DAILY_VALUE}.items():
-            vals.setdefault(i, []).append((a["amount"], a["unit"]))
+            vals.setdefault(i, []).append(in_mg(a["amount"], a["unit"]))
     rows = []
     for i, v in vals.items():
         if i in by_id:
             (amount, unit), n = min(Counter(v).items(), key=lambda t: (-t[1], t[0]))
-            rows.append({"id": i, "n": len(v), "pct": pct(len(v), len(own)), "mode": amount, "unit": unit, "mode_pct": pct(n, len(v)), "dv": DAILY_VALUE[i]})
+            rows.append({"id": i, "n": len(v), "pct": pct(len(v), len(own)), "mode": amount, "unit": unit, "mode_pct": pct(n, len(v)), "dv": in_mg(*DAILY_VALUE[i])})
     return {"total": len(own), "rows": sorted(rows, key=lambda r: (-r["n"], r["id"]))[:top]}
 
 

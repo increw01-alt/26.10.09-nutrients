@@ -25,6 +25,7 @@ import re
 import sys
 import time
 import zlib
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -108,7 +109,17 @@ def clean_function(s: str) -> str:
     return re.sub(r"\n\s*\n+", "\n", s).strip(" \n")
 
 
+def _micro_to_mg(m: re.Match) -> str:
+    v = lambda s: format((Decimal(s.replace(",", "")) / 1000).normalize(), "f")
+    return "~".join(v(x) for x in m.groups() if x) + " mg"
+
+
 def tidy_intake(s: str) -> str:
+    """섭취량 표기 정리. 사이트는 mg 로만 적으므로 마이크로그램은 반올림 없이 환산한다: '250~400 μg' → '0.25~0.4 mg'"""
+    return re.sub(r"(\d[\d,]*(?:\.\d+)?)(?:\s*~\s*(\d[\d,]*(?:\.\d+)?))?\s*(?:㎍|[μµ]g|ug|mcg)(?![A-Za-z/])", _micro_to_mg, _tidy_intake(s))
+
+
+def _tidy_intake(s: str) -> str:
     s = (s or "").strip()
     if s in (".", "-"):
         return ""
@@ -226,7 +237,7 @@ def group_records(recs: list[dict]) -> list[dict]:
             g["name"] = r["name"]
         for f in ("function", "intake", "caution"):
             if r[f] and (not g[f] or len(r[f]) > len(g[f]) * 2):
-                g[f] = r[f]
+                g[f] = r[f].replace("㎎", "mg").replace("㎏", "kg")   # 한 글자 기호는 깨진 글자처럼 보여 풀어 쓴다
         if r["recognitionNo"] and (not g["recognitionNo"] or len(r["recognitionNo"]) < len(g["recognitionNo"])):
             g["recognitionNo"] = r["recognitionNo"]
         if r["recognizedAt"] and (not g["recognizedAt"] or r["recognizedAt"] < g["recognizedAt"]):

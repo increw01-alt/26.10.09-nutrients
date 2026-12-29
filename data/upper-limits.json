@@ -10,22 +10,22 @@
     }
   },
   "items": [
-    { "id": "vitamin-a", "kr": "3,000㎍ RAE", "us": "3,000㎍", "eu": "3,000㎍ RE", "note": "레티놀처럼 이미 비타민A 형태인 것만 셉니다. 베타카로틴은 들어가지 않습니다." },
+    { "id": "vitamin-a", "kr": "3mg RAE", "us": "3mg", "eu": "3mg RE", "note": "레티놀처럼 이미 비타민A 형태인 것만 셉니다. 베타카로틴은 들어가지 않습니다." },
     { "id": "vitamin-c", "kr": "2,000mg", "us": "2,000mg", "eu": "정하지 않음" },
-    { "id": "vitamin-d", "kr": "100㎍ (4,000 IU)", "us": "100㎍", "eu": "100㎍" },
+    { "id": "vitamin-d", "kr": "0.1mg (4,000 IU)", "us": "0.1mg", "eu": "0.1mg" },
     { "id": "vitamin-e", "kr": "540mg α-TE", "us": "1,000mg", "eu": "300mg", "note": "미국 값은 보충제·강화식품으로 먹는 양 기준입니다. 유럽은 재검토 중입니다." },
     { "id": "vitamin-b6", "kr": "50mg", "us": "100mg", "eu": "12mg" },
     { "id": "niacin", "kr": "니코틴산 35mg NE · 니코틴산아미드 850mg NE", "us": "35mg", "eu": "니코틴산 10mg · 니코틴산아미드 900mg", "note": "미국 값은 보충제·강화식품으로 먹는 양 기준입니다." },
-    { "id": "folate", "kr": "1,000㎍", "us": "1,000㎍", "eu": "1,000㎍", "note": "세 곳 모두 보충제·강화식품으로 먹는 양 기준입니다." },
+    { "id": "folate", "kr": "1mg", "us": "1mg", "eu": "1mg", "note": "세 곳 모두 보충제·강화식품으로 먹는 양 기준입니다." },
     { "id": "calcium", "kr": "남 2,500mg · 여 2,000mg (30세 이상)", "us": "2,500mg (51세부터 2,000mg)", "eu": "2,500mg", "note": "한국의 19~29세는 남 3,000mg, 여 2,500mg 입니다." },
     { "id": "magnesium", "kr": "350mg", "us": "350mg", "eu": "250mg", "note": "세 곳 모두 음식에 원래 든 마그네슘은 빼고 셉니다." },
     { "id": "zinc", "kr": "35mg", "us": "40mg", "eu": "25mg" },
     { "id": "iron", "kr": "45mg", "us": "45mg", "eu": "정하지 않음", "safe": "40mg" },
-    { "id": "selenium", "kr": "400㎍", "us": "400㎍", "eu": "255㎍" },
+    { "id": "selenium", "kr": "0.4mg", "us": "0.4mg", "eu": "0.255mg" },
     { "id": "copper", "kr": "10mg", "us": "10mg", "eu": "5mg" },
     { "id": "manganese", "kr": "11mg", "us": "11mg", "eu": "정하지 않음", "safe": "8mg" },
-    { "id": "molybdenum", "kr": "남 600㎍ · 여 500㎍", "us": "2,000㎍", "eu": "600㎍", "note": "한국은 나이에 따라 남 550~650㎍, 여 450~500㎍ 입니다." },
-    { "id": "iodine", "kr": "2,400㎍", "us": "1,100㎍", "eu": "600㎍" }
+    { "id": "molybdenum", "kr": "남 0.6mg · 여 0.5mg", "us": "2mg", "eu": "0.6mg", "note": "한국은 나이에 따라 남 0.55~0.65mg, 여 0.45~0.5mg 입니다." },
+    { "id": "iodine", "kr": "2.4mg", "us": "1.1mg", "eu": "0.6mg" }
   ],
   "none": ["vitamin-k", "vitamin-b1", "vitamin-b2", "vitamin-b12", "pantothenic-acid", "chromium", "potassium"]
 }

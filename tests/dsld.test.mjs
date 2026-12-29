@@ -25,7 +25,9 @@ test("성분 사전 영문명에서 괄호 설명·extract 를 빼고 '/' 로 �
 
 test("표시량은 라벨에 적힌 것만 — 양이 없는 줄(NP·0)은 빈 값", () => {
   assert.equal(L.amountText({ quantity: 500, unit: "mg", operator: "=" }), "500 mg");
-  assert.equal(L.amountText({ quantity: 1250, unit: "mcg", operator: "=" }), "1,250 ㎍");
+  assert.equal(L.amountText({ quantity: 1250, unit: "mcg", operator: "=" }), "1.25 mg");
+  assert.equal(L.amountText({ quantity: 2.4, unit: "mcg", operator: "=" }), "0.0024 mg");
+  assert.equal(L.amountText({ quantity: 400, unit: "mcg DFE", operator: "<" }), "< 0.4 mg DFE");
   assert.equal(L.amountText({ quantity: 2.5, unit: "Gram(s)", operator: "<" }), "< 2.5 g");
   assert.equal(L.amountText({ quantity: 0, unit: "NP" }), "");
   assert.equal(L.amountText(undefined), "");

@@ -15,11 +15,11 @@
   var API = "https://api.ods.od.nih.gov/dsld/v9";
   var SITE = "https://dsld.od.nih.gov/label/";
   var FORMS = { "Tablet or Pill": "정제", "Capsule": "캡슐", "Softgel Capsule": "연질캡슐", "Powder": "분말", "Liquid": "액상", "Gummy or Jelly": "구미·젤리", "Lozenge": "트로키", "Bar": "바" };
-  var UNITS = { "Gram(s)": "g", "mcg": "㎍", "Calorie(s)": "kcal", "Tablet(s)": "정", "Capsule(s)": "캡슐", "Softgel(s)": "연질캡슐", "Scoop(s)": "스쿱", "Gummy(ies)": "구미", "Packet(s)": "포", "Teaspoon(s)": "작은술", "Tablespoon(s)": "큰술", "Drop(s)": "방울" };
+  var UNITS = { "Gram(s)": "g", "Calorie(s)": "kcal", "Tablet(s)": "정", "Capsule(s)": "캡슐", "Softgel(s)": "연질캡슐", "Scoop(s)": "스쿱", "Gummy(ies)": "구미", "Packet(s)": "포", "Teaspoon(s)": "작은술", "Tablespoon(s)": "큰술", "Drop(s)": "방울" };
 
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
   function unit(u, lang) { return lang !== "en" && Object.prototype.hasOwnProperty.call(UNITS, u) ? UNITS[u] : String(u || ""); }   // 영문 화면은 라벨 표기 그대로
-  function num(n) { return String(Math.round(Number(n) * 1000) / 1000).replace(/\B(?=(\d{3})+(?!\d))/g, function (m, _g, off, str) { return str.indexOf(".") >= 0 && off > str.indexOf(".") ? "" : ","; }); }
+  function num(n) { return String(Number(n) < 1 ? Math.round(Number(n) * 1e7) / 1e7 : Math.round(Number(n) * 1e4) / 1e4).replace(/\B(?=(\d{3})+(?!\d))/g, function (m, _g, off, str) { return str.indexOf(".") >= 0 && off > str.indexOf(".") ? "" : ","; }); }
 
   /* 성분 사전 영문명 "Vitamin C (Ascorbic acid)" · "Folate / Folic acid" · "Bilberry Extract" → 괄호 설명을 빼고 '/' 로 나눈 이름들(끝의 extract 제외) */
   function enNames(en) {
@@ -43,6 +43,7 @@
   function amountText(q, lang) {
     if (!q || q.unit === "NP" || !(Number(q.quantity) > 0)) return "";
     var op = q.operator && q.operator !== "=" ? q.operator + " " : "";
+    if (lang !== "en" && /^mcg\b/.test(q.unit || "")) return op + num(q.quantity / 1000) + " mg" + q.unit.slice(3);   // 우리말 화면은 mg 하나로(1,000mcg = 1mg)
     return op + num(q.quantity) + (q.unit ? " " + unit(q.unit, lang) : "");
   }
   function dvText(q) {

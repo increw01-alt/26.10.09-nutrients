@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-from amount_stats import DAILY_VALUE, fmt
+from amount_stats import DAILY_VALUE, fmt, in_mg
 
 # 1일 영양성분 기준치 (값, 화면 단위) — 식품 등의 표시·광고에 관한 법률 시행규칙 [별표 5]. 식품 자료와 기준치가 같은 단위(RAE·α-TE·NE·DFE)라 환산하지 않는다.
 FOOD_DV = {i: DAILY_VALUE[i] for i in ("vitamin-c", "vitamin-d", "vitamin-k", "vitamin-b1", "vitamin-b2", "vitamin-b6", "vitamin-b12", "pantothenic-acid", "biotin",
@@ -21,25 +21,30 @@ MIN_PCT = 5
 # 많이 먹는 것이 문제가 될 수 있는 영양소의 안내 — 성분 사전의 상한·주의사항에 있는 내용만
 NOTES = {
     "vitamin-a": "간에는 비타민A(레티놀)가 매우 많습니다. 임신을 준비하거나 임신 중이라면 간을 자주 먹거나 비타민A 보충제를 겹쳐 먹기 전에 전문가와 상의하세요.",
-    "vitamin-d": "말린 표고버섯은 같은 자료 안에서도 0㎍부터 100g당 77㎍까지 차이가 큽니다. 표의 값은 그중 한 항목입니다.",
+    "vitamin-d": "말린 표고버섯은 같은 자료 안에서도 0mg부터 100g당 0.077mg까지 차이가 큽니다. 표의 값은 그중 한 항목입니다.",
     "vitamin-k": "와파린을 먹고 있다면 비타민K가 많은 채소의 양을 갑자기 늘리거나 줄이지 말고 의사·약사와 상의하세요.",
     "potassium": "신장 기능이 떨어졌거나 칼륨을 올리는 혈압약을 먹고 있다면 칼륨이 많은 음식의 양을 담당 의사와 정하세요.",
-    "iodine": "해조류에는 요오드가 매우 많아, 말린 미역 10g이면 하루 상한(2,400㎍)의 절반을 넘습니다. 갑상선 질환이 있으면 담당 의사와 상의하고, 해조류를 자주 먹는다면 요오드 보충제를 겹치지 마세요.",
-    "selenium": "브라질너트는 셀레늄이 매우 많아 10g에도 하루 상한(400㎍)의 절반 가까이 들어 있습니다.",
+    "iodine": "해조류에는 요오드가 매우 많아, 말린 미역 10g이면 하루 상한(2.4mg)의 절반을 넘습니다. 갑상선 질환이 있으면 담당 의사와 상의하고, 해조류를 자주 먹는다면 요오드 보충제를 겹치지 마세요.",
+    "selenium": "브라질너트는 셀레늄이 매우 많아 10g에도 하루 상한(0.4mg)의 절반 가까이 들어 있습니다.",
 }
 
 
-def amount(v: float) -> str:
-    """표시용 숫자 — 100 이상은 정수, 10 이상은 소수 한 자리, 그 아래는 두 자리."""
+def shown_dv(iid: str) -> tuple[float, str]:
+    """화면에 쓰는 기준치 (값, 단위) — mg 로 환산한 값. 비율 계산에는 자료와 같은 단위의 FOOD_DV 를 쓴다."""
+    return in_mg(*FOOD_DV[iid])
+
+
+def amount(v: float, unit: str = "mg") -> str:
+    """표시용 숫자 — 자료 단위로 100 이상은 정수, 10 이상은 소수 한 자리, 그 아래는 두 자리로 줄인 뒤 mg 로 환산한다."""
     v += 1e-9   # 13.25 → 13.3 (파이썬 round 의 짝수 반올림을 피한다)
-    return fmt(round(v)) if v >= 100 else fmt(round(v, 1)) if v >= 10 else fmt(round(v, 2))
+    return fmt(in_mg(round(v) if v >= 100 else round(v, 1) if v >= 10 else round(v, 2), unit)[0])
 
 
 def ranked(foods: list[dict], iid: str, kind: str, limit: int | None = None) -> list[dict]:
     """→ [{name, amount(문자열), pct}] 많은 순. 기준량당 기준치의 5% 미만은 '많은 음식'이 아니므로 뺀다."""
     dv, base = FOOD_DV[iid][0], BASE[kind]
     rows = sorted((f for f in foods if f["kind"] == kind and iid in f["v"]), key=lambda f: (-f["v"][iid], f["name"]))
-    out = [{"name": f["name"], "amount": amount(f["v"][iid] * base / 100), "pct": round(100 * f["v"][iid] * base / 100 / dv)} for f in rows]
+    out = [{"name": f["name"], "amount": amount(f["v"][iid] * base / 100, FOOD_DV[iid][1]), "pct": round(100 * f["v"][iid] * base / 100 / dv)} for f in rows]
     return [r for r in out if r["pct"] >= MIN_PCT][:LIMITS[kind] if limit is None else limit]
 
 

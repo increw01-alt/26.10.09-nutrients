@@ -25,7 +25,7 @@ class AmountStatsTests(unittest.TestCase):
     def test_units_are_unified_and_converted_vitamins_skipped(self):
         st = A.amount_stats([product(0.025, "mg", "vitamin-d"), product(25, "㎍", "vitamin-d"), product(700, "㎍", "vitamin-a"), product(1000, "IU", "vitamin-d")], BY_ID, 1)
         self.assertEqual(st["items"]["vitamin-d"]["n"], 2)
-        self.assertEqual((st["items"]["vitamin-d"]["mode"], st["items"]["vitamin-d"]["unit"], st["items"]["vitamin-d"]["over_limit"]), (25, "㎍", 0))
+        self.assertEqual((st["items"]["vitamin-d"]["mode"], st["items"]["vitamin-d"]["unit"], st["items"]["vitamin-d"]["over_limit"]), (0.025, "mg", 0))
         self.assertNotIn("vitamin-a", st["items"])
 
     def test_small_samples_are_left_out_and_percent_never_hides_exceptions(self):

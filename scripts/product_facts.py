@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
-from amount_stats import fmt, pct
+from amount_stats import fmt, in_mg, pct
 
 _TO_MG = {"mg": 1.0, "g": 1000.0, "㎍": 0.001}
 
@@ -17,7 +17,7 @@ _TO_MG = {"mg": 1.0, "g": 1000.0, "㎍": 0.001}
 # from: '○ 이상은 n%' 문장의 기준, tol: 같은 값으로 볼 오차, label: 성분 id 가 붙지 않는 합계 표시를 라벨 이름으로 찾는 정규식(공백 제거 뒤 전체 일치)
 AMOUNT_SPECS = {
     "vitamin-c": {"unit": "mg", "points": [(100, "eq"), (1000, "eq"), (2000, "le")], "from": 1000},
-    "vitamin-d": {"unit": "㎍", "points": [(10, "eq"), (25, "eq"), (50, "eq"), (100, "le")], "from": 25, "note": "비타민 D 1㎍은 40IU입니다. 10㎍은 400IU, 25㎍은 1,000IU입니다."},
+    "vitamin-d": {"unit": "㎍", "points": [(10, "eq"), (25, "eq"), (50, "eq"), (100, "le")], "from": 25, "note": "비타민 D 0.01mg은 400IU, 0.025mg은 1,000IU입니다."},
     "magnesium": {"unit": "mg", "points": [(94.5, "eq"), (315, "eq"), (350, "le")], "from": 315},
     "zinc": {"unit": "mg", "points": [(2.55, "eq"), (8.5, "eq"), (35, "le")]},
     "calcium": {"unit": "mg", "points": [(210, "eq"), (300, "eq"), (700, "le")]},
@@ -47,21 +47,23 @@ def times_per_day(intake: str) -> int | None:
 
 
 def make_bins(values: list[float], points: list[tuple[float, str]], unit: str, tol: float = .005) -> list[dict]:
-    """값을 겹치지 않는 구간으로 센다. 빈 구간은 뺀다. → [{label, n, pct, exact}]"""
+    """값을 겹치지 않는 구간으로 센다. 빈 구간은 뺀다. → [{label, n, pct, exact}] (이름의 숫자는 mg)"""
+    raw_unit, unit = unit, in_mg(0, unit)[1]
+    show = lambda p: fmt(in_mg(p, raw_unit)[0])
     edges = []   # (상한, 상한 포함 여부, 이름, 정확히 한 값인지)
     about = "약 " if tol > .005 else ""
     low = ""
     for p, kind in points:
         head = f"{low}~" if low else ""
         if kind == "eq":
-            edges += [(p * (1 - tol), False, f"{head}{fmt(p)}{unit} 미만", False), (p * (1 + tol), True, f"{about}{fmt(p)}{unit}", True)]
-            low = f"{fmt(p)} 초과"
+            edges += [(p * (1 - tol), False, f"{head}{show(p)}{unit} 미만", False), (p * (1 + tol), True, f"{about}{show(p)}{unit}", True)]
+            low = f"{show(p)} 초과"
         elif kind == "le":
-            edges.append((p * (1 + 1e-6), True, f"{head}{fmt(p)}{unit}" + ("" if low else " 이하"), False))
-            low = f"{fmt(p)} 초과"
+            edges.append((p * (1 + 1e-6), True, f"{head}{show(p)}{unit}" + ("" if low else " 이하"), False))
+            low = f"{show(p)} 초과"
         else:
-            edges.append((p * (1 - 1e-6), False, f"{head}{fmt(p)}{unit} 미만", False))
-            low = f"{fmt(p)} 이상"
+            edges.append((p * (1 - 1e-6), False, f"{head}{show(p)}{unit} 미만", False))
+            low = f"{show(p)} 이상"
     last = low.split(" ")
     edges.append((float("inf"), True, f"{last[0]}{unit} {last[1]}", False))
     counts = Counter(next(i for i, (hi, inc, _, _) in enumerate(edges) if v < hi or (inc and v <= hi)) for v in values)
@@ -99,6 +101,12 @@ def _amount(iid: str, spec: dict, products: list[dict], limit_mg: float | None) 
         lim = limit_mg / _TO_MG[spec["unit"]]
         out["limit"] = {"value": lim, "over": sum(v > lim * 1.0001 for v in vals)}
     co = Counter(i for _, p in rows for i in {a.get("id") for a in p["amounts"]} if i and i != iid)
+    if out["unit"] != in_mg(0, out["unit"])[1]:
+        out["mode"] = in_mg(out["mode"], out["unit"])[0]
+        for box, key in (("high", "from"), ("limit", "value")):
+            if out.get(box):
+                out[box][key] = in_mg(out[box][key], out["unit"])[0]
+        out["unit"] = in_mg(0, out["unit"])[1]
     out["co"] = [(i, n, pct(n, len(rows))) for i, n in sorted(co.items(), key=lambda t: (-t[1], t[0]))[:3]]
     return out
 

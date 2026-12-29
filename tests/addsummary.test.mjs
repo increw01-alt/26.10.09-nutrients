@@ -59,7 +59,7 @@ test("겹쳐요: 겹치는 성분이 여럿이면 특정 성분의 상한을 쓰
 });
 
 test("겹쳐요: 상한 문구가 수치 기준일 때만 인용하고, '괜찮아요'라고 단정하지 않는다", () => {
-  assert.equal(A.hasLimit("4,000 IU (100㎍)"), true);
+  assert.equal(A.hasLimit("4,000 IU (0.1mg)"), true);
   assert.equal(A.hasLimit("남 2,500mg · 여 2,000mg (30세 이상)"), true);
   assert.equal(A.hasLimit("설정되지 않음 (9g 이상 시 위장 장애 흔함)"), false);
   assert.equal(A.hasLimit("상한 미설정 (수용성)"), false);

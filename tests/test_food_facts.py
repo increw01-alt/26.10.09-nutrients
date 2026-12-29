@@ -41,8 +41,15 @@ class FoodFactsTests(unittest.TestCase):
 
     def test_notes_match_upper_limits(self):
         up = {x["id"]: x["dosage"]["upper"] for x in json.loads((ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
-        self.assertIn("2,400㎍", up["iodine"])
-        self.assertIn("400㎍", up["selenium"])
+        self.assertIn("2.4mg", up["iodine"])
+        self.assertIn("0.4mg", up["selenium"])
+        self.assertIn("(2.4mg)", F.NOTES["iodine"]); self.assertIn("(0.4mg)", F.NOTES["selenium"])
+
+    def test_values_are_shown_in_mg(self):
+        self.assertEqual([F.amount(1279, "㎍"), F.amount(13.25, "㎍ RAE"), F.amount(2.4, "㎍"), F.amount(5, "mg")], ["1.279", "0.0133", "0.0024", "5"])
+        self.assertEqual([F.shown_dv(i) for i in ("vitamin-a", "vitamin-b12", "zinc")], [(0.7, "mg RAE"), (0.0024, "mg"), (8.5, "mg")])
+        up = {x["id"]: x["dosage"]["upper"] for x in json.loads((ROOT / "data/ingredients.json").read_text(encoding="utf-8"))["items"]}
+        self.assertIn("0.4mg", up["selenium"])
         v = {f["name"]: f["v"] for f in DATA["foods"]}
         self.assertTrue(0.4 < v["브라질너트"]["selenium"] / 10 / 400 < 0.5)
         self.assertTrue(v["미역(말린 것)"]["iodine"] / 10 / 2400 > 0.5)

@@ -407,6 +407,13 @@
     },
     searchUrl: function (q) { return ROOT + "search?q=" + encodeURIComponent(q || ""); },
 
+    /* 함량 표시 — 화면에는 mg 만 쓴다: (25, "㎍") → "0.025mg", (1250, "mg") → "1,250mg". 반올림하지 않고 환산한다(신고 자료의 단위는 그대로 둔다) */
+    amountMg: function (amount, unit) {
+      var micro = String(unit || "").charAt(0) === "㎍", n = micro ? Math.round(amount * 1e6) / 1e9 : amount;
+      var s = n > 0 && n < 1e-6 ? n.toFixed(9).replace(/0+$/, "") : String(n), dot = s.indexOf(".");
+      return (dot < 0 ? s : s.slice(0, dot)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (dot < 0 ? "" : s.slice(dot)) + (micro ? "mg" + unit.slice(1) : unit);
+    },
+
     /* HTML 이스케이프 */
     esc: function (s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

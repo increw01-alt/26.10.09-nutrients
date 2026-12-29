@@ -4,7 +4,7 @@
  * 순수 함수라 Node 에서 테스트한다(tests/intake.test.mjs). 화면은 pages/my.js(합계)·pages/product-compare.js(제품 비교).
  *   total(products)   products: [{ id, name, ings: [성분 id], amounts: [...] }]
  *     → { rows: [{ id, unit, total, parts: [{ product, amount, unit }], missing: [제품명] }], unknown: [표시 함량을 하나도 못 읽은 제품명] }
- *   format(value, unit) → "1,200mg" · "25㎍" · "1.5g"
+ *   format(value, unit) → "1,200mg" · "0.025mg" · "1.5g" (1mg 미만도 mg 로 쓴다)
  *   compare(row, limit) → "over" | "within" | null   limit: 성분 사전 dosage.limit { mg, label } (2025 섭취기준 성인 상한섭취량, 원문 대조한 성분만)
  */
 (function () {
@@ -38,15 +38,14 @@
       });
       delete p._seen;
     });
-    return { rows: order.map(function (k) { var r = rows[k]; r.total = Math.round(r.total * 10000) / 10000; return r; }), unknown: unknown };
+    return { rows: order.map(function (k) { var r = rows[k]; r.total = Math.round(r.total * 1e7) / 1e7; return r; }), unknown: unknown };
   }
 
-  function comma(n) { var s = String(Math.round(n * 1000) / 1000).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return s.join("."); }
+  function comma(n) { var s = String(n < 1 ? Math.round(n * 1e7) / 1e7 : Math.round(n * 1e4) / 1e4).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return s.join("."); }
   function format(value, unit) {
     if (unit === "IU") return comma(value) + "IU";
     var mg = value * (TO_MG[unit] || 1);
     if (mg >= 1000 && mg % 100 === 0) return comma(mg / 1000) + "g";
-    if (mg > 0 && mg < 1) return comma(mg * 1000) + "㎍";
     return comma(mg) + "mg";
   }
 

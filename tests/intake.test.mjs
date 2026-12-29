@@ -38,7 +38,10 @@ test("IU 는 질량과 섞지 않고 따로 더한다, 한 제품의 같은 성�
 
 test("표시 형식", () => {
   assert.equal(I.format(585.9, "mg"), "585.9mg");
-  assert.equal(I.format(0.025, "mg"), "25㎍");
+  assert.equal(I.format(0.025, "mg"), "0.025mg");
+  assert.equal(I.format(25, "㎍"), "0.025mg");
+  assert.equal(I.format(2.4, "㎍"), "0.0024mg");
+  assert.equal(I.format(1.279, "mg"), "1.279mg");
   assert.equal(I.format(1500, "mg"), "1.5g");
   assert.equal(I.format(1234, "mg"), "1,234mg");
   assert.equal(I.format(1000, "IU"), "1,000IU");

@@ -19,9 +19,14 @@ MIN_PRODUCTS = 100
 _TO_MG = {"mg": 1.0, "g": 1000.0, "㎍": 0.001}
 
 
+def in_mg(v: float, unit: str) -> tuple[float, str]:
+    """화면에는 mg 만 쓴다(12-29 사용자 결정): (25, "㎍") → (0.025, "mg"), (700, "㎍ RAE") → (0.7, "mg RAE"). 반올림하지 않고 환산한다."""
+    return (round(v / 1000, 9), "mg" + unit[1:]) if unit.startswith("㎍") else (v, unit)
+
+
 def fmt(v: float) -> str:
-    """8.5 → '8.5', 1000.0 → '1,000', 94.5 → '94.5'"""
-    s = f"{v:,.2f}".rstrip("0").rstrip(".")
+    """8.5 → '8.5', 1000.0 → '1,000', 94.5 → '94.5'. 1 미만은 마이크로그램에서 환산한 값이라 줄이지 않는다: 0.0024 → '0.0024'"""
+    s = f"{v:,.{7 if abs(v) < 1 else 4 if abs(v) < 10 else 2}f}".rstrip("0").rstrip(".")
     return s or "0"
 
 
@@ -76,5 +81,9 @@ def amount_stats(products: list[dict], by_id: dict[str, dict], min_products: int
         if limit:
             e["limit"] = limit / _TO_MG[unit]
             e["over_limit"] = sum(v > e["limit"] * 1.0001 for v in nums)
+        for k in ("mode", "median", "low", "high", "dv", "limit"):
+            if k in e:
+                e[k] = in_mg(e[k], unit)[0]
+        e["unit"] = in_mg(0, unit)[1]
         items[iid] = e
     return {"items": items, "products": used, "total": total, "exported": exported}

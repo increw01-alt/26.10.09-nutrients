@@ -49,7 +49,7 @@
     if (!rows.length) return "";
     return '<h3 class="mt-6 text-sm font-extrabold text-ink-900">신고된 표시 함량</h3><dl class="kv-table mt-2">' + rows.map(function (a) {
       var it = a.id && core.byId[a.id];
-      return '<dt>' + (it ? '<a class="hover:text-brand-700 hover:underline" href="' + D.ingredientUrl(it.id) + '">' + esc(a.label) + '</a>' : esc(a.label)) + '</dt><dd>' + esc(fmtNum(a.amount) + a.unit) +
+      return '<dt>' + (it ? '<a class="hover:text-brand-700 hover:underline" href="' + D.ingredientUrl(it.id) + '">' + esc(a.label) + '</a>' : esc(a.label)) + '</dt><dd>' + esc(D.amountMg(a.amount, a.unit)) +
         ' <span class="text-xs text-ink-400">' + esc((a.daily ? "하루 섭취량 " : "제품 ") + fmtNum(a.per) + a.perUnit + (a.daily ? " 기준" : " 기준 (하루 섭취량과 같은지는 라벨 확인)")) + '</span></dd>';
     }).join("") + '</dl><p class="mt-2 text-xs text-ink-400">식약처에 신고된 기준규격의 표시량입니다. 읽을 수 있는 줄만 옮겼으며, 실제 제품 라벨이 우선합니다.</p>';
   }

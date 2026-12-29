@@ -8,7 +8,7 @@
 
   function url(list) { return D.url("product-compare.html") + "?ids=" + list.map(encodeURIComponent).join(","); }
   function amountText(a) {
-    var num = String(a.amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + a.unit;
+    var num = D.amountMg(a.amount, a.unit);
     return esc(num) + (a.daily ? ' <span class="text-xs text-ink-400">하루 섭취량 기준</span>' : ' <span class="text-xs text-ink-400">제품 ' + esc(String(a.per) + a.perUnit) + ' 기준</span>');
   }
   function cell(html) { return '<td class="border-t border-ink-100 px-3 py-3 align-top text-sm leading-relaxed text-ink-700">' + (html || '<span class="text-ink-300">–</span>') + "</td>"; }

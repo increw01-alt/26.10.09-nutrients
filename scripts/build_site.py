@@ -3439,6 +3439,19 @@ def write_glossary(core: dict, cfg: dict, guides: dict) -> list[str]:
 AMOUNT_STATS_PATH = "amount-stats.html"
 
 
+UNIT_FILES = ("ingredients", "interactions", "guides", "compares", "form-compares", "drug-guides", "drug-pairings", "glossary", "longterm", "upper-limits", "guide-cards")
+
+
+def validate_units() -> None:
+    """함량은 mg 로만 적는다(12-29 사용자 결정). 사람이 쓰는 데이터에 마이크로그램 기호나 '10마이크로그램' 같은 값이 들어가면 멈춘다.
+    제품 라벨 읽는 법을 설명하는 '1,000마이크로그램 = 1mg' 만 허용한다."""
+    for name in UNIT_FILES:
+        text = (ROOT / f"data/{name}.json").read_text(encoding="utf-8").replace("1,000마이크로그램 = 1mg", "")
+        m = re.search(r"[㎍㎎㎏]|[μµ]g|\d\s*(?:mcg|ug\b|마이크로그램)", text)
+        if m:
+            raise ValueError(f"data/{name}.json: '{text[max(0, m.start() - 20):m.end()]}' — mg 로 환산해 적어야 합니다(10마이크로그램 → 0.01mg)")
+
+
 def prepare_amount_stats(core: dict) -> None:
     """신고 제품의 하루 표시 함량 통계 — 성분 페이지의 한 줄과 통계 페이지가 함께 쓴다."""
     products = core.get("products_detail")
@@ -3630,7 +3643,7 @@ def prepare_upper_limits(core: dict) -> None:
 
 
 def render_upper_limits(core: dict, cfg: dict) -> str:
-    """영양제 상한섭취량 비교표 — 한국·미국·유럽의 성인 값을 원문 단위 그대로 나란히. 한국 기준이 우선이라는 안내를 유지하고 어느 값이 맞다고 쓰지 않는다."""
+    """영양제 상한섭취량 비교표 — 한국·미국·유럽의 성인 값을 mg 로 나란히. 한국 기준이 우선이라는 안내를 유지하고 어느 값이 맞다고 쓰지 않는다."""
     data, by_id = core["upper_limits"], core["by_id"]
     src, items, date = data["_meta"]["sources"], data["items"], data["_meta"]["updatedAt"]
     title = f"영양제 상한섭취량 표: 한국·미국·유럽 비교 | {cfg['name']}"
@@ -3665,7 +3678,7 @@ def render_upper_limits(core: dict, cfg: dict) -> str:
     </div></section>
     <div class="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6">
       <section id="table" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">비타민·미네랄 {len(items)}종의 하루 상한</h2>{table}
-        <p class="mt-3 text-xs leading-relaxed text-ink-500">단위는 각 기관의 원문 그대로이며 서로 환산하지 않았습니다. 유럽의 '안전 섭취 수준'은 상한을 정할 근거가 부족할 때 제시한 값으로, 이보다 많이 먹으면 곧 위험하다는 뜻은 아닙니다.</p></section>
+        <p class="mt-3 text-xs leading-relaxed text-ink-500">마이크로그램으로 적힌 값은 mg 로 바꿔 적었고(1,000마이크로그램 = 1mg), RAE·RE·α-TE 처럼 기준이 다른 단위끼리는 환산하지 않았습니다. 유럽의 '안전 섭취 수준'은 상한을 정할 근거가 부족할 때 제시한 값으로, 이보다 많이 먹으면 곧 위험하다는 뜻은 아닙니다.</p></section>
       <section id="none" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">세 곳 모두 상한을 정하지 않은 성분</h2><p class="mt-3 text-[15px] leading-relaxed text-ink-700">{none}. 상한이 없다는 것은 근거가 부족해 숫자를 정하지 못했다는 뜻이며, 많이 먹어도 안전하다는 뜻이 아닙니다.</p></section>
       <section id="read" class="scroll-mt-24 rounded-3xl bg-cream-200 p-6 sm:p-8"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">표를 볼 때 알아 둘 점</h2><ul class="list-dot mt-3 space-y-2 text-[15px] leading-relaxed text-ink-800">
         <li>같은 성분도 기관마다 근거로 삼은 연구와 여유를 두는 정도가 달라 값이 다릅니다. 비타민B6는 한국 50mg, 미국 100mg, 유럽 12mg입니다.</li>
@@ -3710,7 +3723,7 @@ def food_section(core: dict, it: dict) -> str:
     data, iid = core.get("foods") or {}, it["id"]
     if iid not in food_facts.FOOD_DV or not data:
         return ""
-    foods, name, (dv, unit) = data["foods"], food_name(it), food_facts.FOOD_DV[iid]
+    foods, name, (dv, unit) = data["foods"], food_name(it), food_facts.shown_dv(iid)
     main, small = food_facts.ranked(foods, iid, "main"), food_facts.ranked(foods, iid, "small")
     note = food_facts.NOTES.get(iid)
     return (f'<p class="text-[15px] leading-relaxed text-ink-700">흔히 먹는 식품 {food_facts.measured(foods, iid)}가지를 견주면 <strong>{esc(", ".join(r["name"] for r in main[:3]))}</strong> 순으로 많습니다. 하루 기준치는 {food_facts.fmt(dv)}{esc(unit)}입니다.</p>'
@@ -3730,7 +3743,7 @@ def render_nutrient_foods(core: dict, cfg: dict) -> str:
     desc = f"비타민C는 {top3('vitamin-c')}, 칼슘은 {top3('calcium')}에 많습니다. 영양소 {len(ids)}종이 많은 음식을 농촌진흥청 국가표준식품성분 자료로 100g당 함량과 함께 정리했습니다."
 
     def row(i: str) -> str:
-        dv, unit = food_facts.FOOD_DV[i]
+        dv, unit = food_facts.shown_dv(i)
         items = "".join(f'<li><span class="font-semibold text-ink-900">{esc(r["name"])}</span> <span class="whitespace-nowrap text-ink-500">{r["amount"]}{esc(unit.split(" ")[0])}</span></li>' for r in food_facts.ranked(foods, i, "main", 5))
         return (f'<li id="{i}" class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><h3 class="flex flex-wrap items-baseline justify-between gap-2 text-lg font-extrabold text-ink-900">{esc(food_name(by_id[i]))}<span class="text-xs font-semibold text-ink-500">하루 기준치 {food_facts.fmt(dv)}{esc(unit)}</span></h3>'
                 f'<ol class="mt-3 list-decimal space-y-1 pl-5 text-sm leading-relaxed">{items}</ol>'
@@ -4105,6 +4118,7 @@ def main() -> int:
     validate_adverse(core["adverse"], core["by_id"])
     prepare_upper_limits(core)   # 나라별 상한섭취량 표 (성분 페이지의 참고 한 줄이 먼저 쓴다)
     prepare_functions(core, core["guides"])   # 기능성별 허브 모델 (성분 페이지의 기능성 칩이 먼저 쓴다)
+    validate_units()
     prepare_amount_stats(core)   # 신고 제품의 하루 표시 함량 통계 (성분 페이지의 한 줄과 통계 페이지)
     prepare_compares(core, core["guides"])    # 성분 비교 모델 (성분 페이지의 비교 글 칩, 기능성 모델 뒤)
     prepare_drug_guides(core, core["guides"])  # 약별 영양제 가이드 모델 (성분 페이지의 '약과 함께' 칩)
