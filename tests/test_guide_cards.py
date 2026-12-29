@@ -35,10 +35,10 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("최종 수정 " + gd["updatedAt"], html)
 
     def test_guides_without_cards_are_unchanged(self):
-        html = B.render_guide(self.guide("immunity"), self.guides, self.core, self.cfg)
+        html = B.render_guide(self.guide("menopause"), self.guides, self.core, self.cfg)
         self.assertNotIn('id="cards"', html)
         self.assertIn("핵심 성분</h2>", html)
-        g = next(x for x in self.guides["items"] if x["slug"] == "immunity")
+        g = next(x for x in self.guides["items"] if x["slug"] == "menopause")
         self.assertIn("최종 수정 " + (g.get("updatedAt") or self.guides["_meta"]["updatedAt"]), html)
 
     def test_magnesium_numbers_match_site_data(self):
@@ -160,6 +160,17 @@ class GuideCardTests(unittest.TestCase):
         rows = dict(self.cards["liver-health"][3]["rows"])
         for name, key in (("밀크씨슬", "milk-thistle"), ("헛개나무", "hovenia")):
             self.assertIn(rows[name].split(" ")[-1], self.core["by_id"][key]["dosage"]["daily"])
+
+    def test_immunity_numbers_match_site_data(self):
+        """면역력 카드의 아연 함량·상한과 기능성 문구가 사이트 데이터와 같은지 본다."""
+        for x in self.cards["immunity"][4]["labels"]:
+            food = x["text"].strip()
+            self.assertAlmostEqual(float(x["value"][:-2]), self.food_value(food, "zinc"), delta=0.051, msg=food)
+        self.assertIn(self.core["by_id"]["zinc"]["dosage"]["upper"], self.cards["immunity"][4]["text"])
+        claims = {k: self.core["by_id"][k]["mfdsFunction"] for k in ("zinc", "red-ginseng", "vitamin-c", "vitamin-d")}
+        self.assertIn(dict(self.cards["immunity"][3]["rows"])["아연"], claims["zinc"])
+        self.assertIn("면역력 증진", claims["red-ginseng"])
+        self.assertNotIn("면역", claims["vitamin-c"] + claims["vitamin-d"])
 
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
