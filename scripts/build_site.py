@@ -1011,9 +1011,9 @@ def guide_cards_html(cards: list, label: str) -> str:
         out += (f'<li class="gc{" gc-dark" if c.get("dark") else ""}" style="background-color:{esc(c["bg"])}"><div class="gc-text"><p class="gc-kicker"><span>{esc(c["kicker"])}</span><span>{n} / {len(cards)}</span></p><h3>{title}</h3>{lead}{lst}</div>'
                 f'<div class="gc-art"><img src="../assets/images/guides/{esc(c["image"])}?v={ver}" alt="{esc(c["alt"])}" width="{c["w"]}" height="{c["h"]}" {"fetchpriority=" + chr(34) + "high" + chr(34) if n == 1 else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">{labels}</div>'
                 + (f'<div class="gc-foot">{foot}</div>' if foot else "") + "</li>")
-    return (f'<section id="cards" class="scroll-mt-24" aria-labelledby="cards-h"><div class="gc-top"><div><h2 id="cards-h" class="text-2xl font-extrabold tracking-tight text-ink-900">카드로 먼저 보기</h2><p class="mt-1 text-sm text-ink-500">옆으로 넘기면 건강정보와 영양정보를 차례로 볼 수 있습니다.</p></div>'
-            f'<div class="gc-nav" hidden><button type="button" aria-label="이전 카드">‹</button><button type="button" aria-label="다음 카드">›</button></div></div>'
-            f'<ul class="gc-list" tabindex="0" aria-label="{esc(label)} 카드 {len(cards)}장">{out}</ul><p class="mt-2 text-xs text-ink-500">그림은 AI로 만들었으며 등장인물은 실제 인물이 아닙니다.</p></section>')
+    return (f'<section id="cards" class="scroll-mt-24" aria-labelledby="cards-h"><div class="gc-top"><h2 id="cards-h" class="text-2xl font-extrabold tracking-tight text-ink-900">카드로 먼저 보기</h2><p class="mt-1 text-sm text-ink-500">옆으로 넘기면 건강정보와 영양정보를 차례로 볼 수 있습니다.</p></div>'
+            f'<div class="gc-wrap"><div class="gc-nav" hidden><button type="button" aria-label="이전 카드">‹</button><button type="button" aria-label="다음 카드">›</button></div>'
+            f'<ul class="gc-list" tabindex="0" aria-label="{esc(label)} 카드 {len(cards)}장">{out}</ul></div><p class="mt-2 text-xs text-ink-500">그림은 AI로 만들었으며 등장인물은 실제 인물이 아닙니다.</p></section>')
 
 
 def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:

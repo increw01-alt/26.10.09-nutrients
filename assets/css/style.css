@@ -719,12 +719,22 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 .footer-static p { max-width: 80rem; margin: 1rem auto 0; font-size: .75rem; line-height: 1.6; }
 
 /* 가이드의 넘겨 보는 카드 (build_site.py guide_cards_html, 버튼은 pages/guide.js) */
-.gc-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-.gc-nav { display: flex; gap: .5rem; flex: none; }
+.gc-top { padding-right: 7rem; }   /* 휴대폰: 제목 오른쪽에 넘기기 버튼 자리 */
+.gc-wrap { position: relative; margin-top: 1rem; }
+.gc-nav { position: absolute; right: 0; bottom: calc(100% + 1rem); display: flex; gap: .5rem; }
 .gc-nav[hidden] { display: none; }
 .gc-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c5dcbf; background: #fff; color: #1e5c3f; font-size: 1.25rem; }
 .gc-nav button:disabled { opacity: .35; }
-.gc-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 1rem -1rem 0; padding: 0 1rem .75rem; scroll-padding: 1rem; list-style: none; }
+/* PC·태블릿: 넘기기 버튼을 카드 양 끝, 세로 가운데에 겹쳐 둔다 */
+@media (min-width: 768px) {
+  .gc-top { padding-right: 0; }
+  .gc-nav { position: static; }
+  .gc-nav button { position: absolute; z-index: 2; top: 50%; left: -24px; width: 48px; height: 48px; margin-top: -24px; font-size: 1.5rem; box-shadow: 0 4px 14px rgba(23, 53, 45, .22); }
+  .gc-nav button:last-child { left: auto; right: -24px; }
+  .gc-nav button:hover:not(:disabled) { background: #1e5c3f; color: #fff; }
+  .gc-nav button:disabled { opacity: .5; }
+}
+.gc-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1rem; padding: 0 1rem .75rem; scroll-padding: 1rem; list-style: none; }
 .gc { flex: 0 0 min(88vw, 360px); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; color: #2b3f37; font-size: 1rem; line-height: 1.5; word-break: keep-all; }
 .gc-text { padding: 22px 22px 14px; }
 .gc-kicker { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; font-weight: 700; color: #a3202f; }

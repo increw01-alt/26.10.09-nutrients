@@ -364,6 +364,13 @@ class GuideCardTests(unittest.TestCase):
         self.assertNotIn("72시간", str(guide))
         self.assertIn("응급실", self.cards["tinnitus-dizziness"][5]["strong"])
 
+    def test_nav_buttons_sit_inside_card_wrap(self):
+        """넘기기 버튼이 카드 목록과 같은 틀 안에 있어야 PC 에서 카드 양 끝 가운데에 놓인다."""
+        html = B.guide_cards_html(self.cards["acne"], "여드름")
+        self.assertIn('<div class="gc-wrap"><div class="gc-nav" hidden>', html)
+        self.assertLess(html.index('class="gc-nav"'), html.index('class="gc-list"'))
+        self.assertIn('</ul></div>', html)
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
