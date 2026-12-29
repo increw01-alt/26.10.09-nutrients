@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "note": "가이드 상단의 넘겨 보는 카드(수동). 키는 가이드 slug. 글자는 그림에 넣지 않고 여기 적는다. image 는 assets/images/guides/ 의 글자 없는 WebP(720px), bg 는 그림 위쪽 색, labels 의 x·y 는 그림 안 위치(%). 원본 그림은 저장소 밖(사용자 사진 폴더)에 둔다."
+  },
+  "items": {
+    "eye-twitch": [
+      { "image": "eye-twitch-1.webp", "w": 720, "h": 692, "bg": "#203634", "dark": true, "kicker": "건강정보와 영양정보를 한 번에", "title": "눈꺼풀이 파르르,\n마그네슘 부족일까?", "accent": "마그네슘 부족", "alt": "보름달 아래 휴대폰을 들고 눈가를 만지는 한복 차림의 여성" },
+      { "image": "eye-twitch-2.webp", "w": 720, "h": 561, "bg": "#fdf4e7", "kicker": "건강정보", "title": "먼저 돌아볼 것은\n요즘의 생활입니다", "lead": "피로와 수면 부족, 스트레스, 카페인과 술, 긴 화면 사용", "alt": "등불 옆에서 노트북과 커피를 앞에 두고 눈을 비비는 여성", "strong": "대부분 며칠에서 몇 주 안에 가라앉습니다.", "sources": [{ "label": "NHS", "url": "https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/" }, { "label": "MedlinePlus", "url": "https://medlineplus.gov/ency/article/000756.htm" }, { "label": "2024 연구(화면 사용)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11398718/" }] },
+      { "image": "eye-twitch-3.webp", "w": 720, "h": 551, "bg": "#fac5a4", "kicker": "흔한 오해", "title": "혈중 마그네슘은\n차이가 없었습니다", "lead": "떨림이 있는 사람과 없는 사람을 비교한 연구 2건의 결과", "alt": "갓을 쓴 선비가 채혈관이 하나씩 올려진 수평 저울을 보는 모습", "labels": [{ "text": "떨림 있는 사람", "x": 23, "y": 43 }, { "text": "떨림 없는 사람", "x": 78.5, "y": 43 }], "text": "혈액만 본 관찰 연구라 원인까지 확정하지는 못합니다.", "sources": [{ "label": "2021 한국 연구", "url": "https://synapse.koreamed.org/articles/1148507" }, { "label": "2024 튀르키예 연구", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11398718/" }] },
+      { "image": "eye-twitch-4.webp", "w": 720, "h": 486, "bg": "#fbf0e1", "kicker": "영양정보", "title": "마그네슘은 신경과\n근육 기능 유지에 필요", "lead": "떨림을 멈추는 기능으로 인정된 것은 아닙니다.", "alt": "약장 앞에서 라벨 없는 영양제 병을 살펴보는 여성", "rows": [["하루 권장량", "식사 포함 남 360~380mg, 여 280mg"], ["보충제 상한", "성인 하루 350mg"], ["먼저 상담", "신장 질환이 있거나 약을 먹고 있다면"]], "sources": [{ "label": "식약처" }, { "label": "2025 한국인 영양소 섭취기준" }] },
+      { "image": "eye-twitch-5.webp", "w": 720, "h": 576, "bg": "#f8e7d3", "kicker": "영양정보", "title": "마그네슘,\n식탁에서 먼저 챙기기", "alt": "놋그릇에 담은 노란콩, 두부, 귀리밥, 현미밥, 호박씨", "labels": [{ "text": "삶은 노란콩", "value": "109mg", "x": 33, "y": 43 }, { "text": "두부", "value": "80mg", "x": 68.5, "y": 43 }, { "text": "귀리밥", "value": "78mg", "x": 21.5, "y": 92 }, { "text": "현미밥", "value": "60mg", "x": 54.5, "y": 92 }, { "text": "호박씨", "value": "53mg", "x": 84, "y": 88 }], "text": "볶은 호박씨는 10g, 나머지는 100g 기준입니다. 하루 기준치는 315mg입니다.", "sources": [{ "label": "농촌진흥청 국가표준식품성분 DB 10.4" }] },
+      { "image": "eye-twitch-6.webp", "w": 720, "h": 517, "bg": "#1f3633", "dark": true, "kicker": "병원에 가야 할 때", "title": "이럴 때는 영양제보다\n진료가 먼저입니다", "list": ["2주 넘게 이어진다", "떨릴 때 눈이 완전히 감긴다", "뺨이나 입꼬리도 함께 움직인다", "눈꺼풀이 처지거나 눈이 붓고 붉다"], "alt": "갓에 흰 가운을 입은 의사에게 눈가를 가리켜 보이는 여성", "strong": "힘이 빠지거나 말이 어눌해지면 바로 119", "sources": [{ "label": "NHS(진료 기준)", "url": "https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/" }, { "label": "MedlinePlus", "url": "https://medlineplus.gov/ency/article/000756.htm" }] }
+    ]
+  }
+}

@@ -716,3 +716,35 @@ main:not(.home) input:not([type="checkbox"]):not([type="radio"]):focus-visible, 
 /* 스크립트가 돌기 전(또는 꺼진 경우)의 푸터 링크 — layout.js 가 원래 푸터로 바꾼다 */
 .footer-static { margin-top: 5rem; border-top: 1px solid #e8eee1; background: #f8faf5; padding: 2rem 1rem; font-size: .875rem; }
 .footer-static ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; max-width: 80rem; margin: 0 auto; }
+
+/* 가이드의 넘겨 보는 카드 (build_site.py guide_cards_html, 버튼은 pages/guide.js) */
+.gc-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.gc-nav { display: flex; gap: .5rem; flex: none; }
+.gc-nav[hidden] { display: none; }
+.gc-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #c5dcbf; background: #fff; color: #1e5c3f; font-size: 1.25rem; }
+.gc-nav button:disabled { opacity: .35; }
+.gc-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 1rem -1rem 0; padding: 0 1rem .75rem; scroll-padding: 1rem; list-style: none; }
+.gc { flex: 0 0 min(88vw, 360px); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; color: #2b3f37; font-size: 1rem; line-height: 1.5; word-break: keep-all; }
+.gc-text { padding: 22px 22px 14px; }
+.gc-kicker { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; font-weight: 700; color: #a3202f; }
+.gc-kicker span:last-child { flex: none; font-weight: 500; color: #4d5b50; }
+.gc h3 { margin: .4rem 0 .5rem; font-size: 1.65rem; line-height: 1.26; letter-spacing: -.035em; font-weight: 800; color: #17352d; }
+.gc h3 em { font-style: normal; color: #f0b7a4; }
+.gc-text ul { font-weight: 600; }
+.gc-text li { padding: .15rem 0 .15rem .85rem; position: relative; }
+.gc-text li::before { content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: #f0b7a4; }
+.gc-art { position: relative; margin-top: auto; }
+.gc-art img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 7%); mask-image: linear-gradient(transparent, #000 7%); }
+.gc-label { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; line-height: 1.2; font-weight: 600; color: #17352d; }
+.gc-label b { font-weight: 800; }
+.gc-foot { background: #17352d; color: #fff; padding: 14px 22px 16px; font-size: .9375rem; }
+.gc-strong { font-size: 1.0625rem; font-weight: 700; }
+.gc-foot dl > div { display: flex; gap: .75rem; padding: .15rem 0; }
+.gc-foot dt { flex: 0 0 5.2rem; font-weight: 700; color: #f0b7a4; }
+.gc-src { margin-top: .4rem; font-size: .75rem; color: #d3e2cc; }
+.gc-src a { text-decoration: underline; }
+.gc-dark, .gc-dark h3 { color: #fff; }
+.gc-dark .gc-kicker { color: #f0b7a4; }
+.gc-dark .gc-kicker span:last-child { color: #d3e2cc; }
+.gc-dark .gc-foot { background: #fcf7eb; color: #17352d; }
+.gc-dark .gc-src { color: #4d5b50; }

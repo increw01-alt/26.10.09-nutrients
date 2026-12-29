@@ -957,11 +957,62 @@ def guide_facts_html(core: dict, slug: str) -> tuple[str, str]:
                   f'<p class="mt-3 text-xs leading-relaxed text-ink-500">{note}</p></section>')
 
 
+GUIDE_CARD_DIR = ROOT / "assets/images/guides"
+GUIDE_CARD_FORBIDDEN = ("치료", "예방", "완치")
+
+
+def load_guide_cards(slugs: set) -> dict:
+    """data/guide-cards.json(수동) — 가이드 상단의 넘겨 보는 카드. 없는 slug·그림, 빠진 필수 항목, 금칙어는 빌드에서 막는다."""
+    items = (read_json(DATA_DIR / "guide-cards.json", {}) or {}).get("items") or {}
+    for slug, cards in items.items():
+        if slug not in slugs:
+            raise ValueError(f"data/guide-cards.json: 없는 가이드 slug {slug}")
+        for n, c in enumerate(cards, 1):
+            if not all(c.get(k) for k in ("image", "w", "h", "bg", "kicker", "title", "alt")):
+                raise ValueError(f"data/guide-cards.json {slug} {n}번: image·w·h·bg·kicker·title·alt 가 필요합니다")
+            if not (GUIDE_CARD_DIR / c["image"]).exists():
+                raise ValueError(f"data/guide-cards.json {slug} {n}번: 그림이 없습니다 {c['image']}")
+            word = next((w for w in GUIDE_CARD_FORBIDDEN if w in json.dumps(c, ensure_ascii=False)), None)
+            if word:
+                raise ValueError(f"data/guide-cards.json {slug} {n}번: 쓸 수 없는 표현 '{word}'")
+    return items
+
+
+def guide_cards_html(cards: list, label: str) -> str:
+    """넘겨 보는 카드 섹션. 글자는 그림에 넣지 않고 HTML 로 써서 휴대폰·검색·화면 낭독기에서 읽힌다. 넘기기 버튼은 pages/guide.js."""
+    if not cards:
+        return ""
+    out = ""
+    for n, c in enumerate(cards, 1):
+        src = lambda s: f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a>' if s.get("url") else esc(s["label"])
+        title = "<br>".join(esc(x) for x in c["title"].split("\n"))
+        if c.get("accent"):
+            title = title.replace(esc(c["accent"]), f'<em>{esc(c["accent"])}</em>', 1)
+        lead = f'<p>{esc(c["lead"])}</p>' if c.get("lead") else ""
+        lst = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in c["list"]) + "</ul>" if c.get("list") else ""
+        labels = "".join(f'<span class="gc-label" style="left:{x["x"]}%;top:{x["y"]}%">{esc(x["text"])}{" <b>" + esc(x["value"]) + "</b>" if x.get("value") else ""}</span>' for x in c.get("labels", []))
+        foot = (f'<p class="gc-strong">{esc(c["strong"])}</p>' if c.get("strong") else "") + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
+        if c.get("rows"):
+            foot += "<dl>" + "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in c["rows"]) + "</dl>"
+        if c.get("sources"):
+            foot += '<p class="gc-src">자료: ' + ", ".join(src(s) for s in c["sources"]) + "</p>"
+        ver = asset_digest(GUIDE_CARD_DIR / c["image"])
+        out += (f'<li class="gc{" gc-dark" if c.get("dark") else ""}" style="background-color:{esc(c["bg"])}"><div class="gc-text"><p class="gc-kicker"><span>{esc(c["kicker"])}</span><span>{n} / {len(cards)}</span></p><h3>{title}</h3>{lead}{lst}</div>'
+                f'<div class="gc-art"><img src="../assets/images/guides/{esc(c["image"])}?v={ver}" alt="{esc(c["alt"])}" width="{c["w"]}" height="{c["h"]}" {"fetchpriority=" + chr(34) + "high" + chr(34) if n == 1 else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">{labels}</div>'
+                + (f'<div class="gc-foot">{foot}</div>' if foot else "") + "</li>")
+    return (f'<section id="cards" class="scroll-mt-24" aria-labelledby="cards-h"><div class="gc-top"><div><h2 id="cards-h" class="text-2xl font-extrabold tracking-tight text-ink-900">카드로 먼저 보기</h2><p class="mt-1 text-sm text-ink-500">옆으로 넘기면 건강정보와 영양정보를 차례로 볼 수 있습니다.</p></div>'
+            f'<div class="gc-nav" hidden><button type="button" aria-label="이전 카드">‹</button><button type="button" aria-label="다음 카드">›</button></div></div>'
+            f'<ul class="gc-list" tabindex="0" aria-label="{esc(label)} 카드 {len(cards)}장">{out}</ul><p class="mt-2 text-xs text-ink-500">그림은 AI로 만들었으며 등장인물은 실제 인물이 아닙니다.</p></section>')
+
+
 def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     types = guides["_meta"]["types"]
     t = types.get(gd["type"], {})
     by_id = core["by_id"]
     cats = core["categories"]
+    updated = gd.get("updatedAt") or guides["_meta"].get("updatedAt", "")   # 한 편만 고쳤을 때는 그 가이드의 updatedAt
+    cards_html = guide_cards_html((guides.get("cards") or {}).get(gd["slug"]) or [], gd["h1"])
+    ing_title = "관련 영양 성분" if cards_html else "핵심 성분"   # 카드가 있는 가이드는 건강정보가 먼저라 성분을 뒤에 둔다
     path = f"guide/{gd['slug']}.html"
     url = page_url(cfg, path)
     desc = gd["description"]
@@ -973,7 +1024,7 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
             {"@type": "ListItem", "position": 2, "name": "영양제 가이드", "item": page_url(cfg, "guides.html")},
             {"@type": "ListItem", "position": 3, "name": gd["h1"], "item": url}]},
         {"@type": "Article", "headline": gd["title"], "description": desc, "mainEntityOfPage": url, "keywords": ", ".join(gd["keywords"]),
-         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": guides["_meta"].get("updatedAt", ""), **({"datePublished": gd["publishedAt"]} if gd.get("publishedAt") else {})},
+         "author": {"@type": "Organization", "name": cfg["name"]}, "publisher": {"@type": "Organization", "name": cfg["name"]}, "dateModified": updated, **({"datePublished": gd["publishedAt"]} if gd.get("publishedAt") else {})},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in gd["faq"]]},
     ]}
     head = head_html(cfg, title=f"{gd['title']} | {cfg['name']}", desc=desc, path=path, root="../", keywords=", ".join(gd["keywords"]),
@@ -1033,11 +1084,11 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
     related_html = "".join(guide_card(r, types, "../") for r in related)
     all_ids = ",".join(x["id"] for x in gd["ingredients"][:6])
     facts_chip, facts_section = guide_facts_html(core, gd["slug"])
-    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("ingredients", "핵심 성분"), ("facts", facts_chip), ("combos", "추천 조합")) if {"combos": combo_html, "facts": facts_section}.get(a, gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
+    nav_chips = "".join(f'<a href="#{a}" class="chip">{b}</a>' for a, b in (("cards", "카드로 보기"), ("ingredients", ing_title), ("facts", facts_chip), ("combos", "추천 조합")) if {"cards": cards_html, "combos": combo_html, "facts": facts_section}.get(a, gd["ingredients"])) + ("".join(f'<a href="#sec-{i}" class="chip">{esc(sec["h2"][:14])}</a>' for i, sec in enumerate(gd.get("sections", [])[:0]))) + '<a href="#tips" class="chip">이렇게 드세요</a><a href="#faq" class="chip">FAQ</a>' + ('<a href="#compares" class="chip">비교 글</a>' if cmps_html else '')
 
     cluster = guide_cluster_links(gd, core)
     cluster_html = ('<p class="mt-4 text-sm text-ink-600">같은 주제의 다른 자료: ' + " · ".join(f'<a class="font-bold text-brand-700 underline" href="{esc(h)}">{esc(lbl)}</a>' for h, lbl in cluster) + "</p>") if cluster else ""
-    ing_section = (f"""<section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">핵심 성분</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
+    ing_section = (f"""<section id="ingredients" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">{ing_title}</h2><p class="mt-1 text-sm text-ink-500">각 성분을 누르면 효능·권장량·주의사항과 함유 제품을 볼 수 있습니다.</p>{ing_wrap}
         <button type="button" class="btn-outline mt-4" data-my-add="{all_ids}"><i data-lucide="plus"></i>이 성분들을 내 영양제에 추가</button>
         <a href="../compatibility.html?items={all_ids}" class="btn-primary mt-4"><i data-lucide="heart-handshake"></i>이 성분들로 궁합·복용 시간표 만들기 <i data-lucide="arrow-right"></i></a></section>""") if gd["ingredients"] else ""   # 핵심 성분이 없는 가이드는 섹션을 그리지 않는다
     body = f"""
@@ -1051,13 +1102,14 @@ def render_guide(gd: dict, guides: dict, core: dict, cfg: dict) -> str:
       <p class="page-lead mt-4 max-w-3xl">{intro_html}</p>
       <div class="mt-5 flex flex-wrap gap-2 text-xs">{nav_chips}</div>
       {cluster_html}
-      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · {('게시 ' + esc(gd['publishedAt']) + ' · ') if gd.get('publishedAt') else ''}최종 수정 {esc(guides['_meta'].get('updatedAt', ''))}</p>
+      <p class="mt-4 text-xs text-ink-400">식약처 인정 기능성 표현을 기준으로 작성한 일반 건강 정보이며 의학적 조언이 아닙니다 · {('게시 ' + esc(gd['publishedAt']) + ' · ') if gd.get('publishedAt') else ''}최종 수정 {esc(updated)}</p>
     </div></section>
     <div class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
+      {(cards_html + sections_html) if cards_html else ""}
       {ing_section}
       {facts_section}
       {('<section id="combos" class="scroll-mt-24"><h2 class="text-2xl font-extrabold tracking-tight text-ink-900">함께 먹으면 좋은 조합</h2><div class="mt-4 grid gap-4 md:grid-cols-2">' + combo_html + '</div></section>') if combo_html else ''}
-      {sections_html}
+      {"" if cards_html else sections_html}
       {ref_links_section("guides", gd["slug"])}
       <section id="tips" class="scroll-mt-24 grid gap-4 md:grid-cols-2"><div class="rounded-2xl border border-ink-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="lightbulb" class="h-5 w-5 text-amber-500"></i>이렇게 드세요</h2><div class="mt-3">{tips_html}</div></div><div class="rounded-2xl border border-amber-100 bg-white p-6 shadow-card"><h2 class="flex items-center gap-2 text-lg font-extrabold text-ink-900"><i data-lucide="triangle-alert" class="h-5 w-5 text-amber-600"></i>주의할 점</h2><div class="mt-3">{caut_html}</div></div></section>
       <section class="rounded-2xl border border-ink-100 bg-cream-200 p-5"><h2 class="text-base font-extrabold text-ink-900">바로 보는 표</h2><p class="mt-1 text-sm text-ink-700">선택 없이 전체를 훑어보려면 <a class="font-bold text-brand-700 underline" href="../compatibility-chart.html">영양제 궁합표</a>와 <a class="font-bold text-brand-700 underline" href="../timing-chart.html">영양제 복용 시간표</a>를 참고하세요.</p></section>
@@ -1197,6 +1249,7 @@ def render_feed(guides: dict, cfg: dict) -> str:
 def build_guides(core: dict, cfg: dict) -> dict:
     guides = read_json(DATA_DIR / "guides.json", {"_meta": {"types": {}}, "items": []})
     guides["by_id"] = {g["id"]: g for g in guides["items"]}
+    guides["cards"] = load_guide_cards({g["slug"] for g in guides["items"]})
     write_guides_index(guides)
     GUIDE_DIR.mkdir(exist_ok=True)
     wanted = set()
