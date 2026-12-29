@@ -984,6 +984,8 @@ def load_guide_cards(slugs: set) -> dict:
             word = next((w for w in GUIDE_CARD_FORBIDDEN if w in json.dumps(c, ensure_ascii=False)), None)
             if word:
                 raise ValueError(f"data/guide-cards.json {slug} {n}번: 쓸 수 없는 표현 '{word}'")
+            if "㎍" in json.dumps(c, ensure_ascii=False) and "마이크로그램" not in json.dumps(c, ensure_ascii=False):
+                raise ValueError(f"data/guide-cards.json {slug} {n}번: ㎍ 를 쓰면 '마이크로그램' 설명을 함께 적어야 합니다")
     return items
 
 

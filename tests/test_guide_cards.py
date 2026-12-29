@@ -64,7 +64,7 @@ class GuideCardTests(unittest.TestCase):
             value = next(v[key] for name, v in foods.items() if name.startswith(food + "("))
             self.assertEqual(x["value"], f"{value:.1f}{unit}" if value < 10 else f"{value:.0f}{unit}", food)
         rows = dict(next(c["rows"] for c in self.cards["mouth-ulcer"] if c.get("rows")))
-        self.assertIn("2.4㎍", rows["비타민B12"])
+        self.assertIn("2.4마이크로그램", rows["비타민B12"])
         self.assertIn("2.4㎍", self.core["by_id"]["vitamin-b12"]["dosage"]["daily"])
         for part in ("남", "8mg", "여", "12mg"):
             self.assertIn(part, rows["철"])
@@ -89,7 +89,7 @@ class GuideCardTests(unittest.TestCase):
         daily = lambda i: self.core["by_id"][i]["dosage"]["daily"]
         rows = {a: b for slug in ("numbness", "fatigue", "skin-health") for a, b in self.cards[slug][3]["rows"]}
         self.assertIn("2.4㎍", daily("vitamin-b12"))
-        self.assertIn("2.4㎍", rows["하루 권장량"])
+        self.assertIn("2.4마이크로그램", rows["하루 권장량"])
         for label, part, ing in (("홍삼·인삼", "3~80mg", "red-ginseng"), ("홍삼·인삼", "3~80mg", "ginseng"), ("홍경천추출물", "200~600mg", "rhodiola"), ("히알루론산", "120~240mg", "hyaluronic-acid"), ("비타민C", "100mg", "vitamin-c")):
             self.assertIn(part, rows[label])
             self.assertIn(part, daily(ing))
@@ -111,7 +111,7 @@ class GuideCardTests(unittest.TestCase):
         rows = dict(self.cards["dryness"][3]["rows"])
         self.assertIn("600~2,240mg", rows["오메가3"])
         self.assertIn("600~2,240mg", self.core["by_id"]["omega-3"]["dosage"]["daily"])
-        self.assertIn("3,000㎍", rows["비타민A"])
+        self.assertIn("3,000마이크로그램", rows["비타민A"])
         self.assertIn("3,000㎍", self.core["by_id"]["vitamin-a"]["dosage"]["upper"])
         self.assertNotIn("유일하게", self.guide("dryness")["intro"])   # 개별인정 원료가 더 있다
 
@@ -126,7 +126,7 @@ class GuideCardTests(unittest.TestCase):
             self.assertEqual(x["value"], f"{value:.1f}{unit}" if value < 10 else f"{value:.0f}{unit}", food)
         labels = {x["text"].strip(): x["value"] for x in self.cards["hair-health"][2]["labels"]}
         daily = self.core["by_id"]["biotin"]["dosage"]["daily"]
-        self.assertIn(labels["충분섭취량"], daily)
+        self.assertTrue(daily.startswith(f'{round(float(labels["충분섭취량"].replace("mg", "")) * 1000)}㎍'), daily)   # 카드는 모발용 제품과 같은 단위(mg)로 적는다
         self.assertIn(labels["모발용 제품"], daily)
         self.assertNotIn("모발", self.core["by_id"]["biotin"]["mfdsFunction"])
 
@@ -276,7 +276,7 @@ class GuideCardTests(unittest.TestCase):
             self.assertEqual(x["value"], f"{foods[food]['selenium']:.0f}㎍", food)
         ids = {"비타민C": "vitamin-c", "비타민E": "vitamin-e", "셀레늄": "selenium"}
         for label, value in self.cards["antioxidant"][3]["rows"]:
-            self.assertTrue(self.core["by_id"][ids[label]]["dosage"]["upper"].startswith(value.replace("까지", "")), label)
+            self.assertTrue(self.core["by_id"][ids[label]]["dosage"]["upper"].startswith(value.replace("까지", "").replace("마이크로그램", "㎍")), label)
 
     def test_urinary_numbers_match_site_data(self):
         """요로 건강 카드의 크랜베리 섭취량이 성분 사전과 같은지 본다."""
@@ -339,6 +339,14 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("응급실", cards[5]["strong"])
         guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "prostate")
         self.assertFalse(any("PSA 를 조금 낮출" in s["body"] for s in guide["sections"]))
+
+    def test_microgram_symbol_is_explained(self):
+        """㎍ 는 깨진 글자로 오해하기 쉬워, 기호를 쓴 카드에는 '마이크로그램' 설명이 함께 있어야 한다."""
+        for slug, cards in self.cards.items():
+            for n, c in enumerate(cards, 1):
+                text = json.dumps(c, ensure_ascii=False)
+                if "㎍" in text:
+                    self.assertIn("마이크로그램", text, f"{slug} {n}번")
 
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
