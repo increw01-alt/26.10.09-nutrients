@@ -348,6 +348,22 @@ class GuideCardTests(unittest.TestCase):
                 if "㎍" in text:
                     self.assertIn("마이크로그램", text, f"{slug} {n}번")
 
+    def test_thyroid_pms_tinnitus_cards_match_site_data(self):
+        """갑상선·생리통·이명 카드의 음식 함량과 섭취량이 사이트 데이터와 같고, 돌발성 난청 안내가 바로잡힌 상태인지 본다."""
+        foods = {f["name"].split("(")[0]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"] if f["kind"] == "main"}
+        for x in self.cards["thyroid"][4]["labels"]:
+            self.assertEqual(x["value"], f"{foods[x['text'].strip()]['iodine']:,.0f}㎍", x["text"])
+        foods["파프리카"] = foods["빨간 파프리카"]
+        for x in self.cards["pms"][4]["labels"]:
+            self.assertEqual(x["value"], f"{foods[x['text'].strip()]['vitamin-b6']:.2f}mg", x["text"])
+        self.assertIn("월경 전 불편한 상태 210mg", self.core["by_id"]["gla"]["dosage"]["daily"])
+        self.assertIn("210~300mg", dict(self.cards["pms"][3]["rows"])["감마리놀렌산"])
+        self.assertIn("50mg", dict(self.cards["pms"][3]["rows"])["비타민B6"])
+        self.assertNotIn("이명", self.core["by_id"]["ginkgo"]["mfdsFunction"])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "tinnitus-dizziness")
+        self.assertNotIn("72시간", str(guide))
+        self.assertIn("응급실", self.cards["tinnitus-dizziness"][5]["strong"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
