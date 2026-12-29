@@ -324,6 +324,14 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("40mg", card["text"])
         self.assertIn("119", self.cards["migraine"][5]["strong"])
 
+    def test_dental_cards_put_plaque_first_and_warn_medicines(self):
+        """치과 카드가 치태 제거를 먼저 적고, 골다공증 약을 알리라는 안내와 스스로 끊지 말라는 본문이 있는지 본다."""
+        cards = self.cards["dental"]
+        self.assertIn("치태", cards[1]["lead"])
+        self.assertIn("골다공증약", [r[0] for r in cards[3]["rows"]])
+        guide = next(g for g in B.read_json(B.DATA_DIR / "guides.json")["items"] if g["slug"] == "dental")
+        self.assertTrue(any("스스로 끊지 말고" in s["body"] for s in guide["sections"]))
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
