@@ -1053,9 +1053,9 @@ def load_guide_cards(slugs: set) -> dict:
             word = next((w for w in GUIDE_CARD_FORBIDDEN if w in json.dumps(c, ensure_ascii=False)), None)
             if word:
                 raise ValueError(f"data/guide-cards.json {slug} {n}번: 쓸 수 없는 표현 '{word}'")
-            sign = re.search("[㎍㎎㎏μµ]|mcg", json.dumps(c, ensure_ascii=False))
+            sign = re.search("[㎍㎎㎏μµ]|mcg|마이크로그램", json.dumps(c, ensure_ascii=False))
             if sign:
-                raise ValueError(f"data/guide-cards.json {slug} {n}번: 단위 기호 '{sign[0]}' 대신 '마이크로그램'·'mg' 로 적어야 합니다")
+                raise ValueError(f"data/guide-cards.json {slug} {n}번: 단위 '{sign[0]}' 대신 mg 로 환산해 적어야 합니다(10마이크로그램 → 0.01mg)")
     return items
 
 
@@ -1071,7 +1071,7 @@ def guide_cards_html(cards: list, label: str) -> str:
             title = title.replace(esc(c["accent"]), f'<em>{esc(c["accent"])}</em>', 1)
         lead = f'<p>{esc(c["lead"])}</p>' if c.get("lead") else ""
         lst = "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in c["list"]) + "</ul>" if c.get("list") else ""
-        labels = "".join(f'<span class="gc-label" style="left:{x["x"]}%;top:{x["y"]}%">{esc(x["text"]).replace(chr(10), "<br>")}{" <b>" + esc(x["value"]).replace("마이크로그램", '<span class="gc-unit">마이크로그램</span>') + "</b>" if x.get("value") else ""}</span>' for x in c.get("labels", []))
+        labels = "".join(f'<span class="gc-label" style="left:{x["x"]}%;top:{x["y"]}%">{esc(x["text"]).replace(chr(10), "<br>")}{" <b>" + esc(x["value"]) + "</b>" if x.get("value") else ""}</span>' for x in c.get("labels", []))
         foot = (f'<p class="gc-strong">{esc(c["strong"])}</p>' if c.get("strong") else "") + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
         if c.get("rows"):
             foot += "<dl>" + "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in c["rows"]) + "</dl>"
