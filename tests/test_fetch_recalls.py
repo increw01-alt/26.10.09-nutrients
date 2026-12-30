@@ -52,6 +52,21 @@ class RecallTests(unittest.TestCase):
         self.assertEqual(R.fetch_all("k", lambda *a: {"total_count": "0"}), [])
 
 
+    def test_unchanged_list_only_moves_checked_time(self):
+        import tempfile
+        from unittest import mock
+        rows = [row("2", "프로바이오틱스", kind="건강기능식품")]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(R, "DATA_DIR", Path(d)), mock.patch.object(R, "env", return_value="k"), \
+                mock.patch.object(R.fp, "load_full_records", return_value={}), mock.patch.object(sys, "argv", ["x"]):
+            def run(at, result):
+                with mock.patch.object(R, "now_iso", return_value=at), mock.patch.object(R, "fetch_all", **result):
+                    R.main()
+                return R.read_json(Path(d) / "recalls.json")["_meta"]
+            self.assertEqual([run("t1", {"return_value": rows})[k] for k in ("updatedAt", "checkedAt")], ["t1", "t1"])
+            self.assertEqual([run("t2", {"return_value": rows})[k] for k in ("updatedAt", "checkedAt")], ["t1", "t2"])
+            self.assertEqual(run("t3", {"side_effect": RuntimeError("끊김")})["checkedAt"], "t2")   # 실패하면 확인 시각도 그대로
+
+
 class RecallsPageTests(unittest.TestCase):
     def page(self, items):
         return B.render_recalls({"_meta": {"updatedAt": "2026-12-28T16:30:02+09:00"}, "items": items}, B.site_config())

@@ -112,11 +112,14 @@ def main() -> int:
     items = build(rows, product_ids)
     log.info("회수·판매중지 %s건 중 건강기능식품 %s건 (우리 제품과 연결 %s건)", len(rows), len(items), sum(1 for r in items if r.get("productId")))
     if items == existing.get("items") and existing.get("_meta", {}).get("source") == "mfds":
-        log.info("내용이 같아 파일을 다시 쓰지 않습니다.")
+        # updatedAt 은 '목록이 바뀐 날'이라 두고 확인한 시각만 남긴다 — 없으면 수집이 며칠째 실패한 것과 구분되지 않는다
+        log.info("내용이 같아 확인 시각만 고칩니다.")
+        write_json(out_path, {"_meta": existing["_meta"] | {"scanned": len(rows), "checkedAt": now_iso()}, "items": items})
         return 0
+    now = now_iso()
     write_json(out_path, {
         "_meta": {"source": "mfds", "sourceLabel": "식품의약품안전처 식품안전나라 회수·판매중지 정보", "sourceUrl": SOURCE_URL,
-                  "service": SERVICE, "scanned": len(rows), "updatedAt": now_iso()},
+                  "service": SERVICE, "scanned": len(rows), "updatedAt": now, "checkedAt": now},
         "items": items,
     })
     return 0

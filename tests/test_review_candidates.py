@@ -113,6 +113,31 @@ class CollectHistoryTests(unittest.TestCase):
         same = H.append(h, "t5", {"products": {"total": 4}}, keep=3)
         self.assertEqual([r["at"] for r in same["runs"]], ["t2", "t3", "t4"])
 
+    def test_stale_flags_sources_not_refreshed_for_days(self):
+        now = "2026-12-28T07:33:00+09:00"
+        cur = {k: {"updatedAt": "2026-12-28T07:30:00+09:00", "total": 1} for k, _l, _f in H.SOURCES}
+        self.assertEqual(H.stale(cur, now), [])
+        cur["news"]["updatedAt"] = "2026-12-26T07:30:00+09:00"      # 이틀은 넘긴다
+        cur["drugs"]["updatedAt"] = "2026-12-21T07:30:00+09:00"
+        cur["recalls"]["updatedAt"] = ""
+        del cur["blocked"]
+        self.assertEqual({r["key"]: r["days"] for r in H.stale(cur, now)}, {"drugs": 7, "recalls": None, "blocked": None})
+        md = H.render_stale(H.stale(cur, now))
+        self.assertIn("의약품: 7일째 갱신되지 않음 (마지막 2026-12-21)", md)
+        self.assertIn("회수·판매중지: 수집된 적이 없음", md)
+
+    def test_checked_time_counts_as_fresh_when_content_is_unchanged(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "recalls.json").write_text(json.dumps({"_meta": {"updatedAt": "2026-12-01T00:00:00+09:00", "checkedAt": "2026-12-28T00:00:00+09:00"}, "items": []}), encoding="utf-8")
+            self.assertEqual(H.snapshot(Path(d))["recalls"]["updatedAt"], "2026-12-28T00:00:00+09:00")
+
+    def test_workflow_fails_after_commit_when_stale(self):
+        yml = (Path(__file__).resolve().parents[1] / ".github/workflows/update-data.yml").read_text(encoding="utf-8")
+        self.assertIn("--stale-out review/stale.md", yml)
+        self.assertLess(yml.index("name: Commit & push changes"), yml.index("name: Report stale sources"))
+
     def test_report_warns_without_claiming_deletion(self):
         cur = {"products": {"source": "mfds", "updatedAt": "2026-12-08", "total": 650}}
         md = H.render(cur, {"products": {"total": 1000}}, [{"key": "products", "before": 1000, "after": 650}])

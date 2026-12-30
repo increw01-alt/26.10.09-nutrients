@@ -135,7 +135,8 @@ jobs:
         continue-on-error: true
         run: |
           python scripts/review_candidates.py --baseline-ref HEAD --out review/candidates.md
-          python scripts/collect_history.py --out review/collect-report.md
+          python scripts/collect_history.py --out review/collect-report.md --stale-out review/stale.md
+          if [ -f review/stale.md ]; then cat review/stale.md >> "$GITHUB_STEP_SUMMARY"; fi
           if [ -f review/restored.md ]; then cat review/restored.md >> "$GITHUB_STEP_SUMMARY"; fi
           cat review/collect-report.md review/candidates.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -167,6 +168,16 @@ jobs:
           if [ -f review/restored.md ]; then
             cat review/restored.md
             echo "::error title=일부 데이터를 갱신하지 못함::비정상 데이터를 수집 전 상태로 되돌렸습니다. 나머지는 정상 반영했습니다."
+            exit 1
+          fi
+
+      - name: Report stale sources
+        # 수집기는 실패해도 옛 자료를 두고 정상 종료한다. 사흘 넘게 갱신되지 않은 소스가 있으면 실패로 표시해 메일이 가게 한다
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f review/stale.md ]; then
+            cat review/stale.md
+            echo "::error title=며칠째 갱신되지 않은 자료가 있음::실행 요약의 '갱신이 멈춘 소스'를 확인하세요. 나머지 자료는 정상 반영했습니다."
             exit 1
           fi
 

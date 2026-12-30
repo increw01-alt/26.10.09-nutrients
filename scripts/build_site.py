@@ -4020,7 +4020,8 @@ def render_recalls(data: dict, cfg: dict) -> str:
 
     cards = "".join(card(r) for r in items) if items else '<li class="rounded-2xl border border-dashed border-ink-200 bg-white p-6 text-sm text-ink-600">지금은 옮겨 온 목록이 없습니다. 아래 식품안전나라에서 직접 확인하세요.</li>'
     official = f'<a class="font-bold text-brand-700 underline" href="{esc(RECALL_URL)}" target="_blank" rel="noopener">식품안전나라 회수·판매중지</a>'
-    stamp = f'<p class="mt-4 text-xs text-ink-400">매일 새벽 확인 · 목록이 마지막으로 바뀐 날 {esc(date)}</p>' if date else ""
+    checked = (meta.get("checkedAt") or "")[:10]
+    stamp = f'<p class="mt-4 text-xs text-ink-400">{f"마지막 확인 {esc(checked)} · " if checked else ""}목록이 마지막으로 바뀐 날 {esc(date)}</p>' if date else ""
     page = {"@type": "WebPage", "name": "건강기능식품 회수·판매중지 목록", "description": desc, "url": page_url(cfg, RECALLS_PATH), "inLanguage": "ko", "citation": RECALL_URL}
     if date:
         page["dateModified"] = date
