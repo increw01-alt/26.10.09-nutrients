@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-30T09:25:36+09:00",
+  "builtAt": "2026-12-30T09:27:47+09:00",
   "ingredients": 96,
   "pairs": 782,
   "guides": 96,
@@ -16,8 +16,8 @@
   "drugs": {
     "source": "mfds-drug",
     "updatedAt": "2026-12-29T11:08:25+09:00",
-    "total": 6764,
-    "withNutrients": 1393
+    "total": 6834,
+    "withNutrients": 1434
   },
   "materials": {
     "source": "mfds",

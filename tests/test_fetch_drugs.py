@@ -17,10 +17,10 @@ def row(seq, name, ingr, company="제약사", otc="전문의약품", cls="[02180
 
 
 class FakeClient:
-    """허가 목록 API 흉내: pages[(파라미터, 값)] = 행 목록. unsupported 파라미터는 필터를 무시해 전체(total_rx)를 돌려주고, errors 는 HTTP 400 처럼 예외."""
+    """허가 목록 API 흉내: pages[(파라미터, 값)] = 행 목록. unsupported 파라미터는 필터를 무시해 전체(total_rx)를 돌려주고, errors 는 HTTP 400 처럼 거부, drops 는 재시도까지 모두 실패한 연결 끊김."""
 
-    def __init__(self, pages, total_rx=20000, unsupported=(), errors=()):
-        self.pages, self.total_rx, self.unsupported, self.errors = pages, total_rx, set(unsupported), set(errors)
+    def __init__(self, pages, total_rx=20000, unsupported=(), errors=(), drops=()):
+        self.pages, self.total_rx, self.unsupported, self.errors, self.drops = pages, total_rx, set(unsupported), set(errors), set(drops)
         self.calls = 0
         self.budget = 10_000
         self.log = []
@@ -36,7 +36,9 @@ class FakeClient:
             return [row("x", "x", "x")][:n], self.total_rx
         k = key[0]
         if k in self.errors:
-            raise RuntimeError("HTTP 400 Bad Request")
+            raise F.PortalError("HTTP 400 Bad Request")
+        if k in self.drops:
+            raise RuntimeError("API 호출 반복 실패: Connection aborted.")
         if k[0] in self.unsupported:      # 필터 무시 → 전체 목록
             rows = [row(f"u{i}", f"아무약{i}", "Anything") for i in range(250)]
             return rows[(page - 1) * n: page * n], self.total_rx
@@ -154,6 +156,27 @@ class FetchRxTests(unittest.TestCase):
         self.assertEqual((cache["statin"]["term"], cache["statin"]["page"]), (0, 2))
         self.assertNotIn("thyroid", cache)
 
+    def test_connection_drop_does_not_finish_rule_without_the_drug(self):
+        """2026-12-28: 리세드로네이트 첫 페이지에서 연결이 끊기자 다음 약으로 넘어가 '완료'로 적어, 골다공증약 약 80건이 빠졌다."""
+        pages = {("item_ingr_name", "Atorvastatin"): ATOR, ("item_name", "로수바스타틴"): ROSU, ("item_name", "레보티록신"): LEVO}
+        cache = {}
+        F.fetch_rx(FakeClient(pages), "svc", RULES, cache, budget=100)
+        cache["statin"]["at"] = "2020-01-01T00:00:00+09:00"; cache["thyroid"]["at"] = "2020-01-01T00:00:00+09:00"
+        F.fetch_rx(FakeClient(pages, drops=(("item_ingr_name", "Atorvastatin"),)), "svc", RULES, cache, budget=100)
+        self.assertFalse(cache["statin"]["done"])
+        self.assertEqual((cache["statin"]["term"], cache["statin"]["cand"], cache["statin"]["page"]), (0, 0, 1))
+        self.assertTrue(cache["thyroid"]["done"])                              # 다른 분류는 계속 받는다
+        self.assertEqual(len(F.rx_records(cache, set(), per_rule=500)), 125 + 3)   # 그동안 이전 제품이 그대로 보인다
+        F.fetch_rx(FakeClient(pages), "svc", RULES, cache, budget=100)         # 다음 실행에서 이어서 완료
+        self.assertTrue(cache["statin"]["done"]); self.assertEqual(len(cache["statin"]["rows"]), 125)
+
+    def test_temporary_portal_error_also_waits_for_next_run(self):
+        """포털이 서버 오류(DB·시간 초과 등)를 알린 경우도 약이 없다는 뜻이 아니다."""
+        for code in ("01", "02", "04", "05"):
+            with self.assertRaises(RuntimeError) as cm:
+                F.raise_portal(code, "일시 오류")
+            self.assertNotIsInstance(cm.exception, F.PortalError, code)
+
     def test_rebuild_rows_and_real_rules(self):
         prev = {"a": {"id": "a", "name": "A", "source": "mfds-drug"}, "b": {"id": "b", "name": "B", "source": "mfds-permit"}}
         self.assertEqual([r["itemSeq"] for r in F.rebuild_rows(prev)], ["a"])
@@ -163,6 +186,56 @@ class FetchRxTests(unittest.TestCase):
         self.assertIn("statin", {r["id"] for r in rules})
         self.assertNotIn("nsaid", {r["id"] for r in rules})
 
+
+
+class ClientTests(unittest.TestCase):
+    KEY = "0123456789abcdef" * 4
+
+    def setUp(self):
+        self.saved = (getattr(F.requests, "get", None), F.time.sleep)
+        F.time.sleep = lambda s: None
+
+    def tearDown(self):
+        F.requests.get, F.time.sleep = self.saved
+
+    def client(self, get, **kw):
+        F.requests.get = get
+        return F.Client(self.KEY, "https://example.test", 100, **kw)
+
+    def test_key_never_appears_in_errors_or_logs(self):
+        """2026-12-28: 연결 오류 문구에 든 주소를 200자에서 잘라 적으면서 인증키 앞부분이 공개 실행 기록에 남았다."""
+        def get(url, params=None, **kw):
+            raise OSError(f"Max retries exceeded with url: /x?serviceKey={params['serviceKey']}&type=json")
+        c = self.client(get)
+        with self.assertLogs(F.log, "WARNING") as logs, self.assertRaises(RuntimeError) as cm:
+            c.get("svc")
+        for text in [str(cm.exception), *logs.output]:
+            self.assertNotIn(self.KEY[:8], text)
+        self.assertTrue(cm.exception.__suppress_context__)
+
+    def test_encoded_key_is_hidden_too(self):
+        c = F.Client("ab%2Bcd%3D%3D", "https://example.test", 1)
+        self.assertEqual(c.hide("k=ab+cd== k=ab%2Bcd%3D%3D"), "k=*** k=***")
+
+    def test_retries_until_connection_recovers(self):
+        tries = []
+        def get(url, **kw):
+            tries.append(1)
+            if len(tries) < F.RETRY:
+                raise OSError("Connection aborted")
+            return types.SimpleNamespace(status_code=200, reason="OK", text='{"body": {"items": [{"a": 1}], "totalCount": 1}}')
+        with self.assertLogs(F.log, "WARNING"):
+            self.assertEqual(self.client(get).get("svc"), ([{"a": 1}], 1))
+        self.assertGreaterEqual(len(tries), 5)
+
+    def test_retry_stops_at_time_budget(self):
+        def get(url, **kw):
+            c.started -= 1000
+            raise OSError("timeout")
+        c = self.client(get, time_budget=500)
+        with self.assertLogs(F.log, "WARNING"), self.assertRaises(RuntimeError):
+            c.get("svc")
+        self.assertEqual(c.calls, 1)
 
 
 class RxRuleLoadTests(unittest.TestCase):

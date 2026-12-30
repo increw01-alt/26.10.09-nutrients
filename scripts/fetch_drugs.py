@@ -41,7 +41,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, quote_plus, unquote
 
 import requests
 
@@ -66,7 +66,7 @@ MAX_CONSECUTIVE_FAILS = 5      # 개별 조회가 연속으로 이만큼 실패�
 PAGE = 100                     # 공공데이터포털 numOfRows 상한
 CONNECT_TIMEOUT = 15
 READ_TIMEOUT = 60              # e약은요는 페이지당 1~3초, 느릴 때 15초 이상
-RETRY = 3
+RETRY = 5                      # 서버가 연결을 자주 끊는다(2026-12-28 한 실행에서 수십 번). 대기 3·6·9·12초
 PAUSE_BETWEEN_CALLS = 0.3
 DEFAULT_BUDGET = 900
 BULK_THRESHOLD = 150           # 허가정보가 없는 품목이 이보다 많으면 개별 조회 대신 목록 전체를 넘긴다
@@ -89,6 +89,9 @@ PORTAL_ERRORS = {
     "30": "SERVICE_KEY_IS_NOT_REGISTERED_ERROR (등록되지 않은 키 — data.go.kr 에서 이 API 를 활용신청했는지, 마이페이지의 일반 인증키를 썼는지 확인)",
     "31": "DEADLINE_HAS_EXPIRED_ERROR (키 기한 만료 — 활용신청 연장)", "32": "UNREGISTERED_IP_ERROR", "33": "UNSIGNED_CALL_ERROR", "99": "UNKNOWN_ERROR",
 }
+
+
+PORTAL_TEMPORARY = {"01", "02", "04", "05"}   # 제공기관 쪽 일시 장애 — PortalError(다시 물어도 같음)로 보지 않고 재시도한다
 
 
 class PortalError(RuntimeError):
@@ -272,6 +275,13 @@ class Client:
         self.started = time.monotonic()
         self.calls = 0
 
+    def hide(self, text) -> str:
+        """오류 문구의 인증키를 가린다. 공개 저장소라 실행 기록도 공개되고, 잘린 키는 GitHub 의 자동 가림에 걸리지 않는다."""
+        text = str(text)
+        for k in {self.key, quote(self.key, safe=""), quote_plus(self.key)} - {""}:
+            text = text.replace(k, "***")
+        return text
+
     def elapsed(self) -> float:
         return time.monotonic() - self.started
 
@@ -283,7 +293,7 @@ class Client:
         url = f"{self.base}/{service}"
         q = {"serviceKey": self.key, "type": "json", "numOfRows": PAGE, "pageNo": 1}
         q.update({k: v for k, v in params.items() if v not in (None, "")})
-        last_err: Exception | None = None
+        last_err = ""
         for attempt in range(1, retries + 1):
             try:
                 self.calls += 1
@@ -298,7 +308,7 @@ class Client:
                         except Exception:  # noqa: BLE001
                             pass
                     snippet = re.sub(r"\s+", " ", r.text)[:240]
-                    msg = f"HTTP {r.status_code} {r.reason}: {snippet or '(본문 없음)'}"
+                    msg = self.hide(f"HTTP {r.status_code} {r.reason}: {snippet or '(본문 없음)'}")
                     if r.status_code < 500:
                         raise PortalError(msg)           # 4xx 는 요청 자체가 거부된 것 — 재시도해도 같다
                     raise RuntimeError(msg)
@@ -306,12 +316,14 @@ class Client:
             except PortalError:
                 raise
             except Exception as e:  # noqa: BLE001
-                last_err = e
+                last_err = self.hide(e)
                 shown = {k: v for k, v in q.items() if k != "serviceKey"}
-                log.warning("API 호출 실패 (%d/%d) %s %s: %s", attempt, retries, service, shown, e)
+                log.warning("API 호출 실패 (%d/%d) %s %s: %s", attempt, retries, service, shown, last_err)
+                if self.elapsed() > self.time_budget:
+                    break
                 if attempt < retries:
                     time.sleep(3 * attempt)
-        raise RuntimeError(f"API 호출 반복 실패: {last_err}")
+        raise RuntimeError(f"API 호출 반복 실패: {last_err}") from None
 
 
 def parse_response(text: str) -> tuple[list[dict], int]:
@@ -354,6 +366,8 @@ def raise_portal(code: str, msg) -> None:
     text = f"공공데이터포털 오류 {code}: " + (desc if not msg or msg in desc else f"{msg} {desc}".strip())
     if code == "22":
         raise QuotaExceeded(text)
+    if code in PORTAL_TEMPORARY:
+        raise RuntimeError(text)
     raise PortalError(text)
 
 
@@ -539,7 +553,8 @@ def fetch_rx(client: Client, service: str, rules: list[dict], cache: dict[str, d
     """처방약 규칙마다 주성분 검색어로 전문의약품 허가 목록을 받아 캐시에 둔다.
     cache[규칙 id] = {"done": 완료 여부, "at": 완료 시각, "term": 다음 검색어 번호, "cand": 다음 후보 번호, "page": 다음 페이지, "rows": {품목기준코드: 허가 항목}, "bad": [안 먹는 파라미터]}.
     호출 예산(budget)을 넘기면 진행 위치를 남기고 다음 실행에서 이어 간다. 완료된 규칙은 RX_REFRESH_DAYS 가 지나야 다시 받고, 그동안 이전 행(prev)을 보존한다.
-    필터가 안 먹는 응답(전체 전문의약품 건수와 같음)이나 첫 페이지부터 거부되는 파라미터는 그 규칙에서 다시 쓰지 않는다."""
+    필터가 안 먹는 응답(전체 전문의약품 건수와 같음)이나 첫 페이지부터 거부되는 파라미터는 그 규칙에서 다시 쓰지 않는다.
+    연결 끊김처럼 일시적인 실패는 그 자리에서 멈추고 완료로 적지 않는다 — 넘어가면 그 약이 통째로 빠진 채 30일을 간다."""
     stats = {"calls": 0, "rules": 0, "rows": 0}
     if budget <= 0 or not rules:
         return stats
@@ -590,7 +605,8 @@ def fetch_rx(client: Client, service: str, rules: list[dict], cache: dict[str, d
                 break
             except Exception as e:  # noqa: BLE001
                 log.warning("전문의약품 조회 실패 %s=%s %d페이지: %s", p, v, st["page"], str(e)[:200])
-                if st["page"] == 1:       # 첫 페이지부터 거부되면 파라미터 문제로 보고 다음 후보
+                # 첫 페이지부터 '거부'되면 파라미터 문제로 보고 다음 후보. 연결 끊김·시간 초과는 약이 없다는 뜻이 아니므로 자리를 남기고 다음 실행에서 다시 묻는다
+                if isinstance(e, PortalError) and st["page"] == 1:
                     st["cand"] = ci + 1
                     time.sleep(PAUSE_BETWEEN_CALLS)
                     continue
