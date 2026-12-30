@@ -532,6 +532,14 @@ class EnglishPagesTests(unittest.TestCase):
     def test_only_listed_english_pages_exist(self):
         self.assertEqual(sorted(p.name for p in (B.ROOT / "en").glob("*.html")), ["about.html", "overseas.html"])
 
+class GuideTipsTitleTests(unittest.TestCase):
+    def test_tips_heading_and_chip_use_the_same_title(self):
+        for slug, title in (("ad-check", "이렇게 확인하세요"), ("recall-check", "이렇게 확인하세요"), ("fatigue", "이렇게 드세요")):
+            page = (Path(__file__).resolve().parents[1] / "guide" / f"{slug}.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count(title), 2, slug)      # 목차 칩 + 제목
+            self.assertNotIn("{tips_title}", page)
+
+
 if __name__ == "__main__":
     unittest.main()
 
