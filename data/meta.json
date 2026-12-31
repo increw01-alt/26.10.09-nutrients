@@ -1,29 +1,29 @@
 {
-  "builtAt": "2026-12-31T11:32:35+09:00",
+  "builtAt": "2027-01-01T08:50:47+09:00",
   "ingredients": 96,
   "pairs": 782,
   "guides": 96,
   "products": {
     "source": "mfds",
-    "updatedAt": "2026-12-30T08:35:42+09:00",
-    "total": 9451
+    "updatedAt": "2027-01-01T08:34:53+09:00",
+    "total": 9460
   },
   "news": {
     "source": "live",
-    "updatedAt": "2026-12-31T08:32:55+09:00",
+    "updatedAt": "2027-01-01T08:29:26+09:00",
     "total": 60
   },
   "drugs": {
     "source": "mfds-drug",
-    "updatedAt": "2026-12-29T11:08:25+09:00",
-    "total": 6834,
-    "withNutrients": 1434
+    "updatedAt": "2027-01-01T08:50:23+09:00",
+    "total": 6832,
+    "withNutrients": 1433
   },
   "materials": {
     "source": "mfds",
-    "updatedAt": "2026-12-30T08:29:50+09:00",
-    "total": 796,
-    "matched": 417,
+    "updatedAt": "2027-01-01T08:29:31+09:00",
+    "total": 803,
+    "matched": 419,
     "ingredients": [
       "apple-polyphenol",
       "arginine",

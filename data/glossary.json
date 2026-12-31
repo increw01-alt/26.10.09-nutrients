@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2027-01-01",
     "note": "영양제 용어 사전(glossary.html · term/<slug>.html)의 수동 본문. aliases 는 본문 자동 링크에 쓰는 표기(긴 것부터 맞추고, 영문·숫자 별칭은 앞뒤가 영문·숫자가 아닐 때, 한글 별칭은 앞이 한글이 아닐 때만 맞춤)이므로 다른 용어·성분명과 겹치지 않는 분명한 표기만 넣는다(빌드가 중복 검증). 성분 이름 자체는 성분 사전이 맡으므로 용어로 넣지 않는다. related 는 용어 slug, ingredients 는 성분 사전 id, guides 는 가이드 slug. 설명은 제도·단위·사실 관계에 한정하고 기능성 표현은 식약처 인정 범위를 지킨다.",
     "categories": {
       "form": {"label": "제형·흡수", "desc": "캡슐·정제의 형태와 흡수에 관한 말"},
@@ -130,7 +130,7 @@
      "related": ["marker-compound", "daily-intake", "inr"], "ingredients": ["glucosamine", "chondroitin", "msm"], "guides": ["joint-health", "nsaid-users"]},
     {"slug": "aglycone", "term": "아글리콘(이소플라본)", "en": "Aglycone", "aliases": ["아글리콘", "아글리콘형", "배당체"], "category": "component",
      "short": "이소플라본 등에서 당이 떨어져 나간 형태. 장내 세균의 분해 없이 바로 흡수된다.",
-     "body": "콩의 이소플라본은 대부분 당이 붙은 배당체(글리코사이드) 형태라 장내 세균이 당을 떼어내야 흡수됩니다. 발효나 효소 처리로 당을 미리 뗀 것이 아글리콘형이며, 장내 세균 상태와 관계없이 흡수가 빠르고 양이 일정합니다.\n\n식약처 대두이소플라본의 1일 섭취량은 '비배당체(아글리콘)로서' 24~27mg 이므로 라벨의 환산 단위를 확인하세요. 갑상선약·호르몬 요법 복용자는 상담이 필요합니다.",
+     "body": "콩의 이소플라본은 대부분 당이 붙은 배당체(글리코사이드) 형태라 장내 세균이 당을 떼어내야 흡수됩니다. 발효나 효소 처리로 당을 미리 뗀 것이 아글리콘형이며, 장내 세균 상태와 관계없이 흡수가 빠르고 양이 일정합니다.\n\n식약처 대두이소플라본의 1일 섭취량은 '비배당체(아글리콘)로서' 37~45mg(2026년까지 만든 제품은 24~27mg)이므로 라벨의 환산 단위를 확인하세요. 갑상선약·호르몬 요법 복용자는 상담이 필요합니다.",
      "label": "'비배당체' · '아글리콘으로서 ○mg' 표기.",
      "related": ["bioavailability", "daily-intake"], "ingredients": ["soy-isoflavone"], "guides": ["menopause", "40s-women"]},
     {"slug": "probiotic-types", "term": "프리바이오틱스·신바이오틱스·포스트바이오틱스", "en": "Prebiotics / Synbiotics / Postbiotics", "aliases": ["프리바이오틱스", "신바이오틱스", "포스트바이오틱스", "프리바이오틱"], "category": "component",

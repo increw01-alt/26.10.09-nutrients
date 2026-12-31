@@ -30,10 +30,10 @@ INTAKE = {
     "sleep": {"lactium": "유단백가수분해물 300mg", "ecklonia": "500mg", "ashwagandha": "Shoden 원료 120mg"},
     "immunity": {"red-ginseng": "진세노사이드 3~80mg", "ginseng": "진세노사이드 3~80mg", "aloe-gel": "총 다당체 110~420mg", "pga": "폴리감마글루탐산칼륨 1,000mg", "lactoferrin": "300mg", "chlorella": "총 엽록소 125~150mg", "zinc": "1일 기준치 8.5mg"},
     "fatigue": {"red-ginseng": "진세노사이드 3~80mg", "ginseng": "진세노사이드 3~80mg", "rhodiola": "200~600mg", "l-carnitine": "1.36~2g", "arginine": "6g"},
-    "eye-health": {"omega-3": "건조한 눈 600~2,240mg", "lutein": "10~20mg", "astaxanthin": "4~12mg (2027년 1월부터 6~12mg)", "bilberry": "160~240mg"},
+    "eye-health": {"omega-3": "건조한 눈 600~2,240mg", "lutein": "10~20mg", "astaxanthin": "6~12mg (2026년까지 만든 제품은 4~12mg)", "bilberry": "160~240mg"},
     "gut-health": {"probiotics": "1억~100억 CFU", "fos": "3~8g", "indigestible-dextrin": "식이섬유 4.2g 이상(배변)", "psyllium": "식이섬유 5g 이상(배변)", "aloe-gel": "총 다당체 110~420mg", "guar-gum": "식이섬유 5~11g"},
     "liver-health": {"milk-thistle": "실리마린 130mg", "hovenia": "2,460mg"},
-    "joint-health": {"msm": "1,500~2,000mg", "boswellia": "원료별 400~1,000mg", "glucosamine": "1,500mg", "green-lipped-mussel": "200mg", "chondroitin": "1,200~1,500mg (2027년 1월부터 2,000mg)", "curcumin": "원료별 250mg 또는 1g"},
+    "joint-health": {"msm": "1,500~2,000mg", "boswellia": "원료별 400~1,000mg", "glucosamine": "1,500mg", "green-lipped-mussel": "200mg", "chondroitin": "2,000mg (2026년까지 만든 제품은 1,200~1,500mg)", "curcumin": "원료별 250mg 또는 1g"},
     "skin-health": {"collagen": "원료별 1~4g", "hyaluronic-acid": "120~240mg", "phosphatidylserine": "300mg", "pomegranate": "석류농축분말 1g", "gla": "160~300mg", "aloe-gel": "총 다당체 110~420mg"},
 }
 QUOTE_IDS = ("calcium", "iron", "magnesium", "vitamin-d", "vitamin-c", "vitamin-e")   # 칼륨은 혈중 농도·약 이름 문장이 대부분이라 뺀다
