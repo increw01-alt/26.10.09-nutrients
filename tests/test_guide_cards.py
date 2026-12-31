@@ -536,6 +536,31 @@ class GuideCardTests(unittest.TestCase):
             self.assertIn(x, str(self.cards["storage-expiry"][2]["labels"]))
             self.assertIn(x, body["storage-expiry"])
 
+    def test_medicine_multivitamin_omega3_cards_match_data(self):
+        """약·종합비타민·오메가3 카드의 수치가 식품성분 자료·성분 사전·본문과 같은지 본다."""
+        from decimal import ROUND_HALF_UP, Decimal
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: str(g["sections"]) for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        tables = {
+            "with-medication": [(n, "vitamin-k", "0.001", "0.01") for n in ("깻잎(생것)", "시금치(데친 것)", "시래기(삶은 것)", "브로콜리(데친 것)", "쑥갓(데친 것)")],
+            "multivitamin-guide": [("당근(생것)", "vitamin-a", "0.001", "0.01"), ("빨간 파프리카(생것)", "vitamin-c", "1", "1"), ("돼지고기 등심(구운 것)", "vitamin-b1", "1", "0.1"),
+                                   ("잔멸치(말린 것)", "calcium", "0.1", "1"), ("시금치(데친 것)", "folate", "0.001", "0.01")],
+            "omega3-guide": [(n, "omega-3", "1", "1") for n in ("꽁치(구운 것)", "고등어(구운 것)", "삼치(구운 것)", "연어(구운 것)")] + [("잔멸치(말린 것)", "omega-3", "0.1", "1")],
+        }
+        for slug, table in tables.items():
+            for label, (name, nid, factor, step) in zip(self.cards[slug][4]["labels"], table):
+                v = (Decimal(str(foods[name][nid])) * Decimal(factor)).quantize(Decimal(step), ROUND_HALF_UP)
+                self.assertEqual(label["value"], f"{v:,}mg", name)
+                self.assertIn(f"{v:,}mg", guides[slug], name)
+        by_id = self.core["by_id"]
+        self.assertIn(f"{by_id['iron']['dosage']['limit']['mg']}mg", self.cards["multivitamin-guide"][3]["rows"][1][1])
+        self.assertIn("3mg", by_id["vitamin-a"]["dosage"]["upper"])
+        self.assertIn("500~2,000mg", by_id["omega-3"]["dosage"]["daily"])
+        for slug, values in (("with-medication", ("83.7%", "57.9%")), ("omega3-guide", ("124", "73"))):
+            for v, label in zip(values, self.cards[slug][2]["labels"]):
+                self.assertEqual(label["value"], v)
+                self.assertIn(v, guides[slug])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):
