@@ -501,6 +501,41 @@ class GuideCardTests(unittest.TestCase):
         self.assertIn("5.6%포인트", self.cards["do-not-take-together"][2]["text"])
         self.assertIn("5.6%포인트", body["do-not-take-together"])
 
+    def test_empty_limit_storage_cards_match_data(self):
+        """공복·하루 상한·보관 카드의 수치가 식품성분 자료·성분 사전·본문과 같은지 본다."""
+        from decimal import ROUND_HALF_UP, Decimal
+        foods = {f["name"]: f["v"] for f in B.read_json(B.DATA_DIR / "food-nutrients.json")["foods"]}
+        guides = {g["slug"]: g for g in B.read_json(B.DATA_DIR / "guides.json")["items"]}
+        body = {k: str(guides[k]["sections"]) for k in ("empty-stomach", "daily-limit", "storage-expiry")}
+
+        def shown(name, nid, factor, step):
+            return f"{(Decimal(str(foods[name][nid])) * Decimal(factor)).quantize(Decimal(step), ROUND_HALF_UP)}mg"
+
+        rows = [("해바라기씨(볶은 것)", "vitamin-e", "0.1", "0.1"), ("잣(볶은 것)", "vitamin-e", "0.1", "0.1"),
+                ("아몬드(볶은 것)", "vitamin-e", "0.1", "0.1"), ("들깨(볶은 것)", "vitamin-e", "0.1", "0.1"),
+                ("피스타치오(볶은 것)", "vitamin-e", "0.1", "0.1")]
+        rows2 = [("소 간(삶은 것)", "vitamin-a", "0.001", "0.1"), ("굴(삶은 것)", "zinc", "1", "1"),
+                 ("브라질너트", "selenium", "0.0001", "0.01"), ("미역(말린 것)", "iodine", "0.0001", "0.1"),
+                 ("표고버섯(말린 것)", "vitamin-d", "0.0001", "0.001")]
+        for slug, table in (("empty-stomach", rows), ("daily-limit", rows2)):
+            for label, row in zip(self.cards[slug][4]["labels"], table):
+                self.assertEqual(label["value"], shown(*row), row[0])
+                self.assertIn(label["value"][:-2], body[slug], row[0])
+        by_id = self.core["by_id"]
+        limit = self.cards["daily-limit"]
+        self.assertIn(f"{by_id['vitamin-d']['dosage']['limit']['mg']}mg", limit[1]["strong"])
+        for sid, text in (("vitamin-c", limit[3]["rows"][1][1]), ("iron", limit[3]["rows"][2][1]), ("zinc", limit[4]["text"]),
+                          ("selenium", limit[4]["text"]), ("iodine", limit[4]["text"])):
+            self.assertIn(f"{by_id[sid]['dosage']['limit']['mg']:,}mg", text)
+        self.assertIn("3mg", by_id["vitamin-a"]["dosage"]["upper"])
+        for n in ("1.2%", "3.5%"):
+            self.assertIn(n, limit[2]["labels"][0]["value"] + limit[2]["labels"][1]["value"])
+            self.assertIn(n, body["daily-limit"])
+        self.assertIn("소비기한이 지난 제품은 먹지 마세요", body["storage-expiry"])
+        for x in ("20주부터", "40주까지"):
+            self.assertIn(x, str(self.cards["storage-expiry"][2]["labels"]))
+            self.assertIn(x, body["storage-expiry"])
+
     def test_loader_rejects_bad_data(self):
         good = dict(self.cards["eye-twitch"][0])
         for slug, card in (("no-such-guide", good), ("eye-twitch", dict(good, image="none.webp")), ("eye-twitch", dict(good, alt="")), ("eye-twitch", dict(good, title="떨림 치료"))):

@@ -30,6 +30,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, KST, env, log, now_iso, read_json, write_json  # noqa: E402
+from fetch_materials import micro_to_mg  # noqa: E402
 
 QUERIES = ["건강기능식품", "영양제", "식약처 건강기능식품", "비타민 연구", "오메가3 유산균"]
 TIMEOUT = 15
@@ -42,6 +43,11 @@ def strip_tags(s: str) -> str:
     s = re.sub(r"<[^>]+>", " ", s or "")
     s = html.unescape(s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def plain_units(s: str) -> str:
+    """기사 제목·요약의 단위 특수기호를 사이트 표기(mg)로: '50㎎' → '50mg', '10㎍' → '0.01 mg'"""
+    return micro_to_mg(s or "").replace("㎎", "mg").replace("㎏", "kg")
 
 
 def to_iso(dt_str: str) -> str:
@@ -150,7 +156,7 @@ def main() -> int:
         if not it.get("title") or not it.get("link") or key in seen:
             continue
         seen.add(key)
-        merged.append(it)
+        merged.append({**it, "title": plain_units(it["title"]), "summary": plain_units(it.get("summary", ""))})
         if len(merged) >= keep:
             break
 

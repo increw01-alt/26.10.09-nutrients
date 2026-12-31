@@ -114,9 +114,14 @@ def _micro_to_mg(m: re.Match) -> str:
     return "~".join(v(x) for x in m.groups() if x) + " mg"
 
 
+def micro_to_mg(s: str) -> str:
+    """마이크로그램 표기를 반올림 없이 mg 로: '250~400 μg' → '0.25~0.4 mg'"""
+    return re.sub(r"(\d[\d,]*(?:\.\d+)?)(?:\s*~\s*(\d[\d,]*(?:\.\d+)?))?\s*(?:㎍|[μµ]g|ug|mcg|마이크로그램)(?![A-Za-z/])", _micro_to_mg, s)
+
+
 def tidy_intake(s: str) -> str:
-    """섭취량 표기 정리. 사이트는 mg 로만 적으므로 마이크로그램은 반올림 없이 환산한다: '250~400 μg' → '0.25~0.4 mg'"""
-    return re.sub(r"(\d[\d,]*(?:\.\d+)?)(?:\s*~\s*(\d[\d,]*(?:\.\d+)?))?\s*(?:㎍|[μµ]g|ug|mcg)(?![A-Za-z/])", _micro_to_mg, _tidy_intake(s))
+    """섭취량 표기 정리. 사이트는 mg 로만 적으므로 마이크로그램은 환산한다."""
+    return micro_to_mg(_tidy_intake(s))
 
 
 def _tidy_intake(s: str) -> str:
