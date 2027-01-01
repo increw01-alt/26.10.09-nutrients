@@ -2,7 +2,7 @@
   "_meta": {
     "source": "live",
     "sourceLabel": "구글 뉴스 RSS",
-    "updatedAt": "2027-01-01T08:29:26+09:00",
+    "updatedAt": "2027-01-02T08:31:10+09:00",
     "queries": [
       "건강기능식품",
       "영양제",
@@ -10,10 +10,32 @@
       "비타민 연구",
       "오메가3 유산균"
     ],
-    "errors": 0,
+    "errors": 2,
     "total": 60
   },
   "items": [
+    {
+      "id": "3d7307e754115d40",
+      "title": "건기식 시장 ‘주춤’…제약사들의 새로운 격전지 ‘다이소’",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tQk8xa0x0bk5iaTZWZ2lMVUk4VUdZOUxJSEY4bHYxUnlqa05oUjZ6cXFFQURHT2dZaTJNSW12TUY0ZExSejczc052cUQ5OG9JT0gtV19Ga3FQQXdGaWxUSQ?oc=5",
+      "source": "마이데일리",
+      "publishedAt": "2027-01-02T01:53:38+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
+    {
+      "id": "7c942356ce7b0c5c",
+      "title": "교원그룹, 어린이 건강기능식품 기부…사회공헌 활동 확대",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUQXlZbi13di1qclhxUUVnMnVCdUVjeHpMYmRFZWpQVUFFc1BXZGdma1V6MmdCdF8xZ3R4VDVGdUh1QUdsQWpEalRzYVVWc0g5bEZzbzZFZUZJRlM4NDY3SmFDLXo?oc=5",
+      "source": "매일일보",
+      "publishedAt": "2027-01-01T09:45:27+09:00",
+      "summary": "",
+      "category": "news",
+      "query": "건강기능식품",
+      "provider": "google"
+    },
     {
       "id": "9872ab100eb8a07b",
       "title": "내년에 새 사람 되려면, 무기력증엔 의외로 ‘이 영양제’가 큰 도움이 된다",
@@ -66,7 +88,7 @@
       "publishedAt": "2026-12-31T14:48:05+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -154,7 +176,7 @@
       "publishedAt": "2026-12-31T10:14:19+09:00",
       "summary": "",
       "category": "news",
-      "query": "건강기능식품",
+      "query": "식약처 건강기능식품",
       "provider": "google"
     },
     {
@@ -647,28 +669,6 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CNVJsbUY0OF90ZklheW9WN1NYTFpkS2RQaUJmOVZvWXRUUlZma1RIdmIxU2EzNEpwUHotSlNoU3Q3X2RFb3pvdlQ3bG5xMldScEczSnRncXd3YUHSAWBBVV95cUxNLVdHZlRUdk9rbWFIRDhEQXZJMHV4aHBpV1gzeGVaUVRCeHA5Tl9SeHYtZHdDc0JQQWwzRE03Z1FfRjMxVFFPUkdSemlwcUFLT0FXTnFhTl81emVZb3lTZXE?oc=5",
       "source": "연합뉴스",
       "publishedAt": "2026-12-29T16:34:29+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "98c0fc88901a17ab",
-      "title": "한국식품안전관리인증원, K-건강기능식품 해외 판로 넓혀",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4tcHZNMV9LNUxnb2xGQlg3TWU5VnRfZnVlYzhYREVMTTY3cV91c0RUbHRiYTl0cFZlN2JDSkM4azhBSG9XbzJISWFUYjI5dXNXYXNPc1hwajVaVEZWYmpsQV9zSENpTEh5OTh1Yl9sWGPSAXRBVV95cUxPVFU2TjVIM0RWYnNld2NERUFPSVRUUW1wcmhPUVp5cHphU1lhOHBpek9OemZHMFFGTkxpZHZFalFQNVdjUUlMUmtieUptRVc2VEhUallwa1NwdTlGcENCYm92OHlLQzJwVlZYR0tfMUk3Z0lFSw?oc=5",
-      "source": "이뉴스투데이",
-      "publishedAt": "2026-12-29T15:29:51+09:00",
-      "summary": "",
-      "category": "news",
-      "query": "건강기능식품",
-      "provider": "google"
-    },
-    {
-      "id": "4b4af3c8c051f50e",
-      "title": "대구한의대, 건강기능식품 전문기업 에이팜건강과 산학협력 맞손",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1vV1BodjhNUUhkcVhRTHd1VmtzVkxWLTRNVG85ME1MalNzb1JpdnItSGhrRDZDMmRHc2IzYkN2U2s5WWRDMHJBODN5aUNmWTg4WGtXeU80SFhhZThfVnY3N3BvelR6ay1xeUJiNzlBOE5zeE3SAXdBVV95cUxOSl9FNmhZakZIOC1PS0xMcEkyTzk1M2JnYXVtNnhKMFpRLUIwdGxaTElvLTgtcWI5dEVjUk1HTjZ1LVlrWTZkYldWbkpubU9zUWhNNG1FcGh0SjlxOGxsRVdDM3pGYUZqQWt0QS05RXUzMXVSNU9sZw?oc=5",
-      "source": "뉴스프리존",
-      "publishedAt": "2026-12-29T15:10:06+09:00",
       "summary": "",
       "category": "news",
       "query": "건강기능식품",
